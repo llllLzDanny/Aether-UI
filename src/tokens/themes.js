@@ -5,7 +5,7 @@
  * and component anatomy stay 100% consistent across all scripts.
  *
  * Built-in themes:
- * - `iris`  (Aether Iris · 鸢尾蓝粉) — Default theme, powering Douyin LaiKe Ops Console.
+ * - `iris`  (Aether Iris · 鸢尾蓝粉) — Default pastel Gemini blue-violet-pink theme.
  * - `amber` (Aether Amber · 琥珀暖金) — Warm solar-amber counterpart for general scripts.
  */
 

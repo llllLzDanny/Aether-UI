@@ -1,7 +1,7 @@
 /**
  * Aether UI · Standalone Userscript Console Shell (Full Aether Interaction)
  *
- * Complete interaction parity with Douyin LaiKe Ops Console:
+ * Complete floating window interaction & motion system:
  * - Theme (`iris` | `amber` | custom) × Mode (`light` | `dark` | `system`)
  * - 5-edge resize (left / right / top / bottom / SE) + centered symmetric resize
  * - Double-click resize edges (width toggles large<->small, height toggles min<->max)

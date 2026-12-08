@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
   </a>
   <a href="https://github.com/llllLzDanny/Aether-UI/releases">
-    <img src="https://img.shields.io/badge/version-1.2.0-7c6cf6?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/version-1.2.1-7c6cf6?style=flat-square" alt="Version" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" />
@@ -102,7 +102,7 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 
 | 主题 ID | 正式名称 | 色彩气质 | 标志色阶 | 适用场景 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`iris`** *(默认)* | **Aether Iris · 鸢尾蓝粉** | Gemini 柔光蓝紫粉 · 冷瓷白 / 午夜靛蓝 | `#4f86f7` → `#7c6cf6` → `#c084fc` / `#f472b6` | **抖音来客运营操作台**、AI 效率脚本 |
+| **`iris`** *(默认)* | **Aether Iris · 鸢尾蓝粉** | Gemini 柔光蓝紫粉 · 冷瓷白 / 午夜靛蓝 | `#4f86f7` → `#7c6cf6` → `#c084fc` / `#f472b6` | AI 助手、效率控制台、通用自动化脚本 |
 | **`amber`** *(可选)* | **Aether Amber · 琥珀暖金** | 蜂蜜琥珀暖阳 · 暖象牙 / 深焙曜石 | `#f59e0b` → `#f97316` → `#fb7185` | 内容创作、数据看板、通用工具脚本 |
 
 > 想要自己的专属色系？调用 `registerTheme('emerald', { light, dark })` 只需 10 行代码，详见 [主题扩展指南（docs/THEMING.md）](./docs/THEMING.md)。
@@ -133,7 +133,7 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.2.0/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.2.1/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -194,7 +194,7 @@ npm install github:llllLzDanny/Aether-UI
 import { createAetherConsole, registerTheme, animateReorder } from 'aether-ui/dist';
 ```
 
-仅需在已有项目中复用双主题色彩 Token（如抖音来客运营操作台）：
+仅需在已有项目中复用双主题色彩 Token：
 
 ```js
 import 'aether-ui/tokens.css';

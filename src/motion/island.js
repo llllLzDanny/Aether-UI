@@ -1,7 +1,7 @@
 /**
  * Aether Island & Ball Morph Engine
  *
- * Synced directly from Douyin LaiKe Ops Console:
+ * Two-stage liquid morph shell & dual-track floating ball flight:
  * 1. Window <-> Dynamic Island two-stage liquid morph shell:
  *    - Minimize: 190ms cubic tuck into compact capsule -> sampleIslandSpring(340, 24, 22) bloom
  *    - Expand: optional 90ms tactile press (0.955) -> sampleIslandSpring(320, 28, 28) spring expand

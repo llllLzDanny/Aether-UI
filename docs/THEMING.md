@@ -10,7 +10,7 @@ Aether UI 的核心约束非常纯粹：**不同主题仅改变颜色 Token**，
 import { createAetherConsole } from 'aether-ui/dist';
 
 const ui = createAetherConsole({
-  // 主题色板：默认 'iris'（鸢尾蓝粉，抖音工作台同款），可选 'amber'（琥珀暖金）
+  // 主题色板：默认 'iris'（鸢尾蓝粉），可选 'amber'（琥珀暖金）
   theme: 'iris',
 
   // 外观模式：默认 'light'，可选 'light' | 'dark' | 'system'

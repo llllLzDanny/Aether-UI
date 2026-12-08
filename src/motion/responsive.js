@@ -1,7 +1,7 @@
 /**
  * Aether Adaptive & Conditional Motion
  *
- * Synced from Douyin LaiKe Ops Console:
+ * Breakpoint FLIP transitions, list reorder, and accordion choreography:
  * - Responsive FLIP transition across large / medium / small layout breakpoints (280ms)
  * - FLIP list / grid reorder animation
  * - Smooth <details class="aether-details"> expand/collapse motion

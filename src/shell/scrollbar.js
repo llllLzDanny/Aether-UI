@@ -1,7 +1,6 @@
 /**
  * Aether Overlay Scrollbar
  *
- * Synced from Douyin LaiKe Ops Console:
  * Floating draggable scrollbar thumb with track-click jump and wheel passthrough.
  */
 
