@@ -12,7 +12,6 @@ const responsiveAnimations = new WeakMap();
 const DEFAULT_PARTICIPANTS = [
   '.aether-topbar .aether-menu-toggle',
   '.aether-topbar .aether-crumb',
-  '.aether-topbar .aether-subtitle',
   '.aether-topbar .aether-top-controls',
   '.aether-page-head > *',
   '.aether-grid > *',

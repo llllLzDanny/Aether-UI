@@ -34,7 +34,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.5', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.6', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -123,7 +123,6 @@ export function createAetherConsole(options = {}) {
             <span class="aether-island-pct" id="islandPct">0%</span>
           </div>
           <span class="aether-crumb" id="crumb">${brand.name || 'Overview'}</span>
-          <span class="aether-subtitle" id="subtitle"></span>
         </div>
         <div class="aether-top-right">
           <div class="aether-top-controls">
@@ -164,7 +163,6 @@ export function createAetherConsole(options = {}) {
   const contentEl = shadow.getElementById('content');
   const topbarEl = shadow.getElementById('topbar');
   const crumbEl = shadow.getElementById('crumb');
-  const subtitleEl = shadow.getElementById('subtitle');
   const statusPillEl = shadow.getElementById('statusPill');
   const statusPillTextEl = shadow.getElementById('statusPillText');
   const islandProgressEl = shadow.getElementById('islandProgress');
@@ -383,8 +381,7 @@ export function createAetherConsole(options = {}) {
     const page = pages[targetIndex];
     currentPageId = page.id;
 
-    crumbEl.textContent = page.title || page.label || page.id;
-    subtitleEl.textContent = page.subtitle || '';
+    crumbEl.textContent = page.label || page.title || page.id;
     for (const btn of navEl.querySelectorAll('.aether-nav-item')) {
       btn.classList.toggle('active', btn.dataset.page === page.id);
     }
