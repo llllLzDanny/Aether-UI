@@ -35,7 +35,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.2', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.3', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -112,7 +112,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.2'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.3'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -191,7 +191,7 @@ export function createAetherConsole(options = {}) {
 
   const isHorizontallyCentered = (l, w) => Math.abs((l + w / 2) - window.innerWidth / 2) <= 28;
 
-  let auraFade = null, auraTarget = false, auraLocked = false;
+  let auraFade = null, auraTarget = false, auraLocked = false, auraFrame = 0;
   const setAuraVisible = (visible, immediate = false) => {
     if (!immediate && auraTarget === visible && (auraFade || islandAuraEl.hidden === !visible)) return;
     const from = islandAuraEl.hidden ? 0 : Number(getComputedStyle(islandAuraEl).opacity || 0);
@@ -219,13 +219,16 @@ export function createAetherConsole(options = {}) {
     if (!open || !thinking || document.hidden) {
       setAuraVisible(false,!open || document.hidden); return;
     }
-    const measured = consoleEl.getBoundingClientRect();
-    const transitioning = consoleEl.classList.contains('layout-transition');
-    islandAuraEl.classList.toggle('layout-transition',transitioning);
-    const r = transitioning ? {left:parseFloat(consoleEl.style.left),top:parseFloat(consoleEl.style.top),width:parseFloat(consoleEl.style.width),height:parseFloat(consoleEl.style.height)} : measured;
+    const r = consoleEl.getBoundingClientRect();
     if (!r.width || !r.height) return;
+    islandAuraEl.classList.remove('layout-transition');
     Object.assign(islandAuraEl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(consoleEl).borderRadius});
-    islandAuraEl.style.setProperty('--aether-aura-size',Math.ceil(Math.hypot(r.width+16,r.height+16))+'px');
+    // Stable spinner texture for the entire viewport: resizing never reallocates it.
+    const size=Math.ceil(Math.hypot(window.innerWidth+36,window.innerHeight+36))+'px';
+    if(islandAuraEl.style.getPropertyValue('--aether-aura-size')!==size)islandAuraEl.style.setProperty('--aether-aura-size',size);
+    if(consoleEl.classList.contains('layout-transition')&&!auraFrame){
+      auraFrame=requestAnimationFrame(()=>{auraFrame=0;syncAuraPosition();});
+    }
     setAuraVisible(true);
   };
 
@@ -722,7 +725,7 @@ export function createAetherConsole(options = {}) {
     destroy() {
       if (!aetherInstances.has(host)) return;
       pageCleanup?.(); pageCleanup=null;
-      clearTimeout(layoutTimer); clearTimeout(scrollTimer);
+      clearTimeout(layoutTimer); clearTimeout(scrollTimer); cancelAnimationFrame(auraFrame);
       clearDepthHandoff(contentEl); railRevealAnim?.cancel();
       setAuraVisible(false,true); toast.destroy();
       morphController.cancel();

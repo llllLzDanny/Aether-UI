@@ -163,11 +163,11 @@ test('animateDepthTransition never accumulates duplicate pages on rapid repeated
 
 test('1.3 public widgets are exposed by source and standalone bundle', async () => {
   const source=await import('../src/index.js'), bundle=await import('../dist/aether-ui.esm.js');
-  for(const name of ['createVirtualQueue','createIncrementalLog','setConditionalVisible','setConditionalGroup','createDateRangePicker','createDateTimePicker','createTimePicker','createSegmentedControl','createTaskToolbar']){
+  for(const name of ['createVirtualQueue','createIncrementalLog','setConditionalVisible','setConditionalGroup','createDateRangePicker','createDateTimePicker','createDateTimeRangePicker','createTimePicker','createSegmentedControl','createTaskToolbar']){
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.3.2');
+  assert.equal(bundle.AETHER_VERSION,'1.3.3');
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {

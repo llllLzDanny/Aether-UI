@@ -306,12 +306,22 @@ const dateTime = createDateTimePicker(otherMount, {
 | Token | 默认 |
 |---|---|
 | --aether-header-height | 64px |
-| --aether-stage-inset | 12px |
-| --aether-page-top | 8px |
-| --aether-page-padding | 24px |
+| --aether-stage-inset | 24px |
+| --aether-stage-top | 22px |
+| --aether-page-top | 22px |
+| --aether-page-padding | 26px |
 | --aether-page-title-size | 22px |
 | --aether-section-gap | 14px |
 | --aether-field-gap | 12px |
 | --aether-card-padding | 18px 20px（窄窗 14px 16px） |
 
 滚动条采用来客 3.0 的中性色三态：静止、滚动/悬停加宽、拖动加宽加深；不改变内容布局。
+
+## 1.3.3 · 融合控件与窗口动效优化
+
+- 同步来客窗口及 Logo、导航留白。
+- 修正折叠收回时的间距跳变。
+- 炫光跟随窗口实际边界，稳定旋转纹理尺寸。
+- 新增日期时间范围融合控件。
+
+融合日期时间范围：`createDateTimeRangePicker(element, {startDate, endDate, startTime, endTime, onChange})`，单弹层内切换双月日历与时分秒，确定后提交，外部点击取消。窗口缩放期间炫光跟随实际边界，停止后不持续采样。

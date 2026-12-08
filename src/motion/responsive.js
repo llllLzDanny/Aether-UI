@@ -111,19 +111,21 @@ export function installDetailsMotion(root) {
     e.preventDefault();
     const previous=active.get(details);
     const isOpen=previous ? !previous.target : !details.open;
-    const from=details.open?body.getBoundingClientRect().height:0;
+    const from=details.getBoundingClientRect().height;
     const opacity=details.open?Number(getComputedStyle(body).opacity):0;
-    if(previous){previous.anim.onfinish=null;previous.anim.cancel();}
+    if(previous){previous.anim.onfinish=null;previous.anim.cancel();previous.fade.cancel();}
+    details.open=isOpen;
+    const to=details.getBoundingClientRect().height;
     details.open=true;
-    const anim=body.animate([
-      {height:from+'px',opacity,overflow:'hidden'},
-      {height:(isOpen?body.scrollHeight:0)+'px',opacity:isOpen?1:0,overflow:'hidden'}
-    ],{duration:isOpen?240:200,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-    const entry={anim,target:isOpen};active.set(details,entry);
-    anim.onfinish=()=>{if(active.get(details)!==entry)return;details.open=isOpen;active.delete(details);anim.cancel();};
+    const timing={duration:240,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'};
+    const anim=details.animate([{height:from+'px',overflow:'hidden'},{height:to+'px',overflow:'hidden'}],timing);
+    const fade=body.animate([{opacity},{opacity:isOpen?1:0}],timing);
+    const entry={anim,fade,target:isOpen};active.set(details,entry);
+    anim.onfinish=()=>{if(active.get(details)!==entry)return;details.open=isOpen;active.delete(details);anim.cancel();fade.cancel();};
+
 
   };
 
   root.addEventListener('click', onClick);
-  return () => {root.removeEventListener('click',onClick);for(const [details,{anim,target}] of active){anim.onfinish=null;anim.cancel();details.open=target;}active.clear();};
+  return () => {root.removeEventListener('click',onClick);for(const [details,{anim,fade,target}] of active){anim.onfinish=null;anim.cancel();fade.cancel();details.open=target;}active.clear();};
 }

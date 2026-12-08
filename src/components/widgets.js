@@ -37,14 +37,19 @@ export function createIncrementalLog(container,{limit=500}={}){
 const conditionalStates=new WeakMap();
 export function setConditionalVisible(node,visible,{duration=240,immediate=false}={}){
   const old=conditionalStates.get(node);
-  const from=node.hidden?0:node.getBoundingClientRect().height;
-  const opacity=node.hidden?0:Number(getComputedStyle(node).opacity);
+  const wasHidden=node.hidden;
+  const style=getComputedStyle(node),parent=node.parentElement,ps=parent&&getComputedStyle(parent);
+  const gap=ps&&((ps.display.includes('flex')&&ps.flexDirection==='column')||ps.display.includes('grid'))&&Array.from(parent.children).some(n=>n!==node&&!n.hidden)?parseFloat(ps.rowGap)||0:0;
+  const props=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth','marginTop','marginBottom'];
+  const from={height:(wasHidden?0:node.getBoundingClientRect().height)+'px',opacity:wasHidden?0:Number(style.opacity),overflow:'hidden',minHeight:'0px'};
+  for(const prop of props)from[prop]=wasHidden?(prop==='marginBottom'?-gap+'px':'0px'):style[prop];
   if(old){old.onfinish=null;old.cancel();}
   conditionalStates.delete(node);
   node.hidden=false;
   if(immediate||!node.animate||document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches){node.hidden=!visible;return;}
-  const to=visible?node.getBoundingClientRect().height:0;
-  const anim=node.animate([{height:from+'px',opacity,overflow:'hidden'},{height:to+'px',opacity:visible?1:0,overflow:'hidden'}],{duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+  const natural=getComputedStyle(node),to={height:(visible?node.getBoundingClientRect().height:0)+'px',opacity:visible?1:0,overflow:'hidden',minHeight:'0px'};
+  for(const prop of props)to[prop]=visible?natural[prop]:(prop==='marginBottom'?-gap+'px':'0px');
+  const anim=node.animate([from,to],{duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
   conditionalStates.set(node,anim);
   anim.onfinish=()=>{if(conditionalStates.get(node)!==anim)return;node.hidden=!visible;conditionalStates.delete(node);anim.cancel();};
 }
@@ -112,10 +117,10 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
     document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
   }else body.onpointerleave=()=>paint();
   display();draw();
-  return {get value(){return {start,end};},open,close,restore(value){start=value.start||'';end=value.end||'';first='';cursor=monthAt(start||min||today);display();draw();},destroy(){close();abort.abort();container.replaceChildren();}};
+  return {get value(){return {start,end};},get pending(){return !!first;},open,close,restore(value){start=value.start||'';end=value.end||'';first='';cursor=monthAt(start||min||today);display();draw();},destroy(){close();abort.abort();container.replaceChildren();}};
 }
 /** Shared clock, one trigger and one three-column panel (no native selects). */
-export function createTimePicker(container,{value='00:00',seconds=value.split(':').length===3,onChange=()=>{}}={}){
+export function createTimePicker(container,{value='00:00',seconds=value.split(':').length===3,inline=false,onChange=()=>{}}={}){
   const abort=new AbortController(), signal=abort.signal;
   const normalize=v=>[23,59,59].slice(0,seconds?3:2).map((max,i)=>String(Math.max(0,Math.min(max,Math.trunc(Number(String(v).split(':')[i]))||0))).padStart(2,'0')).join(':');
   value=normalize(value);
@@ -123,7 +128,7 @@ export function createTimePicker(container,{value='00:00',seconds=value.split(':
   const trigger=document.createElement('button'),panel=document.createElement('div');
   trigger.type='button';trigger.className='aether-input aether-clock-trigger';trigger.setAttribute('aria-haspopup','dialog');
   panel.className='aether-calendar-panel aether-clock-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','选择时间');
-  const topLayer=typeof panel.showPopover==='function';if(topLayer)panel.popover='manual';
+  const topLayer=!inline&&typeof panel.showPopover==='function';if(topLayer)panel.popover='manual';
   const columns=document.createElement('div');columns.className='aether-clock-columns';
   const lists=[];
   for(const [i,max] of [23,59,59].slice(0,seconds?3:2).entries()){
@@ -134,16 +139,17 @@ export function createTimePicker(container,{value='00:00',seconds=value.split(':
   }
   const done=document.createElement('button');done.type='button';done.className='aether-btn sm primary';done.textContent='确定';done.onclick=()=>{close();trigger.focus();};
   panel.append(columns,done);container.replaceChildren(trigger,panel);
+  if(inline){panel.classList.add("is-inline");container.replaceChildren(panel);panel.hidden=false;done.hidden=true;}
   function paint(){trigger.textContent=value;lists.forEach((list,i)=>Array.from(list.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===value.split(':')[i]))));}
   function position(){if(panel.hidden)return;const r=trigger.getBoundingClientRect(),w=Math.min(seconds?288:230,window.innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';panel.style.top=Math.max(8,Math.min(r.bottom+6,window.innerHeight-panel.offsetHeight-8))+'px';}
   function open(){if(!panel.hidden)return;panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');position();lists.forEach(list=>{const active=list.querySelector('[aria-pressed="true"]');list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;});}
-  function close(){if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
+  function close(){if(inline)return;if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
   trigger.onclick=()=>panel.hidden?open():close();
   document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
   container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
   window.addEventListener('resize',position,{signal});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
-  close();paint();
+  if(!inline)close();paint();
   return {get value(){return value;},open,close,restore(v){value=normalize(v);paint();},destroy(){close();abort.abort();container.replaceChildren();}};
 }
 /** Date and clock share one outer frame, reusing the individual pickers. */
@@ -154,6 +160,40 @@ export function createDateTimePicker(container,{date='',time='00:00:00',min='',m
   const calendar=createDateRangePicker(day,{start:date,end:date,single:true,popup:true,min,max,onChange:emit});
   const picker=createTimePicker(clock,{value:time,seconds:true,onChange:emit});
   return {get value(){return {date:calendar.value.start,time:picker.value};},restore(v){calendar.restore({start:v.date,end:v.date});picker.restore(v.time);},destroy(){calendar.destroy();picker.destroy();container.replaceChildren();}};
+}
+/** One fused range popup, with a shared calendar and start/end clock panes. */
+export function createDateTimeRangePicker(container,{startDate='',endDate='',startTime='00:00:00',endTime='23:59:59',min='',max='',onChange=()=>{}}={}){
+  const abort=new AbortController(),signal=abort.signal;
+  let committed={startDate,endDate,startTime,endTime},draft={...committed},side='';
+  const trigger=document.createElement('button'),panel=document.createElement('div'),dateHost=document.createElement('div'),timeHost=document.createElement('div'),foot=document.createElement('div'),error=document.createElement('div');
+  container.classList.add('aether-calendar','aether-datetime-range');
+  trigger.type='button';trigger.className='aether-input aether-calendar-trigger';trigger.setAttribute('aria-haspopup','dialog');
+  panel.className='aether-calendar-panel aether-fused-panel is-popup';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','选择日期时间范围');
+  const topLayer=typeof panel.showPopover==='function';if(topLayer)panel.popover='manual';
+  foot.className='aether-fused-preview';error.className='aether-fused-error';error.setAttribute('role','alert');
+  const calendar=createDateRangePicker(dateHost,{start:startDate,end:endDate,min,max,onChange:({start,end})=>{draft.startDate=start;draft.endDate=end;paint();}});
+  const clock=createTimePicker(timeHost,{value:startTime,seconds:true,inline:true,onChange:v=>{draft[side+'Time']=v;paint();}});
+  const buttons=[];
+  for(const key of ['start','end']){
+    const group=document.createElement('div');group.className='aether-fused-side';
+    for(const type of ['Date','Time']){
+      const b=document.createElement('button');b.type='button';b.className='aether-fused-part';b.onclick=()=>{side=type==='Time'?key:'';dateHost.hidden=!!side;timeHost.hidden=!side;if(side){clock.restore(draft[side+'Time']);for(const list of timeHost.querySelectorAll('.aether-clock-list')){const active=list.querySelector('[aria-pressed=true]');if(active)list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;}}paint();position();};buttons.push({key,type,b});group.append(b);
+    }foot.append(group);
+  }
+  const done=document.createElement('button');done.type='button';done.className='aether-btn primary';done.textContent='确定';
+  done.onclick=()=>{if(calendar.pending||!draft.startDate||!draft.endDate||draft.startDate+'T'+draft.startTime>draft.endDate+'T'+draft.endTime){error.textContent='请选择有效的开始和结束日期时间';return;}committed={...draft};close();onChange({...committed});trigger.focus();};
+  panel.append(dateHost,timeHost,foot,error,done);container.replaceChildren(trigger,panel);
+  function paint(){trigger.textContent=committed.startDate?committed.startDate+' '+committed.startTime+' ～ '+committed.endDate+' '+committed.endTime:'开始日期时间 —— 结束日期时间';for(const {key,type,b} of buttons){b.textContent=draft[key+type]||(type==='Date'?'选择日期':'00:00:00');b.setAttribute('aria-pressed',String(type==='Time'?side===key:!side));}error.textContent='';}
+  function position(){if(panel.hidden)return;const r=trigger.getBoundingClientRect(),w=Math.min(550,window.innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';panel.style.top=Math.max(8,Math.min(r.bottom+6,window.innerHeight-panel.offsetHeight-8))+'px';}
+  function open(){if(!panel.hidden)return;draft={...committed};side='';calendar.restore({start:draft.startDate,end:draft.endDate});dateHost.hidden=false;timeHost.hidden=true;panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');paint();position();}
+  function close(){if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');paint();}
+  trigger.onclick=()=>panel.hidden?open():close();
+  document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
+  container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
+  window.addEventListener('resize',position,{signal});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
+  close();
+  return {get value(){return {...committed};},open,close,restore(v){committed={...committed,...v};draft={...committed};close();},destroy(){close();abort.abort();calendar.destroy();clock.destroy();container.replaceChildren();}};
 }
 /** One continuous physical thumb, including unequal option widths and rapid retargeting. */
 export function createSegmentedControl(container,options,{value=options[0]?.value,onChange=()=>{}}={}){

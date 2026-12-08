@@ -36,7 +36,7 @@ button { -webkit-tap-highlight-color: transparent; }
   position: fixed;
   z-index: 2147483646;
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: 72px minmax(0, 1fr);
   grid-template-rows: var(--aether-header-height,64px) minmax(0, 1fr);
   border-radius: 28px;
   overflow: hidden;
@@ -95,11 +95,11 @@ button { -webkit-tap-highlight-color: transparent; }
   top: 8px;
   bottom: 8px;
   left: 8px;
-  width: 52px;
+  width: 60px;
   z-index: 26;
   display: flex;
   flex-direction: column;
-  padding: 4px 6px 12px;
+  padding: 12px 6px 12px;
   border-radius: 22px;
   background: transparent;
   overflow: hidden;
@@ -112,8 +112,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing, .layout-transition) .aether-rail:hover,
 .aether-console.menu-open .aether-rail {
-  width: 228px;
-  padding: 4px 6px 12px;
+  width: 232px;
+  padding: 12px 6px 12px;
   background: var(--aether-rail-flyout-bg);
   backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
   -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
@@ -126,7 +126,8 @@ button { -webkit-tap-highlight-color: transparent; }
   gap: 11px;
   width: 100%;
   padding: 2px;
-  margin-bottom: 14px;
+  margin-bottom: 20px;
+  flex: 0 0 54px;
   border: 0;
   border-radius: 15px;
   background: transparent;
@@ -343,7 +344,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-console:is(.is-resizing, .layout-transition):not(.portrait):not(.minimized) .aether-rail {
-  width: 52px !important;
+  width: 60px !important;
 }
 
 .aether-console:is(.is-resizing, .layout-transition):not(.portrait) .aether-rail :is(.aether-brand-text, .aether-nav-label, .aether-rail-foot) {
@@ -351,7 +352,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-console:is(.is-resizing, .layout-transition):not(.portrait) .aether-rail .aether-nav-item {
-  width: 40px !important;
+  width: 48px !important;
   transition: none !important;
 }
 
@@ -376,7 +377,7 @@ button { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 16px 0 8px;
+  padding: 16px 18px 0 14px;
   cursor: grab;
   user-select: none;
   position: relative;
@@ -483,7 +484,7 @@ button { -webkit-tap-highlight-color: transparent; }
   grid-row: 2;
   position: relative;
   min-height: 0;
-  margin: 0 var(--aether-stage-inset,12px) var(--aether-stage-inset,12px) 4px;
+  margin: var(--aether-stage-top,22px) var(--aether-stage-inset,24px) var(--aether-stage-inset,24px) 8px;
   border-radius: 22px;
   background: var(--aether-stage-bg);
   box-shadow: var(--aether-stage-shadow);
@@ -492,14 +493,14 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .aether-console.portrait .aether-stage-wrap {
   grid-column: 1;
-  margin: 0 10px 10px;
+  margin: 22px 16px 16px;
 }
 
 .aether-content {
   position: relative;
   width: 100%;
   height: 100%;
-  padding: var(--aether-page-top,8px) var(--aether-page-padding,24px) 36px;
+  padding: var(--aether-page-top,22px) var(--aether-page-padding,26px) 28px;
   overscroll-behavior: contain;
   overflow-y: auto;
   overflow-x: hidden;
@@ -686,3 +687,5 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-nav-branch summary { list-style:none; }
 .aether-nav-branch summary::-webkit-details-marker { display:none; }
 .aether-nav-branch[open] > summary { color:var(--aether-text); }
+
+.aether-console.portrait { --aether-page-top:18px; --aether-page-padding:18px; }
