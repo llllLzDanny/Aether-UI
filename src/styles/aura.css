@@ -121,19 +121,7 @@
 .aether-console.minimized .aether-top-right,
 .aether-console.minimized .aether-top-controls {
   flex: 0 0 auto;
-  gap: 4px;
-}
-
-.aether-console.minimized .aether-top-controls {
-  padding: 3px 4px;
-  border-radius: 999px;
-  background: rgba(120, 142, 180, .09);
-  border: 1px solid rgba(120, 142, 180, .14);
-}
-
-.aether-console[data-theme="dark"].minimized .aether-top-controls {
-  background: rgba(255, 255, 255, .055);
-  border-color: rgba(255, 255, 255, .09);
+  gap: 6px;
 }
 
 .aether-console.minimized .aether-win-btn {
