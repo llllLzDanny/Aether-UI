@@ -133,7 +133,7 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.2.1/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.2.7/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
