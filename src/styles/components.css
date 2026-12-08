@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Aether UI · Neumorphic Components (Aether Surface)
+   Sculpted cards, tactile buttons, inset inputs, 3D checkboxes, elastic
+   switches, status pills, progress bars, live logs, and floating toasts.
+   ========================================================================== */
+
+.aether-page-head {
+  margin-bottom: 20px;
+}
+
+.aether-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--aether-accent);
+  margin-bottom: 4px;
+}
+
+.aether-page-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.3;
+  color: var(--aether-text);
+}
+
+.aether-page-head p {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--aether-muted);
+  line-height: 1.65;
+}
+
+.aether-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.aether-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Sculpted Neumorphic Card ---------- */
+.aether-card {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--aether-card-bg);
+  box-shadow: var(--aether-card-shadow);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.aether-card.elevated {
+  background: var(--aether-card-elevated);
+}
+
+.aether-card.interactive:hover {
+  box-shadow: var(--aether-card-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.aether-card-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--aether-text);
+}
+
+.aether-card-sub {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--aether-muted-2);
+  line-height: 1.6;
+}
+
+/* ---------- Tactile Neumorphic Buttons ---------- */
+.aether-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--aether-btn-bg);
+  color: var(--aether-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--aether-btn-shadow);
+  cursor: pointer;
+  user-select: none;
+  transition: background 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.aether-btn:hover:not(:disabled) {
+  box-shadow: var(--aether-card-shadow-hover);
+}
+
+.aether-btn[data-aether-pressed] {
+  scale: 0.94;
+}
+
+.aether-btn.primary {
+  background: var(--aether-primary-grad);
+  color: #ffffff;
+  box-shadow: var(--aether-primary-shadow);
+}
+
+.aether-btn.primary:hover:not(:disabled) {
+  background: var(--aether-primary-grad-hover);
+}
+
+.aether-btn.ghost {
+  background: var(--aether-accent-soft);
+  color: var(--aether-accent);
+  box-shadow: none;
+}
+
+.aether-btn.danger {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(225, 29, 72, .45), inset 0 1px 1px rgba(255, 255, 255, .36);
+}
+
+.aether-btn.sm {
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-size: 11.5px;
+}
+
+.aether-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* ---------- Recessed Tactile Inputs ---------- */
+.aether-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.aether-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aether-muted);
+}
+
+.aether-input,
+.aether-select,
+.aether-textarea {
+  width: 100%;
+  padding: 9px 13px;
+  border: 1px solid var(--aether-hairline);
+  border-radius: 12px;
+  background: var(--aether-input-bg);
+  color: var(--aether-text);
+  font-size: 12.5px;
+  box-shadow: var(--aether-input-shadow);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.aether-input:focus,
+.aether-select:focus,
+.aether-textarea:focus {
+  border-color: var(--aether-accent);
+  box-shadow: 0 0 0 3px var(--aether-accent-soft), var(--aether-input-shadow);
+}
+
+.aether-input::placeholder,
+.aether-textarea::placeholder {
+  color: var(--aether-muted-2);
+}
+
+/* ---------- 3D Neumorphic Switch ---------- */
+.aether-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12.5px;
+  color: var(--aether-text);
+}
+
+.aether-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.aether-switch-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--aether-surface-hover);
+  box-shadow: var(--aether-input-shadow);
+  transition: background 200ms ease, box-shadow 200ms ease;
+}
+
+.aether-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .22), inset 0 1px 1px #ffffff;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.aether-switch input:checked + .aether-switch-track {
+  background: var(--aether-primary-grad);
+  box-shadow: var(--aether-primary-shadow);
+}
+
+.aether-switch input:checked + .aether-switch-track .aether-switch-knob {
+  transform: translateX(20px);
+}
+
+/* ---------- 3D Neumorphic Checkbox ---------- */
+.aether-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12.5px;
+  color: var(--aether-text);
+}
+
+.aether-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--aether-line);
+  background: var(--aether-input-bg);
+  box-shadow: var(--aether-input-shadow);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.aether-check input:checked {
+  border-color: transparent;
+  background: var(--aether-primary-grad);
+  box-shadow: var(--aether-primary-shadow);
+}
+
+.aether-check input:checked::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* ---------- Segmented Theme / Mode Switcher ---------- */
+.aether-segment {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--aether-surface-hover);
+  box-shadow: var(--aether-input-shadow);
+  gap: 3px;
+}
+
+.aether-segment-btn {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--aether-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.aether-segment-btn.active {
+  background: var(--aether-card-elevated);
+  color: var(--aether-text);
+  box-shadow: var(--aether-btn-shadow);
+}
+
+/* ---------- Status Pill & Progress ---------- */
+.aether-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--aether-muted);
+  background: var(--aether-glass-btn);
+  box-shadow: var(--aether-glass-shadow);
+  white-space: nowrap;
+}
+
+.aether-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aether-accent);
+}
+
+.aether-progress {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--aether-surface-hover);
+  box-shadow: var(--aether-input-shadow);
+  overflow: hidden;
+}
+
+.aether-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--aether-primary-grad);
+  transition: width 260ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Stat Chip ---------- */
+.aether-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--aether-card-elevated);
+  box-shadow: var(--aether-card-shadow);
+}
+
+.aether-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--aether-muted-2);
+}
+
+.aether-stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--aether-text);
+}
+
+/* ---------- Log Viewer ---------- */
+.aether-log {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--aether-log-bg);
+  color: var(--aether-log-text);
+  font-family: var(--aether-font-mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- Floating Toasts ---------- */
+.aether-toasts {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.aether-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--aether-card-elevated);
+  color: var(--aether-text);
+  font-size: 12.5px;
+  font-weight: 550;
+  box-shadow: var(--aether-rail-flyout-shadow);
+  opacity: 0;
+  transform: translateY(-8px) scale(.96);
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: auto;
+}
+
+.aether-toast.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.aether-toast-glyph {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--aether-primary-grad);
+}
+
+.aether-toast.success .aether-toast-glyph {
+  background: linear-gradient(135deg, #22c55e, #10b981);
+}
+
+.aether-toast.error .aether-toast-glyph {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+}

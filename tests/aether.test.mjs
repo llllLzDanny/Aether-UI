@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  BUILTIN_THEMES,
+  registerTheme,
+  getTheme,
+  listThemes,
+  renderThemeCSS,
+  normalizeMode,
+  resolveMode,
+  createModeController,
+  sampleIslandSpring,
+  sampleSpringFrames,
+  computeDepthTravel
+} from '../src/index.js';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+
+test('built-in themes expose iris (Aether Iris) and amber (Aether Amber) with matching token keys', () => {
+  assert.ok(BUILTIN_THEMES.iris);
+  assert.ok(BUILTIN_THEMES.amber);
+  assert.equal(BUILTIN_THEMES.iris.name, 'Aether Iris');
+  assert.equal(BUILTIN_THEMES.amber.name, 'Aether Amber');
+
+  const irisLightKeys = Object.keys(BUILTIN_THEMES.iris.light).sort();
+  const amberLightKeys = Object.keys(BUILTIN_THEMES.amber.light).sort();
+  const irisDarkKeys = Object.keys(BUILTIN_THEMES.iris.dark).sort();
+  const amberDarkKeys = Object.keys(BUILTIN_THEMES.amber.dark).sort();
+
+  assert.deepEqual(irisLightKeys, amberLightKeys);
+  assert.deepEqual(irisDarkKeys, amberDarkKeys);
+  assert.deepEqual(irisLightKeys, irisDarkKeys);
+});
+
+test('registerTheme extends theme registry without altering geometry', () => {
+  const emerald = registerTheme('emerald', {
+    name: 'Aether Emerald',
+    label: '翡翠青翠',
+    light: { '--aether-accent': '#10b981' },
+    dark: { '--aether-accent': '#34d399' }
+  });
+  assert.equal(getTheme('emerald').id, 'emerald');
+  assert.equal(getTheme('emerald').light['--aether-accent'], '#10b981');
+  assert.ok(listThemes().some((t) => t.id === 'emerald'));
+  const css = renderThemeCSS(emerald);
+  assert.match(css, /data-aether-theme="emerald"\]\[data-theme="light"/);
+  assert.match(css, /data-aether-theme="emerald"\]\[data-theme="dark"/);
+});
+
+test('mode controller supports light, dark, and system resolution', () => {
+  assert.equal(normalizeMode('light'), 'light');
+  assert.equal(normalizeMode('dark'), 'dark');
+  assert.equal(normalizeMode('system'), 'system');
+  assert.equal(normalizeMode('invalid'), 'light');
+
+  assert.equal(resolveMode('light'), 'light');
+  assert.equal(resolveMode('dark'), 'dark');
+  assert.equal(resolveMode('system', () => ({ matches: true })), 'dark');
+  assert.equal(resolveMode('system', () => ({ matches: false })), 'light');
+
+  const events = [];
+  const ctrl = createModeController('light', (e) => events.push(e));
+  assert.equal(ctrl.getMode(), 'light');
+  ctrl.setMode('dark');
+  assert.equal(ctrl.getResolved(), 'dark');
+  ctrl.cycle();
+  assert.equal(ctrl.getMode(), 'system');
+  assert.equal(events.length, 2);
+  ctrl.destroy();
+});
+
+test('spring physics sampler caches immutable frames and settles cleanly', () => {
+  const a = sampleIslandSpring(340, 24, 22);
+  const b = sampleIslandSpring(340, 24, 22);
+  assert.strictEqual(a, b);
+  assert.equal(a.values[0], 0);
+  assert.equal(a.values.at(-1), 1);
+
+  const btn = sampleSpringFrames(260, 12, 0.94, 1);
+  assert.equal(btn.frames.at(-1), 1);
+  assert.ok(btn.duration > 200);
+
+  assert.equal(computeDepthTravel(100), 72);
+  assert.equal(computeDepthTravel(500), 140);
+  assert.equal(computeDepthTravel(2000), 260);
+});
+
+test('dist build artifacts exist and export expected public API', async () => {
+  for (const file of ['aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js']) {
+    assert.ok(fs.existsSync(path.join(root, 'dist', file)), `missing dist/${file}`);
+  }
+  const esm = await import('../dist/aether-ui.esm.js');
+  assert.equal(typeof esm.createAetherConsole, 'function');
+  assert.equal(typeof esm.registerTheme, 'function');
+  assert.equal(typeof esm.createModeController, 'function');
+  assert.ok(esm.AETHER_CSS.includes('--aether-aura-spectrum'));
+});

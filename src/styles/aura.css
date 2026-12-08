@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Aether UI · Aether Aura (Gemini AI Thinking Effect + Dynamic Island + Ball)
+   GPU-composited rotating conic-gradient halo, thinking pulse, Dynamic Island
+   minimized pill, and glossy 3D neumorphic floating ball.
+   ========================================================================== */
+
+@keyframes aether-aura-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes aether-breathe {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.028); }
+}
+
+@keyframes aether-indeterminate {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Gemini AI Thinking Aura (Reusable on Cards, Badges, or Inputs) ---------- */
+.aether-thinking {
+  position: relative;
+  isolation: isolate;
+}
+
+.aether-thinking::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--aether-aura-spectrum);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.aether-thinking::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  background: var(--aether-aura-glow);
+  filter: blur(18px);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.aether-thinking.is-thinking::before {
+  opacity: .92;
+}
+
+.aether-thinking.is-thinking::after {
+  opacity: .68;
+  animation: aether-breathe 2.6s ease-in-out infinite;
+}
+
+/* ---------- Dynamic Island Minimized Shell ---------- */
+.aether-console.minimized {
+  grid-template-columns: 1fr;
+  grid-template-rows: 58px;
+  width: 440px !important;
+  height: 58px !important;
+  border-radius: 999px;
+  background: var(--aether-island-bg);
+  cursor: pointer;
+}
+
+.aether-console.minimized .aether-rail,
+.aether-console.minimized .aether-stage-wrap,
+.aether-console.minimized .aether-resize-se,
+.aether-console.minimized .aether-menu-toggle {
+  display: none !important;
+}
+
+.aether-console.minimized .aether-topbar {
+  grid-column: 1;
+  padding: 0 16px;
+}
+
+.aether-console.minimized.is-breathing {
+  animation: aether-breathe 460ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Dynamic Island Flowing Gemini Aura ---------- */
+.aether-island-aura {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2147483646;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.aether-island-aura.is-active {
+  opacity: 1;
+}
+
+.aether-island-aura-halo {
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  overflow: hidden;
+  filter: blur(4px);
+  opacity: .85;
+}
+
+.aether-island-aura-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  background: var(--aether-aura-spectrum);
+  animation: aether-aura-rotate 6.4s linear infinite;
+  will-change: transform;
+}
+
+.aether-island-aura-glow {
+  position: absolute;
+  inset: -12px -18px;
+  border-radius: inherit;
+  background: var(--aether-aura-glow);
+  filter: blur(20px);
+  opacity: .55;
+}
+
+/* ---------- Dynamic Island Progress Ring ---------- */
+.aether-island-progress {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--aether-glass-btn);
+  box-shadow: var(--aether-glass-shadow);
+}
+
+.aether-island-ring {
+  width: 28px;
+  height: 28px;
+  transform: rotate(-90deg);
+}
+
+.aether-island-progress.indeterminate .aether-island-ring {
+  animation: aether-indeterminate 1.25s linear infinite;
+}
+
+.aether-island-track {
+  fill: none;
+  stroke: var(--aether-line);
+  stroke-width: 2.8;
+}
+
+.aether-island-fill {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 69.115;
+  stroke-dashoffset: 69.115;
+  transition: stroke-dashoffset .28s cubic-bezier(.22, .8, .2, 1);
+}
+
+.aether-island-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--aether-text);
+}
+
+/* ---------- 3D Neumorphic Floating Ball ---------- */
+.aether-ball {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--aether-primary-grad);
+  color: #ffffff;
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  box-shadow:
+    var(--aether-primary-shadow),
+    0 14px 32px -8px rgba(15, 23, 42, .38),
+    inset 0 2px 3px rgba(255, 255, 255, .48),
+    inset 0 -4px 8px rgba(15, 23, 42, .22);
+  transition: transform 200ms cubic-bezier(.22, 1, .36, 1), box-shadow 200ms ease;
+  isolation: isolate;
+}
+
+.aether-ball:hover {
+  transform: scale(1.06);
+}
+
+.aether-ball-aura {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.aether-ball.is-thinking .aether-ball-aura {
+  opacity: .9;
+}
+
+.aether-ball-aura-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  background: var(--aether-aura-spectrum);
+  animation: aether-aura-rotate 5.6s linear infinite;
+  will-change: transform;
+}
+
+.aether-ball-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+}
+
+/* Pause decorative animations when tab is hidden or reduced motion is preferred */
+.aether-paused .aether-island-aura-spinner,
+.aether-paused .aether-ball-aura-spinner,
+.aether-paused .aether-thinking.is-thinking::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aether-island-aura-spinner,
+  .aether-ball-aura-spinner,
+  .aether-thinking.is-thinking::after,
+  .aether-island-progress.indeterminate .aether-island-ring {
+    animation: none !important;
+  }
+}

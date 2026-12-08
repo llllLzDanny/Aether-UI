@@ -1,0 +1,995 @@
+/*! Aether UI v1.0.0 | MIT License | Author: Danny Liang */
+(function (globalScope) {
+  "use strict";
+
+const AETHER_VERSION = "1.0.0";
+
+const AETHER_CSS = "/* ==========================================================================\n   Aether UI · Theme Color Tokens (Pure Color Layer)\n   Themes ONLY alter color tokens. Geometry, elevation, shadows, and motion\n   remain 100% identical across all themes.\n   ========================================================================== */\n\n/* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */\n:host,\n:host([data-aether-theme=\"iris\"][data-theme=\"light\"]),\n.aether-console[data-aether-theme=\"iris\"][data-theme=\"light\"],\n.aether-console[data-theme=\"light\"],\n.console[data-aether-theme=\"iris\"][data-theme=\"light\"],\n.console[data-theme=\"light\"],\n.aether-ball[data-aether-theme=\"iris\"][data-theme=\"light\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(147, 197, 253, .24), rgba(147, 197, 253, 0) 68%),\n    radial-gradient(ellipse 58% 50% at 88% 10%, rgba(249, 168, 212, .20), rgba(249, 168, 212, 0) 66%),\n    radial-gradient(ellipse 54% 46% at 84% 92%, rgba(196, 181, 253, .16), rgba(196, 181, 253, 0) 70%),\n    #f3f6fc;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(147, 197, 253, .22), rgba(147, 197, 253, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(249, 168, 212, .18), rgba(249, 168, 212, 0) 70%),\n    rgba(244, 247, 253, .95);\n  --aether-stage-bg: #ffffff;\n  --aether-card-bg: #f7f9fe;\n  --aether-card-elevated: #ffffff;\n  --aether-surface-hover: #eef3fc;\n  --aether-input-bg: #ffffff;\n  --aether-glass-btn: rgba(255, 255, 255, .58);\n  --aether-glass-btn-hover: rgba(255, 255, 255, .86);\n  --aether-rail-flyout-bg: rgba(255, 255, 255, .80);\n  --aether-primary-grad: linear-gradient(135deg, #4f86f7 0%, #7c6cf6 56%, #c084fc 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #3b76f6 0%, #6d5bf4 56%, #b470fa 100%);\n  --aether-btn-bg: linear-gradient(180deg, #ffffff 0%, #f1f5fc 100%);\n  --aether-text: #0f172a;\n  --aether-muted: #52627a;\n  --aether-muted-2: #7b8ba3;\n  --aether-hairline: rgba(148, 163, 184, .14);\n  --aether-line: rgba(148, 163, 184, .22);\n  --aether-accent: #4f86f7;\n  --aether-accent-2: #9370f8;\n  --aether-accent-3: #ec4899;\n  --aether-accent-soft: rgba(79, 134, 247, .12);\n  --aether-accent-glow: rgba(79, 134, 247, .24);\n  --aether-shadow-tint: rgba(30, 58, 138, .12);\n  --aether-primary-shadow:\n    0 8px 20px -6px rgba(79, 134, 247, .48),\n    0 3px 8px -2px rgba(124, 108, 246, .28),\n    inset 0 1px 1px rgba(255, 255, 255, .42);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #f472b6 0deg,\n    #c084fc 72deg,\n    #4f86f7 156deg,\n    #38bdf8 228deg,\n    #818cf8 300deg,\n    #f472b6 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(79, 134, 247, .42), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(244, 114, 182, .34), transparent 65%);\n  --aether-ring-stop-1: #f472b6;\n  --aether-ring-stop-2: #38bdf8;\n  --aether-ring-stop-3: #a855f7;\n  --aether-log-bg: #151d30;\n  --aether-log-text: #e2eafc;\n  color-scheme: light;\n}\n\n/* ---------- Aether Iris (鸢尾蓝粉) — Dark ---------- */\n:host([data-aether-theme=\"iris\"][data-theme=\"dark\"]),\n.aether-console[data-aether-theme=\"iris\"][data-theme=\"dark\"],\n.aether-console[data-theme=\"dark\"],\n.console[data-aether-theme=\"iris\"][data-theme=\"dark\"],\n.console[data-theme=\"dark\"],\n.aether-ball[data-aether-theme=\"iris\"][data-theme=\"dark\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(59, 130, 246, .18), rgba(59, 130, 246, 0) 66%),\n    radial-gradient(ellipse 58% 50% at 88% 12%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 64%),\n    radial-gradient(ellipse 52% 46% at 82% 92%, rgba(139, 92, 246, .15), rgba(139, 92, 246, 0) 68%),\n    #0c1120;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(59, 130, 246, .20), rgba(59, 130, 246, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 70%),\n    rgba(18, 25, 43, .95);\n  --aether-stage-bg: #131a2c;\n  --aether-card-bg: #182238;\n  --aether-card-elevated: #1e2a45;\n  --aether-surface-hover: #233150;\n  --aether-input-bg: #101728;\n  --aether-glass-btn: rgba(255, 255, 255, .07);\n  --aether-glass-btn-hover: rgba(255, 255, 255, .14);\n  --aether-rail-flyout-bg: rgba(19, 26, 44, .82);\n  --aether-primary-grad: linear-gradient(135deg, #4f86f7 0%, #816bf6 56%, #d977e8 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #6094fa 0%, #927ef8 56%, #e48af0 100%);\n  --aether-btn-bg: linear-gradient(180deg, #212e4a 0%, #19243b 100%);\n  --aether-text: #eef4ff;\n  --aether-muted: #9aa9c4;\n  --aether-muted-2: #6f809e;\n  --aether-hairline: rgba(148, 163, 184, .10);\n  --aether-line: rgba(148, 163, 184, .16);\n  --aether-accent: #60a5fa;\n  --aether-accent-2: #b48bf8;\n  --aether-accent-3: #f472b6;\n  --aether-accent-soft: rgba(96, 165, 250, .14);\n  --aether-accent-glow: rgba(96, 165, 250, .26);\n  --aether-shadow-tint: rgba(0, 0, 0, .56);\n  --aether-primary-shadow:\n    0 10px 24px -6px rgba(79, 134, 247, .46),\n    0 3px 10px -2px rgba(129, 107, 246, .34),\n    inset 0 1px 1px rgba(255, 255, 255, .28);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #f472b6 0deg,\n    #c084fc 72deg,\n    #60a5fa 156deg,\n    #38bdf8 228deg,\n    #818cf8 300deg,\n    #f472b6 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(96, 165, 250, .44), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(236, 72, 153, .36), transparent 65%);\n  --aether-ring-stop-1: #f472b6;\n  --aether-ring-stop-2: #38bdf8;\n  --aether-ring-stop-3: #b48bf8;\n  --aether-log-bg: rgba(8, 13, 26, .90);\n  --aether-log-text: #dce7fc;\n  color-scheme: dark;\n}\n\n/* ---------- Aether Amber (琥珀暖金) — Light ---------- */\n:host([data-aether-theme=\"amber\"][data-theme=\"light\"]),\n.aether-console[data-aether-theme=\"amber\"][data-theme=\"light\"],\n.console[data-aether-theme=\"amber\"][data-theme=\"light\"],\n.aether-ball[data-aether-theme=\"amber\"][data-theme=\"light\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(252, 211, 77, .26), rgba(252, 211, 77, 0) 68%),\n    radial-gradient(ellipse 58% 50% at 88% 10%, rgba(253, 186, 116, .22), rgba(253, 186, 116, 0) 66%),\n    radial-gradient(ellipse 54% 46% at 84% 92%, rgba(253, 164, 175, .16), rgba(253, 164, 175, 0) 70%),\n    #fcf8f2;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(252, 211, 77, .24), rgba(252, 211, 77, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(253, 164, 175, .18), rgba(253, 164, 175, 0) 70%),\n    rgba(253, 249, 243, .95);\n  --aether-stage-bg: #fffdfa;\n  --aether-card-bg: #faf4eb;\n  --aether-card-elevated: #ffffff;\n  --aether-surface-hover: #f5ecdf;\n  --aether-input-bg: #ffffff;\n  --aether-glass-btn: rgba(255, 253, 249, .62);\n  --aether-glass-btn-hover: rgba(255, 253, 249, .90);\n  --aether-rail-flyout-bg: rgba(255, 252, 247, .82);\n  --aether-primary-grad: linear-gradient(135deg, #f59e0b 0%, #f97316 56%, #fb7185 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #d97706 0%, #ea580c 56%, #f43f5e 100%);\n  --aether-btn-bg: linear-gradient(180deg, #ffffff 0%, #f7efe3 100%);\n  --aether-text: #1c150e;\n  --aether-muted: #635342;\n  --aether-muted-2: #8c7a66;\n  --aether-hairline: rgba(146, 114, 78, .15);\n  --aether-line: rgba(146, 114, 78, .22);\n  --aether-accent: #d97706;\n  --aether-accent-2: #ea580c;\n  --aether-accent-3: #f43f5e;\n  --aether-accent-soft: rgba(217, 119, 6, .12);\n  --aether-accent-glow: rgba(245, 158, 11, .24);\n  --aether-shadow-tint: rgba(120, 68, 18, .12);\n  --aether-primary-shadow:\n    0 8px 20px -6px rgba(245, 158, 11, .46),\n    0 3px 8px -2px rgba(249, 115, 22, .30),\n    inset 0 1px 1px rgba(255, 255, 255, .44);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #fb7185 0deg,\n    #f97316 78deg,\n    #f59e0b 156deg,\n    #fde047 228deg,\n    #fb923c 300deg,\n    #fb7185 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(245, 158, 11, .42), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(251, 113, 133, .32), transparent 65%);\n  --aether-ring-stop-1: #fb7185;\n  --aether-ring-stop-2: #fbbf24;\n  --aether-ring-stop-3: #f97316;\n  --aether-log-bg: #211912;\n  --aether-log-text: #f7ebd8;\n  color-scheme: light;\n}\n\n/* ---------- Aether Amber (琥珀暖金) — Dark ---------- */\n:host([data-aether-theme=\"amber\"][data-theme=\"dark\"]),\n.aether-console[data-aether-theme=\"amber\"][data-theme=\"dark\"],\n.console[data-aether-theme=\"amber\"][data-theme=\"dark\"],\n.aether-ball[data-aether-theme=\"amber\"][data-theme=\"dark\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(245, 158, 11, .17), rgba(245, 158, 11, 0) 66%),\n    radial-gradient(ellipse 58% 50% at 88% 12%, rgba(251, 113, 133, .13), rgba(251, 113, 133, 0) 64%),\n    radial-gradient(ellipse 52% 46% at 82% 92%, rgba(249, 115, 22, .14), rgba(249, 115, 22, 0) 68%),\n    #16110b;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(245, 158, 11, .20), rgba(245, 158, 11, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(251, 113, 133, .14), rgba(251, 113, 133, 0) 70%),\n    rgba(30, 23, 16, .95);\n  --aether-stage-bg: #1e1710;\n  --aether-card-bg: #261e15;\n  --aether-card-elevated: #2f251a;\n  --aether-surface-hover: #382c1f;\n  --aether-input-bg: #18120c;\n  --aether-glass-btn: rgba(255, 248, 235, .07);\n  --aether-glass-btn-hover: rgba(255, 248, 235, .14);\n  --aether-rail-flyout-bg: rgba(30, 23, 16, .84);\n  --aether-primary-grad: linear-gradient(135deg, #f59e0b 0%, #fb923c 56%, #fb7185 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #fbbf24 0%, #fdba74 56%, #fda4af 100%);\n  --aether-btn-bg: linear-gradient(180deg, #34291d 0%, #271f16 100%);\n  --aether-text: #fdf6ec;\n  --aether-muted: #bfb09c;\n  --aether-muted-2: #8f7f6b;\n  --aether-hairline: rgba(217, 179, 130, .11);\n  --aether-line: rgba(217, 179, 130, .18);\n  --aether-accent: #fbbf24;\n  --aether-accent-2: #fb923c;\n  --aether-accent-3: #fb7185;\n  --aether-accent-soft: rgba(251, 191, 36, .14);\n  --aether-accent-glow: rgba(251, 191, 36, .26);\n  --aether-shadow-tint: rgba(0, 0, 0, .60);\n  --aether-primary-shadow:\n    0 10px 24px -6px rgba(245, 158, 11, .44),\n    0 3px 10px -2px rgba(249, 115, 22, .34),\n    inset 0 1px 1px rgba(255, 255, 255, .26);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #fb7185 0deg,\n    #fb923c 78deg,\n    #fbbf24 156deg,\n    #fde047 228deg,\n    #f97316 300deg,\n    #fb7185 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(251, 191, 36, .42), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(251, 113, 133, .34), transparent 65%);\n  --aether-ring-stop-1: #fb7185;\n  --aether-ring-stop-2: #fde047;\n  --aether-ring-stop-3: #fb923c;\n  --aether-log-bg: rgba(18, 13, 9, .92);\n  --aether-log-text: #f5e8d4;\n  color-scheme: dark;\n}\n\n/* ---------- Shared Structural Elevation Tokens (Mode-Aware, Theme-Neutral) ---------- */\n.aether-console[data-theme=\"light\"] {\n  --aether-glass-shadow:\n    0 4px 12px -4px var(--aether-shadow-tint),\n    inset 0 1px 1px rgba(255, 255, 255, .92);\n  --aether-stage-shadow:\n    0 18px 42px -16px var(--aether-shadow-tint),\n    0 6px 16px -6px rgba(15, 23, 42, .06),\n    inset 0 1px 0 rgba(255, 255, 255, .96);\n  --aether-card-shadow:\n    0 10px 26px -10px var(--aether-shadow-tint),\n    0 3px 8px -2px rgba(15, 23, 42, .05),\n    inset 0 1px 1px rgba(255, 255, 255, .95);\n  --aether-card-shadow-hover:\n    0 16px 34px -10px var(--aether-accent-glow),\n    0 4px 12px -2px rgba(15, 23, 42, .07),\n    inset 0 1px 1px rgba(255, 255, 255, .98);\n  --aether-rail-flyout-shadow:\n    0 16px 40px -8px rgba(15, 28, 56, .20),\n    0 4px 14px -2px rgba(15, 23, 42, .08),\n    0 0 0 1px rgba(255, 255, 255, .75),\n    inset 0 1px 1px rgba(255, 255, 255, .92);\n  --aether-btn-shadow:\n    0 4px 10px -3px var(--aether-shadow-tint),\n    0 1px 3px rgba(15, 23, 42, .06),\n    inset 0 1px 1px rgba(255, 255, 255, .96),\n    inset 0 -1px 2px rgba(148, 163, 184, .18);\n  --aether-input-shadow:\n    inset 0 2px 5px rgba(15, 23, 42, .05),\n    0 1px 0 rgba(255, 255, 255, .92);\n}\n\n.aether-console[data-theme=\"dark\"] {\n  --aether-glass-shadow:\n    0 4px 12px -4px rgba(0, 0, 0, .45),\n    inset 0 1px 0 rgba(255, 255, 255, .12);\n  --aether-stage-shadow:\n    0 20px 48px -14px rgba(0, 0, 0, .64),\n    0 6px 16px -4px rgba(0, 0, 0, .42),\n    inset 0 1px 0 rgba(255, 255, 255, .06);\n  --aether-card-shadow:\n    0 12px 28px -10px rgba(0, 0, 0, .56),\n    0 3px 10px -2px rgba(0, 0, 0, .38),\n    inset 0 1px 0 rgba(255, 255, 255, .08);\n  --aether-card-shadow-hover:\n    0 18px 36px -10px var(--aether-accent-glow),\n    0 4px 14px -2px rgba(0, 0, 0, .50),\n    inset 0 1px 0 rgba(255, 255, 255, .13);\n  --aether-rail-flyout-shadow:\n    0 18px 44px -8px rgba(0, 0, 0, .68),\n    0 4px 16px -2px rgba(0, 0, 0, .42),\n    0 0 0 1px rgba(255, 255, 255, .10),\n    inset 0 1px 0 rgba(255, 255, 255, .12);\n  --aether-btn-shadow:\n    0 6px 14px -4px rgba(0, 0, 0, .52),\n    0 1px 3px rgba(0, 0, 0, .36),\n    inset 0 1px 0 rgba(255, 255, 255, .12),\n    inset 0 -1px 2px rgba(0, 0, 0, .38);\n  --aether-input-shadow:\n    inset 0 2px 6px rgba(0, 0, 0, .42),\n    0 1px 0 rgba(255, 255, 255, .06);\n}\n\n\n/* ==========================================================================\n   Aether UI · Core Shell & Adaptive Layout (Theme-Agnostic)\n   Shadow DOM isolation, 3-tier responsive window, hover-only icon rail,\n   borderless topbar, and elevated content stage.\n   ========================================================================== */\n\n:host {\n  all: initial;\n  position: fixed;\n  inset: 0;\n  z-index: 2147483647;\n  pointer-events: none;\n  --aether-font-ui: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"PingFang SC\", \"Helvetica Neue\", \"Microsoft YaHei\", sans-serif;\n  --aether-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"PingFang SC\", monospace;\n  font-family: var(--aether-font-ui);\n  -webkit-font-smoothing: auto;\n  -moz-osx-font-smoothing: auto;\n  font-synthesis: none;\n}\n\n*, *::before, *::after { box-sizing: border-box; }\n[hidden] { display: none !important; }\nbutton, input, select, textarea { font-family: inherit; }\nbutton { -webkit-tap-highlight-color: transparent; }\n\n.aether-ico {\n  width: 18px;\n  height: 18px;\n  flex: 0 0 auto;\n  display: inline-block;\n  vertical-align: middle;\n}\n\n/* ---------- Console Window Shell ---------- */\n.aether-console {\n  position: fixed;\n  display: grid;\n  grid-template-columns: 64px minmax(0, 1fr);\n  grid-template-rows: 58px minmax(0, 1fr);\n  border-radius: 28px;\n  overflow: hidden;\n  pointer-events: auto;\n  color: var(--aether-text);\n  background: var(--aether-shell-bg);\n  font-size: 13px;\n  font-weight: 450;\n  line-height: 1.55;\n  box-shadow:\n    0 42px 104px -26px rgba(15, 23, 42, .42),\n    0 14px 32px -12px rgba(15, 23, 42, .20),\n    0 0 0 1px var(--aether-hairline),\n    inset 0 1px 0 rgba(255, 255, 255, .42);\n  transition: box-shadow .28s ease, border-radius .28s ease;\n}\n\n.aether-console[data-theme=\"dark\"] {\n  box-shadow:\n    0 48px 116px -26px rgba(0, 0, 0, .78),\n    0 14px 34px -12px rgba(0, 0, 0, .54),\n    0 0 0 1px rgba(255, 255, 255, .10),\n    inset 0 1px 0 rgba(255, 255, 255, .10);\n}\n\n.aether-console.is-dragging {\n  cursor: grabbing;\n  --aether-rail-blur: 8px;\n}\n\n.aether-console.is-hidden {\n  display: none;\n}\n\n/* ---------- Hover-Only Zero-Reflow Icon Rail ---------- */\n.aether-rail {\n  position: absolute;\n  top: 8px;\n  bottom: 8px;\n  left: 8px;\n  width: 52px;\n  z-index: 26;\n  display: flex;\n  flex-direction: column;\n  padding: 12px 6px;\n  border-radius: 22px;\n  background: transparent;\n  overflow: hidden;\n  transition:\n    width 240ms cubic-bezier(.22, 1, .36, 1),\n    background 200ms ease,\n    box-shadow 220ms ease,\n    padding 200ms ease;\n}\n\n.aether-rail:hover,\n.aether-console.menu-open .aether-rail {\n  width: 228px;\n  padding: 14px 10px;\n  background: var(--aether-rail-flyout-bg);\n  backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);\n  -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);\n  box-shadow: var(--aether-rail-flyout-shadow);\n}\n\n.aether-brand {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  width: 100%;\n  padding: 2px;\n  margin-bottom: 18px;\n  border: 0;\n  border-radius: 15px;\n  background: transparent;\n  color: var(--aether-text);\n  cursor: pointer;\n  text-align: left;\n  white-space: nowrap;\n}\n\n.aether-brand-mark {\n  flex: 0 0 36px;\n  width: 36px;\n  height: 36px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 13px;\n  background: var(--aether-primary-grad);\n  color: #ffffff;\n  box-shadow: var(--aether-primary-shadow);\n}\n\n.aether-brand-text {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  opacity: 0;\n  transform: translateX(-4px);\n  transition: opacity 160ms ease, transform 200ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.aether-rail:hover .aether-brand-text,\n.aether-console.menu-open .aether-brand-text {\n  opacity: 1;\n  transform: translateX(0);\n}\n\n.aether-brand-eyebrow {\n  font-size: 10px;\n  font-weight: 650;\n  letter-spacing: .05em;\n  text-transform: uppercase;\n  color: var(--aether-muted);\n  line-height: 1.2;\n}\n\n.aether-brand-name {\n  font-size: 15px;\n  font-weight: 700;\n  letter-spacing: -.02em;\n  color: var(--aether-text);\n  line-height: 1.25;\n}\n\n.aether-nav {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  flex: 1 1 auto;\n  overflow-y: auto;\n  scrollbar-width: none;\n}\n.aether-nav::-webkit-scrollbar { display: none; }\n\n.aether-nav-item {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  min-height: 40px;\n  padding: 9px 11px;\n  border: 0;\n  border-radius: 14px;\n  background: transparent;\n  color: var(--aether-muted);\n  font-size: 13px;\n  font-weight: 550;\n  cursor: pointer;\n  white-space: nowrap;\n  text-align: left;\n  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;\n}\n\n.aether-nav-item:hover {\n  background: var(--aether-btn-bg);\n  color: var(--aether-text);\n  box-shadow: var(--aether-btn-shadow);\n}\n\n.aether-nav-item.active {\n  background: var(--aether-card-elevated);\n  color: var(--aether-text);\n  box-shadow: var(--aether-card-shadow);\n}\n\n.aether-nav-item.active .aether-ico {\n  color: var(--aether-accent);\n}\n\n.aether-nav-label {\n  opacity: 0;\n  transform: translateX(-4px);\n  transition: opacity 150ms ease, transform 200ms cubic-bezier(.22, 1, .36, 1);\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.aether-rail:hover .aether-nav-label,\n.aether-console.menu-open .aether-nav-label {\n  opacity: 1;\n  transform: translateX(0);\n}\n\n.aether-rail-foot {\n  margin-top: auto;\n  padding: 10px 6px 2px;\n  border-top: 1px solid var(--aether-hairline);\n  font-size: 10.5px;\n  color: var(--aether-muted-2);\n  white-space: nowrap;\n  opacity: 0;\n  transition: opacity 160ms ease;\n}\n\n.aether-rail:hover .aether-rail-foot,\n.aether-console.menu-open .aether-rail-foot {\n  opacity: 1;\n}\n\n.aether-rail-status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--aether-muted);\n  margin-bottom: 4px;\n}\n\n.aether-dot-live {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: #22c55e;\n  box-shadow: 0 0 8px rgba(34, 197, 94, .65);\n}\n\n/* ---------- Portrait Drawer Mode ---------- */\n.aether-console.portrait {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.aether-console.portrait .aether-rail {\n  width: 228px;\n  padding: 16px 10px;\n  background: var(--aether-rail-flyout-bg);\n  backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);\n  -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);\n  box-shadow: var(--aether-rail-flyout-shadow);\n  transform: translateX(calc(-100% - 24px));\n  opacity: 0;\n  visibility: hidden;\n  pointer-events: none;\n  transition:\n    transform 240ms cubic-bezier(.22, 1, .36, 1),\n    opacity 160ms ease,\n    visibility 0s linear 240ms;\n}\n\n.aether-console.portrait.menu-open .aether-rail {\n  transform: translateX(0);\n  opacity: 1;\n  visibility: visible;\n  pointer-events: auto;\n  transition:\n    transform 260ms cubic-bezier(.22, 1, .36, 1),\n    opacity 180ms ease,\n    visibility 0s linear 0s;\n}\n\n.aether-console.portrait .aether-brand-text,\n.aether-console.portrait .aether-nav-label,\n.aether-console.portrait .aether-rail-foot {\n  opacity: 1;\n  transform: none;\n}\n\n.aether-menu-backdrop {\n  position: absolute;\n  inset: 0;\n  z-index: 25;\n  border: 0;\n  background: transparent;\n  display: none;\n}\n\n.aether-console.portrait.menu-open .aether-menu-backdrop {\n  display: block;\n}\n\n/* ---------- Borderless Glass Topbar ---------- */\n.aether-topbar {\n  grid-column: 2;\n  grid-row: 1;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 16px 6px 8px;\n  cursor: grab;\n  user-select: none;\n  position: relative;\n  z-index: 12;\n}\n\n.aether-console.portrait .aether-topbar {\n  grid-column: 1;\n  padding-left: 14px;\n}\n\n.aether-top-left,\n.aether-top-right,\n.aether-top-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n\n.aether-menu-toggle {\n  display: none;\n  width: 32px;\n  height: 32px;\n  border: 0;\n  border-radius: 50%;\n  background: var(--aether-glass-btn);\n  box-shadow: var(--aether-btn-shadow);\n  color: var(--aether-text);\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.aether-console.portrait .aether-menu-toggle {\n  display: inline-flex;\n}\n\n.aether-crumb {\n  font-size: 14px;\n  font-weight: 650;\n  letter-spacing: -.015em;\n  color: var(--aether-text);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.aether-subtitle {\n  font-size: 11.5px;\n  color: var(--aether-muted-2);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.aether-win-btn {\n  width: 31px;\n  height: 31px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--aether-glass-btn);\n  color: var(--aether-muted);\n  box-shadow: var(--aether-glass-shadow);\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;\n}\n\n.aether-win-btn:hover {\n  background: var(--aether-glass-btn-hover);\n  color: var(--aether-text);\n}\n\n.aether-win-btn.close:hover {\n  background: rgba(239, 68, 68, .15);\n  color: #ef4444;\n}\n\n/* ---------- Elevated Content Stage ---------- */\n.aether-stage-wrap {\n  grid-column: 2;\n  grid-row: 2;\n  position: relative;\n  min-height: 0;\n  margin: 0 12px 12px 4px;\n  border-radius: 22px;\n  background: var(--aether-stage-bg);\n  box-shadow: var(--aether-stage-shadow);\n  overflow: hidden;\n}\n\n.aether-console.portrait .aether-stage-wrap {\n  grid-column: 1;\n  margin: 0 10px 10px;\n}\n\n.aether-content {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  padding: 22px 24px 28px;\n  overflow-y: auto;\n  overflow-x: hidden;\n  scrollbar-width: thin;\n  scrollbar-color: var(--aether-line) transparent;\n}\n\n.aether-page-stage {\n  will-change: transform, opacity;\n}\n\n/* ---------- Edge Resize Handle ---------- */\n.aether-resize-se {\n  position: absolute;\n  right: 0;\n  bottom: 0;\n  width: 18px;\n  height: 18px;\n  cursor: nwse-resize;\n  z-index: 30;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .aether-rail,\n  .aether-brand-text,\n  .aether-nav-label,\n  .aether-console {\n    transition: none !important;\n  }\n}\n\n\n/* ==========================================================================\n   Aether UI · Neumorphic Components (Aether Surface)\n   Sculpted cards, tactile buttons, inset inputs, 3D checkboxes, elastic\n   switches, status pills, progress bars, live logs, and floating toasts.\n   ========================================================================== */\n\n.aether-page-head {\n  margin-bottom: 20px;\n}\n\n.aether-eyebrow {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 11px;\n  font-weight: 650;\n  letter-spacing: .05em;\n  text-transform: uppercase;\n  color: var(--aether-accent);\n  margin-bottom: 4px;\n}\n\n.aether-page-head h1 {\n  margin: 0;\n  font-size: 22px;\n  font-weight: 700;\n  letter-spacing: -.03em;\n  line-height: 1.3;\n  color: var(--aether-text);\n}\n\n.aether-page-head p {\n  margin: 6px 0 0;\n  font-size: 12.5px;\n  color: var(--aether-muted);\n  line-height: 1.65;\n}\n\n.aether-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 14px;\n}\n\n.aether-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 10px;\n}\n\n/* ---------- Sculpted Neumorphic Card ---------- */\n.aether-card {\n  position: relative;\n  padding: 18px 20px;\n  border-radius: 20px;\n  background: var(--aether-card-bg);\n  box-shadow: var(--aether-card-shadow);\n  transition: box-shadow 200ms ease, transform 200ms ease;\n}\n\n.aether-card.elevated {\n  background: var(--aether-card-elevated);\n}\n\n.aether-card.interactive:hover {\n  box-shadow: var(--aether-card-shadow-hover);\n  transform: translateY(-1px);\n}\n\n.aether-card-title {\n  margin: 0 0 4px;\n  font-size: 14px;\n  font-weight: 650;\n  color: var(--aether-text);\n}\n\n.aether-card-sub {\n  margin: 0 0 14px;\n  font-size: 12px;\n  color: var(--aether-muted-2);\n  line-height: 1.6;\n}\n\n/* ---------- Tactile Neumorphic Buttons ---------- */\n.aether-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 7px;\n  min-height: 36px;\n  padding: 0 15px;\n  border: 0;\n  border-radius: 13px;\n  background: var(--aether-btn-bg);\n  color: var(--aether-text);\n  font-size: 12.5px;\n  font-weight: 600;\n  box-shadow: var(--aether-btn-shadow);\n  cursor: pointer;\n  user-select: none;\n  transition: background 160ms ease, box-shadow 160ms ease, opacity 160ms ease;\n}\n\n.aether-btn:hover:not(:disabled) {\n  box-shadow: var(--aether-card-shadow-hover);\n}\n\n.aether-btn[data-aether-pressed] {\n  scale: 0.94;\n}\n\n.aether-btn.primary {\n  background: var(--aether-primary-grad);\n  color: #ffffff;\n  box-shadow: var(--aether-primary-shadow);\n}\n\n.aether-btn.primary:hover:not(:disabled) {\n  background: var(--aether-primary-grad-hover);\n}\n\n.aether-btn.ghost {\n  background: var(--aether-accent-soft);\n  color: var(--aether-accent);\n  box-shadow: none;\n}\n\n.aether-btn.danger {\n  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);\n  color: #ffffff;\n  box-shadow: 0 8px 18px -6px rgba(225, 29, 72, .45), inset 0 1px 1px rgba(255, 255, 255, .36);\n}\n\n.aether-btn.sm {\n  min-height: 30px;\n  padding: 0 11px;\n  border-radius: 10px;\n  font-size: 11.5px;\n}\n\n.aether-btn:disabled {\n  opacity: .45;\n  cursor: not-allowed;\n}\n\n/* ---------- Recessed Tactile Inputs ---------- */\n.aether-field {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  margin-bottom: 12px;\n}\n\n.aether-label {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--aether-muted);\n}\n\n.aether-input,\n.aether-select,\n.aether-textarea {\n  width: 100%;\n  padding: 9px 13px;\n  border: 1px solid var(--aether-hairline);\n  border-radius: 12px;\n  background: var(--aether-input-bg);\n  color: var(--aether-text);\n  font-size: 12.5px;\n  box-shadow: var(--aether-input-shadow);\n  outline: none;\n  transition: border-color 160ms ease, box-shadow 160ms ease;\n}\n\n.aether-input:focus,\n.aether-select:focus,\n.aether-textarea:focus {\n  border-color: var(--aether-accent);\n  box-shadow: 0 0 0 3px var(--aether-accent-soft), var(--aether-input-shadow);\n}\n\n.aether-input::placeholder,\n.aether-textarea::placeholder {\n  color: var(--aether-muted-2);\n}\n\n/* ---------- 3D Neumorphic Switch ---------- */\n.aether-switch {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  cursor: pointer;\n  user-select: none;\n  font-size: 12.5px;\n  color: var(--aether-text);\n}\n\n.aether-switch input {\n  position: absolute;\n  opacity: 0;\n  width: 1px;\n  height: 1px;\n}\n\n.aether-switch-track {\n  position: relative;\n  width: 44px;\n  height: 24px;\n  border-radius: 999px;\n  background: var(--aether-surface-hover);\n  box-shadow: var(--aether-input-shadow);\n  transition: background 200ms ease, box-shadow 200ms ease;\n}\n\n.aether-switch-knob {\n  position: absolute;\n  top: 3px;\n  left: 3px;\n  width: 18px;\n  height: 18px;\n  border-radius: 50%;\n  background: #ffffff;\n  box-shadow: 0 2px 6px rgba(15, 23, 42, .22), inset 0 1px 1px #ffffff;\n  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.aether-switch input:checked + .aether-switch-track {\n  background: var(--aether-primary-grad);\n  box-shadow: var(--aether-primary-shadow);\n}\n\n.aether-switch input:checked + .aether-switch-track .aether-switch-knob {\n  transform: translateX(20px);\n}\n\n/* ---------- 3D Neumorphic Checkbox ---------- */\n.aether-check {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  cursor: pointer;\n  user-select: none;\n  font-size: 12.5px;\n  color: var(--aether-text);\n}\n\n.aether-check input {\n  appearance: none;\n  -webkit-appearance: none;\n  width: 19px;\n  height: 19px;\n  margin: 0;\n  border-radius: 6px;\n  border: 1px solid var(--aether-line);\n  background: var(--aether-input-bg);\n  box-shadow: var(--aether-input-shadow);\n  display: inline-grid;\n  place-items: center;\n  cursor: pointer;\n  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;\n}\n\n.aether-check input:checked {\n  border-color: transparent;\n  background: var(--aether-primary-grad);\n  box-shadow: var(--aether-primary-shadow);\n}\n\n.aether-check input:checked::after {\n  content: \"\";\n  width: 10px;\n  height: 6px;\n  border-left: 2px solid #ffffff;\n  border-bottom: 2px solid #ffffff;\n  transform: rotate(-45deg) translate(1px, -1px);\n}\n\n/* ---------- Segmented Theme / Mode Switcher ---------- */\n.aether-segment {\n  display: inline-flex;\n  padding: 3px;\n  border-radius: 13px;\n  background: var(--aether-surface-hover);\n  box-shadow: var(--aether-input-shadow);\n  gap: 3px;\n}\n\n.aether-segment-btn {\n  padding: 6px 12px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: var(--aether-muted);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;\n}\n\n.aether-segment-btn.active {\n  background: var(--aether-card-elevated);\n  color: var(--aether-text);\n  box-shadow: var(--aether-btn-shadow);\n}\n\n/* ---------- Status Pill & Progress ---------- */\n.aether-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px 10px;\n  border-radius: 999px;\n  font-size: 11px;\n  font-weight: 650;\n  color: var(--aether-muted);\n  background: var(--aether-glass-btn);\n  box-shadow: var(--aether-glass-shadow);\n  white-space: nowrap;\n}\n\n.aether-pill-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--aether-accent);\n}\n\n.aether-progress {\n  width: 100%;\n  height: 7px;\n  border-radius: 999px;\n  background: var(--aether-surface-hover);\n  box-shadow: var(--aether-input-shadow);\n  overflow: hidden;\n}\n\n.aether-progress-bar {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--aether-primary-grad);\n  transition: width 260ms cubic-bezier(.22, 1, .36, 1);\n}\n\n/* ---------- Stat Chip ---------- */\n.aether-stat {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 14px 16px;\n  border-radius: 16px;\n  background: var(--aether-card-elevated);\n  box-shadow: var(--aether-card-shadow);\n}\n\n.aether-stat-label {\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--aether-muted-2);\n}\n\n.aether-stat-value {\n  font-size: 22px;\n  font-weight: 700;\n  letter-spacing: -.03em;\n  font-variant-numeric: tabular-nums;\n  color: var(--aether-text);\n}\n\n/* ---------- Log Viewer ---------- */\n.aether-log {\n  margin: 0;\n  padding: 14px 16px;\n  border-radius: 16px;\n  background: var(--aether-log-bg);\n  color: var(--aether-log-text);\n  font-family: var(--aether-font-mono);\n  font-size: 11.5px;\n  line-height: 1.75;\n  max-height: 200px;\n  overflow-y: auto;\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n/* ---------- Floating Toasts ---------- */\n.aether-toasts {\n  position: fixed;\n  top: 18px;\n  right: 18px;\n  z-index: 2147483647;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  pointer-events: none;\n}\n\n.aether-toast {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  padding: 10px 14px;\n  border-radius: 14px;\n  background: var(--aether-card-elevated);\n  color: var(--aether-text);\n  font-size: 12.5px;\n  font-weight: 550;\n  box-shadow: var(--aether-rail-flyout-shadow);\n  opacity: 0;\n  transform: translateY(-8px) scale(.96);\n  transition: opacity 200ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);\n  pointer-events: auto;\n}\n\n.aether-toast.in {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n}\n\n.aether-toast-glyph {\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 11px;\n  font-weight: 700;\n  color: #ffffff;\n  background: var(--aether-primary-grad);\n}\n\n.aether-toast.success .aether-toast-glyph {\n  background: linear-gradient(135deg, #22c55e, #10b981);\n}\n\n.aether-toast.error .aether-toast-glyph {\n  background: linear-gradient(135deg, #f43f5e, #e11d48);\n}\n\n\n/* ==========================================================================\n   Aether UI · Aether Aura (Gemini AI Thinking Effect + Dynamic Island + Ball)\n   GPU-composited rotating conic-gradient halo, thinking pulse, Dynamic Island\n   minimized pill, and glossy 3D neumorphic floating ball.\n   ========================================================================== */\n\n@keyframes aether-aura-rotate {\n  from { transform: translate(-50%, -50%) rotate(0deg); }\n  to { transform: translate(-50%, -50%) rotate(360deg); }\n}\n\n@keyframes aether-breathe {\n  0%, 100% { transform: scale(1); }\n  45% { transform: scale(1.028); }\n}\n\n@keyframes aether-indeterminate {\n  to { transform: rotate(360deg); }\n}\n\n/* ---------- Gemini AI Thinking Aura (Reusable on Cards, Badges, or Inputs) ---------- */\n.aether-thinking {\n  position: relative;\n  isolation: isolate;\n}\n\n.aether-thinking::before {\n  content: \"\";\n  position: absolute;\n  inset: -2px;\n  border-radius: inherit;\n  padding: 2px;\n  background: var(--aether-aura-spectrum);\n  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);\n  -webkit-mask-composite: xor;\n  mask-composite: exclude;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 280ms ease;\n}\n\n.aether-thinking::after {\n  content: \"\";\n  position: absolute;\n  inset: -10px;\n  border-radius: inherit;\n  background: var(--aether-aura-glow);\n  filter: blur(18px);\n  opacity: 0;\n  z-index: -1;\n  pointer-events: none;\n  transition: opacity 320ms ease;\n}\n\n.aether-thinking.is-thinking::before {\n  opacity: .92;\n}\n\n.aether-thinking.is-thinking::after {\n  opacity: .68;\n  animation: aether-breathe 2.6s ease-in-out infinite;\n}\n\n/* ---------- Dynamic Island Minimized Shell ---------- */\n.aether-console.minimized {\n  grid-template-columns: 1fr;\n  grid-template-rows: 58px;\n  width: 440px !important;\n  height: 58px !important;\n  border-radius: 999px;\n  background: var(--aether-island-bg);\n  cursor: pointer;\n}\n\n.aether-console.minimized .aether-rail,\n.aether-console.minimized .aether-stage-wrap,\n.aether-console.minimized .aether-resize-se,\n.aether-console.minimized .aether-menu-toggle {\n  display: none !important;\n}\n\n.aether-console.minimized .aether-topbar {\n  grid-column: 1;\n  padding: 0 16px;\n}\n\n.aether-console.minimized.is-breathing {\n  animation: aether-breathe 460ms cubic-bezier(.22, 1, .36, 1);\n}\n\n/* ---------- Dynamic Island Flowing Gemini Aura ---------- */\n.aether-island-aura {\n  position: fixed;\n  pointer-events: none;\n  z-index: 2147483646;\n  border-radius: 999px;\n  opacity: 0;\n  transition: opacity 300ms ease;\n}\n\n.aether-island-aura.is-active {\n  opacity: 1;\n}\n\n.aether-island-aura-halo {\n  position: absolute;\n  inset: -3px;\n  border-radius: inherit;\n  overflow: hidden;\n  filter: blur(4px);\n  opacity: .85;\n}\n\n.aether-island-aura-spinner {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 560px;\n  height: 560px;\n  background: var(--aether-aura-spectrum);\n  animation: aether-aura-rotate 6.4s linear infinite;\n  will-change: transform;\n}\n\n.aether-island-aura-glow {\n  position: absolute;\n  inset: -12px -18px;\n  border-radius: inherit;\n  background: var(--aether-aura-glow);\n  filter: blur(20px);\n  opacity: .55;\n}\n\n/* ---------- Dynamic Island Progress Ring ---------- */\n.aether-island-progress {\n  position: relative;\n  width: 28px;\n  height: 28px;\n  flex: 0 0 28px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 50%;\n  background: var(--aether-glass-btn);\n  box-shadow: var(--aether-glass-shadow);\n}\n\n.aether-island-ring {\n  width: 28px;\n  height: 28px;\n  transform: rotate(-90deg);\n}\n\n.aether-island-progress.indeterminate .aether-island-ring {\n  animation: aether-indeterminate 1.25s linear infinite;\n}\n\n.aether-island-track {\n  fill: none;\n  stroke: var(--aether-line);\n  stroke-width: 2.8;\n}\n\n.aether-island-fill {\n  fill: none;\n  stroke-width: 2.8;\n  stroke-linecap: round;\n  stroke-dasharray: 69.115;\n  stroke-dashoffset: 69.115;\n  transition: stroke-dashoffset .28s cubic-bezier(.22, .8, .2, 1);\n}\n\n.aether-island-pct {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 8px;\n  font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  color: var(--aether-text);\n}\n\n/* ---------- 3D Neumorphic Floating Ball ---------- */\n.aether-ball {\n  position: fixed;\n  right: 26px;\n  bottom: 26px;\n  width: 60px;\n  height: 60px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--aether-primary-grad);\n  color: #ffffff;\n  pointer-events: auto;\n  cursor: pointer;\n  display: inline-flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 1px;\n  box-shadow:\n    var(--aether-primary-shadow),\n    0 14px 32px -8px rgba(15, 23, 42, .38),\n    inset 0 2px 3px rgba(255, 255, 255, .48),\n    inset 0 -4px 8px rgba(15, 23, 42, .22);\n  transition: transform 200ms cubic-bezier(.22, 1, .36, 1), box-shadow 200ms ease;\n  isolation: isolate;\n}\n\n.aether-ball:hover {\n  transform: scale(1.06);\n}\n\n.aether-ball-aura {\n  position: absolute;\n  inset: -6px;\n  border-radius: 50%;\n  overflow: hidden;\n  z-index: -1;\n  filter: blur(8px);\n  opacity: 0;\n  transition: opacity 280ms ease;\n}\n\n.aether-ball.is-thinking .aether-ball-aura {\n  opacity: .9;\n}\n\n.aether-ball-aura-spinner {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 120px;\n  height: 120px;\n  background: var(--aether-aura-spectrum);\n  animation: aether-aura-rotate 5.6s linear infinite;\n  will-change: transform;\n}\n\n.aether-ball-label {\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: .02em;\n  line-height: 1;\n}\n\n/* Pause decorative animations when tab is hidden or reduced motion is preferred */\n.aether-paused .aether-island-aura-spinner,\n.aether-paused .aether-ball-aura-spinner,\n.aether-paused .aether-thinking.is-thinking::after {\n  animation-play-state: paused !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .aether-island-aura-spinner,\n  .aether-ball-aura-spinner,\n  .aether-thinking.is-thinking::after,\n  .aether-island-progress.indeterminate .aether-island-ring {\n    animation: none !important;\n  }\n}\n";
+
+const AETHER_TOKENS_CSS = "/* ==========================================================================\n   Aether UI · Theme Color Tokens (Pure Color Layer)\n   Themes ONLY alter color tokens. Geometry, elevation, shadows, and motion\n   remain 100% identical across all themes.\n   ========================================================================== */\n\n/* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */\n:host,\n:host([data-aether-theme=\"iris\"][data-theme=\"light\"]),\n.aether-console[data-aether-theme=\"iris\"][data-theme=\"light\"],\n.aether-console[data-theme=\"light\"],\n.console[data-aether-theme=\"iris\"][data-theme=\"light\"],\n.console[data-theme=\"light\"],\n.aether-ball[data-aether-theme=\"iris\"][data-theme=\"light\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(147, 197, 253, .24), rgba(147, 197, 253, 0) 68%),\n    radial-gradient(ellipse 58% 50% at 88% 10%, rgba(249, 168, 212, .20), rgba(249, 168, 212, 0) 66%),\n    radial-gradient(ellipse 54% 46% at 84% 92%, rgba(196, 181, 253, .16), rgba(196, 181, 253, 0) 70%),\n    #f3f6fc;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(147, 197, 253, .22), rgba(147, 197, 253, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(249, 168, 212, .18), rgba(249, 168, 212, 0) 70%),\n    rgba(244, 247, 253, .95);\n  --aether-stage-bg: #ffffff;\n  --aether-card-bg: #f7f9fe;\n  --aether-card-elevated: #ffffff;\n  --aether-surface-hover: #eef3fc;\n  --aether-input-bg: #ffffff;\n  --aether-glass-btn: rgba(255, 255, 255, .58);\n  --aether-glass-btn-hover: rgba(255, 255, 255, .86);\n  --aether-rail-flyout-bg: rgba(255, 255, 255, .80);\n  --aether-primary-grad: linear-gradient(135deg, #4f86f7 0%, #7c6cf6 56%, #c084fc 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #3b76f6 0%, #6d5bf4 56%, #b470fa 100%);\n  --aether-btn-bg: linear-gradient(180deg, #ffffff 0%, #f1f5fc 100%);\n  --aether-text: #0f172a;\n  --aether-muted: #52627a;\n  --aether-muted-2: #7b8ba3;\n  --aether-hairline: rgba(148, 163, 184, .14);\n  --aether-line: rgba(148, 163, 184, .22);\n  --aether-accent: #4f86f7;\n  --aether-accent-2: #9370f8;\n  --aether-accent-3: #ec4899;\n  --aether-accent-soft: rgba(79, 134, 247, .12);\n  --aether-accent-glow: rgba(79, 134, 247, .24);\n  --aether-shadow-tint: rgba(30, 58, 138, .12);\n  --aether-primary-shadow:\n    0 8px 20px -6px rgba(79, 134, 247, .48),\n    0 3px 8px -2px rgba(124, 108, 246, .28),\n    inset 0 1px 1px rgba(255, 255, 255, .42);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #f472b6 0deg,\n    #c084fc 72deg,\n    #4f86f7 156deg,\n    #38bdf8 228deg,\n    #818cf8 300deg,\n    #f472b6 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(79, 134, 247, .42), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(244, 114, 182, .34), transparent 65%);\n  --aether-ring-stop-1: #f472b6;\n  --aether-ring-stop-2: #38bdf8;\n  --aether-ring-stop-3: #a855f7;\n  --aether-log-bg: #151d30;\n  --aether-log-text: #e2eafc;\n  color-scheme: light;\n}\n\n/* ---------- Aether Iris (鸢尾蓝粉) — Dark ---------- */\n:host([data-aether-theme=\"iris\"][data-theme=\"dark\"]),\n.aether-console[data-aether-theme=\"iris\"][data-theme=\"dark\"],\n.aether-console[data-theme=\"dark\"],\n.console[data-aether-theme=\"iris\"][data-theme=\"dark\"],\n.console[data-theme=\"dark\"],\n.aether-ball[data-aether-theme=\"iris\"][data-theme=\"dark\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(59, 130, 246, .18), rgba(59, 130, 246, 0) 66%),\n    radial-gradient(ellipse 58% 50% at 88% 12%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 64%),\n    radial-gradient(ellipse 52% 46% at 82% 92%, rgba(139, 92, 246, .15), rgba(139, 92, 246, 0) 68%),\n    #0c1120;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(59, 130, 246, .20), rgba(59, 130, 246, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 70%),\n    rgba(18, 25, 43, .95);\n  --aether-stage-bg: #131a2c;\n  --aether-card-bg: #182238;\n  --aether-card-elevated: #1e2a45;\n  --aether-surface-hover: #233150;\n  --aether-input-bg: #101728;\n  --aether-glass-btn: rgba(255, 255, 255, .07);\n  --aether-glass-btn-hover: rgba(255, 255, 255, .14);\n  --aether-rail-flyout-bg: rgba(19, 26, 44, .82);\n  --aether-primary-grad: linear-gradient(135deg, #4f86f7 0%, #816bf6 56%, #d977e8 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #6094fa 0%, #927ef8 56%, #e48af0 100%);\n  --aether-btn-bg: linear-gradient(180deg, #212e4a 0%, #19243b 100%);\n  --aether-text: #eef4ff;\n  --aether-muted: #9aa9c4;\n  --aether-muted-2: #6f809e;\n  --aether-hairline: rgba(148, 163, 184, .10);\n  --aether-line: rgba(148, 163, 184, .16);\n  --aether-accent: #60a5fa;\n  --aether-accent-2: #b48bf8;\n  --aether-accent-3: #f472b6;\n  --aether-accent-soft: rgba(96, 165, 250, .14);\n  --aether-accent-glow: rgba(96, 165, 250, .26);\n  --aether-shadow-tint: rgba(0, 0, 0, .56);\n  --aether-primary-shadow:\n    0 10px 24px -6px rgba(79, 134, 247, .46),\n    0 3px 10px -2px rgba(129, 107, 246, .34),\n    inset 0 1px 1px rgba(255, 255, 255, .28);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #f472b6 0deg,\n    #c084fc 72deg,\n    #60a5fa 156deg,\n    #38bdf8 228deg,\n    #818cf8 300deg,\n    #f472b6 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(96, 165, 250, .44), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(236, 72, 153, .36), transparent 65%);\n  --aether-ring-stop-1: #f472b6;\n  --aether-ring-stop-2: #38bdf8;\n  --aether-ring-stop-3: #b48bf8;\n  --aether-log-bg: rgba(8, 13, 26, .90);\n  --aether-log-text: #dce7fc;\n  color-scheme: dark;\n}\n\n/* ---------- Aether Amber (琥珀暖金) — Light ---------- */\n:host([data-aether-theme=\"amber\"][data-theme=\"light\"]),\n.aether-console[data-aether-theme=\"amber\"][data-theme=\"light\"],\n.console[data-aether-theme=\"amber\"][data-theme=\"light\"],\n.aether-ball[data-aether-theme=\"amber\"][data-theme=\"light\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(252, 211, 77, .26), rgba(252, 211, 77, 0) 68%),\n    radial-gradient(ellipse 58% 50% at 88% 10%, rgba(253, 186, 116, .22), rgba(253, 186, 116, 0) 66%),\n    radial-gradient(ellipse 54% 46% at 84% 92%, rgba(253, 164, 175, .16), rgba(253, 164, 175, 0) 70%),\n    #fcf8f2;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(252, 211, 77, .24), rgba(252, 211, 77, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(253, 164, 175, .18), rgba(253, 164, 175, 0) 70%),\n    rgba(253, 249, 243, .95);\n  --aether-stage-bg: #fffdfa;\n  --aether-card-bg: #faf4eb;\n  --aether-card-elevated: #ffffff;\n  --aether-surface-hover: #f5ecdf;\n  --aether-input-bg: #ffffff;\n  --aether-glass-btn: rgba(255, 253, 249, .62);\n  --aether-glass-btn-hover: rgba(255, 253, 249, .90);\n  --aether-rail-flyout-bg: rgba(255, 252, 247, .82);\n  --aether-primary-grad: linear-gradient(135deg, #f59e0b 0%, #f97316 56%, #fb7185 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #d97706 0%, #ea580c 56%, #f43f5e 100%);\n  --aether-btn-bg: linear-gradient(180deg, #ffffff 0%, #f7efe3 100%);\n  --aether-text: #1c150e;\n  --aether-muted: #635342;\n  --aether-muted-2: #8c7a66;\n  --aether-hairline: rgba(146, 114, 78, .15);\n  --aether-line: rgba(146, 114, 78, .22);\n  --aether-accent: #d97706;\n  --aether-accent-2: #ea580c;\n  --aether-accent-3: #f43f5e;\n  --aether-accent-soft: rgba(217, 119, 6, .12);\n  --aether-accent-glow: rgba(245, 158, 11, .24);\n  --aether-shadow-tint: rgba(120, 68, 18, .12);\n  --aether-primary-shadow:\n    0 8px 20px -6px rgba(245, 158, 11, .46),\n    0 3px 8px -2px rgba(249, 115, 22, .30),\n    inset 0 1px 1px rgba(255, 255, 255, .44);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #fb7185 0deg,\n    #f97316 78deg,\n    #f59e0b 156deg,\n    #fde047 228deg,\n    #fb923c 300deg,\n    #fb7185 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(245, 158, 11, .42), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(251, 113, 133, .32), transparent 65%);\n  --aether-ring-stop-1: #fb7185;\n  --aether-ring-stop-2: #fbbf24;\n  --aether-ring-stop-3: #f97316;\n  --aether-log-bg: #211912;\n  --aether-log-text: #f7ebd8;\n  color-scheme: light;\n}\n\n/* ---------- Aether Amber (琥珀暖金) — Dark ---------- */\n:host([data-aether-theme=\"amber\"][data-theme=\"dark\"]),\n.aether-console[data-aether-theme=\"amber\"][data-theme=\"dark\"],\n.console[data-aether-theme=\"amber\"][data-theme=\"dark\"],\n.aether-ball[data-aether-theme=\"amber\"][data-theme=\"dark\"] {\n  --aether-shell-bg:\n    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(245, 158, 11, .17), rgba(245, 158, 11, 0) 66%),\n    radial-gradient(ellipse 58% 50% at 88% 12%, rgba(251, 113, 133, .13), rgba(251, 113, 133, 0) 64%),\n    radial-gradient(ellipse 52% 46% at 82% 92%, rgba(249, 115, 22, .14), rgba(249, 115, 22, 0) 68%),\n    #16110b;\n  --aether-island-bg:\n    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(245, 158, 11, .20), rgba(245, 158, 11, 0) 70%),\n    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(251, 113, 133, .14), rgba(251, 113, 133, 0) 70%),\n    rgba(30, 23, 16, .95);\n  --aether-stage-bg: #1e1710;\n  --aether-card-bg: #261e15;\n  --aether-card-elevated: #2f251a;\n  --aether-surface-hover: #382c1f;\n  --aether-input-bg: #18120c;\n  --aether-glass-btn: rgba(255, 248, 235, .07);\n  --aether-glass-btn-hover: rgba(255, 248, 235, .14);\n  --aether-rail-flyout-bg: rgba(30, 23, 16, .84);\n  --aether-primary-grad: linear-gradient(135deg, #f59e0b 0%, #fb923c 56%, #fb7185 100%);\n  --aether-primary-grad-hover: linear-gradient(135deg, #fbbf24 0%, #fdba74 56%, #fda4af 100%);\n  --aether-btn-bg: linear-gradient(180deg, #34291d 0%, #271f16 100%);\n  --aether-text: #fdf6ec;\n  --aether-muted: #bfb09c;\n  --aether-muted-2: #8f7f6b;\n  --aether-hairline: rgba(217, 179, 130, .11);\n  --aether-line: rgba(217, 179, 130, .18);\n  --aether-accent: #fbbf24;\n  --aether-accent-2: #fb923c;\n  --aether-accent-3: #fb7185;\n  --aether-accent-soft: rgba(251, 191, 36, .14);\n  --aether-accent-glow: rgba(251, 191, 36, .26);\n  --aether-shadow-tint: rgba(0, 0, 0, .60);\n  --aether-primary-shadow:\n    0 10px 24px -6px rgba(245, 158, 11, .44),\n    0 3px 10px -2px rgba(249, 115, 22, .34),\n    inset 0 1px 1px rgba(255, 255, 255, .26);\n  --aether-aura-spectrum: conic-gradient(\n    from 0deg,\n    #fb7185 0deg,\n    #fb923c 78deg,\n    #fbbf24 156deg,\n    #fde047 228deg,\n    #f97316 300deg,\n    #fb7185 360deg\n  );\n  --aether-aura-glow:\n    radial-gradient(ellipse at 30% 50%, rgba(251, 191, 36, .42), transparent 65%),\n    radial-gradient(ellipse at 72% 50%, rgba(251, 113, 133, .34), transparent 65%);\n  --aether-ring-stop-1: #fb7185;\n  --aether-ring-stop-2: #fde047;\n  --aether-ring-stop-3: #fb923c;\n  --aether-log-bg: rgba(18, 13, 9, .92);\n  --aether-log-text: #f5e8d4;\n  color-scheme: dark;\n}\n\n/* ---------- Shared Structural Elevation Tokens (Mode-Aware, Theme-Neutral) ---------- */\n.aether-console[data-theme=\"light\"] {\n  --aether-glass-shadow:\n    0 4px 12px -4px var(--aether-shadow-tint),\n    inset 0 1px 1px rgba(255, 255, 255, .92);\n  --aether-stage-shadow:\n    0 18px 42px -16px var(--aether-shadow-tint),\n    0 6px 16px -6px rgba(15, 23, 42, .06),\n    inset 0 1px 0 rgba(255, 255, 255, .96);\n  --aether-card-shadow:\n    0 10px 26px -10px var(--aether-shadow-tint),\n    0 3px 8px -2px rgba(15, 23, 42, .05),\n    inset 0 1px 1px rgba(255, 255, 255, .95);\n  --aether-card-shadow-hover:\n    0 16px 34px -10px var(--aether-accent-glow),\n    0 4px 12px -2px rgba(15, 23, 42, .07),\n    inset 0 1px 1px rgba(255, 255, 255, .98);\n  --aether-rail-flyout-shadow:\n    0 16px 40px -8px rgba(15, 28, 56, .20),\n    0 4px 14px -2px rgba(15, 23, 42, .08),\n    0 0 0 1px rgba(255, 255, 255, .75),\n    inset 0 1px 1px rgba(255, 255, 255, .92);\n  --aether-btn-shadow:\n    0 4px 10px -3px var(--aether-shadow-tint),\n    0 1px 3px rgba(15, 23, 42, .06),\n    inset 0 1px 1px rgba(255, 255, 255, .96),\n    inset 0 -1px 2px rgba(148, 163, 184, .18);\n  --aether-input-shadow:\n    inset 0 2px 5px rgba(15, 23, 42, .05),\n    0 1px 0 rgba(255, 255, 255, .92);\n}\n\n.aether-console[data-theme=\"dark\"] {\n  --aether-glass-shadow:\n    0 4px 12px -4px rgba(0, 0, 0, .45),\n    inset 0 1px 0 rgba(255, 255, 255, .12);\n  --aether-stage-shadow:\n    0 20px 48px -14px rgba(0, 0, 0, .64),\n    0 6px 16px -4px rgba(0, 0, 0, .42),\n    inset 0 1px 0 rgba(255, 255, 255, .06);\n  --aether-card-shadow:\n    0 12px 28px -10px rgba(0, 0, 0, .56),\n    0 3px 10px -2px rgba(0, 0, 0, .38),\n    inset 0 1px 0 rgba(255, 255, 255, .08);\n  --aether-card-shadow-hover:\n    0 18px 36px -10px var(--aether-accent-glow),\n    0 4px 14px -2px rgba(0, 0, 0, .50),\n    inset 0 1px 0 rgba(255, 255, 255, .13);\n  --aether-rail-flyout-shadow:\n    0 18px 44px -8px rgba(0, 0, 0, .68),\n    0 4px 16px -2px rgba(0, 0, 0, .42),\n    0 0 0 1px rgba(255, 255, 255, .10),\n    inset 0 1px 0 rgba(255, 255, 255, .12);\n  --aether-btn-shadow:\n    0 6px 14px -4px rgba(0, 0, 0, .52),\n    0 1px 3px rgba(0, 0, 0, .36),\n    inset 0 1px 0 rgba(255, 255, 255, .12),\n    inset 0 -1px 2px rgba(0, 0, 0, .38);\n  --aether-input-shadow:\n    inset 0 2px 6px rgba(0, 0, 0, .42),\n    0 1px 0 rgba(255, 255, 255, .06);\n}\n";
+
+// --- src/tokens/themes.js ---
+/**
+ * Aether UI · Theme Registry
+ *
+ * Different themes ONLY alter color tokens — geometry, elevation, motion physics,
+ * and component anatomy stay 100% consistent across all scripts.
+ *
+ * Built-in themes:
+ * - `iris`  (Aether Iris · 鸢尾蓝粉) — Default theme, powering Douyin LaiKe Ops Console.
+ * - `amber` (Aether Amber · 琥珀暖金) — Warm solar-amber counterpart for general scripts.
+ */
+
+const BUILTIN_THEMES = {
+  iris: {
+    id: 'iris',
+    name: 'Aether Iris',
+    label: '鸢尾蓝粉',
+    description: 'Gemini-inspired pastel iris blue, soft violet, and petal pink over porcelain & midnight-indigo surfaces.',
+    light: {
+      '--aether-shell-bg':
+        'radial-gradient(ellipse 62% 54% at 12% 6%, rgba(147, 197, 253, .24), rgba(147, 197, 253, 0) 68%), ' +
+        'radial-gradient(ellipse 58% 50% at 88% 10%, rgba(249, 168, 212, .20), rgba(249, 168, 212, 0) 66%), ' +
+        'radial-gradient(ellipse 54% 46% at 84% 92%, rgba(196, 181, 253, .16), rgba(196, 181, 253, 0) 70%), ' +
+        '#f3f6fc',
+      '--aether-island-bg':
+        'radial-gradient(ellipse 70% 120% at 15% 0%, rgba(147, 197, 253, .22), rgba(147, 197, 253, 0) 70%), ' +
+        'radial-gradient(ellipse 70% 120% at 85% 100%, rgba(249, 168, 212, .18), rgba(249, 168, 212, 0) 70%), ' +
+        'rgba(244, 247, 253, .95)',
+      '--aether-stage-bg': '#ffffff',
+      '--aether-card-bg': '#f7f9fe',
+      '--aether-card-elevated': '#ffffff',
+      '--aether-surface-hover': '#eef3fc',
+      '--aether-input-bg': '#ffffff',
+      '--aether-glass-btn': 'rgba(255, 255, 255, .58)',
+      '--aether-glass-btn-hover': 'rgba(255, 255, 255, .86)',
+      '--aether-rail-flyout-bg': 'rgba(255, 255, 255, .80)',
+      '--aether-primary-grad': 'linear-gradient(135deg, #4f86f7 0%, #7c6cf6 56%, #c084fc 100%)',
+      '--aether-primary-grad-hover': 'linear-gradient(135deg, #3b76f6 0%, #6d5bf4 56%, #b470fa 100%)',
+      '--aether-btn-bg': 'linear-gradient(180deg, #ffffff 0%, #f1f5fc 100%)',
+      '--aether-text': '#0f172a',
+      '--aether-muted': '#52627a',
+      '--aether-muted-2': '#7b8ba3',
+      '--aether-hairline': 'rgba(148, 163, 184, .14)',
+      '--aether-line': 'rgba(148, 163, 184, .22)',
+      '--aether-accent': '#4f86f7',
+      '--aether-accent-2': '#9370f8',
+      '--aether-accent-3': '#ec4899',
+      '--aether-accent-soft': 'rgba(79, 134, 247, .12)',
+      '--aether-accent-glow': 'rgba(79, 134, 247, .24)',
+      '--aether-shadow-tint': 'rgba(30, 58, 138, .12)',
+      '--aether-primary-shadow':
+        '0 8px 20px -6px rgba(79, 134, 247, .48), 0 3px 8px -2px rgba(124, 108, 246, .28), inset 0 1px 1px rgba(255, 255, 255, .42)',
+      '--aether-aura-spectrum':
+        'conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #4f86f7 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg)',
+      '--aether-aura-glow':
+        'radial-gradient(ellipse at 30% 50%, rgba(79, 134, 247, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(244, 114, 182, .34), transparent 65%)',
+      '--aether-ring-stop-1': '#f472b6',
+      '--aether-ring-stop-2': '#38bdf8',
+      '--aether-ring-stop-3': '#a855f7',
+      '--aether-log-bg': '#151d30',
+      '--aether-log-text': '#e2eafc'
+    },
+    dark: {
+      '--aether-shell-bg':
+        'radial-gradient(ellipse 62% 54% at 12% 6%, rgba(59, 130, 246, .18), rgba(59, 130, 246, 0) 66%), ' +
+        'radial-gradient(ellipse 58% 50% at 88% 12%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 64%), ' +
+        'radial-gradient(ellipse 52% 46% at 82% 92%, rgba(139, 92, 246, .15), rgba(139, 92, 246, 0) 68%), ' +
+        '#0c1120',
+      '--aether-island-bg':
+        'radial-gradient(ellipse 70% 120% at 15% 0%, rgba(59, 130, 246, .20), rgba(59, 130, 246, 0) 70%), ' +
+        'radial-gradient(ellipse 70% 120% at 85% 100%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 70%), ' +
+        'rgba(18, 25, 43, .95)',
+      '--aether-stage-bg': '#131a2c',
+      '--aether-card-bg': '#182238',
+      '--aether-card-elevated': '#1e2a45',
+      '--aether-surface-hover': '#233150',
+      '--aether-input-bg': '#101728',
+      '--aether-glass-btn': 'rgba(255, 255, 255, .07)',
+      '--aether-glass-btn-hover': 'rgba(255, 255, 255, .14)',
+      '--aether-rail-flyout-bg': 'rgba(19, 26, 44, .82)',
+      '--aether-primary-grad': 'linear-gradient(135deg, #4f86f7 0%, #816bf6 56%, #d977e8 100%)',
+      '--aether-primary-grad-hover': 'linear-gradient(135deg, #6094fa 0%, #927ef8 56%, #e48af0 100%)',
+      '--aether-btn-bg': 'linear-gradient(180deg, #212e4a 0%, #19243b 100%)',
+      '--aether-text': '#eef4ff',
+      '--aether-muted': '#9aa9c4',
+      '--aether-muted-2': '#6f809e',
+      '--aether-hairline': 'rgba(148, 163, 184, .10)',
+      '--aether-line': 'rgba(148, 163, 184, .16)',
+      '--aether-accent': '#60a5fa',
+      '--aether-accent-2': '#b48bf8',
+      '--aether-accent-3': '#f472b6',
+      '--aether-accent-soft': 'rgba(96, 165, 250, .14)',
+      '--aether-accent-glow': 'rgba(96, 165, 250, .26)',
+      '--aether-shadow-tint': 'rgba(0, 0, 0, .56)',
+      '--aether-primary-shadow':
+        '0 10px 24px -6px rgba(79, 134, 247, .46), 0 3px 10px -2px rgba(129, 107, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .28)',
+      '--aether-aura-spectrum':
+        'conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #60a5fa 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg)',
+      '--aether-aura-glow':
+        'radial-gradient(ellipse at 30% 50%, rgba(96, 165, 250, .44), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(236, 72, 153, .36), transparent 65%)',
+      '--aether-ring-stop-1': '#f472b6',
+      '--aether-ring-stop-2': '#38bdf8',
+      '--aether-ring-stop-3': '#b48bf8',
+      '--aether-log-bg': 'rgba(8, 13, 26, .90)',
+      '--aether-log-text': '#dce7fc'
+    }
+  },
+
+  amber: {
+    id: 'amber',
+    name: 'Aether Amber',
+    label: '琥珀暖金',
+    description: 'Warm honey amber, solar tangerine, and soft coral-rose over warm ivory & obsidian-espresso surfaces.',
+    light: {
+      '--aether-shell-bg':
+        'radial-gradient(ellipse 62% 54% at 12% 6%, rgba(252, 211, 77, .26), rgba(252, 211, 77, 0) 68%), ' +
+        'radial-gradient(ellipse 58% 50% at 88% 10%, rgba(253, 186, 116, .22), rgba(253, 186, 116, 0) 66%), ' +
+        'radial-gradient(ellipse 54% 46% at 84% 92%, rgba(253, 164, 175, .16), rgba(253, 164, 175, 0) 70%), ' +
+        '#fcf8f2',
+      '--aether-island-bg':
+        'radial-gradient(ellipse 70% 120% at 15% 0%, rgba(252, 211, 77, .24), rgba(252, 211, 77, 0) 70%), ' +
+        'radial-gradient(ellipse 70% 120% at 85% 100%, rgba(253, 164, 175, .18), rgba(253, 164, 175, 0) 70%), ' +
+        'rgba(253, 249, 243, .95)',
+      '--aether-stage-bg': '#fffdfa',
+      '--aether-card-bg': '#faf4eb',
+      '--aether-card-elevated': '#ffffff',
+      '--aether-surface-hover': '#f5ecdf',
+      '--aether-input-bg': '#ffffff',
+      '--aether-glass-btn': 'rgba(255, 253, 249, .62)',
+      '--aether-glass-btn-hover': 'rgba(255, 253, 249, .90)',
+      '--aether-rail-flyout-bg': 'rgba(255, 252, 247, .82)',
+      '--aether-primary-grad': 'linear-gradient(135deg, #f59e0b 0%, #f97316 56%, #fb7185 100%)',
+      '--aether-primary-grad-hover': 'linear-gradient(135deg, #d97706 0%, #ea580c 56%, #f43f5e 100%)',
+      '--aether-btn-bg': 'linear-gradient(180deg, #ffffff 0%, #f7efe3 100%)',
+      '--aether-text': '#1c150e',
+      '--aether-muted': '#635342',
+      '--aether-muted-2': '#8c7a66',
+      '--aether-hairline': 'rgba(146, 114, 78, .15)',
+      '--aether-line': 'rgba(146, 114, 78, .22)',
+      '--aether-accent': '#d97706',
+      '--aether-accent-2': '#ea580c',
+      '--aether-accent-3': '#f43f5e',
+      '--aether-accent-soft': 'rgba(217, 119, 6, .12)',
+      '--aether-accent-glow': 'rgba(245, 158, 11, .24)',
+      '--aether-shadow-tint': 'rgba(120, 68, 18, .12)',
+      '--aether-primary-shadow':
+        '0 8px 20px -6px rgba(245, 158, 11, .46), 0 3px 8px -2px rgba(249, 115, 22, .30), inset 0 1px 1px rgba(255, 255, 255, .44)',
+      '--aether-aura-spectrum':
+        'conic-gradient(from 0deg, #fb7185 0deg, #f97316 78deg, #f59e0b 156deg, #fde047 228deg, #fb923c 300deg, #fb7185 360deg)',
+      '--aether-aura-glow':
+        'radial-gradient(ellipse at 30% 50%, rgba(245, 158, 11, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(251, 113, 133, .32), transparent 65%)',
+      '--aether-ring-stop-1': '#fb7185',
+      '--aether-ring-stop-2': '#fbbf24',
+      '--aether-ring-stop-3': '#f97316',
+      '--aether-log-bg': '#211912',
+      '--aether-log-text': '#f7ebd8'
+    },
+    dark: {
+      '--aether-shell-bg':
+        'radial-gradient(ellipse 62% 54% at 12% 6%, rgba(245, 158, 11, .17), rgba(245, 158, 11, 0) 66%), ' +
+        'radial-gradient(ellipse 58% 50% at 88% 12%, rgba(251, 113, 133, .13), rgba(251, 113, 133, 0) 64%), ' +
+        'radial-gradient(ellipse 52% 46% at 82% 92%, rgba(249, 115, 22, .14), rgba(249, 115, 22, 0) 68%), ' +
+        '#16110b',
+      '--aether-island-bg':
+        'radial-gradient(ellipse 70% 120% at 15% 0%, rgba(245, 158, 11, .20), rgba(245, 158, 11, 0) 70%), ' +
+        'radial-gradient(ellipse 70% 120% at 85% 100%, rgba(251, 113, 133, .14), rgba(251, 113, 133, 0) 70%), ' +
+        'rgba(30, 23, 16, .95)',
+      '--aether-stage-bg': '#1e1710',
+      '--aether-card-bg': '#261e15',
+      '--aether-card-elevated': '#2f251a',
+      '--aether-surface-hover': '#382c1f',
+      '--aether-input-bg': '#18120c',
+      '--aether-glass-btn': 'rgba(255, 248, 235, .07)',
+      '--aether-glass-btn-hover': 'rgba(255, 248, 235, .14)',
+      '--aether-rail-flyout-bg': 'rgba(30, 23, 16, .84)',
+      '--aether-primary-grad': 'linear-gradient(135deg, #f59e0b 0%, #fb923c 56%, #fb7185 100%)',
+      '--aether-primary-grad-hover': 'linear-gradient(135deg, #fbbf24 0%, #fdba74 56%, #fda4af 100%)',
+      '--aether-btn-bg': 'linear-gradient(180deg, #34291d 0%, #271f16 100%)',
+      '--aether-text': '#fdf6ec',
+      '--aether-muted': '#bfb09c',
+      '--aether-muted-2': '#8f7f6b',
+      '--aether-hairline': 'rgba(217, 179, 130, .11)',
+      '--aether-line': 'rgba(217, 179, 130, .18)',
+      '--aether-accent': '#fbbf24',
+      '--aether-accent-2': '#fb923c',
+      '--aether-accent-3': '#fb7185',
+      '--aether-accent-soft': 'rgba(251, 191, 36, .14)',
+      '--aether-accent-glow': 'rgba(251, 191, 36, .26)',
+      '--aether-shadow-tint': 'rgba(0, 0, 0, .60)',
+      '--aether-primary-shadow':
+        '0 10px 24px -6px rgba(245, 158, 11, .44), 0 3px 10px -2px rgba(249, 115, 22, .34), inset 0 1px 1px rgba(255, 255, 255, .26)',
+      '--aether-aura-spectrum':
+        'conic-gradient(from 0deg, #fb7185 0deg, #fb923c 78deg, #fbbf24 156deg, #fde047 228deg, #f97316 300deg, #fb7185 360deg)',
+      '--aether-aura-glow':
+        'radial-gradient(ellipse at 30% 50%, rgba(251, 191, 36, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(251, 113, 133, .34), transparent 65%)',
+      '--aether-ring-stop-1': '#fb7185',
+      '--aether-ring-stop-2': '#fde047',
+      '--aether-ring-stop-3': '#fb923c',
+      '--aether-log-bg': 'rgba(18, 13, 9, .92)',
+      '--aether-log-text': '#f5e8d4'
+    }
+  }
+};
+
+const customThemes = new Map();
+
+function registerTheme(id, definition) {
+  if (!id || typeof id !== 'string') throw new TypeError('Aether UI: theme id must be a non-empty string');
+  if (!definition?.light || !definition?.dark) {
+    throw new TypeError(`Aether UI: theme "${id}" must provide both light and dark token maps`);
+  }
+  const normalized = {
+    id,
+    name: definition.name || `Aether ${id.charAt(0).toUpperCase()}${id.slice(1)}`,
+    label: definition.label || id,
+    description: definition.description || '',
+    light: { ...BUILTIN_THEMES.iris.light, ...definition.light },
+    dark: { ...BUILTIN_THEMES.iris.dark, ...definition.dark }
+  };
+  customThemes.set(id, normalized);
+  return normalized;
+}
+
+function getTheme(id = 'iris') {
+  return customThemes.get(id) || BUILTIN_THEMES[id] || BUILTIN_THEMES.iris;
+}
+
+function listThemes() {
+  return [...Object.values(BUILTIN_THEMES), ...customThemes.values()];
+}
+
+function renderThemeCSS(themeDef) {
+  const toDecls = (map) => Object.entries(map).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+  return [
+    `:host([data-aether-theme="${themeDef.id}"][data-theme="light"]),`,
+    `.aether-console[data-aether-theme="${themeDef.id}"][data-theme="light"],`,
+    `.console[data-aether-theme="${themeDef.id}"][data-theme="light"] {`,
+    toDecls(themeDef.light),
+    '}',
+    `:host([data-aether-theme="${themeDef.id}"][data-theme="dark"]),`,
+    `.aether-console[data-aether-theme="${themeDef.id}"][data-theme="dark"],`,
+    `.console[data-aether-theme="${themeDef.id}"][data-theme="dark"] {`,
+    toDecls(themeDef.dark),
+    '}'
+  ].join('\n');
+}
+
+// --- src/tokens/mode.js ---
+/**
+ * Aether UI · Color Mode Controller
+ *
+ * Supports `mode: 'light' | 'dark' | 'system'`.
+ * When set to `'system'`, automatically tracks OS `prefers-color-scheme` changes.
+ */
+
+const VALID_MODES = Object.freeze(['light', 'dark', 'system']);
+
+function normalizeMode(mode = 'light') {
+  return VALID_MODES.includes(mode) ? mode : 'light';
+}
+
+function resolveMode(mode = 'light', matchMediaFn = globalThis.matchMedia?.bind(globalThis)) {
+  const normalized = normalizeMode(mode);
+  if (normalized === 'light' || normalized === 'dark') return normalized;
+  try {
+    if (typeof matchMediaFn === 'function' && matchMediaFn('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+  } catch {}
+  return 'light';
+}
+
+function createModeController(initialMode = 'light', onChange = () => {}) {
+  let mode = normalizeMode(initialMode);
+  let resolved = resolveMode(mode);
+  let mediaQuery = null;
+
+  const handleSystemChange = () => {
+    if (mode !== 'system') return;
+    const next = resolveMode('system');
+    if (next !== resolved) {
+      resolved = next;
+      onChange({ mode, resolved });
+    }
+  };
+
+  function bindSystemListener() {
+    unbindSystemListener();
+    if (mode !== 'system' || typeof globalThis.matchMedia !== 'function') return;
+    mediaQuery = globalThis.matchMedia('(prefers-color-scheme: dark)');
+    if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', handleSystemChange);
+    else if (mediaQuery.addListener) mediaQuery.addListener(handleSystemChange);
+  }
+
+  function unbindSystemListener() {
+    if (!mediaQuery) return;
+    if (mediaQuery.removeEventListener) mediaQuery.removeEventListener('change', handleSystemChange);
+    else if (mediaQuery.removeListener) mediaQuery.removeListener(handleSystemChange);
+    mediaQuery = null;
+  }
+
+  bindSystemListener();
+
+  return {
+    getMode: () => mode,
+    getResolved: () => resolved,
+    setMode(nextMode) {
+      mode = normalizeMode(nextMode);
+      resolved = resolveMode(mode);
+      bindSystemListener();
+      onChange({ mode, resolved });
+      return { mode, resolved };
+    },
+    cycle() {
+      const order = ['light', 'dark', 'system'];
+      const next = order[(order.indexOf(mode) + 1) % order.length];
+      return this.setMode(next);
+    },
+    destroy() {
+      unbindSystemListener();
+    }
+  };
+}
+
+// --- src/motion/spring.js ---
+/**
+ * Aether Spring · Damped Harmonic Motion Engine
+ *
+ * Pre-samples damped harmonic oscillator curves into WAAPI keyframes once,
+ * guaranteeing 60-120fps tactile feedback with zero per-frame layout reads.
+ */
+
+const islandSpringCache = new Map();
+
+function sampleIslandSpring(stiffness = 340, damping = 24, steps = 22) {
+  const key = `${stiffness}/${damping}/${steps}`;
+  if (islandSpringCache.has(key)) return islandSpringCache.get(key);
+  const wn = Math.sqrt(stiffness);
+  const zeta = damping / (2 * wn);
+  const wd = wn * Math.sqrt(Math.max(0.01, 1 - zeta * zeta));
+  const durationSec = Math.min(0.52, Math.max(0.32, Math.log(80) / (zeta * wn)));
+  const values = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = (durationSec * i) / steps;
+    const progress = 1 - Math.exp(-zeta * wn * t) *
+      (Math.cos(wd * t) + ((zeta * wn) / wd) * Math.sin(wd * t));
+    values.push(i === steps ? 1 : progress);
+  }
+  const sample = Object.freeze({ values: Object.freeze(values), duration: Math.round(durationSec * 1000) });
+  islandSpringCache.set(key, sample);
+  return sample;
+}
+
+function sampleSpringFrames(stiffness, damping, from, to) {
+  const decay = damping / 2;
+  const frequency = Math.sqrt(Math.max(0.01, stiffness - decay ** 2));
+  const duration = Math.ceil((Math.log(100) / decay) * 1000);
+  const steps = Math.max(8, Math.ceil(duration / 16));
+  const frames = Array.from({ length: steps + 1 }, (_, index) => {
+    const t = (duration * index) / steps / 1000;
+    const displacement = Math.exp(-decay * t) *
+      (Math.cos(frequency * t) + (decay / frequency) * Math.sin(frequency * t));
+    return to + (from - to) * displacement;
+  });
+  frames[steps] = to;
+  return { frames, duration };
+}
+
+function installSpringControls(root) {
+  if (!root || typeof window === 'undefined') return () => {};
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pressed = new Map();
+  const animations = new WeakMap();
+
+  const btnSpring = sampleSpringFrames(260, 12, 0.94, 1);
+  const btnKeyframes = btnSpring.frames.map((scale) => ({ scale: String(scale) }));
+  const switchSpring = sampleSpringFrames(200, 14, 1.32, 1);
+
+  const findButton = (event) => {
+    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled)');
+    return btn && !btn.disabled ? btn : null;
+  };
+
+  const beginPress = (event, id) => {
+    const btn = findButton(event);
+    if (!btn || reducedMotion.matches || pressed.has(id)) return;
+    animations.get(btn)?.cancel();
+    pressed.set(id, btn);
+    btn.setAttribute('data-aether-pressed', '');
+  };
+
+  const endPress = (id) => {
+    const btn = pressed.get(id);
+    if (!btn) return;
+    pressed.delete(id);
+    if ([...pressed.values()].includes(btn)) return;
+    btn.removeAttribute('data-aether-pressed');
+    if (!btn.isConnected || btn.disabled || reducedMotion.matches || typeof btn.animate !== 'function') return;
+    animations.set(btn, btn.animate(btnKeyframes, btnSpring.duration));
+  };
+
+  const onPointerDown = (e) => { if (e.button === 0) beginPress(e, e.pointerId); };
+  const onPointerUp = (e) => endPress(e.pointerId);
+  const onKeyDown = (e) => { if (e.key === ' ' || e.key === 'Enter') beginPress(e, e.key); };
+  const onKeyUp = (e) => endPress(e.key);
+  const onBlur = () => { for (const id of [...pressed.keys()]) endPress(id); };
+
+  const onChange = (e) => {
+    const input = e.target;
+    if (!input?.matches?.('.aether-switch input[type="checkbox"]') || reducedMotion.matches) return;
+    const knob = input.nextElementSibling?.querySelector?.('.aether-switch-knob');
+    if (!knob || typeof knob.animate !== 'function') return;
+    animations.get(knob)?.cancel();
+    const moveDuration = 160;
+    const total = moveDuration + switchSpring.duration;
+    const arrival = moveDuration / total;
+    animations.set(knob, knob.animate([
+      { scale: '1 1', offset: 0, easing: 'ease-out' },
+      { scale: '1.32 1', offset: arrival * 0.55 },
+      ...switchSpring.frames.map((scale, i, arr) => ({
+        scale: `${scale} 1`,
+        offset: arrival + ((1 - arrival) * i) / (arr.length - 1)
+      }))
+    ], total));
+  };
+
+  root.addEventListener('pointerdown', onPointerDown, true);
+  window.addEventListener('pointerup', onPointerUp, true);
+  window.addEventListener('pointercancel', onPointerUp, true);
+  root.addEventListener('keydown', onKeyDown, true);
+  window.addEventListener('keyup', onKeyUp, true);
+  window.addEventListener('blur', onBlur);
+  root.addEventListener('change', onChange, true);
+
+  return () => {
+    root.removeEventListener('pointerdown', onPointerDown, true);
+    window.removeEventListener('pointerup', onPointerUp, true);
+    window.removeEventListener('pointercancel', onPointerUp, true);
+    root.removeEventListener('keydown', onKeyDown, true);
+    window.removeEventListener('keyup', onKeyUp, true);
+    window.removeEventListener('blur', onBlur);
+    root.removeEventListener('change', onChange, true);
+  };
+}
+
+// --- src/motion/depth.js ---
+/**
+ * Aether Depth · Horizontal Spatial Depth Page Transitions
+ *
+ * Subsequent navigation enters from the right, previous enters from the left.
+ * Travel distance is 28% of stage width clamped to [72px, 260px].
+ * Entrance scales from 0.68 -> 1.0, exit recedes to 0.59 with 47% exit duration.
+ */
+
+function computeDepthTravel(viewportWidth = 720) {
+  return Math.round(Math.min(260, Math.max(72, viewportWidth * 0.28)));
+}
+
+function animateDepthTransition(stageEl, nextNode, { direction = 1, duration = 480 } = {}) {
+  if (!stageEl) return;
+  const reduced = typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  const previous = stageEl.firstElementChild;
+  if (reduced || !previous || typeof nextNode.animate !== 'function') {
+    stageEl.replaceChildren(nextNode);
+    return;
+  }
+
+  const travel = computeDepthTravel(stageEl.clientWidth || 640);
+  const easing = 'cubic-bezier(.24, .10, .30, 1)';
+  const enterX = direction >= 0 ? travel : -travel;
+  const exitX = -enterX * 0.6;
+
+  // Clean up any stale exiting overlay
+  for (const stale of stageEl.querySelectorAll('[data-aether-exiting]')) stale.remove();
+
+  previous.setAttribute('data-aether-exiting', 'true');
+  previous.style.position = 'absolute';
+  previous.style.inset = '0';
+  previous.style.padding = 'inherit';
+  previous.style.pointerEvents = 'none';
+
+  stageEl.append(nextNode);
+
+  const exitAnim = previous.animate([
+    { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+    { transform: `translate3d(${exitX}px, 0, 0) scale(0.59)`, opacity: 0 }
+  ], { duration: Math.round(duration * 0.47), easing, fill: 'forwards' });
+
+  exitAnim.finished.then(() => previous.remove()).catch(() => previous.remove());
+
+  nextNode.animate([
+    { transform: `translate3d(${enterX}px, 0, 0) scale(0.68)`, opacity: 0 },
+    { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+  ], { duration, easing });
+}
+
+// --- src/shell/icons.js ---
+/**
+ * Aether UI · Crisp 24×24 Stroke SVG Icon Set
+ */
+
+const AETHER_ICONS = {
+  spark: '<path d="M12 2.8c.5 4.2 2 6.4 6.2 7.2-4.2.8-5.7 3-6.2 7.2-.5-4.2-2-6.4-6.2-7.2 4.2-.8 5.7-3 6.2-7.2Z"/><path d="M19 15.4c.2 1.7.9 2.6 2.6 3-1.7.4-2.4 1.3-2.6 3-.2-1.7-.9-2.6-2.6-3 1.7-.4 2.4-1.3 2.6-3Z"/>',
+  home: '<path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.5 9.4V20.5h13V9.4"/><path d="M9.7 20.5v-6.2h4.6v6.2"/>',
+  console: '<rect x="2.75" y="3.75" width="18.5" height="16.5" rx="4.2"/><path d="M3.2 8.8h17.6"/><circle cx="6.4" cy="6.3" r=".8" fill="currentColor" stroke="none"/><circle cx="9.2" cy="6.3" r=".8" fill="currentColor" stroke="none"/><path d="M7.5 12v5M12 11.4v5.6M16.5 12.8v4.2"/><circle cx="7.5" cy="14" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/><circle cx="16.5" cy="13.3" r="1.35" fill="currentColor" stroke="none"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+  palette: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.5" r="1.1" fill="currentColor" stroke="none"/><path d="M12.5 16.5a2 2 0 1 0 2-2"/>',
+  sliders: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/>',
+  terminal: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>',
+  moon: '<path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16v4"/>',
+  minus: '<path d="M5 12h14"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  play: '<path d="m8.4 5.6 9.4 6.4-9.4 6.4Z"/>',
+  pause: '<path d="M8 5v14M16 5v14"/>',
+  check: '<path d="m5 12.4 4.4 4.4L19 6.8"/>',
+  bolt: '<path d="M13 2.5 4.8 13h6.4L10.5 21.5 19.2 11h-6.4Z"/>'
+};
+
+function icon(name, cls = '') {
+  const body = AETHER_ICONS[name] || AETHER_ICONS.spark;
+  return `<svg class="aether-ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+// --- src/shell/toast.js ---
+/**
+ * Aether UI · Floating Toast Manager
+ */
+
+function escapeHTML(text) {
+  return String(text ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function createToastManager(container) {
+  return function toast(message, type = 'info', duration = 2600) {
+    if (!container) return;
+    const item = document.createElement('div');
+    item.className = `aether-toast ${type}`;
+    const glyph = type === 'error' ? '!' : type === 'success' ? '✓' : 'i';
+    item.innerHTML = `<span class="aether-toast-glyph">${glyph}</span><span>${escapeHTML(message)}</span>`;
+    container.append(item);
+    requestAnimationFrame(() => item.classList.add('in'));
+    setTimeout(() => {
+      item.classList.remove('in');
+      setTimeout(() => item.remove(), 260);
+    }, duration);
+  };
+}
+
+// --- src/shell/console.js ---
+/**
+ * Aether UI · Standalone Userscript Console Shell
+ *
+ * Mounts an isolated Shadow DOM floating console with:
+ * - Theme selection (`theme: 'iris' | 'amber' | custom`)
+ * - Mode selection (`mode: 'light' | 'dark' | 'system'`)
+ * - Hover-only zero-reflow icon rail & portrait drawer
+ * - Dynamic Island minimize state + Gemini AI thinking aura
+ * - 3D glossy floating ball
+ * - Aether Spring tactile physics + Aether Depth page transitions
+ */
+
+
+
+
+
+
+function clamp(val, min, max) {
+  return Math.max(min, Math.min(max, val));
+}
+
+function createAetherConsole(options = {}) {
+  const {
+    id = 'aether-ui-host',
+    theme: initialTheme = 'iris',
+    mode: initialMode = 'light',
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.0.0', author: 'Danny Liang', icon: 'console' },
+    statusText = 'Ready',
+    ballLabel = 'Aether',
+    width = 860,
+    height = 580,
+    pages = [],
+    initialPage = pages[0]?.id || null,
+    css = AETHER_CSS,
+    container = document.body,
+    onThemeChange = null,
+    onModeChange = null
+  } = options;
+
+  // Remove existing host with the same id if re-mounting
+  document.getElementById(id)?.remove();
+
+  const host = document.createElement('div');
+  host.id = id;
+  container.append(host);
+  const shadow = host.attachShadow({ mode: 'open' });
+
+  let currentTheme = getTheme(initialTheme).id;
+  let currentPageId = initialPage;
+  let minimized = false;
+  let open = true;
+  let thinking = false;
+  let rect = {
+    width: Math.min(width, Math.max(360, window.innerWidth - 48)),
+    height: Math.min(height, Math.max(420, window.innerHeight - 64)),
+    left: Math.max(24, Math.round((window.innerWidth - Math.min(width, window.innerWidth - 48)) / 2)),
+    top: Math.max(24, Math.round((window.innerHeight - Math.min(height, window.innerHeight - 64)) / 2))
+  };
+
+  const ringGradId = `aetherRingGrad-${Math.random().toString(36).slice(2, 8)}`;
+
+  shadow.innerHTML = `
+    <style id="aetherBaseStyle">${css}</style>
+    <style id="aetherCustomThemeStyle"></style>
+    <div class="aether-island-aura" id="islandAura" hidden aria-hidden="true">
+      <div class="aether-island-aura-halo"><div class="aether-island-aura-spinner"></div></div>
+      <div class="aether-island-aura-glow"></div>
+    </div>
+    <div class="aether-console" id="console" data-aether-theme="${currentTheme}" data-theme="light">
+      <button class="aether-menu-backdrop" id="menuBackdrop" type="button" aria-label="Close navigation"></button>
+      <aside class="aether-rail" id="rail" aria-label="Navigation">
+        <button class="aether-brand" id="brandBtn" type="button">
+          <span class="aether-brand-mark">${icon(brand.icon || 'console')}</span>
+          <span class="aether-brand-text">
+            <span class="aether-brand-eyebrow">${brand.eyebrow || 'Aether UI'}</span>
+            <span class="aether-brand-name">${brand.name || 'Aether Console'}</span>
+          </span>
+        </button>
+        <nav class="aether-nav" id="nav"></nav>
+        <div class="aether-rail-foot">
+          <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.0.0'}</div>
+        </div>
+      </aside>
+      <header class="aether-topbar" id="topbar">
+        <div class="aether-top-left">
+          <button class="aether-menu-toggle" id="menuToggle" type="button" aria-label="Menu">${icon('menu')}</button>
+          <span class="aether-pill" id="statusPill"><span class="aether-pill-dot"></span><span id="statusPillText">Idle</span></span>
+          <div class="aether-island-progress" id="islandProgress" hidden>
+            <svg class="aether-island-ring" viewBox="0 0 28 28" aria-hidden="true">
+              <defs>
+                <linearGradient id="${ringGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--aether-ring-stop-1)"></stop>
+                  <stop offset="50%" style="stop-color: var(--aether-ring-stop-2)"></stop>
+                  <stop offset="100%" style="stop-color: var(--aether-ring-stop-3)"></stop>
+                </linearGradient>
+              </defs>
+              <circle class="aether-island-track" cx="14" cy="14" r="11"></circle>
+              <circle class="aether-island-fill" id="islandArc" cx="14" cy="14" r="11" stroke="url(#${ringGradId})"></circle>
+            </svg>
+            <span class="aether-island-pct" id="islandPct">0%</span>
+          </div>
+          <span class="aether-crumb" id="crumb">${brand.name || 'Overview'}</span>
+          <span class="aether-subtitle" id="subtitle"></span>
+        </div>
+        <div class="aether-top-right">
+          <div class="aether-top-controls">
+            <button class="aether-win-btn" id="modeBtn" type="button" title="Cycle mode (light / dark / system)">${icon('sun')}</button>
+            <button class="aether-win-btn" id="minBtn" type="button" title="Toggle Dynamic Island">${icon('minus')}</button>
+            <button class="aether-win-btn close" id="closeBtn" type="button" title="Collapse to floating ball">${icon('close')}</button>
+          </div>
+        </div>
+      </header>
+      <div class="aether-stage-wrap">
+        <main class="aether-content" id="content"></main>
+      </div>
+      <div class="aether-resize-se" id="resizeSe" title="Resize"></div>
+    </div>
+    <button class="aether-ball" id="ball" hidden type="button" data-aether-theme="${currentTheme}" data-theme="light" title="Open console">
+      <span class="aether-ball-aura" aria-hidden="true"><span class="aether-ball-aura-spinner"></span></span>
+      ${icon(brand.icon || 'spark')}
+      <span class="aether-ball-label">${ballLabel}</span>
+    </button>
+    <div class="aether-toasts" id="toasts"></div>
+  `;
+
+  const consoleEl = shadow.getElementById('console');
+  const customThemeStyle = shadow.getElementById('aetherCustomThemeStyle');
+  const islandAuraEl = shadow.getElementById('islandAura');
+  const navEl = shadow.getElementById('nav');
+  const contentEl = shadow.getElementById('content');
+  const topbarEl = shadow.getElementById('topbar');
+  const crumbEl = shadow.getElementById('crumb');
+  const subtitleEl = shadow.getElementById('subtitle');
+  const statusPillEl = shadow.getElementById('statusPill');
+  const statusPillTextEl = shadow.getElementById('statusPillText');
+  const islandProgressEl = shadow.getElementById('islandProgress');
+  const islandArcEl = shadow.getElementById('islandArc');
+  const islandPctEl = shadow.getElementById('islandPct');
+  const modeBtn = shadow.getElementById('modeBtn');
+  const minBtn = shadow.getElementById('minBtn');
+  const closeBtn = shadow.getElementById('closeBtn');
+  const menuToggle = shadow.getElementById('menuToggle');
+  const menuBackdrop = shadow.getElementById('menuBackdrop');
+  const ballEl = shadow.getElementById('ball');
+  const resizeSe = shadow.getElementById('resizeSe');
+  const toast = createToastManager(shadow.getElementById('toasts'));
+
+  const syncAuraPosition = () => {
+    if (!minimized || !open || !thinking) {
+      islandAuraEl.hidden = true;
+      islandAuraEl.classList.remove('is-active');
+      return;
+    }
+    const r = consoleEl.getBoundingClientRect();
+    islandAuraEl.hidden = false;
+    islandAuraEl.style.left = `${r.left}px`;
+    islandAuraEl.style.top = `${r.top}px`;
+    islandAuraEl.style.width = `${r.width}px`;
+    islandAuraEl.style.height = `${r.height}px`;
+    islandAuraEl.classList.add('is-active');
+  };
+
+  const applyGeometry = () => {
+    if (minimized) {
+      const islandW = Math.min(440, window.innerWidth - 24);
+      const left = clamp(Math.round((window.innerWidth - islandW) / 2), 12, window.innerWidth - islandW - 12);
+      consoleEl.style.left = `${left}px`;
+      consoleEl.style.top = '16px';
+      consoleEl.style.width = `${islandW}px`;
+      consoleEl.style.height = '58px';
+    } else {
+      rect.width = clamp(rect.width, 360, window.innerWidth - 24);
+      rect.height = clamp(rect.height, 360, window.innerHeight - 24);
+      rect.left = clamp(rect.left, 12, Math.max(12, window.innerWidth - rect.width - 12));
+      rect.top = clamp(rect.top, 12, Math.max(12, window.innerHeight - rect.height - 12));
+      consoleEl.style.left = `${rect.left}px`;
+      consoleEl.style.top = `${rect.top}px`;
+      consoleEl.style.width = `${rect.width}px`;
+      consoleEl.style.height = `${rect.height}px`;
+      consoleEl.classList.toggle('portrait', rect.width < 560);
+    }
+    syncAuraPosition();
+  };
+
+  const syncModeIcon = (mode, resolved) => {
+    const iconName = mode === 'system' ? 'monitor' : resolved === 'dark' ? 'moon' : 'sun';
+    modeBtn.innerHTML = icon(iconName);
+    modeBtn.title = `Mode: ${mode} (${resolved})`;
+  };
+
+  const applyResolvedAttributes = (themeId, resolvedMode) => {
+    host.setAttribute('data-aether-theme', themeId);
+    host.setAttribute('data-theme', resolvedMode);
+    consoleEl.setAttribute('data-aether-theme', themeId);
+    consoleEl.setAttribute('data-theme', resolvedMode);
+    ballEl.setAttribute('data-aether-theme', themeId);
+    ballEl.setAttribute('data-theme', resolvedMode);
+    const themeObj = getTheme(themeId);
+    if (themeId !== 'iris' && themeId !== 'amber') {
+      customThemeStyle.textContent = renderThemeCSS(themeObj);
+    } else {
+      customThemeStyle.textContent = '';
+    }
+  };
+
+  const modeController = createModeController(initialMode, ({ mode, resolved }) => {
+    applyResolvedAttributes(currentTheme, resolved);
+    syncModeIcon(mode, resolved);
+    onModeChange?.({ mode, resolved });
+  });
+
+  applyResolvedAttributes(currentTheme, modeController.getResolved());
+  syncModeIcon(modeController.getMode(), modeController.getResolved());
+
+  const setTheme = (themeId) => {
+    const resolvedTheme = getTheme(themeId);
+    currentTheme = resolvedTheme.id;
+    applyResolvedAttributes(currentTheme, modeController.getResolved());
+    onThemeChange?.(resolvedTheme);
+    return resolvedTheme;
+  };
+
+  const setMode = (nextMode) => modeController.setMode(nextMode);
+
+  const setThinking = (active, { progress = null, label = null } = {}) => {
+    thinking = Boolean(active);
+    ballEl.classList.toggle('is-thinking', thinking);
+    statusPillEl.hidden = thinking && progress !== null;
+    islandProgressEl.hidden = !(thinking && progress !== null);
+    if (label) statusPillTextEl.textContent = label;
+    else statusPillTextEl.textContent = thinking ? 'AI Thinking…' : 'Idle';
+
+    if (thinking && progress !== null) {
+      const pct = clamp(Math.round(progress), 0, 100);
+      const circumference = 69.115;
+      islandArcEl.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+      islandPctEl.textContent = `${pct}%`;
+      islandProgressEl.classList.toggle('indeterminate', progress < 0);
+    }
+    syncAuraPosition();
+  };
+
+  const setMinimized = (next) => {
+    minimized = Boolean(next);
+    consoleEl.classList.toggle('minimized', minimized);
+    consoleEl.classList.remove('menu-open');
+    applyGeometry();
+    if (minimized) {
+      consoleEl.classList.remove('is-breathing');
+      void consoleEl.offsetWidth;
+      consoleEl.classList.add('is-breathing');
+    }
+  };
+
+  const setOpen = (next) => {
+    open = Boolean(next);
+    consoleEl.classList.toggle('is-hidden', !open);
+    ballEl.hidden = open;
+    if (open) applyGeometry();
+    else syncAuraPosition();
+  };
+
+  const navigate = (pageId) => {
+    const targetIndex = pages.findIndex((p) => p.id === pageId);
+    if (targetIndex < 0) return;
+    const prevIndex = pages.findIndex((p) => p.id === currentPageId);
+    const page = pages[targetIndex];
+    currentPageId = page.id;
+
+    crumbEl.textContent = page.title || page.label || page.id;
+    subtitleEl.textContent = page.subtitle || '';
+    for (const btn of navEl.querySelectorAll('.aether-nav-item')) {
+      btn.classList.toggle('active', btn.dataset.page === page.id);
+    }
+    consoleEl.classList.remove('menu-open');
+
+    const stage = document.createElement('div');
+    stage.className = 'aether-page-stage';
+    if (typeof page.render === 'function') {
+      const res = page.render(stage, api);
+      if (typeof res === 'string') stage.innerHTML = res;
+      else if (res instanceof Node) stage.append(res);
+    } else if (typeof page.html === 'string') {
+      stage.innerHTML = page.html;
+    }
+
+    const direction = prevIndex < 0 || targetIndex >= prevIndex ? 1 : -1;
+    animateDepthTransition(contentEl, stage, { direction });
+  };
+
+  // Build navigation items
+  pages.forEach((page) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'aether-nav-item';
+    btn.dataset.page = page.id;
+    btn.innerHTML = `${icon(page.icon || 'layers')}<span class="aether-nav-label">${page.label || page.title || page.id}</span>`;
+    btn.addEventListener('click', () => navigate(page.id));
+    navEl.append(btn);
+  });
+
+  // Topbar drag
+  let dragState = null;
+  topbarEl.addEventListener('pointerdown', (e) => {
+    if (minimized || e.button !== 0 || e.target.closest('button')) return;
+    dragState = { startX: e.clientX, startY: e.clientY, left: rect.left, top: rect.top };
+    consoleEl.classList.add('is-dragging');
+    topbarEl.setPointerCapture?.(e.pointerId);
+  });
+  topbarEl.addEventListener('pointermove', (e) => {
+    if (!dragState) return;
+    rect.left = dragState.left + (e.clientX - dragState.startX);
+    rect.top = dragState.top + (e.clientY - dragState.startY);
+    applyGeometry();
+  });
+  const endDrag = () => {
+    if (!dragState) return;
+    dragState = null;
+    consoleEl.classList.remove('is-dragging');
+  };
+  topbarEl.addEventListener('pointerup', endDrag);
+  topbarEl.addEventListener('pointercancel', endDrag);
+
+  // SE Resize
+  let resizeState = null;
+  resizeSe.addEventListener('pointerdown', (e) => {
+    if (minimized || e.button !== 0) return;
+    e.preventDefault();
+    resizeState = { startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height };
+    consoleEl.classList.add('is-dragging');
+    resizeSe.setPointerCapture?.(e.pointerId);
+  });
+  resizeSe.addEventListener('pointermove', (e) => {
+    if (!resizeState) return;
+    rect.width = resizeState.width + (e.clientX - resizeState.startX);
+    rect.height = resizeState.height + (e.clientY - resizeState.startY);
+    applyGeometry();
+  });
+  const endResize = () => {
+    if (!resizeState) return;
+    resizeState = null;
+    consoleEl.classList.remove('is-dragging');
+  };
+  resizeSe.addEventListener('pointerup', endResize);
+  resizeSe.addEventListener('pointercancel', endResize);
+
+  // Window controls
+  modeBtn.addEventListener('click', () => modeController.cycle());
+  minBtn.addEventListener('click', () => setMinimized(!minimized));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  ballEl.addEventListener('click', () => setOpen(true));
+  menuToggle.addEventListener('click', () => consoleEl.classList.toggle('menu-open'));
+  menuBackdrop.addEventListener('click', () => consoleEl.classList.remove('menu-open'));
+  consoleEl.addEventListener('click', (e) => {
+    if (minimized && !e.target.closest('button')) setMinimized(false);
+  });
+  shadow.getElementById('brandBtn').addEventListener('click', () => {
+    if (pages[0]) navigate(pages[0].id);
+  });
+
+  // Pause decorative aura animations when tab is hidden
+  const onVisibility = () => {
+    consoleEl.classList.toggle('aether-paused', document.hidden);
+    islandAuraEl.classList.toggle('aether-paused', document.hidden);
+    ballEl.classList.toggle('aether-paused', document.hidden);
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('resize', applyGeometry);
+
+  const cleanupSprings = installSpringControls(shadow);
+
+  const api = {
+    host,
+    shadow,
+    consoleEl,
+    contentEl,
+    setTheme,
+    getTheme: () => getTheme(currentTheme),
+    setMode,
+    getMode: () => modeController.getMode(),
+    getResolvedMode: () => modeController.getResolved(),
+    setThinking,
+    setMinimized,
+    setOpen,
+    navigate,
+    toast,
+    destroy() {
+      cleanupSprings();
+      modeController.destroy();
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('resize', applyGeometry);
+      host.remove();
+    }
+  };
+
+  applyGeometry();
+  if (currentPageId) navigate(currentPageId);
+
+  return api;
+}
+
+  const api = {
+    AETHER_VERSION,
+    AETHER_CSS,
+    AETHER_TOKENS_CSS,
+    BUILTIN_THEMES,
+    registerTheme,
+    getTheme,
+    listThemes,
+    renderThemeCSS,
+    VALID_MODES,
+    normalizeMode,
+    resolveMode,
+    createModeController,
+    sampleIslandSpring,
+    sampleSpringFrames,
+    installSpringControls,
+    computeDepthTravel,
+    animateDepthTransition,
+    AETHER_ICONS,
+    icon,
+    createToastManager,
+    createAetherConsole
+  };
+  globalScope.AetherUI = api;
+})(typeof unsafeWindow !== 'undefined' ? unsafeWindow : globalThis);

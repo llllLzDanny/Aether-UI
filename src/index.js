@@ -1,0 +1,36 @@
+/**
+ * Aether UI · Public Entry Point
+ *
+ * Neumorphic Materiality × Gemini AI Thinking Aura
+ * Standalone Shadow DOM UI System for Tampermonkey & Userscripts.
+ */
+
+export {
+  BUILTIN_THEMES,
+  registerTheme,
+  getTheme,
+  listThemes,
+  renderThemeCSS
+} from './tokens/themes.js';
+
+export {
+  VALID_MODES,
+  normalizeMode,
+  resolveMode,
+  createModeController
+} from './tokens/mode.js';
+
+export {
+  sampleIslandSpring,
+  sampleSpringFrames,
+  installSpringControls
+} from './motion/spring.js';
+
+export {
+  computeDepthTravel,
+  animateDepthTransition
+} from './motion/depth.js';
+
+export { AETHER_ICONS, icon } from './shell/icons.js';
+export { createToastManager } from './shell/toast.js';
+export { createAetherConsole } from './shell/console.js';
