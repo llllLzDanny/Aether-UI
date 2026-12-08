@@ -430,7 +430,11 @@ button { -webkit-tap-highlight-color: transparent; }
   border-radius: 13px;
   background: var(--aether-primary-grad);
   color: var(--aether-primary-ink, #ffffff);
-  box-shadow: var(--aether-primary-shadow);
+  box-shadow:
+    0 3px 8px -2px rgba(79, 134, 247, .38),
+    0 1px 2px rgba(15, 23, 42, .14),
+    inset 0 1px 1px rgba(255, 255, 255, .52),
+    inset 0 -2px 3px rgba(30, 58, 138, .22);
 }
 
 .aether-brand-text {
@@ -994,13 +998,22 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) :is(.aether-nav-label,.aether-brand-text,.aether-rail-foot) {
   visibility: hidden;
 }
-.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-brand { overflow: hidden; }
+.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-brand { overflow: visible; }
 .aether-nav-item.active:hover { background: transparent; box-shadow: none; color: var(--aether-accent); }
 .aether-nav-item[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
   scale: .94;
   box-shadow: none;
 }
 .aether-nav-item[data-aether-pressed] { background: var(--aether-surface-hover); }
+
+/* Retain LaiKe's four-layer brand relief with warm shadows for Amber. */
+.aether-console[data-aether-theme="amber"] .aether-brand-mark {
+  box-shadow:
+    0 3px 8px -2px rgba(230, 165, 109, .38),
+    0 1px 2px rgba(89, 67, 50, .14),
+    inset 0 1px 1px rgba(255, 255, 255, .52),
+    inset 0 -2px 3px rgba(89, 67, 50, .22);
+}
 
 
 /* ==========================================================================

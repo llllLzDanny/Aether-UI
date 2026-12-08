@@ -1,10 +1,6 @@
 <div align="center">
 
-<br />
-
 <img src="./assets/aether-logo.svg" alt="Aether UI Logo" width="400" />
-
-<h1>✦ Aether UI</h1>
 
 <p><strong>以太设计系统 · 把旗舰级 AI 桌面质感，装进你的每一份油猴脚本</strong></p>
 
@@ -18,7 +14,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
   </a>
   <a href="https://github.com/llllLzDanny/Aether-UI/releases">
-    <img src="https://img.shields.io/badge/version-1.3.8-7c6cf6?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/version-1.3.9-7c6cf6?style=flat-square" alt="Version" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" />
@@ -35,6 +31,8 @@
   <a href="#-以太交互体系">以太交互</a>
   &nbsp;·&nbsp;
   <a href="#-主题与模式">主题与模式</a>
+  &nbsp;·&nbsp;
+  <a href="#-主题示例图">主题示例图</a>
   &nbsp;·&nbsp;
   <a href="#-30-秒上手">30 秒上手</a>
 </p>
@@ -117,15 +115,19 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 
 | Light · 日间 | Dark · 夜间 |
 | :---: | :---: |
-| ![Aether/Iris Light-Home](./Aether/Iris%20Light-Home.png) | ![Aether/Iris Dark-Home](./Aether/Iris%20Dark-Home.png) |
-| ![Aether/Iris Light-Dynamic Island](./Aether/Iris%20Light-Dynamic%20Island.png) | ![Aether/Iris Dark-Dynamic Island](./Aether/Iris%20Dark-Dynamic%20Island.png) |
+| **Home · 主窗口** | **Home · 主窗口** |
+| ![Aether/Iris Light-Home](./Aether/Aether%3AIris%20Light-Home.png) | ![Aether/Iris Dark-Home](./Aether/Aether%3AIris%20Dark-Home.png) |
+| **Dynamic Island · 灵动岛** | **Dynamic Island · 灵动岛** |
+| ![Aether/Iris Light-Dynamic Island](./Aether/Aether%3AIris%20Light-Dynamic%20Island.png) | ![Aether/Iris Dark-Dynamic Island](./Aether/Aether%3AIris%20Dark-Dynamic%20Island.png) |
 
 ### Aether Amber
 
 | Light · 日间 | Dark · 夜间 |
 | :---: | :---: |
-| ![Aether/Amber Light-Home](./Aether/Amber%20Light-Home.png) | ![Aether/Amber Dark-Home](./Aether/Amber%20Dark-Home.png) |
-| ![Aether/Amber Light-Dynamic Island](./Aether/Amber%20Light-Dynamic%20Island.png) | ![Aether/Amber Dark-Dynamic Island](./Aether/Amber%20Dark-Dynamic%20Island.png) |
+| **Home · 主窗口** | **Home · 主窗口** |
+| ![Aether/Amber Light-Home](./Aether/Aether%3AAmber%20Light-Home.png) | ![Aether/Amber Dark-Home](./Aether/Aether%3AAmber%20Dark-Home.png) |
+| **Dynamic Island · 灵动岛** | **Dynamic Island · 灵动岛** |
+| ![Aether/Amber Light-Dynamic Island](./Aether/Aether%3AAmber%20Light-Dynamic%20Island.png) | ![Aether/Amber Dark-Dynamic Island](./Aether/Aether%3AAmber%20Dark-Dynamic%20Island.png) |
 
 ---
 
@@ -369,3 +371,7 @@ const dateTime = createDateTimePicker(otherMount, {
 
 - 灵动岛按钮独立处理点击，仅点击非按钮区域恢复窗口。
 - 外观模式变更触发 host 上的 `aether-mode-change` 事件（`detail: { mode, resolved }`），体验台模块的选择器实时同步。
+
+## 1.3.9 · 品牌图标拟物阴影
+
+- 同步来客操作台 Logo 的四层立体阴影，并针对 Amber 使用暖色阴影，保持菜单折叠时阴影完整。
