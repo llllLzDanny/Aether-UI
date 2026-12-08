@@ -690,15 +690,20 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-resize-top { top: 0; }
 .aether-resize-bottom { bottom: 0; }
 
-.aether-resize-se {
+.aether-resize-se, .aether-resize-nw, .aether-resize-ne, .aether-resize-sw {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  touch-action: none;
   width: 18px;
   height: 18px;
   cursor: nwse-resize;
   z-index: 32;
 }
+
+.aether-resize-se { right: 0; bottom: 0; }
+.aether-resize-nw { left: 0; top: 0; }
+.aether-resize-ne { right: 0; top: 0; cursor: nesw-resize; }
+.aether-resize-sw { left: 0; bottom: 0; cursor: nesw-resize; }
+.aether-resize-left, .aether-resize-right, .aether-resize-top, .aether-resize-bottom { touch-action: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .aether-rail,
@@ -737,9 +742,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-nav {
   overflow: visible;
 }
-.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-nav-branch > :not(summary) {
-  display: none;
-}
+.aether-nav-branch-body { overflow: hidden; padding-left: 12px; }
+.aether-nav-branch-body > .aether-nav-item, .aether-nav-branch-body > .aether-nav-branch { margin-top: 5px; }
 .aether-console:not(.portrait):not(.minimized) .aether-rail :is(.aether-brand-text,.aether-nav-label,.aether-rail-foot) {
   white-space: nowrap;
 }

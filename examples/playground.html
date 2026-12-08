@@ -38,11 +38,11 @@
 </head>
 <body>
   <div class="host-note">
-    Aether UI Playground · 双击标题栏切灵动岛 · 拖动五边缩放/双击边缘切档位 · Alt+Shift+L 切 3D 悬浮球
+    Aether UI Playground · 双击标题栏切灵动岛 · 拖动四边四角缩放/双击边缘切档位 · Alt+Shift+L 切 3D 悬浮球
   </div>
 
   <script type="module">
-    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from '../dist/aether-ui.esm.js?v=1.3.9';
+    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from '../dist/aether-ui.esm.js?v=1.4.0';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -55,7 +55,7 @@
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
         followTheme: true,
-        version: '1.3.9',
+        version: '1.4.0',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -80,7 +80,7 @@
               <div class="aether-page-head">
                 <div class="aether-eyebrow">Aether Interaction · Complete Sync</div>
                 <h1>完整以太交互体验台</h1>
-                <p>体验完整同步的窗口交互逻辑：<b>双击标题栏</b>切换灵动岛、<b>拖动五条边缘</b>对称/单边缩放并自动吸附大/中/小档位、<b>双击边缘</b>极速切档、<b>Alt+Shift+L</b> 收放可拖拽 3D 悬浮球。</p>
+                <p>体验完整同步的窗口交互逻辑：<b>双击标题栏</b>切换灵动岛、<b>拖动四边四角</b>对称/单边缩放并自动吸附大/中/小档位、<b>双击边缘</b>极速切档、<b>Alt+Shift+L</b> 收放可拖拽 3D 悬浮球。</p>
               </div>
 
               <div class="aether-grid">
@@ -287,10 +287,10 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v1.3.9 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.4.0 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
-[11:28:05] 5-edge resize + FLIP + Overlay scrollbar ready</pre>
+[11:28:05] 8-direction resize + FLIP + Overlay scrollbar ready</pre>
                 </div>
               </div>
             `;
@@ -340,7 +340,7 @@
         {
           id:'adaptive',label:'Adaptive · 自适应',icon:'layers',
           render(stage,api){
-            stage.innerHTML='<h1>Aether Adaptive · 以太自适应</h1><div class="aether-card"><div id="tiers"></div><p>拖动五条边缘，居中对称缩放；双击边缘切换尺寸。</p><h3>日期范围 · 双月联动</h3><div id="dates"></div><h3>单日选择</h3><div id="single-date"></div><h3>日期 + 时间范围 · 融合弹层</h3><div id="datetime-range"></div><h3>日期 + 时间</h3><div id="datetime"></div><h3>时间选择</h3><div id="time"></div></div>'+Array.from({length:12},(_,i)=>'<div class="aether-card">滚动与布局样本 '+(i+1)+'</div>').join('');
+            stage.innerHTML='<h1>Aether Adaptive · 以太自适应</h1><div class="aether-card"><div id="tiers"></div><p>拖动四边四角，居中对称缩放；双击边缘切换尺寸。</p><h3>日期范围 · 双月联动</h3><div id="dates"></div><h3>单日选择</h3><div id="single-date"></div><h3>日期 + 时间范围 · 融合弹层</h3><div id="datetime-range"></div><h3>日期 + 时间</h3><div id="datetime"></div><h3>时间选择</h3><div id="time"></div></div>'+Array.from({length:12},(_,i)=>'<div class="aether-card">滚动与布局样本 '+(i+1)+'</div>').join('');
             const tierSeg=createSegmentedControl(stage.querySelector('#tiers'),['large','medium','small'].map((value,i)=>({value,label:['大','中','小'][i]})),{value:api.getLayout(),onChange:api.setLayout});
             const syncLayout = (e) => tierSeg.select(e.detail.layout);
             api.host.addEventListener('aether-layout-change', syncLayout);

@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         Aether UI Starter Script
 // @namespace    https://github.com/llllLzDanny/Aether-UI
-// @version      1.3.9
+// @version      1.4.0
 // @description  Minimal Tampermonkey userscript built with Aether UI (Neumorphic Materiality × AI Thinking Aura)
 // @author       Danny Liang
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.2.7/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.4.0/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 

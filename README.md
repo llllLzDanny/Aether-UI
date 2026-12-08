@@ -11,7 +11,7 @@
 
 <p>
   <a href="https://github.com/llllLzDanny/Aether-UI/actions"><img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" /></a>
-  <a href="https://github.com/llllLzDanny/Aether-UI/releases"><img src="https://img.shields.io/badge/version-1.3.9-7c6cf6?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/llllLzDanny/Aether-UI/releases"><img src="https://img.shields.io/badge/version-1.4.0-7c6cf6?style=flat-square" alt="Version" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-38bdf8?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/Shadow%20DOM-100%25%20Isolated-f472b6?style=flat-square" alt="Shadow DOM Isolated" />
@@ -47,7 +47,7 @@
 **Aether UI** 想改变这件事——而且是以一种**足够豪华、却又极其亲民**的方式：
 
 - **一眼高级，久看不累**：没有浮夸的霓虹边框，而是用柔和的瓷质光影、克制的玻璃景深和细腻的 AI 思考流光，让你的脚本像一款精雕细琢的现代 AI 桌面应用。
-- **手感上瘾，细节拉满**：双击标题栏丝滑缩成灵动岛、关闭时化作光球飞入右下角、五条边缘随手拖拉且支持居中对称缩放、按钮与开关自带真实物理弹簧回弹。
+- **手感上瘾，细节拉满**：双击标题栏丝滑缩成灵动岛、关闭时化作光球飞入右下角、四边四角随手拖拉且支持居中对称缩放、按钮与开关自带真实物理弹簧回弹。
 - **对开发者极其友好**：零外部运行时依赖、Shadow DOM 100% 样式隔离。**一行 `@require` 就能跑起来**，后续开发不同网站的新脚本，只需要换一行 `theme` 配色，外形、控件和全套交互全部白嫖复用。
 
 ---
@@ -61,7 +61,7 @@
 告别冰冷的 `1px` 硬边框。Aether UI 通过**三层物理光影**（大半径环境漫射阴影 + 底部接触阴影 + 顶部 `1px` 柔和高光反射）雕刻界面的凹凸层次：
 - **卡片与按钮**像温润的瓷质浮板轻浮于画布之上；
 - **输入框与滑槽**像被轻压入表面的精致凹槽，天然提示可填入；
-- **悬浮图标侧栏**默认收起为 52px 极简轨道，指针轻触即以 `blur(20px) saturate(150%)` 毛玻璃浮层展开，不挤压主内容区，彻底告别布局抖动。
+- **悬浮图标侧栏**默认收起为 60px 极简轨道，指针轻触即以 `blur(20px) saturate(150%)` 毛玻璃浮层展开，不挤压主内容区，彻底告别布局抖动。
 
 ### 2. AI 思考灵光效果（Aether Aura）
 当你的脚本开始执行自动化队列、批量处理或 AI 推理时，不再只有干巴巴的文字提示：
@@ -78,9 +78,9 @@
 | :--- | :--- |
 | **窗口 ↔ 灵动岛** | 点击最小化或**双击标题栏**：先以 `190ms` 收拢为紧凑胶囊，再由 `sampleIslandSpring(340, 24, 22)` 弹性舒展成顶部灵动岛；单击灵动岛时先给 `90ms` 指尖按压回缩（`0.955`），再由 `(320, 28, 28)` 弹簧绽放还原。 |
 | **窗口 ↔ 3D 悬浮球** | 点击关闭或按 **`Alt + Shift + L`**：窗口以 `420ms` 沿曲线缩放圆化飞入球心，同时 3D 悬浮球以 `460ms` 弹性弹出（`0.82 → 1.1 → 1`）。悬浮球支持**自由拖拽定位**（内置 `5px` 防误触阈值，拖动不误开，单击丝滑绽放）。 |
-| **五边自由缩放 &amp; 对称缩放** | 窗口**左 / 右 / 上 / 下 / 右下角** 5 条边缘均可拖动缩放；窗口居中时拖动左右边缘自动触发**左右对称缩放**；**双击左右边缘**一键切换大/小布局，**双击上下边缘**一键切换最大/默认高度。 |
+| **八向自由缩放 &amp; 对称缩放** | 窗口**四边及四角**均可拖动缩放；窗口居中时拖动左右边缘自动触发**左右对称缩放**；**双击左右边缘**一键切换大/小布局，**双击上下边缘**一键切换最大/默认高度；双击四角同时切换宽高。 |
 | **三档自适应 + FLIP 动画** | 内置 `large` / `medium` / `small` 三档布局与迟滞防抖阈值，松手自动吸附；跨档位切换时，可视卡片与控件以 **`280ms` FLIP 动画**平滑移位，输入框焦点与任务状态 100% 保留。 |
-| **悬浮侧栏 &amp; 水平景深切页** | 桌面端悬停毛玻璃展开，窄屏端支持**悬停菜单按钮打开抽屉、移出自动收起、`Esc` 快捷关闭**；导航高亮滑块丝滑跟随，页面切换采用 **Aether Depth 水平空间景深**（入场 `0.68→1`，退场 `1→0.59`）。 |
+| **悬浮侧栏 &amp; 水平景深切页** | 桌面端悬停毛玻璃展开，窄屏端支持**悬停菜单按钮打开抽屉、移出自动收起、`Esc` 快捷关闭**；分级菜单移出时与侧栏同步 420ms 向上收回，点击当前模块所属一级菜单恢复完整路径；导航高亮滑块丝滑跟随，页面切换采用 **Aether Depth 水平空间景深**（入场 `0.68→1`，退场 `1→0.59`）。 |
 | **点按弹簧与细节微交互** | 按钮 `260/12`（`0.94→1`）阻尼回弹、开关 `200/14` 果冻弹性拉伸、3D 复选框弹跳、自定义浮层可拖拽滚动条、滚落自动浮现的「回到顶部」毛玻璃胶囊、丝滑折叠 `<details>` 与 FLIP 列表换位。 |
 
 ---
@@ -131,12 +131,12 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 
 | 子系统 | 中文名称 | 职责 |
 | :--- | :--- | :--- |
-| **Aether Glass** | 以太玻璃 | 悬浮毛玻璃侧栏，拖拽缩放期间自动降载至 `8px` 以降低运动期间渲染开销 |
+| **Aether Glass** | 以太玻璃 | 悬浮毛玻璃侧栏，支持分级导航与路径恢复，拖拽缩放期间关闭背景模糊以降低渲染开销 |
 | **Aether Surface** | 以太质感 | 立体卡片、拟态按钮、内凹输入框、3D 复选框、弹性开关、折叠面板与 Toast |
 | **Aether Aura** | 以太灵光 | AI 思考灵光效果，覆盖全窗口、灵动岛、3D 悬浮球与 `.aether-thinking` 卡片 |
 | **Aether Spring** | 以太弹簧 | 真实阻尼谐振子预采样，驱动按钮、开关与灵动岛两段式液态变形 |
 | **Aether Depth** | 以太景深 | 水平空间景深切页与快速连点无缝打断 |
-| **Aether Adaptive** | 以太自适应 | 五边缩放、居中对称缩放、三档迟滞吸附、FLIP 布局过渡与浮层滚动条 |
+| **Aether Adaptive** | 以太自适应 | 八向缩放、居中对称缩放、三档迟滞吸附、FLIP 布局过渡与浮层滚动条 |
 | **Aether Engine** | 以太渲染引擎 | Shadow DOM 隔离、`visibilitychange` 后台休眠与 `prefers-reduced-motion` 支持 |
 
 ---
@@ -151,7 +151,7 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.2.7/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.4.0/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -201,6 +201,31 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
   });
 })();
 ```
+
+> 上述 CDN 地址对应 `v1.4.0` 标签，需在该版本推送至 GitHub 并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
+
+### 多级菜单配置
+
+`pages` 支持递归的 `children` 树结构，叶子节点通过 `render(stage, api)` 或 `html` 渲染内容：
+
+```js
+pages: [
+  { id: 'home', label: '总览', icon: 'home', html: '欢迎使用' },
+  {
+    id: 'management', label: '商品管理', icon: 'layers',
+    children: [
+      {
+        id: 'details', label: '商品详情',
+        children: [
+          { id: 'name', label: '商品名称', html: '商品名称模块' }
+        ]
+      }
+    ]
+  }
+]
+```
+
+鼠标移出侧栏时，分级菜单与侧栏同步收回；重新悬停仅显示一级菜单，点击当前模块所属一级菜单即可展开完整路径，不需要重新渲染当前页面。
 
 ### 方式二：现代打包工程（Vite / `vite-plugin-monkey` / Rollup）
 

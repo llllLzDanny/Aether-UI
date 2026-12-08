@@ -37,6 +37,29 @@ assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#mode
 await run(()=>window.__aetherPlayground.setMinimized(false));
 await page.waitForTimeout(1200);
 
+// Nested navigation retains the current page, not the expanded branch state.
+await run(async ()=>{
+  const {createAetherConsole}=await import('../dist/aether-ui.esm.js');
+  window.__navFixture=createAetherConsole({id:'nav-fixture',pages:[
+    {id:'home',label:'Home',html:'Home'},
+    {id:'root',label:'Root',children:[{id:'nested',label:'Nested',children:[{id:'leaf',label:'Leaf',html:'Leaf'}]}]},
+    {id:'other',label:'Other',html:'Other'}]});
+});
+const fixture=page.locator('#nav-fixture');
+await fixture.locator('#rail').hover();
+await fixture.locator('summary').first().click();
+await fixture.locator('summary').nth(1).click();
+await fixture.locator('[data-page=leaf]').click();
+await page.mouse.move(1400,850);
+await page.waitForTimeout(500);
+assert.equal(await fixture.locator('details[open]').count(),0);
+await fixture.locator('#rail').hover();
+await fixture.locator('summary').first().click();
+await page.waitForTimeout(500);
+assert.equal(await fixture.locator('details[open]').count(),2);
+assert.equal(await fixture.locator('[data-page=leaf]').getAttribute('aria-current'),'page');
+await run(()=>window.__navFixture.destroy());
+
 // Layout selector follows external changes and live edge dragging.
 await run(()=>window.__aetherPlayground.setLayout('large'));
 await page.waitForTimeout(500);
@@ -47,6 +70,20 @@ await page.mouse.move(resizeRect.x-220,resizeRect.y,{steps:12});
 assert.equal(await run(()=>window.__aetherPlayground.getLayout()),'medium');
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#layoutSeg .active').textContent),'中');
 await page.mouse.up();
+// Each corner updates both axes, including when a drag crosses a layout threshold.
+for (const [id,dx,dy] of [['resizeNw',100,45],['resizeNe',-100,45],['resizeSw',100,-45],['resizeSe',-100,-45]]) {
+  await run(()=>window.__aetherPlayground.setLayout('large'));
+  await page.waitForTimeout(500);
+  const before=await run(()=>{const r=window.__aetherPlayground.consoleEl.getBoundingClientRect();return {w:r.width,h:r.height};});
+  const handle=await page.locator('#resize'+id.slice(6)).boundingBox();
+  await page.mouse.move(handle.x+handle.width/2,handle.y+handle.height/2);
+  await page.mouse.down();
+  await page.mouse.move(handle.x+handle.width/2+dx,handle.y+handle.height/2+dy,{steps:8});
+  const after=await run(()=>{const r=window.__aetherPlayground.consoleEl.getBoundingClientRect();return {w:r.width,h:r.height};});
+  assert.ok(after.w<before.w && after.h<before.h,id);
+  await page.mouse.up();
+  await page.waitForTimeout(450);
+}
 await run(()=>{const a=window.__aetherPlayground;a.navigate('adaptive');a.setLayout('small');});
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#tiers .active').textContent),'小');
 await page.waitForTimeout(500);
