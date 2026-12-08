@@ -42,7 +42,7 @@
   </div>
 
   <script type="module">
-    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from '../dist/aether-ui.esm.js?v=1.3.7';
+    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from '../dist/aether-ui.esm.js?v=1.3.8';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -54,7 +54,7 @@
       brand: {
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
-        version: '1.3.7',
+        version: '1.3.8',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -162,16 +162,20 @@
               const options=[...seg.querySelectorAll('button')].map(b=>({value:b.getAttribute(attr),label:b.textContent,active:b.classList.contains('active')}));
               const control=createSegmentedControl(seg,options,{value:options.find(o=>o.active)?.value,onChange:handler});
               segmentDisposers.push(()=>control.destroy());
+              return control;
             };
 
             bindSeg('#themeSeg', 'data-theme-val', (val) => {
               const t = api.setTheme(val);
               api.toast(`已切换主题：${t.name} (${t.label})`, 'success');
             });
-            bindSeg('#modeSeg', 'data-mode-val', (val) => {
+            const modeControl = bindSeg('#modeSeg', 'data-mode-val', (val) => {
               const res = api.setMode(val);
               api.toast(`外观模式：${res.mode}（当前：${res.resolved}）`, 'info');
             });
+            const syncMode = (e) => modeControl.select(e.detail.mode);
+            api.host.addEventListener('aether-mode-change', syncMode);
+            segmentDisposers.push(()=>api.host.removeEventListener('aether-mode-change', syncMode));
             bindSeg('#layoutSeg', 'data-layout-val', (val) => {
               api.setLayout(val);
             });
@@ -279,7 +283,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v1.3.7 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.3.8 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 5-edge resize + FLIP + Overlay scrollbar ready</pre>
@@ -294,7 +298,9 @@
             stage.innerHTML='<h1>Aether Glass · 以太玻璃</h1><p>悬浮侧栏零重排；拖动、滚动、切页时模糊降至 8px。</p><div class="aether-card"><h3>主题材质</h3><div class="aether-row" id="glass-theme"></div><div class="aether-row" id="glass-mode"></div></div>';
             const themeSeg=createSegmentedControl(stage.querySelector('#glass-theme'),[{value:'iris',label:'Iris'},{value:'amber',label:'Amber'}],{value:api.getTheme().id,onChange:api.setTheme});
             const modeSeg=createSegmentedControl(stage.querySelector('#glass-mode'),['light','dark','system'].map(value=>({value,label:value})),{value:api.getMode(),onChange:api.setMode});
-            return ()=>{themeSeg.destroy();modeSeg.destroy();};
+            const syncMode = (e) => modeSeg.select(e.detail.mode);
+            api.host.addEventListener("aether-mode-change", syncMode);
+            return ()=>{api.host.removeEventListener("aether-mode-change", syncMode);themeSeg.destroy();modeSeg.destroy();};
           }
         },
         {

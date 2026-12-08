@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
   </a>
   <a href="https://github.com/llllLzDanny/Aether-UI/releases">
-    <img src="https://img.shields.io/badge/version-1.3.7-7c6cf6?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/version-1.3.8-7c6cf6?style=flat-square" alt="Version" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" />
@@ -364,3 +364,8 @@ const dateTime = createDateTimePicker(otherMount, {
 
 - 重设计居中品牌 Logo，减少画布留白。
 - 修复菜单按下及松开的跟手反馈、折叠图标居中和主题阴影。
+
+## 1.3.8 · 灵动岛控件与外观同步修复
+
+- 灵动岛按钮独立处理点击，仅点击非按钮区域恢复窗口。
+- 外观模式变更触发 host 上的 `aether-mode-change` 事件（`detail: { mode, resolved }`），体验台模块的选择器实时同步。

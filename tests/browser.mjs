@@ -8,6 +8,15 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(new URL('../examples/playground.html',import.meta.url).href);
 await page.waitForFunction(()=>window.__aetherPlayground);
 const run=fn=>page.evaluate(fn);
+await run(()=>{const a=window.__aetherPlayground;a.navigate('studio');a.setMode('light');a.setMinimized(true);});
+await page.waitForTimeout(1200);
+await run(()=>window.__aetherPlayground.shadow.querySelector('#modeBtn svg').dispatchEvent(new MouseEvent('click',{bubbles:true,composed:true})));
+assert.equal(await run(()=>window.__aetherPlayground.getDiagnostics().minimized),true);
+assert.equal(await run(()=>window.__aetherPlayground.getMode()),'dark');
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#modeSeg .active').textContent),'Dark');
+await run(()=>window.__aetherPlayground.setMinimized(false));
+await page.waitForTimeout(1200);
+
 await run(()=>{const a=window.__aetherPlayground;a.navigate('aura');a.setThinking(true,{progress:15});});
 await page.waitForTimeout(500);
 await run(()=>{const a=window.__aetherPlayground;a.setOpen(false);a.setThinking(true,{progress:20});});

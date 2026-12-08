@@ -35,7 +35,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.7', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.8', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -112,7 +112,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.7'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.8'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -351,6 +351,7 @@ export function createAetherConsole(options = {}) {
   const modeController = createModeController(saved.mode || initialMode, ({ mode, resolved }) => {
     applyResolvedAttributes(currentTheme, resolved);
     syncModeIcon(mode, resolved);
+    host.dispatchEvent(new CustomEvent("aether-mode-change", { detail: { mode, resolved } }));
     onModeChange?.({ mode, resolved });
   });
 
@@ -649,10 +650,10 @@ export function createAetherConsole(options = {}) {
   });
 
   /* ---------- Topbar Controls, Portrait Hover Menu, Back-to-Top, Hotkey ---------- */
-  modeBtn.addEventListener('click', () => {modeController.cycle();saveState();});
-  minBtn.addEventListener('click', () => setMinimized(!minimized));
-  layoutBtn.addEventListener('click', () => setLayout(layout === 'small' ? 'large' : 'small'));
-  closeBtn.addEventListener('click', () => setOpen(false));
+  modeBtn.addEventListener('click', (e) => { e.stopPropagation(); modeController.cycle(); saveState(); });
+  minBtn.addEventListener('click', (e) => { e.stopPropagation(); setMinimized(!minimized); });
+  layoutBtn.addEventListener('click', (e) => { e.stopPropagation(); setLayout(layout === 'small' ? 'large' : 'small'); });
+  closeBtn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(false); });
   menuToggle.addEventListener('click', () => setMenuOpen(!consoleEl.classList.contains('menu-open')));
   menuToggle.addEventListener('mouseenter', () => {
     if (consoleEl.classList.contains('portrait') && !minimized) setMenuOpen(true);
@@ -668,7 +669,10 @@ export function createAetherConsole(options = {}) {
     }
   });
   consoleEl.addEventListener('click', (e) => {
-    if (minimized && !e.target.closest('button')) setMinimized(false, { pressFeedback: true });
+    const path = e.composedPath();
+    if (minimized && path.includes(topbarEl) && !path.some(node => node.matches?.('button, [role="button"], input, select, a'))) {
+      setMinimized(false, { pressFeedback: true });
+    }
   });
   shadow.getElementById('brandBtn').addEventListener('click', () => {
     if (pages[0]) navigate(pages[0].id);
