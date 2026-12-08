@@ -125,7 +125,7 @@ button { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   gap: 11px;
   width: 100%;
-  padding: 2px;
+  padding: 2px 6px;
   margin-bottom: 20px;
   flex: 0 0 54px;
   border: 0;
@@ -200,8 +200,10 @@ button { -webkit-tap-highlight-color: transparent; }
   top: 0;
   height: 40px;
   border-radius: 14px;
-  background: var(--aether-card-elevated);
-  box-shadow: var(--aether-card-shadow);
+  background: var(--aether-btn-bg);
+  box-shadow: 0 4px 20px 2px var(--aether-accent-soft),
+    0 2px 8px 0 rgba(15, 23, 42, .05),
+    inset 0 1px 1px rgba(255, 255, 255, .95);
   pointer-events: none;
   opacity: 0;
   transition:
@@ -218,7 +220,8 @@ button { -webkit-tap-highlight-color: transparent; }
   gap: 12px;
   width: 100%;
   min-height: 40px;
-  padding: 9px 11px;
+  padding: 9px 15px;
+  overflow: hidden;
   border: 0;
   border-radius: 14px;
   background: transparent;
@@ -238,7 +241,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-nav-item.active {
-  color: var(--aether-text);
+  color: var(--aether-accent);
 }
 
 .aether-nav-item.active .aether-ico {
@@ -689,3 +692,29 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-nav-branch[open] > summary { color:var(--aether-text); }
 
 .aether-console.portrait { --aether-page-top:18px; --aether-page-padding:18px; }
+
+/* Match LaiKe active-pill material and keep its shadow outside the icon lane. */
+.aether-nav-slider { left: 12px; right: 12px; border-radius: 16px; }
+.aether-console[data-theme="dark"] .aether-nav-slider {
+  box-shadow: 0 4px 22px 2px var(--aether-accent-glow),
+    0 2px 10px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.aether-nav {
+  padding: 6px 12px 12px;
+  margin: -6px -12px 0;
+  overflow-x: hidden;
+}
+.aether-console:not(.portrait):not(.minimized) .aether-rail { overflow: visible; }
+.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-nav {
+  overflow: visible;
+}
+.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) :is(.aether-nav-label,.aether-brand-text,.aether-rail-foot) {
+  visibility: hidden;
+}
+.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-brand { overflow: hidden; }
+.aether-nav-item.active:hover { background: transparent; box-shadow: none; color: var(--aether-accent); }
+.aether-nav-item[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
+  scale: .94;
+  box-shadow: none;
+}
+.aether-nav-item[data-aether-pressed] { background: var(--aether-surface-hover); }

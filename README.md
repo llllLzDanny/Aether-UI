@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
   </a>
   <a href="https://github.com/llllLzDanny/Aether-UI/releases">
-    <img src="https://img.shields.io/badge/version-1.3.6-7c6cf6?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/version-1.3.7-7c6cf6?style=flat-square" alt="Version" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" />
@@ -359,3 +359,8 @@ const dateTime = createDateTimePicker(otherMount, {
 
 - 同步来客操作台复选框的凹陷表面、柔和边缘与勾选弹性动效，保留主题色及居中勾选符号。
 - README 新增 Logo 与八张主题示例图位置。
+
+## 1.3.7 · Logo 与菜单交互优化
+
+- 重设计居中品牌 Logo，减少画布留白。
+- 修复菜单按下及松开的跟手反馈、折叠图标居中和主题阴影。

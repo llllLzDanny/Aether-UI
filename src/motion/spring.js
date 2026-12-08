@@ -52,7 +52,7 @@ export function installSpringControls(root) {
   const switchSpring = sampleSpringFrames(200, 14, 1.32, 1);
 
   const findButton = (event) => {
-    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled)');
+    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled)');
     return btn && !btn.disabled ? btn : null;
   };
 

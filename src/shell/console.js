@@ -35,7 +35,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.6', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.7', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -112,7 +112,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.6'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.7'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -243,7 +243,9 @@ export function createAetherConsole(options = {}) {
     }
     navSliderEl.style.opacity = '1';
     navSliderEl.style.height = `${active.offsetHeight || 40}px`;
-    navSliderEl.style.transform = `translate3d(0, ${active.getBoundingClientRect().top-navEl.getBoundingClientRect().top+navEl.scrollTop}px, 0)`;
+    let top = 0;
+    for (let item = active; item && item !== navEl; item = item.offsetParent) top += item.offsetTop;
+    navSliderEl.style.transform = `translate3d(0, ${top}px, 0)`;
   };
 
   const setMenuOpen = (nextOpen) => {
