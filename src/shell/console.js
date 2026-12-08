@@ -35,7 +35,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.3', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.4', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -112,7 +112,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.3'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.4'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -212,6 +212,7 @@ export function createAetherConsole(options = {}) {
     };
   };
   const syncAuraPosition = () => {
+    if (consoleEl.classList.contains('island-morphing')) { setAuraVisible(false,true); return; }
     if (auraLocked) {
       if (!thinking || document.hidden) setAuraVisible(false,true);
       return;
@@ -222,6 +223,7 @@ export function createAetherConsole(options = {}) {
     const r = consoleEl.getBoundingClientRect();
     if (!r.width || !r.height) return;
     islandAuraEl.classList.remove('layout-transition');
+    islandAuraEl.classList.toggle('minimized',minimized);
     Object.assign(islandAuraEl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(consoleEl).borderRadius});
     // Stable spinner texture for the entire viewport: resizing never reallocates it.
     const size=Math.ceil(Math.hypot(window.innerWidth+36,window.innerHeight+36))+'px';
@@ -338,6 +340,8 @@ export function createAetherConsole(options = {}) {
     consoleEl.setAttribute('data-theme', resolvedMode);
     ballEl.setAttribute('data-aether-theme', themeId);
     ballEl.setAttribute('data-theme', resolvedMode);
+    islandAuraEl.setAttribute('data-theme', resolvedMode);
+    islandAuraEl.setAttribute('data-aether-theme', themeId);
     const themeObj = getTheme(themeId);
     customThemeStyle.textContent = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
   };
@@ -404,7 +408,7 @@ export function createAetherConsole(options = {}) {
     syncAuraPosition
   });
 
-  const setMinimized = (next, opts) => morphController.animateMinimized(next, opts);
+  const setMinimized = (next, opts) => { clearTimeout(layoutTimer); consoleEl.classList.remove('layout-transition'); cancelAnimationFrame(auraFrame); auraFrame=0; morphController.animateMinimized(next, opts); };
   const setOpen = (next) => {clearDepthHandoff(contentEl);morphController.animateWindowToBall(next);};
 
   let currentDepthDuration = depthDuration;

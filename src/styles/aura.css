@@ -170,7 +170,7 @@
 .aether-island-aura {
   position: fixed;
   pointer-events: none;
-  z-index: 2147483646;
+  z-index: 2147483644;
   border-radius: 999px;
   opacity: 0;
   transition: opacity 300ms ease;
@@ -182,11 +182,11 @@
 
 .aether-island-aura-halo {
   position: absolute;
-  inset: -3px;
+  inset: -8px;
   border-radius: inherit;
   overflow: hidden;
-  filter: blur(4px);
-  opacity: .85;
+  filter: blur(22px);
+  opacity: .52;
 }
 
 .aether-island-aura-spinner {
@@ -202,11 +202,14 @@
 
 .aether-island-aura-glow {
   position: absolute;
-  inset: -12px -18px;
-  border-radius: inherit;
+  left: 8%;
+  right: 8%;
+  bottom: -12px;
+  height: 24px;
+  border-radius: 999px;
   background: var(--aether-aura-glow);
-  filter: blur(20px);
-  opacity: .55;
+  filter: blur(18px);
+  opacity: .48;
 }
 
 /* ---------- Dynamic Island Progress Ring ---------- */
@@ -352,3 +355,8 @@
 .aether-island-aura-spinner { width: var(--aether-aura-size,1280px); height: var(--aether-aura-size,1280px); }
 .aether-ball:not(.is-thinking) .aether-ball-aura-spinner { animation: none; will-change: auto; }
 .aether-paused .aether-island-progress.indeterminate .aether-island-ring { animation-play-state: paused; }
+
+.aether-island-aura[data-theme="dark"] .aether-island-aura-halo { opacity:.66; filter:blur(24px); }
+.aether-island-aura.minimized .aether-island-aura-halo { inset:-6px; border-radius:33px; filter:blur(16px); opacity:.62; }
+.aether-island-aura.minimized[data-theme="dark"] .aether-island-aura-halo { opacity:.76; filter:blur(18px); }
+.aether-island-aura[data-theme="dark"] .aether-island-aura-glow { opacity:.64; filter:blur(20px); }

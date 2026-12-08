@@ -18,8 +18,9 @@ await page.waitForTimeout(500);
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),false);
 await run(()=>window.__aetherPlayground.setMinimized(true));
 await page.waitForTimeout(100);
-assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),false);
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),true);
 await page.waitForTimeout(1100);
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),false);
 await run(()=>window.__aetherPlayground.setMinimized(false));
 await page.waitForTimeout(1100);
 await run(()=>{let a=window.__aetherPlayground;for(const id of ['glass','components','spring','depth','adaptive','engine'])a.navigate(id);});
@@ -37,6 +38,15 @@ assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#d
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#dates button[data-day]').length),84);
 await run(()=>{const root=window.__aetherPlayground.shadow;const days=root.querySelectorAll('#dates button[data-day]:not(:disabled)');days[0].click();days[3].click();});
 assert.match(await run(()=>window.__aetherPlayground.shadow.querySelector('#dates .aether-calendar-trigger').textContent),/\d{4}-\d{2}-\d{2} ～ \d{4}-\d{2}-\d{2}/);
+await run(()=>window.__aetherPlayground.shadow.querySelector('#datetime-range .aether-calendar-trigger').click());
+for(const i of [0,1]){
+  await page.evaluate(i=>{const root=window.__aetherPlayground.shadow;root.querySelectorAll('#datetime-range .aether-fused-side')[i].querySelectorAll('button')[1].click();},i);
+  assert.deepEqual(await run(()=>Array.from(window.__aetherPlayground.shadow.querySelectorAll('#datetime-range .aether-calendar-grid')).map(n=>n.hidden)),i===0?[true,false]:[false,true]);
+  assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#datetime-range .aether-calendar-body .aether-fused-clock-side')!==null),true);
+}
+await run(()=>{const root=window.__aetherPlayground.shadow;root.querySelectorAll('#datetime-range .aether-fused-side')[1].querySelector('button').click();});
+assert.deepEqual(await run(()=>Array.from(window.__aetherPlayground.shadow.querySelectorAll('#datetime-range .aether-calendar-grid')).map(n=>n.hidden)),[false,false]);
+await run(()=>window.__aetherPlayground.shadow.querySelector('#datetime-range .aether-calendar-trigger').click());
 await run(()=>window.__aetherPlayground.shadow.querySelector('#time .aether-clock-trigger').click());
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#time .aether-clock-list').length),3);
 await run(()=>{const root=window.__aetherPlayground.shadow;root.querySelectorAll('#time .aether-clock-list')[0].children[13].click();root.querySelectorAll('#time .aether-clock-list')[1].children[42].click();root.querySelectorAll('#time .aether-clock-list')[2].children[9].click();});

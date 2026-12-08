@@ -68,7 +68,7 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
   const shift=(day,n)=>iso(new Date(parse(day).getTime()+n*86400000));
   const monthAt=(day,n=0)=>{const d=parse(day);return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)));};
   const today=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  let cursor=monthAt(start||min||today),first='',closeTimer;
+  let cursor=monthAt(start||min||today),first='',closeTimer,sideContent=null;
   container.replaceChildren();
   const label=day=>day.slice(0,4)+'年 '+Number(day.slice(5,7))+'月';
   const topLayer=popup&&typeof panel.showPopover==='function';
@@ -103,8 +103,15 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
         const outside=day.slice(0,7)!==month.slice(0,7);b.disabled=outside||!!(min&&day<min)||!!(max&&day>max);b.classList.toggle('outside',outside);b.classList.toggle('today',day===today);
         b.onclick=()=>choose(day);b.onpointerenter=b.onfocus=()=>{if(!b.disabled)paint(day);};grid.append(b);}
     }
-    paint();position();
+    applySideContent();paint();position();
   }
+  function applySideContent(){
+    const grids=Array.from(body.querySelectorAll(".aether-calendar-grid"));
+    for(const grid of grids)grid.hidden=false;
+    if(!sideContent)return;
+    const grid=grids[sideContent.index];if(grid){grid.hidden=true;grid.after(sideContent.node);}
+  }
+  function setSideContent(index,node){if(sideContent)sideContent.node.remove();sideContent=node?{index,node}:null;applySideContent();}
   function open(){if(!popup||!panel.hidden)return;cursor=monthAt(start||min||today);panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');draw();}
   function scheduleClose(){clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!first&&!panel.matches(':hover')&&!trigger.matches(':hover')&&!panel.contains(container.getRootNode().activeElement))close();},320);}
   if(popup){
@@ -117,7 +124,7 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
     document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
   }else body.onpointerleave=()=>paint();
   display();draw();
-  return {get value(){return {start,end};},get pending(){return !!first;},open,close,restore(value){start=value.start||'';end=value.end||'';first='';cursor=monthAt(start||min||today);display();draw();},destroy(){close();abort.abort();container.replaceChildren();}};
+  return {get value(){return {start,end};},get pending(){return !!first;},setSideContent,open,close,restore(value){start=value.start||'';end=value.end||'';first='';cursor=monthAt(start||min||today);display();draw();},destroy(){close();abort.abort();container.replaceChildren();}};
 }
 /** Shared clock, one trigger and one three-column panel (no native selects). */
 export function createTimePicker(container,{value='00:00',seconds=value.split(':').length===3,inline=false,onChange=()=>{}}={}){
@@ -172,20 +179,21 @@ export function createDateTimeRangePicker(container,{startDate='',endDate='',sta
   const topLayer=typeof panel.showPopover==='function';if(topLayer)panel.popover='manual';
   foot.className='aether-fused-preview';error.className='aether-fused-error';error.setAttribute('role','alert');
   const calendar=createDateRangePicker(dateHost,{start:startDate,end:endDate,min,max,onChange:({start,end})=>{draft.startDate=start;draft.endDate=end;paint();}});
+  timeHost.classList.add('aether-fused-clock-side');
   const clock=createTimePicker(timeHost,{value:startTime,seconds:true,inline:true,onChange:v=>{draft[side+'Time']=v;paint();}});
   const buttons=[];
   for(const key of ['start','end']){
     const group=document.createElement('div');group.className='aether-fused-side';
     for(const type of ['Date','Time']){
-      const b=document.createElement('button');b.type='button';b.className='aether-fused-part';b.onclick=()=>{side=type==='Time'?key:'';dateHost.hidden=!!side;timeHost.hidden=!side;if(side){clock.restore(draft[side+'Time']);for(const list of timeHost.querySelectorAll('.aether-clock-list')){const active=list.querySelector('[aria-pressed=true]');if(active)list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;}}paint();position();};buttons.push({key,type,b});group.append(b);
+      const b=document.createElement('button');b.type='button';b.className='aether-fused-part';b.onclick=()=>{side=type==='Time'?key:'';calendar.setSideContent(side==='end'?1:0,side?timeHost:null);if(side){timeHost.setAttribute('aria-label',side==='start'?'开始时间':'结束时间');clock.restore(draft[side+'Time']);for(const list of timeHost.querySelectorAll('.aether-clock-list')){const active=list.querySelector('[aria-pressed=true]');if(active)list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;}}paint();position();};buttons.push({key,type,b});group.append(b);
     }foot.append(group);
   }
   const done=document.createElement('button');done.type='button';done.className='aether-btn primary';done.textContent='确定';
   done.onclick=()=>{if(calendar.pending||!draft.startDate||!draft.endDate||draft.startDate+'T'+draft.startTime>draft.endDate+'T'+draft.endTime){error.textContent='请选择有效的开始和结束日期时间';return;}committed={...draft};close();onChange({...committed});trigger.focus();};
-  panel.append(dateHost,timeHost,foot,error,done);container.replaceChildren(trigger,panel);
-  function paint(){trigger.textContent=committed.startDate?committed.startDate+' '+committed.startTime+' ～ '+committed.endDate+' '+committed.endTime:'开始日期时间 —— 结束日期时间';for(const {key,type,b} of buttons){b.textContent=draft[key+type]||(type==='Date'?'选择日期':'00:00:00');b.setAttribute('aria-pressed',String(type==='Time'?side===key:!side));}error.textContent='';}
+  panel.append(dateHost,foot,error,done);container.replaceChildren(trigger,panel);
+  function paint(){trigger.textContent=committed.startDate?committed.startDate+' '+committed.startTime+' ～ '+committed.endDate+' '+committed.endTime:'开始日期时间 —— 结束日期时间';for(const {key,type,b} of buttons){b.textContent=draft[key+type]||(type==='Date'?'选择日期':'00:00:00');b.setAttribute('aria-pressed',String(type==='Time'?side===key:side!==key));}error.textContent='';}
   function position(){if(panel.hidden)return;const r=trigger.getBoundingClientRect(),w=Math.min(550,window.innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';panel.style.top=Math.max(8,Math.min(r.bottom+6,window.innerHeight-panel.offsetHeight-8))+'px';}
-  function open(){if(!panel.hidden)return;draft={...committed};side='';calendar.restore({start:draft.startDate,end:draft.endDate});dateHost.hidden=false;timeHost.hidden=true;panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');paint();position();}
+  function open(){if(!panel.hidden)return;draft={...committed};side='';calendar.setSideContent(0,null);calendar.restore({start:draft.startDate,end:draft.endDate});panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');paint();position();}
   function close(){if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');paint();}
   trigger.onclick=()=>panel.hidden?open():close();
   document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});

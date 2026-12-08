@@ -167,7 +167,7 @@ test('1.3 public widgets are exposed by source and standalone bundle', async () 
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.3.3');
+  assert.equal(bundle.AETHER_VERSION,'1.3.4');
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {

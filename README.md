@@ -325,3 +325,7 @@ const dateTime = createDateTimePicker(otherMount, {
 - 新增日期时间范围融合控件。
 
 融合日期时间范围：`createDateTimeRangePicker(element, {startDate, endDate, startTime, endTime, onChange})`，单弹层内切换双月日历与时分秒，确定后提交，外部点击取消。窗口缩放期间炫光跟随实际边界，停止后不持续采样。
+
+## 1.3.4 · 日期时间分栏与炫光交接修正
+
+日期时间融合弹层：开始时间仅占左半栏、结束时间仅占右半栏，另一栏保留日历。灵动岛形变期间参照来客 3.0 隐藏独立光效层，交接完成后在目标位置渐入。

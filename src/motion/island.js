@@ -32,9 +32,8 @@ export function createWindowMorphController({
 
   function cancelIslandMorph() {
     if (!islandMorphState) return;
-    const { shell, shellAnim, fadeAnim, pressAnim, auraAnim } = islandMorphState;
+    const { shell, shellAnim, fadeAnim, pressAnim } = islandMorphState;
     islandMorphState = null;
-    auraAnim?.cancel();
     lockAura(false);
     pressAnim?.cancel();
     if(shellAnim){shellAnim.onfinish=null;shellAnim.oncancel=null;shellAnim.cancel();}
@@ -72,9 +71,9 @@ export function createWindowMorphController({
       const fromRect = overrideFromRect || consoleEl.getBoundingClientRect();
       const fromR = readRadius(consoleEl, fromRect, state.minimized ? 27 : 28);
 
-      lockAura(true);
-      islandAuraEl.classList.remove("layout-transition");
+      // Match LaiKe: the detached window aura is hidden for the shell handoff.
       consoleEl.classList.add('island-morphing');
+      syncAuraPosition();
       applyMinimizedState(target);
       applyGeometry();
 
@@ -182,10 +181,7 @@ export function createWindowMorphController({
         { duration: fadeDuration, delay: fadeDelay, easing: 'ease-out', fill: 'forwards' }
       );
 
-      const auraAnim = state.thinking && !islandAuraEl.hidden ? islandAuraEl.animate(
-        frames.map(({opacity,...frame})=>({...frame,opacity:1})), {duration:totalDuration,easing:'linear',fill:'forwards'}
-      ) : null;
-      const morph = { shell, shellAnim, fadeAnim, auraAnim };
+      const morph = { shell, shellAnim, fadeAnim };
       islandMorphState = morph;
       const finish = () => {
         if (islandMorphState !== morph) return;
@@ -199,6 +195,7 @@ export function createWindowMorphController({
       const morph = {};
       islandMorphState = morph;
       consoleEl.classList.add('island-morphing');
+      syncAuraPosition();
       const pressAnim = consoleEl.animate(
         [{ scale: '1' }, { scale: '0.955' }],
         { duration: 90, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'forwards' }
