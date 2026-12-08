@@ -92,6 +92,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* ---------- Hover-Only Zero-Reflow Icon Rail ---------- */
 .aether-rail {
   position: absolute;
+  isolation: isolate;
   top: 8px;
   bottom: 8px;
   left: 8px;
@@ -99,25 +100,42 @@ button { -webkit-tap-highlight-color: transparent; }
   z-index: 26;
   display: flex;
   flex-direction: column;
-  padding: 12px 6px 12px;
-  border-radius: 22px;
+  padding: 16px 8px;
+  border-radius: 24px;
   background: transparent;
   overflow: hidden;
-  transition:
-    width 240ms cubic-bezier(.22, 1, .36, 1),
-    background 200ms ease,
-    box-shadow 220ms ease,
-    padding 200ms ease;
+  transition: width 420ms cubic-bezier(.25,.65,.25,1);
 }
-
-.aether-console:not(.minimized):not(.portrait):not(.is-resizing, .layout-transition) .aether-rail:hover,
-.aether-console.menu-open .aether-rail {
-  width: 232px;
-  padding: 12px 6px 12px;
+.aether-console:not(.minimized):not(.portrait) .aether-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
   background: var(--aether-rail-flyout-bg);
-  backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
-  box-shadow: var(--aether-rail-flyout-shadow);
+  box-shadow: var(--aether-menu-shadow);
+  opacity: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: opacity 420ms cubic-bezier(.25,.65,.25,1),
+    backdrop-filter 0s linear 420ms, -webkit-backdrop-filter 0s linear 420ms;
+}
+.aether-console:not(.minimized):not(.portrait):not(.is-resizing,.layout-transition) .aether-rail:hover {
+  width: 232px;
+  transition: width 460ms cubic-bezier(.25,.65,.25,1);
+}
+.aether-console:not(.minimized):not(.portrait):not(.is-resizing,.layout-transition) .aether-rail:hover::before {
+  opacity: 1;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  transition: opacity 360ms ease, backdrop-filter 0s, -webkit-backdrop-filter 0s;
+}
+.aether-console:is(.is-resizing,.layout-transition) .aether-rail::before {
+  opacity: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: none;
 }
 
 .aether-brand {
@@ -125,7 +143,7 @@ button { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   gap: 11px;
   width: 100%;
-  padding: 2px 6px;
+  padding: 4px;
   margin-bottom: 20px;
   flex: 0 0 54px;
   border: 0;
@@ -160,13 +178,14 @@ button { -webkit-tap-highlight-color: transparent; }
   min-width: 0;
   opacity: 0;
   transform: translateX(-4px);
-  transition: opacity 160ms ease, transform 200ms cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 300ms cubic-bezier(.25,.65,.25,1), transform 340ms cubic-bezier(.25,.65,.25,1);
 }
 
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing, .layout-transition) .aether-rail:hover .aether-brand-text,
 .aether-console.menu-open .aether-brand-text {
   opacity: 1;
   transform: translateX(0);
+  transition: opacity 320ms ease 85ms, transform 360ms cubic-bezier(.25,.65,.25,1) 85ms;
 }
 
 .aether-brand-eyebrow {
@@ -224,7 +243,7 @@ button { -webkit-tap-highlight-color: transparent; }
   gap: 12px;
   width: 100%;
   min-height: 40px;
-  padding: 9px 15px;
+  padding: 10px 12px;
   overflow: hidden;
   border: 0;
   border-radius: 14px;
@@ -255,7 +274,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-nav-label {
   opacity: 0;
   transform: translateX(-4px);
-  transition: opacity 150ms ease, transform 200ms cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 300ms cubic-bezier(.25,.65,.25,1), transform 340ms cubic-bezier(.25,.65,.25,1);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -264,6 +283,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console.menu-open .aether-nav-label {
   opacity: 1;
   transform: translateX(0);
+  transition: opacity 320ms ease 85ms, transform 360ms cubic-bezier(.25,.65,.25,1) 85ms;
 }
 
 .aether-rail-foot {
@@ -274,12 +294,13 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--aether-muted-2);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 160ms ease;
+  transition: opacity 300ms cubic-bezier(.25,.65,.25,1);
 }
 
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing, .layout-transition) .aether-rail:hover .aether-rail-foot,
 .aether-console.menu-open .aether-rail-foot {
   opacity: 1;
+  transition: opacity 320ms ease 85ms;
 }
 
 .aether-rail-status {
@@ -304,31 +325,33 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-console.portrait .aether-rail {
-  width: 228px;
-  padding: 16px 10px;
+  width: 232px;
+  padding: 16px 8px;
   background: var(--aether-rail-flyout-bg);
-  backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
-  box-shadow: var(--aether-rail-flyout-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--aether-menu-shadow);
   transform: translateX(calc(-100% - 24px));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    transform 240ms cubic-bezier(.22, 1, .36, 1),
-    opacity 160ms ease,
-    visibility 0s linear 240ms;
+    transform 420ms cubic-bezier(.25,.65,.25,1),
+    opacity 300ms ease,
+    visibility 0s linear 420ms, backdrop-filter 0s linear 420ms, -webkit-backdrop-filter 0s linear 420ms;
 }
 
-.aether-console.portrait.menu-open .aether-rail {
+.aether-console.portrait.menu-open:not(.is-resizing,.layout-transition) .aether-rail {
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   transform: translateX(0);
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition:
-    transform 260ms cubic-bezier(.22, 1, .36, 1),
-    opacity 180ms ease,
-    visibility 0s linear 0s;
+    transform 460ms cubic-bezier(.25,.65,.25,1),
+    opacity 320ms ease,
+    visibility 0s, backdrop-filter 0s, -webkit-backdrop-filter 0s;
 }
 
 .aether-console.portrait .aether-brand-text,
@@ -686,10 +709,9 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* Stable rail geometry and transient blur budget. */
-.aether-console:is(.is-dragging,.is-resizing,.layout-transition,.content-scrolling,.island-morphing,.module-exchanging) { --aether-rail-blur: 8px; }
-.aether-console:not(.portrait):not(.minimized) .aether-brand { height: 44px; min-height: 44px; flex-shrink: 0; border-radius: 16px; }
-.aether-console:not(.portrait):not(.minimized) .aether-nav-item { height: 40px; flex-shrink: 0; }
+/* Stable rail geometry; blur is gated by visibility rather than motion. */
+.aether-console:not(.portrait):not(.minimized) .aether-brand { height: 54px; min-height: 54px; flex-shrink: 0; border-radius: 16px; }
+.aether-console:not(.portrait):not(.minimized) .aether-nav-item { height: 43px; flex-shrink: 0; }
 .aether-brand:hover { background: var(--aether-btn-bg); box-shadow: var(--aether-btn-shadow); }
 .aether-nav-slider { transition-duration: 500ms,260ms,180ms; }
 .aether-nav-branch { width:100%; flex-shrink:0; }
@@ -706,16 +728,27 @@ button { -webkit-tap-highlight-color: transparent; }
     0 2px 10px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.14);
 }
 .aether-nav {
-  padding: 6px 12px 12px;
-  margin: -6px -12px 0;
+  padding: 16px 10px 18px;
+  margin: -10px -10px 0;
+  overflow-anchor: none;
   overflow-x: hidden;
 }
 .aether-console:not(.portrait):not(.minimized) .aether-rail { overflow: visible; }
 .aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-nav {
   overflow: visible;
 }
-.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) :is(.aether-nav-label,.aether-brand-text,.aether-rail-foot) {
-  visibility: hidden;
+.aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-nav-branch > :not(summary) {
+  display: none;
+}
+.aether-console:not(.portrait):not(.minimized) .aether-rail :is(.aether-brand-text,.aether-nav-label,.aether-rail-foot) {
+  white-space: nowrap;
+}
+.aether-console:not(.portrait):not(.minimized) .aether-rail .aether-nav-item .aether-ico {
+  flex: 0 0 20px;
+}
+.aether-rail-foot { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .aether-rail::before, .aether-rail-foot { transition: none !important; }
 }
 .aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-brand { overflow: visible; }
 .aether-nav-item.active:hover { background: transparent; box-shadow: none; color: var(--aether-accent); }
@@ -732,4 +765,15 @@ button { -webkit-tap-highlight-color: transparent; }
     0 1px 2px rgba(89, 67, 50, .14),
     inset 0 1px 1px rgba(255, 255, 255, .52),
     inset 0 -2px 3px rgba(89, 67, 50, .22);
+}
+
+.aether-console {
+  --aether-menu-shadow: 0 8px 20px -8px rgba(15,28,56,.14),
+    0 2px 6px -2px rgba(15,23,42,.06), 0 0 0 1px rgba(255,255,255,.75),
+    inset 0 1px 1px rgba(255,255,255,.92);
+}
+.aether-console[data-theme="dark"] {
+  --aether-menu-shadow: 0 8px 22px -8px rgba(0,0,0,.45),
+    0 2px 7px -2px rgba(0,0,0,.22), 0 0 0 1px rgba(255,255,255,.10),
+    inset 0 1px 0 rgba(255,255,255,.12);
 }

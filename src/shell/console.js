@@ -248,7 +248,9 @@ export function createAetherConsole(options = {}) {
 
   const syncNavSlider = () => {
     let active = navEl.querySelector('.aether-nav-item.active');
-    if(active?.closest('details:not([open])'))active=active.closest('details').querySelector('summary');
+    for (let group=active?.parentElement?.closest('details'); group; group=group.parentElement?.closest('details')) {
+      if (!group.open || (!consoleEl.classList.contains('portrait') && !railEl.matches(':hover'))) active=group.querySelector(':scope > summary') || active;
+    }
     if (!active) {
       navSliderEl.style.opacity = '0';
       return;
@@ -678,7 +680,9 @@ export function createAetherConsole(options = {}) {
     if (consoleEl.classList.contains('portrait') && !minimized) setMenuOpen(true);
   });
   menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+  railEl.addEventListener('mouseenter', () => syncNavSlider());
   railEl.addEventListener('mouseleave', () => {
+    syncNavSlider();
     if (consoleEl.classList.contains('portrait') && consoleEl.classList.contains('menu-open')) setMenuOpen(false);
   });
   consoleEl.addEventListener('keydown', (e) => {
