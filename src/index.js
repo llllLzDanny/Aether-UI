@@ -44,4 +44,4 @@ export { AETHER_ICONS, icon } from './shell/icons.js';
 export { createToastManager } from './shell/toast.js';
 export { createAetherConsole } from './shell/console.js';
 
-export { createVirtualQueue, createIncrementalLog, setConditionalVisible, setConditionalGroup, createDateRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
+export { createVirtualQueue, createIncrementalLog, setConditionalVisible, setConditionalGroup, createDateRangePicker, createDateTimePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';

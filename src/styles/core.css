@@ -37,7 +37,7 @@ button { -webkit-tap-highlight-color: transparent; }
   z-index: 2147483646;
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
-  grid-template-rows: 58px minmax(0, 1fr);
+  grid-template-rows: var(--aether-header-height,64px) minmax(0, 1fr);
   border-radius: 28px;
   overflow: hidden;
   pointer-events: auto;
@@ -99,7 +99,7 @@ button { -webkit-tap-highlight-color: transparent; }
   z-index: 26;
   display: flex;
   flex-direction: column;
-  padding: 12px 6px;
+  padding: 4px 6px 12px;
   border-radius: 22px;
   background: transparent;
   overflow: hidden;
@@ -113,7 +113,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing, .layout-transition) .aether-rail:hover,
 .aether-console.menu-open .aether-rail {
   width: 228px;
-  padding: 14px 10px;
+  padding: 4px 6px 12px;
   background: var(--aether-rail-flyout-bg);
   backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
   -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
@@ -126,7 +126,7 @@ button { -webkit-tap-highlight-color: transparent; }
   gap: 11px;
   width: 100%;
   padding: 2px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   border: 0;
   border-radius: 15px;
   background: transparent;
@@ -376,7 +376,7 @@ button { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px 6px 8px;
+  padding: 0 16px 0 8px;
   cursor: grab;
   user-select: none;
   position: relative;
@@ -483,7 +483,7 @@ button { -webkit-tap-highlight-color: transparent; }
   grid-row: 2;
   position: relative;
   min-height: 0;
-  margin: 0 12px 12px 4px;
+  margin: 0 var(--aether-stage-inset,12px) var(--aether-stage-inset,12px) 4px;
   border-radius: 22px;
   background: var(--aether-stage-bg);
   box-shadow: var(--aether-stage-shadow);
@@ -499,39 +499,91 @@ button { -webkit-tap-highlight-color: transparent; }
   position: relative;
   width: 100%;
   height: 100%;
-  padding: 22px 24px 36px;
+  padding: var(--aether-page-top,8px) var(--aether-page-padding,24px) 36px;
+  overscroll-behavior: contain;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
 }
 .aether-content::-webkit-scrollbar { display: none; }
 
-.aether-scrollbar {
+.aether-console .aether-scrollbar {
   position: absolute;
+  right: 4px;
   top: 12px;
-  right: 5px;
   bottom: 12px;
-  width: 10px;
+  width: 11px;
   z-index: 20;
+  border-radius: 99px;
   cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+  transition: background-color .18s ease;
 }
-
-.aether-scrollbar-thumb {
-  width: 5px;
-  margin-left: 3px;
-  border-radius: 999px;
-  background: var(--aether-line);
-  transition: background 160ms ease, width 160ms ease;
+.aether-console .aether-scrollbar[hidden],
+.aether-console:is(.is-hidden, .minimized, .menu-open) .aether-scrollbar {
+  display: none !important;
+}
+.aether-console .aether-scrollbar:hover,
+.aether-console .aether-scrollbar.dragging {
+  background: rgba(112, 134, 170, .10);
+}
+.aether-console[data-theme="dark"] .aether-scrollbar:hover,
+.aether-console[data-theme="dark"] .aether-scrollbar.dragging {
+  background: rgba(186, 206, 242, .09);
+}
+.aether-console .aether-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 36px;
   will-change: transform;
+  cursor: grab;
 }
-
-.aether-scrollbar:hover .aether-scrollbar-thumb,
-.aether-scrollbar.dragging .aether-scrollbar-thumb {
-  width: 7px;
-  margin-left: 2px;
-  background: var(--aether-accent);
+.aether-console .aether-scrollbar.dragging,
+.aether-console .aether-scrollbar.dragging .aether-scrollbar-thumb {
+  cursor: grabbing;
 }
-
+.aether-console .aether-scrollbar-thumb::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 3px;
+  right: 3px;
+  border-radius: 99px;
+  background: rgba(78, 100, 138, .34);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .42);
+  transition: left .16s ease, right .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.aether-console.content-scrolling .aether-scrollbar-thumb::before,
+.aether-console .aether-scrollbar:hover .aether-scrollbar-thumb::before {
+  left: 2px;
+  right: 2px;
+  background: rgba(58, 80, 120, .56);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .55), 0 2px 6px rgba(26, 40, 71, .16);
+}
+.aether-console .aether-scrollbar.dragging .aether-scrollbar-thumb::before {
+  left: 1.5px;
+  right: 1.5px;
+  background: rgba(42, 62, 100, .76);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .62), 0 2px 8px rgba(26, 40, 71, .24);
+}
+.aether-console[data-theme="dark"] .aether-scrollbar-thumb::before {
+  background: rgba(190, 210, 245, .28);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .14);
+}
+.aether-console[data-theme="dark"].content-scrolling .aether-scrollbar-thumb::before,
+.aether-console[data-theme="dark"] .aether-scrollbar:hover .aether-scrollbar-thumb::before {
+  background: rgba(210, 226, 255, .50);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .24), 0 2px 6px rgba(0, 0, 0, .32);
+}
+.aether-console[data-theme="dark"] .aether-scrollbar.dragging .aether-scrollbar-thumb::before {
+  background: rgba(228, 239, 255, .72);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .34), 0 2px 8px rgba(0, 0, 0, .42);
+}
 .aether-to-top {
   position: absolute;
   right: 18px;

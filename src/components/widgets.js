@@ -114,14 +114,46 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
   display();draw();
   return {get value(){return {start,end};},open,close,restore(value){start=value.start||'';end=value.end||'';first='';cursor=monthAt(start||min||today);display();draw();},destroy(){close();abort.abort();container.replaceChildren();}};
 }
-export function createTimePicker(container,{value='00:00',onChange=()=>{}}={}){
-  const hour=document.createElement('select'),minute=document.createElement('select');
-  for(const [el,count,label,selected] of [[hour,24,'小时',value.split(':')[0]],[minute,60,'分钟',value.split(':')[1]]]){
-    el.className='aether-select';el.setAttribute('aria-label',label);
-    for(let i=0;i<count;i++){const op=document.createElement('option');op.value=op.textContent=String(i).padStart(2,'0');el.append(op);}el.value=selected;
-    el.addEventListener('change',()=>onChange(hour.value+':'+minute.value));
+/** Shared clock, one trigger and one three-column panel (no native selects). */
+export function createTimePicker(container,{value='00:00',seconds=value.split(':').length===3,onChange=()=>{}}={}){
+  const abort=new AbortController(), signal=abort.signal;
+  const normalize=v=>[23,59,59].slice(0,seconds?3:2).map((max,i)=>String(Math.max(0,Math.min(max,Math.trunc(Number(String(v).split(':')[i]))||0))).padStart(2,'0')).join(':');
+  value=normalize(value);
+  container.classList.add('aether-clock');
+  const trigger=document.createElement('button'),panel=document.createElement('div');
+  trigger.type='button';trigger.className='aether-input aether-clock-trigger';trigger.setAttribute('aria-haspopup','dialog');
+  panel.className='aether-calendar-panel aether-clock-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','选择时间');
+  const topLayer=typeof panel.showPopover==='function';if(topLayer)panel.popover='manual';
+  const columns=document.createElement('div');columns.className='aether-clock-columns';
+  const lists=[];
+  for(const [i,max] of [23,59,59].slice(0,seconds?3:2).entries()){
+    const col=document.createElement('div'),label=document.createElement('span'),list=document.createElement('div');
+    label.textContent=['时','分','秒'][i];list.className='aether-clock-list';list.setAttribute('aria-label',label.textContent);
+    for(let n=0;n<=max;n++){const b=document.createElement('button');b.type='button';b.textContent=String(n).padStart(2,'0');b.onclick=()=>{const parts=value.split(':');parts[i]=b.textContent;value=parts.join(':');paint();onChange(value);};list.append(b);}
+    col.append(label,list);columns.append(col);lists.push(list);
   }
-  container.replaceChildren(hour,minute);return {get value(){return hour.value+':'+minute.value;},destroy(){container.replaceChildren();}};
+  const done=document.createElement('button');done.type='button';done.className='aether-btn sm primary';done.textContent='确定';done.onclick=()=>{close();trigger.focus();};
+  panel.append(columns,done);container.replaceChildren(trigger,panel);
+  function paint(){trigger.textContent=value;lists.forEach((list,i)=>Array.from(list.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===value.split(':')[i]))));}
+  function position(){if(panel.hidden)return;const r=trigger.getBoundingClientRect(),w=Math.min(seconds?288:230,window.innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';panel.style.top=Math.max(8,Math.min(r.bottom+6,window.innerHeight-panel.offsetHeight-8))+'px';}
+  function open(){if(!panel.hidden)return;panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');position();lists.forEach(list=>{const active=list.querySelector('[aria-pressed="true"]');list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;});}
+  function close(){if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
+  trigger.onclick=()=>panel.hidden?open():close();
+  document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
+  container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
+  window.addEventListener('resize',position,{signal});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
+  close();paint();
+  return {get value(){return value;},open,close,restore(v){value=normalize(v);paint();},destroy(){close();abort.abort();container.replaceChildren();}};
+}
+/** Date and clock share one outer frame, reusing the individual pickers. */
+export function createDateTimePicker(container,{date='',time='00:00:00',min='',max='',onChange=()=>{}}={}){
+  container.classList.add('aether-datetime');
+  const day=document.createElement('div'),clock=document.createElement('div');container.replaceChildren(day,clock);
+  const emit=()=>onChange({date:calendar.value.start,time:picker.value});
+  const calendar=createDateRangePicker(day,{start:date,end:date,single:true,popup:true,min,max,onChange:emit});
+  const picker=createTimePicker(clock,{value:time,seconds:true,onChange:emit});
+  return {get value(){return {date:calendar.value.start,time:picker.value};},restore(v){calendar.restore({start:v.date,end:v.date});picker.restore(v.time);},destroy(){calendar.destroy();picker.destroy();container.replaceChildren();}};
 }
 /** One continuous physical thumb, including unequal option widths and rapid retargeting. */
 export function createSegmentedControl(container,options,{value=options[0]?.value,onChange=()=>{}}={}){

@@ -37,6 +37,16 @@ assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#d
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#dates button[data-day]').length),84);
 await run(()=>{const root=window.__aetherPlayground.shadow;const days=root.querySelectorAll('#dates button[data-day]:not(:disabled)');days[0].click();days[3].click();});
 assert.match(await run(()=>window.__aetherPlayground.shadow.querySelector('#dates .aether-calendar-trigger').textContent),/\d{4}-\d{2}-\d{2} ～ \d{4}-\d{2}-\d{2}/);
+await run(()=>window.__aetherPlayground.shadow.querySelector('#time .aether-clock-trigger').click());
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#time .aether-clock-list').length),3);
+await run(()=>{const root=window.__aetherPlayground.shadow;root.querySelectorAll('#time .aether-clock-list')[0].children[13].click();root.querySelectorAll('#time .aether-clock-list')[1].children[42].click();root.querySelectorAll('#time .aether-clock-list')[2].children[9].click();});
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#time .aether-clock-trigger').textContent),'13:42:09');
+await run(()=>window.__aetherPlayground.shadow.querySelector('#time .aether-clock-panel > button').click());
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#time .aether-clock-panel').hidden),true);
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#datetime .aether-calendar-trigger,#datetime .aether-clock-trigger').length),2);
+await run(()=>{const root=window.__aetherPlayground.shadow;root.querySelector('#content').scrollTop=150;});
+await page.waitForTimeout(50);
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#console').classList.contains('content-scrolling')),true);
 await run(()=>window.__aetherPlayground.navigate('engine'));
 await page.waitForTimeout(1400);
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#counts .aether-segment-slider').length),1);

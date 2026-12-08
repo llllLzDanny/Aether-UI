@@ -42,7 +42,7 @@
   </div>
 
   <script type="module">
-    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from '../dist/aether-ui.esm.js?v=1.3.1';
+    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from '../dist/aether-ui.esm.js?v=1.3.2';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -54,7 +54,7 @@
       brand: {
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
-        version: '1.3.1',
+        version: '1.3.2',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -82,7 +82,7 @@
                 <p>体验完整同步的窗口交互逻辑：<b>双击标题栏</b>切换灵动岛、<b>拖动五条边缘</b>对称/单边缩放并自动吸附大/中/小档位、<b>双击边缘</b>极速切档、<b>Alt+Shift+L</b> 收放可拖拽 3D 悬浮球。</p>
               </div>
 
-              <div class="aether-grid" style="margin-bottom: 14px;">
+              <div class="aether-grid">
                 <div class="aether-card elevated">
                   <h3 class="aether-card-title">主题色板 (theme)</h3>
                   <p class="aether-card-sub">仅切换色相与灵光光谱，外形与交互零差异。</p>
@@ -113,7 +113,7 @@
                 </div>
               </div>
 
-              <div class="aether-card elevated aether-thinking" id="aiCard" style="margin-bottom: 14px;">
+              <div class="aether-card elevated aether-thinking" id="aiCard">
                 <h3 class="aether-card-title">AI 思考灵光效果 &amp; 窗口变形</h3>
                 <p class="aether-card-sub">启动后全窗口外缘、灵动岛与 3D 悬浮球同步流光，收起后依然保持实时进度环与旋转光晕。</p>
                 <div class="aether-row">
@@ -122,13 +122,13 @@
                   <button class="aether-btn" id="toBall" type="button">双轨飞入 3D 悬浮球</button>
                   <button class="aether-btn ghost" id="toastBtn" type="button">触发 Toast</button>
                 </div>
-                <div style="margin-top: 14px;">
+                <div>
                   <div class="aether-progress"><div class="aether-progress-bar" id="progBar" style="width: 36%;"></div></div>
                 </div>
               </div>
 
-              <div class="aether-card" style="margin-bottom: 14px;">
-                <div class="aether-row" style="justify-content: space-between; margin-bottom: 12px;">
+              <div class="aether-card">
+                <div class="aether-row" style="justify-content: space-between;">
                   <div>
                     <h3 class="aether-card-title" style="margin:0;">FLIP 网格换位动效</h3>
                     <p class="aether-card-sub" style="margin:2px 0 0;">点击打乱体验列表/卡片平滑换位（Aether Reorder）。</p>
@@ -247,7 +247,7 @@
                 <div class="aether-card elevated">
                   <h3 class="aether-card-title">弹性开关 &amp; 3D 复选框</h3>
                   <p class="aether-card-sub">拨动开关观察滑块果冻拉伸效果。</p>
-                  <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div class="aether-stack">
                     <label class="aether-switch">
                       <input type="checkbox" checked />
                       <span class="aether-switch-track"><span class="aether-switch-knob"></span></span>
@@ -269,7 +269,7 @@
                     <label class="aether-label">任务名称</label>
                     <input class="aether-input" type="text" placeholder="例如：批量优化商品主图…" />
                   </div>
-                  <div class="aether-field" style="margin-bottom:0;">
+                  <div class="aether-field">
                     <label class="aether-label">调度模式</label>
                     <select class="aether-select">
                       <option>标准队列（推荐）</option>
@@ -279,7 +279,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v1.3.1 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.3.2 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 5-edge resize + FLIP + Overlay scrollbar ready</pre>
@@ -330,9 +330,9 @@
         {
           id:'adaptive',label:'Adaptive · 自适应',icon:'layers',
           render(stage,api){
-            stage.innerHTML='<h1>Aether Adaptive · 以太自适应</h1><div class="aether-card"><div id="tiers"></div><p>拖动五条边缘，居中对称缩放；双击边缘切换尺寸。</p><h3>日期范围 · 双月联动</h3><div id="dates"></div><h3>单日选择</h3><div id="single-date"></div><h3>时间选择</h3><div id="time" class="aether-row"></div></div>'+Array.from({length:12},(_,i)=>'<div class="aether-card">滚动与布局样本 '+(i+1)+'</div>').join('');
+            stage.innerHTML='<h1>Aether Adaptive · 以太自适应</h1><div class="aether-card"><div id="tiers"></div><p>拖动五条边缘，居中对称缩放；双击边缘切换尺寸。</p><h3>日期范围 · 双月联动</h3><div id="dates"></div><h3>单日选择</h3><div id="single-date"></div><h3>日期 + 时间</h3><div id="datetime"></div><h3>时间选择</h3><div id="time"></div></div>'+Array.from({length:12},(_,i)=>'<div class="aether-card">滚动与布局样本 '+(i+1)+'</div>').join('');
             const tierSeg=createSegmentedControl(stage.querySelector('#tiers'),['large','medium','small'].map((value,i)=>({value,label:['大','中','小'][i]})),{value:api.getLayout(),onChange:api.setLayout});
-            const calendar=createDateRangePicker(stage.querySelector('#dates'),{popup:true});const single=createDateRangePicker(stage.querySelector('#single-date'),{popup:true,single:true});const time=createTimePicker(stage.querySelector('#time'));return ()=>{tierSeg.destroy();calendar.destroy();single.destroy();time.destroy();};
+            const calendar=createDateRangePicker(stage.querySelector('#dates'),{popup:true});const single=createDateRangePicker(stage.querySelector('#single-date'),{popup:true,single:true});const datetime=createDateTimePicker(stage.querySelector('#datetime'),{date:single.value.start});const time=createTimePicker(stage.querySelector('#time'),{value:'00:00:00'});return ()=>{tierSeg.destroy();calendar.destroy();single.destroy();datetime.destroy();time.destroy();};
           }
         },
         {
@@ -354,26 +354,6 @@
       ]
     });
 
-    const previewStyle=document.createElement('style');
-    previewStyle.textContent=`
-      .aether-page-stage { display:flex; flex-direction:column; gap:14px; }
-      .aether-page-stage > :is(h1,p), .aether-page-stage > .aether-page-head { margin:0; }
-      .aether-page-stage > h1 {font-size:22px;line-height:1.3;letter-spacing:-.03em;}
-      .aether-page-stage > p {color:var(--aether-muted);line-height:1.65;}
-      .aether-page-stage .aether-card {display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:18px 20px;min-width:0;}
-      .aether-page-stage .aether-card > :is(h3,p,.aether-row,.aether-segment,.aether-grid,.aether-field) {margin:0!important;}
-      .aether-page-stage .aether-card > .aether-segment {align-self:flex-start;}
-      .aether-page-stage .aether-card > :is(.aether-card-title,h3) {font-size:14px;line-height:1.45;}
-      .aether-page-stage .aether-card > .aether-card-sub {margin-top:-6px!important;}
-      .aether-page-stage .aether-grid {margin:0!important;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));}
-      .aether-page-stage > .aether-card {margin:0!important;}
-      .aether-page-stage #stats {font-variant-numeric:tabular-nums;line-height:1.5;}
-      .aether-page-stage .aether-card > .aether-btn {align-self:flex-start;}
-      .aether-page-stage #counts,.aether-page-stage #speeds,.aether-page-stage #tiers,.aether-page-stage .aether-card > .aether-segment {align-self:flex-start;}
-      .aether-page-stage #condition:not([hidden]) {display:grid;gap:12px;}
-      .aether-console.portrait .aether-page-stage .aether-card {padding:14px 16px;}
-    `;
-    consoleApi.shadow.append(previewStyle);
     window.__aetherPlayground = consoleApi;
   </script>
 </body>

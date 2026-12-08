@@ -260,7 +260,8 @@ UI Design Author: Danny Liang. 保留 Iris / Amber、浅色 / 深色 / 系统外
 | setConditionalVisible(element, visible, options) | 条件高度与透明度过渡 |
 | setConditionalGroup(elements, flags, options) | 批量条件控制 |
 | createDateRangePicker(element, options) | 本地日历、年月切换、连续区间、onChange({start,end}) |
-| createTimePicker(element, options) | 小时和分钟并列、onChange(HH:mm) |
+| createTimePicker(element, options) | 单触发框、统一时分秒浮层；默认兼容 HH:mm，seconds:true 或 HH:mm:ss 启用秒 |
+| createDateTimePicker(element, options) | 单外框组合日期与时间，onChange({date,time}) |
 | createSegmentedControl(element, options, config) | value、select(value)、onChange |
 | createTaskToolbar(element, config) | setState(idle/running/paused)、onAction(start/pause/resume/stop) |
 | api.setDepthDuration(ms) | 480 / 720 / 960 / 1320 |
@@ -280,3 +281,37 @@ UI Design Author: Danny Liang. 保留 Iris / Amber、浅色 / 深色 / 系统外
 - Playground 页面区块间距统一为 14px，卡片内部控件间距 12px，窄窗口卡片内边距适当收紧。
 - `createSegmentedControl` 使用独立选中滑块，380ms 非线性滑动，跟随选项宽度及响应式布局。
 - `createDateRangePicker` 支持 `{popup:true,single:true,min:'YYYY-MM-DD',max:'YYYY-MM-DD'}` 可选参数。双月范围与单日均采用周一开头、固定六周网格、年月导航、区间预览、连续高亮；选择完成、外部点击及 Esc 关闭浮层。默认保留内联展示，日期限制由接入方控制。
+
+
+## 1.3.2 · 来客 3.0 公共 UI 同步
+
+- 窗口标题、Logo、导航与内容区留白统一。
+- 移植滚动条静止、滚动与拖动三态。
+- 将体验台布局规则下沉至公共设计系统。
+
+### 公共布局与日期时间同步
+
+日期与时间控件均使用 Aether 输入表面、主题色和日历浮层。时间选择为同一弹层内的时、分、秒列，不再使用三个独立原生下拉框。
+
+```js
+const clock = createTimePicker(mount, { value: '09:30:00', onChange: console.log });
+const dateTime = createDateTimePicker(otherMount, {
+  date: '2026-12-08', time: '09:30:00', onChange: console.log
+});
+// 销毁模块时调用 clock.destroy() / dateTime.destroy()
+```
+
+公共布局在 core.css / components.css 中定义，体验台不再注入独立布局样式。可通过以下 CSS 自定义属性一次调整全部模块：
+
+| Token | 默认 |
+|---|---|
+| --aether-header-height | 64px |
+| --aether-stage-inset | 12px |
+| --aether-page-top | 8px |
+| --aether-page-padding | 24px |
+| --aether-page-title-size | 22px |
+| --aether-section-gap | 14px |
+| --aether-field-gap | 12px |
+| --aether-card-padding | 18px 20px（窄窗 14px 16px） |
+
+滚动条采用来客 3.0 的中性色三态：静止、滚动/悬停加宽、拖动加宽加深；不改变内容布局。

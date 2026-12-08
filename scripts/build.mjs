@@ -99,6 +99,7 @@ const exportsList = [
   'setConditionalGroup',
   'createDateRangePicker',
   'createTimePicker',
+  'createDateTimePicker',
   'createSegmentedControl',
   'createTaskToolbar',
   'createAetherConsole'
