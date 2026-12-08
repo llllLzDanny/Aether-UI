@@ -176,9 +176,12 @@
             const syncMode = (e) => modeControl.select(e.detail.mode);
             api.host.addEventListener('aether-mode-change', syncMode);
             segmentDisposers.push(()=>api.host.removeEventListener('aether-mode-change', syncMode));
-            bindSeg('#layoutSeg', 'data-layout-val', (val) => {
+            const layoutControl = bindSeg('#layoutSeg', 'data-layout-val', (val) => {
               api.setLayout(val);
             });
+            const syncLayout = (e) => layoutControl.select(e.detail.layout);
+            api.host.addEventListener('aether-layout-change', syncLayout);
+            segmentDisposers.push(()=>api.host.removeEventListener('aether-layout-change', syncLayout));
 
             const aiCard = stage.querySelector('#aiCard');
             const toggleBtn = stage.querySelector('#toggleThinking');
@@ -338,7 +341,9 @@
           render(stage,api){
             stage.innerHTML='<h1>Aether Adaptive · 以太自适应</h1><div class="aether-card"><div id="tiers"></div><p>拖动五条边缘，居中对称缩放；双击边缘切换尺寸。</p><h3>日期范围 · 双月联动</h3><div id="dates"></div><h3>单日选择</h3><div id="single-date"></div><h3>日期 + 时间范围 · 融合弹层</h3><div id="datetime-range"></div><h3>日期 + 时间</h3><div id="datetime"></div><h3>时间选择</h3><div id="time"></div></div>'+Array.from({length:12},(_,i)=>'<div class="aether-card">滚动与布局样本 '+(i+1)+'</div>').join('');
             const tierSeg=createSegmentedControl(stage.querySelector('#tiers'),['large','medium','small'].map((value,i)=>({value,label:['大','中','小'][i]})),{value:api.getLayout(),onChange:api.setLayout});
-            const calendar=createDateRangePicker(stage.querySelector('#dates'),{popup:true});const single=createDateRangePicker(stage.querySelector('#single-date'),{popup:true,single:true});const fused=createDateTimeRangePicker(stage.querySelector('#datetime-range'));const datetime=createDateTimePicker(stage.querySelector('#datetime'),{date:single.value.start});const time=createTimePicker(stage.querySelector('#time'),{value:'00:00:00'});return ()=>{tierSeg.destroy();calendar.destroy();single.destroy();datetime.destroy();fused.destroy();time.destroy();};
+            const syncLayout = (e) => tierSeg.select(e.detail.layout);
+            api.host.addEventListener('aether-layout-change', syncLayout);
+            const calendar=createDateRangePicker(stage.querySelector('#dates'),{popup:true});const single=createDateRangePicker(stage.querySelector('#single-date'),{popup:true,single:true});const fused=createDateTimeRangePicker(stage.querySelector('#datetime-range'));const datetime=createDateTimePicker(stage.querySelector('#datetime'),{date:single.value.start});const time=createTimePicker(stage.querySelector('#time'),{value:'00:00:00'});return ()=>{api.host.removeEventListener("aether-layout-change", syncLayout);tierSeg.destroy();calendar.destroy();single.destroy();datetime.destroy();fused.destroy();time.destroy();};
           }
         },
         {

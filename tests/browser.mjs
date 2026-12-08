@@ -17,6 +17,20 @@ assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#mode
 await run(()=>window.__aetherPlayground.setMinimized(false));
 await page.waitForTimeout(1200);
 
+// Layout selector follows external changes and live edge dragging.
+await run(()=>window.__aetherPlayground.setLayout('large'));
+await page.waitForTimeout(500);
+const resizeRect = await run(()=>{const r=window.__aetherPlayground.shadow.querySelector('#resizeRight').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};});
+await page.mouse.move(resizeRect.x,resizeRect.y);
+await page.mouse.down();
+await page.mouse.move(resizeRect.x-220,resizeRect.y,{steps:12});
+assert.equal(await run(()=>window.__aetherPlayground.getLayout()),'medium');
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#layoutSeg .active').textContent),'中');
+await page.mouse.up();
+await run(()=>{const a=window.__aetherPlayground;a.navigate('adaptive');a.setLayout('small');});
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#tiers .active').textContent),'小');
+await page.waitForTimeout(500);
+
 await run(()=>{const a=window.__aetherPlayground;a.navigate('aura');a.setThinking(true,{progress:15});});
 await page.waitForTimeout(500);
 await run(()=>{const a=window.__aetherPlayground;a.setOpen(false);a.setThinking(true,{progress:20});});

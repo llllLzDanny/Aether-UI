@@ -275,6 +275,7 @@ export function createAetherConsole(options = {}) {
       consoleEl.style.top = `${Math.round(rect.top)}px`;
       consoleEl.style.width = `${Math.round(rect.width)}px`;
       consoleEl.style.height = `${Math.round(rect.height)}px`;
+      const layoutChanged = consoleEl.dataset.layout !== layout;
       consoleEl.dataset.layout = layout;
       const nextPortrait = layout === 'small' || rect.width < 560;
       const portraitChanged = consoleEl.classList.contains('portrait') !== nextPortrait;
@@ -287,6 +288,7 @@ export function createAetherConsole(options = {}) {
         }
       }
       layoutBtn.title = layout === 'small' ? '切换大布局' : '切换小布局';
+      if (layoutChanged) host.dispatchEvent(new CustomEvent('aether-layout-change', { detail: { layout } }));
     }
     syncAuraPosition();
     scrollbar.sync();
