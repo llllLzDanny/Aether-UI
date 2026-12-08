@@ -159,6 +159,17 @@ export function createAetherConsole(options = {}) {
     </div>
     <button class="aether-ball" id="ball" hidden type="button" data-aether-theme="${currentTheme}" data-theme="light" title="单击打开控制台 · 拖动可移动位置">
       <span class="aether-ball-aura" aria-hidden="true"><span class="aether-ball-aura-spinner"></span></span>
+      <svg class="aether-ball-ring" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="${ringGradId}-ball" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color: var(--aether-ring-stop-1)"></stop>
+            <stop offset="50%" style="stop-color: var(--aether-ring-stop-2)"></stop>
+            <stop offset="100%" style="stop-color: var(--aether-ring-stop-3)"></stop>
+          </linearGradient>
+        </defs>
+        <circle class="aether-ball-track" cx="32" cy="32" r="28"></circle>
+        <circle class="aether-ball-fill" id="ballArc" cx="32" cy="32" r="28" stroke="url(#${ringGradId}-ball)"></circle>
+      </svg>
       ${icon(brand.icon || 'spark')}
       <span class="aether-ball-label">${ballLabel}</span>
     </button>
@@ -186,6 +197,7 @@ export function createAetherConsole(options = {}) {
   const menuToggle = shadow.getElementById('menuToggle');
   const menuBackdrop = shadow.getElementById('menuBackdrop');
   const ballEl = shadow.getElementById('ball');
+  const ballArcEl = shadow.getElementById('ballArc');
   const toTopEl = shadow.getElementById('toTop');
   const toast = createToastManager(shadow.getElementById('toasts'));
 
@@ -373,6 +385,11 @@ export function createAetherConsole(options = {}) {
   const setThinking = (active, { progress = null, label = null } = {}) => {
     thinking = Boolean(active);
     ballEl.classList.toggle('is-thinking', thinking);
+    const indeterminate = thinking && (progress === null || progress < 0 || !Number.isFinite(progress));
+    const ballPct = thinking ? (indeterminate ? 12 : clamp(progress, 0, 100)) : 0;
+    ballEl.classList.toggle('indeterminate', indeterminate);
+    ballArcEl.style.strokeDashoffset = String(2 * Math.PI * 28 * (1 - ballPct / 100));
+    ballEl.setAttribute('aria-label', thinking ? (indeterminate ? '打开控制台 · 任务运行中' : `打开控制台 · 任务进度 ${Math.round(ballPct)}%`) : '打开控制台');
     statusPillEl.hidden = thinking && progress !== null;
     islandProgressEl.hidden = !(thinking && progress !== null);
     statusPillTextEl.textContent = label || (thinking ? 'AI Thinking…' : 'Idle');
