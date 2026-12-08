@@ -12,11 +12,11 @@
 </p>
 
 <p>
-  <a href="https://github.com/你的GitHub用户名/Aether-UI/actions">
-    <img src="https://img.shields.io/github/actions/workflow/status/你的GitHub用户名/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
+  <a href="https://github.com/llllLzDanny/Aether-UI/actions">
+    <img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
   </a>
-  <a href="https://github.com/你的GitHub用户名/Aether-UI/releases">
-    <img src="https://img.shields.io/badge/version-1.0.1-7c6cf6?style=flat-square" alt="Version" />
+  <a href="https://github.com/llllLzDanny/Aether-UI/releases">
+    <img src="https://img.shields.io/badge/version-1.0.2-7c6cf6?style=flat-square" alt="Version" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" />
@@ -111,10 +111,10 @@
 ```js
 // ==UserScript==
 // @name         My Aether Script
-// @namespace    https://github.com/你的GitHub用户名/Aether-UI
+// @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/你的GitHub用户名/Aether-UI@v1.0.1/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.0.2/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -167,7 +167,7 @@
 ### 方式二：现代工程（Vite / `vite-plugin-monkey` / Rollup）
 
 ```bash
-npm install github:你的GitHub用户名/Aether-UI
+npm install github:llllLzDanny/Aether-UI
 ```
 
 ```js

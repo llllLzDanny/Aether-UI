@@ -1,6 +1,6 @@
 {
   "name": "aether-ui",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Neumorphic materiality meets Gemini AI thinking aura — a standalone Shadow DOM UI system for Tampermonkey & userscripts.",
   "type": "module",
   "main": "./dist/aether-ui.esm.js",
@@ -38,6 +38,14 @@
     "dynamic-island",
     "gemini-aura"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/llllLzDanny/Aether-UI.git"
+  },
+  "homepage": "https://github.com/llllLzDanny/Aether-UI#readme",
+  "bugs": {
+    "url": "https://github.com/llllLzDanny/Aether-UI/issues"
+  },
   "author": "Danny Liang",
   "license": "MIT"
 }
