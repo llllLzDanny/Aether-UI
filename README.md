@@ -10,15 +10,9 @@
 </p>
 
 <p>
-  <a href="https://github.com/llllLzDanny/Aether-UI/actions">
-    <img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
-  </a>
-  <a href="https://github.com/llllLzDanny/Aether-UI/releases">
-    <img src="https://img.shields.io/badge/version-1.3.9-7c6cf6?style=flat-square" alt="Version" />
-  </a>
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" />
-  </a>
+  <a href="https://github.com/llllLzDanny/Aether-UI/actions"><img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" /></a>
+  <a href="https://github.com/llllLzDanny/Aether-UI/releases"><img src="https://img.shields.io/badge/version-1.3.9-7c6cf6?style=flat-square" alt="Version" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-38bdf8?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/Shadow%20DOM-100%25%20Isolated-f472b6?style=flat-square" alt="Shadow DOM Isolated" />
 </p>
@@ -35,6 +29,8 @@
   <a href="#-主题示例图">主题示例图</a>
   &nbsp;·&nbsp;
   <a href="#-30-秒上手">30 秒上手</a>
+  &nbsp;·&nbsp;
+  <a href="./CHANGELOG.md">更新日志</a>
 </p>
 
 <br />
@@ -262,116 +258,3 @@ npm run verify  # 一键构建 + 验证
 Made with care by **Danny Liang** · [MIT License](./LICENSE)
 
 </div>
-
-## 1.3.0 · Alpha22 对齐升级
-
-UI Design Author: Danny Liang. 保留 Iris / Amber、浅色 / 深色 / 系统外观及原有 API。新增能力不包含任何来客业务逻辑。
-
-- Aura：280ms 亮起、220ms 熄灭，窗口与球共享 420ms 轨迹；灵动岛跟随两段式形变；旋转纹理按对角线分配。
-- Glass / Adaptive：运动时 8px 模糊、静止 20px；稳定品牌及导航行高；500ms 导航滑块。
-- Depth：保持水平居中 0.68/0.59、47% 提前退场；480/720/960/1320ms 可选。
-- Spring / Engine：可中断条件显示、混合队列、增量日志、组件销毁、重复实例清理。页面 render 可返回清理函数，离开页面及销毁时调用。
-- Playground：总览与七大系统独立交互页面。
-
-### 公共 API（新增，ESM / IIFE）
-
-| API | 用法 |
-| --- | --- |
-| createVirtualQueue(element, options) | setItems(items)、update(id, patch)、size、mounted、destroy()；默认固定行高36px，阈值100、缓冲6 |
-| createIncrementalLog(element, options) | append(message, type)、bottom()、clear()、destroy()；默认保留500条 |
-| setConditionalVisible(element, visible, options) | 条件高度与透明度过渡 |
-| setConditionalGroup(elements, flags, options) | 批量条件控制 |
-| createDateRangePicker(element, options) | 本地日历、年月切换、连续区间、onChange({start,end}) |
-| createTimePicker(element, options) | 单触发框、统一时分秒浮层；默认兼容 HH:mm，seconds:true 或 HH:mm:ss 启用秒 |
-| createDateTimePicker(element, options) | 单外框组合日期与时间，onChange({date,time}) |
-| createSegmentedControl(element, options, config) | value、select(value)、onChange |
-| createTaskToolbar(element, config) | setState(idle/running/paused)、onAction(start/pause/resume/stop) |
-| api.setDepthDuration(ms) | 480 / 720 / 960 / 1320 |
-| api.getDiagnostics() | 当前 UI 状态、DOM 节点数及活动动画数，按需读取 |
-
-可选多级导航：pages 中传入 {id,label,children:[{id,label,render}]}，收起时滑块跟随父级。
-
-可选持久化：createAetherConsole({persistence:{load:()=>saved,save:state=>...}})，由应用自行选择 GM 或其他存储后端；默认不写入存储。保存主题、模式、布局、窗口位置、高度及球位置。
-
-### 验证
-
-`npm run verify` 重建四个产物并运行 Node 单元测试。
-`npm run test:browser` 执行真实 Chrome 回归，需要可用的 playwright-core（可用 AETHER_PLAYWRIGHT 指向其 ESM 入口）及 Chrome（AETHER_CHROME 指向 executable）。
-当前环境 Chrome 启动被 SIGABRT/EPERM 阻断；真实浏览器视觉等价、连续形变逐帧检查和 CPU/GPU 实测仍待验，不做帧率保证。
-
-## 1.3.1 · 体验台细节优化
-- Playground 页面区块间距统一为 14px，卡片内部控件间距 12px，窄窗口卡片内边距适当收紧。
-- `createSegmentedControl` 使用独立选中滑块，380ms 非线性滑动，跟随选项宽度及响应式布局。
-- `createDateRangePicker` 支持 `{popup:true,single:true,min:'YYYY-MM-DD',max:'YYYY-MM-DD'}` 可选参数。双月范围与单日均采用周一开头、固定六周网格、年月导航、区间预览、连续高亮；选择完成、外部点击及 Esc 关闭浮层。默认保留内联展示，日期限制由接入方控制。
-
-
-## 1.3.2 · 来客 3.0 公共 UI 同步
-
-- 窗口标题、Logo、导航与内容区留白统一。
-- 移植滚动条静止、滚动与拖动三态。
-- 将体验台布局规则下沉至公共设计系统。
-
-### 公共布局与日期时间同步
-
-日期与时间控件均使用 Aether 输入表面、主题色和日历浮层。时间选择为同一弹层内的时、分、秒列，不再使用三个独立原生下拉框。
-
-```js
-const clock = createTimePicker(mount, { value: '09:30:00', onChange: console.log });
-const dateTime = createDateTimePicker(otherMount, {
-  date: '2026-12-08', time: '09:30:00', onChange: console.log
-});
-// 销毁模块时调用 clock.destroy() / dateTime.destroy()
-```
-
-公共布局在 core.css / components.css 中定义，体验台不再注入独立布局样式。可通过以下 CSS 自定义属性一次调整全部模块：
-
-| Token | 默认 |
-|---|---|
-| --aether-header-height | 64px |
-| --aether-stage-inset | 24px |
-| --aether-stage-top | 22px |
-| --aether-page-top | 22px |
-| --aether-page-padding | 26px |
-| --aether-page-title-size | 22px |
-| --aether-section-gap | 14px |
-| --aether-field-gap | 12px |
-| --aether-card-padding | 18px 20px（窄窗 14px 16px） |
-
-滚动条采用来客 3.0 的中性色三态：静止、滚动/悬停加宽、拖动加宽加深；不改变内容布局。
-
-## 1.3.3 · 融合控件与窗口动效优化
-
-- 同步来客窗口及 Logo、导航留白。
-- 修正折叠收回时的间距跳变。
-- 炫光跟随窗口实际边界，稳定旋转纹理尺寸。
-- 新增日期时间范围融合控件。
-
-融合日期时间范围：`createDateTimeRangePicker(element, {startDate, endDate, startTime, endTime, onChange})`，单弹层内切换双月日历与时分秒，确定后提交，外部点击取消。窗口缩放期间炫光跟随实际边界，停止后不持续采样。
-
-## 1.3.4 · 日期时间分栏与炫光交接修正
-
-日期时间融合弹层：开始时间仅占左半栏、结束时间仅占右半栏，另一栏保留日历。灵动岛形变期间参照来客 3.0 隐藏独立光效层，交接完成后在目标位置渐入。
-
-## 1.3.5 · Amber 配色与复选框修正
-
-- Amber 日间主题采用奶黄、柔杏黄与暖橙渐变，夜间主题采用暖棕色系。
-- 修正复选框勾选符号的居中对齐，保留原有弹簧动画。
-
-## 1.3.6 · 拟物复选框与主题展示
-
-- 同步来客操作台复选框的凹陷表面、柔和边缘与勾选弹性动效，保留主题色及居中勾选符号。
-- README 新增 Logo 与八张主题示例图位置。
-
-## 1.3.7 · Logo 与菜单交互优化
-
-- 重设计居中品牌 Logo，减少画布留白。
-- 修复菜单按下及松开的跟手反馈、折叠图标居中和主题阴影。
-
-## 1.3.8 · 灵动岛控件与外观同步修复
-
-- 灵动岛按钮独立处理点击，仅点击非按钮区域恢复窗口。
-- 外观模式变更触发 host 上的 `aether-mode-change` 事件（`detail: { mode, resolved }`），体验台模块的选择器实时同步。
-
-## 1.3.9 · 品牌图标拟物阴影
-
-- 同步来客操作台 Logo 的四层立体阴影，并针对 Amber 使用暖色阴影，保持菜单折叠时阴影完整。
