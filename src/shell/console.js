@@ -34,7 +34,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.2', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.3', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -215,14 +215,16 @@ export function createAetherConsole(options = {}) {
     menuToggle.setAttribute('aria-expanded', String(expanded));
   };
 
+  let railRevealAnim = null;
+
   const applyGeometry = () => {
     if (minimized) {
-      const islandW = Math.min(440, window.innerWidth - 24);
-      const left = clamp(Math.round((window.innerWidth - islandW) / 2), 12, window.innerWidth - islandW - 12);
+      const islandW = Math.min(468, window.innerWidth - 16);
+      const left = clamp(Math.round((window.innerWidth - islandW) / 2), 8, Math.max(8, window.innerWidth - islandW - 8));
       consoleEl.style.left = `${left}px`;
-      consoleEl.style.top = '16px';
+      consoleEl.style.top = '12px';
       consoleEl.style.width = `${islandW}px`;
-      consoleEl.style.height = '58px';
+      consoleEl.style.height = '54px';
     } else {
       const displayW = resizePreviewWidth ?? targetWidthFor(layout);
       const displayH = layoutHeights[layout] || rect.height;
@@ -235,7 +237,16 @@ export function createAetherConsole(options = {}) {
       consoleEl.style.width = `${Math.round(rect.width)}px`;
       consoleEl.style.height = `${Math.round(rect.height)}px`;
       consoleEl.dataset.layout = layout;
-      consoleEl.classList.toggle('portrait', layout === 'small' || rect.width < 560);
+      const nextPortrait = layout === 'small' || rect.width < 560;
+      const portraitChanged = consoleEl.classList.contains('portrait') !== nextPortrait;
+      if (portraitChanged) {
+        railRevealAnim?.cancel();
+        consoleEl.classList.toggle('portrait', nextPortrait);
+        if (!nextPortrait && !consoleEl.classList.contains('island-morphing') && typeof railEl.animate === 'function' &&
+            !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+          railRevealAnim = railEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.22, .8, .25, 1)' });
+        }
+      }
       layoutBtn.title = layout === 'small' ? '切换大布局' : '切换小布局';
     }
     syncAuraPosition();

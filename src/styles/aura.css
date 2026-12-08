@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Aether UI · Aether Aura (Gemini AI Thinking Effect + Dynamic Island + Ball)
+   Aether UI · Aether Aura (AI Thinking Effect + Dynamic Island + Ball)
    GPU-composited rotating conic-gradient halo, thinking pulse, Dynamic Island
    minimized pill, and glossy 3D neumorphic floating ball.
    ========================================================================== */
@@ -18,7 +18,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* ---------- Gemini AI Thinking Aura (Reusable on Cards, Badges, or Inputs) ---------- */
+/* ---------- AI Thinking Aura (Reusable on Cards, Badges, or Inputs) ---------- */
 .aether-thinking {
   position: relative;
   isolation: isolate;
@@ -64,10 +64,10 @@
 /* ---------- Dynamic Island Minimized Shell ---------- */
 .aether-console.minimized {
   grid-template-columns: 1fr;
-  grid-template-rows: 58px;
-  width: 440px !important;
-  height: 58px !important;
-  border-radius: 29px !important;
+  grid-template-rows: 54px;
+  width: min(468px, calc(100vw - 16px)) !important;
+  height: 54px !important;
+  border-radius: 27px !important;
   background: var(--aether-island-bg);
   cursor: pointer;
 }
@@ -79,17 +79,72 @@
 .aether-console.minimized .aether-resize-top,
 .aether-console.minimized .aether-resize-bottom,
 .aether-console.minimized .aether-resize-se,
-.aether-console.minimized .aether-menu-toggle {
+.aether-console.minimized .aether-menu-toggle,
+.aether-console.minimized .aether-subtitle,
+.aether-console.minimized #minBtn,
+.aether-console.minimized #layoutBtn {
   display: none !important;
 }
 
 .aether-console.minimized .aether-topbar {
   grid-column: 1;
-  padding: 0 16px;
+  padding: 0 10px 0 12px;
+  gap: 8px;
+  cursor: pointer !important;
+}
+
+.aether-console.minimized .aether-top-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 8px;
+  overflow: hidden;
+  cursor: pointer !important;
+}
+
+.aether-console.minimized .aether-pill,
+.aether-console.minimized .aether-island-progress {
+  flex: 0 0 auto;
+  cursor: pointer !important;
+}
+
+.aether-console.minimized .aether-crumb {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer !important;
+}
+
+.aether-console.minimized .aether-top-right,
+.aether-console.minimized .aether-top-controls {
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.aether-console.minimized .aether-top-controls {
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: rgba(120, 142, 180, .09);
+  border: 1px solid rgba(120, 142, 180, .14);
+}
+
+.aether-console[data-theme="dark"].minimized .aether-top-controls {
+  background: rgba(255, 255, 255, .055);
+  border-color: rgba(255, 255, 255, .09);
+}
+
+.aether-console.minimized .aether-win-btn {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
 }
 
 .aether-console.minimized.is-breathing {
-  animation: aether-breathe 460ms cubic-bezier(.22, 1, .36, 1);
+  animation: aether-breathe 440ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .aether-console.island-morphing {
@@ -99,7 +154,7 @@
 
 .aether-island-morph-shell {
   position: fixed;
-  z-index: 2147483647;
+  z-index: 2147483645;
   pointer-events: none;
   overflow: hidden;
   transform-origin: center center;
@@ -113,6 +168,10 @@
   will-change: left, top, width, height, border-radius, opacity;
 }
 
+.aether-island-morph-shell.is-expanding {
+  background: var(--aether-shell-bg);
+}
+
 .aether-island-morph-shell[data-theme="dark"] {
   box-shadow:
     0 28px 72px -18px rgba(0, 0, 0, .72),
@@ -120,7 +179,7 @@
     inset 0 1px 0 rgba(255, 255, 255, .14);
 }
 
-/* ---------- Dynamic Island Flowing Gemini Aura ---------- */
+/* ---------- Dynamic Island Flowing AI Aura ---------- */
 .aether-island-aura {
   position: fixed;
   pointer-events: none;

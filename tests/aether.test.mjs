@@ -103,8 +103,9 @@ test('dist build artifacts exist and export expected public API', async () => {
   assert.equal(typeof esm.registerTheme, 'function');
   assert.equal(typeof esm.createModeController, 'function');
   assert.ok(esm.AETHER_CSS.includes('--aether-aura-spectrum'));
-  assert.ok(esm.AETHER_CSS.includes('border-radius: 29px !important'));
-  assert.ok(!esm.AETHER_CSS.includes('.aether-console.minimized {\n  grid-template-columns: 1fr;\n  grid-template-rows: 58px;\n  width: 440px !important;\n  height: 58px !important;\n  border-radius: 999px;'));
+  assert.ok(esm.AETHER_CSS.includes('border-radius: 27px !important'));
+  assert.ok(esm.AETHER_CSS.includes('.aether-console.minimized .aether-subtitle'));
+  assert.ok(!esm.AETHER_CSS.includes('Gemini'));
 });
 
 test('animateDepthTransition never accumulates duplicate pages on rapid repeated navigation', async () => {

@@ -1,6 +1,6 @@
 # Aether UI · 设计语言深度解读
 
-> **拟态化的物质设计语言，融合 Gemini 的 AI 思考效果，让你的操作台拥有现代化的 AI 设计。**
+> **拟态化的物质设计语言，融合 AI 思考灵光效果，让你的操作台拥有现代化的 AI 设计。**
 
 ---
 
@@ -25,11 +25,11 @@
 
 ---
 
-## 二、融合 Gemini 的 AI 思考灵光（Aether Aura）
+## 二、AI 思考灵光效果（Aether Aura）
 
 现代 AI 操作台与传统工具软件最大的气质分水岭，在于**「运行态的情绪与生命力」**。
 
-Aether UI 汲取 **Gemini AI 思考光晕**的视觉灵感，构建了贯穿全界面的 **Aether Aura（以太灵光）** 体系：
+Aether UI 打造了贯穿全界面的 **Aether Aura（以太灵光）** AI 思考灵光效果体系：
 
 1. **流动光谱环（GPU Composited Conic-Gradient）**  
    当任务进入运行或 AI 推理状态，一层位于独立合成层的旋转圆锥渐变（`conic-gradient`）沿灵动岛外缘与 3D 悬浮球边缘匀速流转（灵动岛 `6.4s/圈`，悬浮球 `5.6s/圈`），仅驱动 `transform: rotate()`，零重绘、零卡顿。

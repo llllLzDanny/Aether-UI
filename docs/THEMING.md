@@ -79,5 +79,5 @@ createAetherConsole({ theme: 'emerald', mode: 'system' });
 | **背景材质** | `--aether-shell-bg`, `--aether-island-bg`, `--aether-stage-bg`, `--aether-card-bg`, `--aether-card-elevated`, `--aether-input-bg`, `--aether-rail-flyout-bg` |
 | **文字与线条** | `--aether-text`, `--aether-muted`, `--aether-muted-2`, `--aether-hairline`, `--aether-line` |
 | **品牌与主操作** | `--aether-primary-grad`, `--aether-primary-grad-hover`, `--aether-primary-shadow`, `--aether-accent`, `--aether-accent-2`, `--aether-accent-soft`, `--aether-accent-glow` |
-| **Gemini AI 灵光** | `--aether-aura-spectrum`, `--aether-aura-glow`, `--aether-ring-stop-1`, `--aether-ring-stop-2`, `--aether-ring-stop-3` |
+| **AI 思考灵光** | `--aether-aura-spectrum`, `--aether-aura-glow`, `--aether-ring-stop-1`, `--aether-ring-stop-2`, `--aether-ring-stop-3` |
 | **日志终端** | `--aether-log-bg`, `--aether-log-text` |

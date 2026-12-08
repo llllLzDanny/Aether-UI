@@ -1,7 +1,7 @@
 /**
  * Aether UI · Public Entry Point
  *
- * Neumorphic Materiality × Gemini AI Thinking Aura
+ * Neumorphic Materiality × AI Thinking Aura
  * Standalone Shadow DOM UI System for Tampermonkey & Userscripts.
  */
 

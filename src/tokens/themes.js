@@ -5,7 +5,7 @@
  * and component anatomy stay 100% consistent across all scripts.
  *
  * Built-in themes:
- * - `iris`  (Aether Iris · 鸢尾蓝粉) — Default pastel Gemini blue-violet-pink theme.
+ * - `iris`  (Aether Iris · 鸢尾蓝粉) — Default pastel iris blue, soft violet, and petal pink theme.
  * - `amber` (Aether Amber · 琥珀暖金) — Warm solar-amber counterpart for general scripts.
  */
 
@@ -14,7 +14,7 @@ export const BUILTIN_THEMES = {
     id: 'iris',
     name: 'Aether Iris',
     label: '鸢尾蓝粉',
-    description: 'Gemini-inspired pastel iris blue, soft violet, and petal pink over porcelain & midnight-indigo surfaces.',
+    description: 'Pastel iris blue, soft violet, and petal pink over porcelain & midnight-indigo surfaces.',
     light: {
       '--aether-shell-bg':
         'radial-gradient(ellipse 62% 54% at 12% 6%, rgba(147, 197, 253, .24), rgba(147, 197, 253, 0) 68%), ' +

@@ -1,7 +1,7 @@
 {
   "name": "aether-ui",
-  "version": "1.2.2",
-  "description": "Neumorphic materiality meets Gemini AI thinking aura — a standalone Shadow DOM UI system for Tampermonkey & userscripts.",
+  "version": "1.2.3",
+  "description": "Neumorphic materiality meets AI thinking aura — a standalone Shadow DOM UI system for Tampermonkey & userscripts.",
   "type": "module",
   "main": "./dist/aether-ui.esm.js",
   "module": "./dist/aether-ui.esm.js",
@@ -36,7 +36,7 @@
     "shadow-dom",
     "aether-ui",
     "dynamic-island",
-    "gemini-aura"
+    "ai-thinking-aura"
   ],
   "repository": {
     "type": "git",

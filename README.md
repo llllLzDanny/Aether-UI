@@ -7,8 +7,8 @@
 <p><strong>以太设计系统 · 把旗舰级 AI 桌面质感，装进你的每一份油猴脚本</strong></p>
 
 <p>
-  <em>Neumorphic Materiality Meets Gemini AI Thinking Aura</em><br />
-  拟态化的物质设计语言 × Gemini AI 思考灵光 × 完整以太交互体系
+  <em>Neumorphic Materiality Meets AI Thinking Aura</em><br />
+  拟态化的物质设计语言 × AI 思考灵光效果 × 完整以太交互体系
 </p>
 
 <p>
@@ -50,7 +50,7 @@
 
 **Aether UI** 想改变这件事——而且是以一种**足够豪华、却又极其亲民**的方式：
 
-- **一眼高级，久看不累**：没有浮夸的霓虹边框，而是用柔和的瓷质光影、克制的玻璃景深和 Gemini 风格的 AI 思考流光，让你的脚本像一款精雕细琢的现代 AI 桌面应用。
+- **一眼高级，久看不累**：没有浮夸的霓虹边框，而是用柔和的瓷质光影、克制的玻璃景深和细腻的 AI 思考流光，让你的脚本像一款精雕细琢的现代 AI 桌面应用。
 - **手感上瘾，细节拉满**：双击标题栏丝滑缩成灵动岛、关闭时化作光球飞入右下角、五条边缘随手拖拉且支持居中对称缩放、按钮与开关自带真实物理弹簧回弹。
 - **对开发者极其友好**：零外部运行时依赖、Shadow DOM 100% 样式隔离。**一行 `@require` 就能跑起来**，后续开发不同网站的新脚本，只需要换一行 `theme` 配色，外形、控件和全套交互全部白嫖复用。
 
@@ -58,7 +58,7 @@
 
 ## ✦ 设计哲学
 
-> **拟态化的物质设计语言，融合 Gemini 的 AI 思考效果，让你的操作台拥有现代化的 AI 设计。**  
+> **拟态化的物质设计语言，融合 AI 思考灵光效果，让你的操作台拥有现代化的 AI 设计。**  
 > *Fluid Motion. Spatial Depth. Effortless Interaction.*
 
 ### 1. 拟态化的物质设计语言（Neumorphic Materiality）
@@ -67,7 +67,7 @@
 - **输入框与滑槽**像被轻压入表面的精致凹槽，天然提示可填入；
 - **悬浮图标侧栏**默认收起为 52px 极简轨道，指针轻触即以 `blur(20px) saturate(150%)` 毛玻璃浮层展开，不挤压主内容区，彻底告别布局抖动。
 
-### 2. 融合 Gemini 的 AI 思考灵光（Aether Aura）
+### 2. AI 思考灵光效果（Aether Aura）
 当你的脚本开始执行自动化队列、批量处理或 AI 推理时，不再只有干巴巴的文字提示：
 - GPU 合成的**旋转圆锥渐变流光（Conic-Gradient Aura）**与双极呼吸柔光，会同步点亮**完整窗口外缘、灵动岛、3D 悬浮球与思考态卡片**；
 - 浏览器切到后台标签页时自动休眠所有装饰动画，既惊艳又不费电；完整尊重系统 `prefers-reduced-motion` 无障碍设置。
@@ -102,7 +102,7 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 
 | 主题 ID | 正式名称 | 色彩气质 | 标志色阶 | 适用场景 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`iris`** *(默认)* | **Aether Iris · 鸢尾蓝粉** | Gemini 柔光蓝紫粉 · 冷瓷白 / 午夜靛蓝 | `#4f86f7` → `#7c6cf6` → `#c084fc` / `#f472b6` | AI 助手、效率控制台、通用自动化脚本 |
+| **`iris`** *(默认)* | **Aether Iris · 鸢尾蓝粉** | 柔光蓝紫粉 · 冷瓷白 / 午夜靛蓝 | `#4f86f7` → `#7c6cf6` → `#c084fc` / `#f472b6` | AI 助手、效率控制台、通用自动化脚本 |
 | **`amber`** *(可选)* | **Aether Amber · 琥珀暖金** | 蜂蜜琥珀暖阳 · 暖象牙 / 深焙曜石 | `#f59e0b` → `#f97316` → `#fb7185` | 内容创作、数据看板、通用工具脚本 |
 
 > 想要自己的专属色系？调用 `registerTheme('emerald', { light, dark })` 只需 10 行代码，详见 [主题扩展指南（docs/THEMING.md）](./docs/THEMING.md)。
@@ -115,7 +115,7 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 | :--- | :--- | :--- |
 | **Aether Glass** | 以太玻璃 | 悬浮毛玻璃侧栏，拖拽缩放期间自动降载至 `8px` 保 60–120fps |
 | **Aether Surface** | 以太质感 | 立体卡片、拟态按钮、内凹输入框、3D 复选框、弹性开关、折叠面板与 Toast |
-| **Aether Aura** | 以太灵光 | 融合 Gemini AI 思考流光，覆盖全窗口、灵动岛、3D 悬浮球与 `.aether-thinking` 卡片 |
+| **Aether Aura** | 以太灵光 | AI 思考灵光效果，覆盖全窗口、灵动岛、3D 悬浮球与 `.aether-thinking` 卡片 |
 | **Aether Spring** | 以太弹簧 | 真实阻尼谐振子预采样，驱动按钮、开关与灵动岛两段式液态变形 |
 | **Aether Depth** | 以太景深 | 水平空间景深切页与快速连点无缝打断 |
 | **Aether Adaptive** | 以太自适应 | 五边缩放、居中对称缩放、三档迟滞吸附、FLIP 布局过渡与浮层滚动条 |
@@ -158,12 +158,12 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
         id: 'overview',
         label: '总览',
         title: 'AI 运营控制台',
-        subtitle: 'Neumorphic Materiality × Gemini Aura',
+        subtitle: 'Neumorphic Materiality × AI Thinking Aura',
         icon: 'home',
         render(stage, api) {
           stage.innerHTML = `
             <div class="aether-card elevated aether-thinking" id="aiCard">
-              <h3 class="aether-card-title">Gemini AI 思考灵光</h3>
+              <h3 class="aether-card-title">AI 思考灵光效果</h3>
               <p class="aether-card-sub">点击启动后，全窗口、灵动岛与 3D 悬浮球将同步点亮流光与进度环。</p>
               <div class="aether-row">
                 <button class="aether-btn primary" id="runBtn">启动思考任务</button>
@@ -211,7 +211,7 @@ import 'aether-ui/tokens.css';
 | `api.setTheme('iris' \| 'amber' \| customId)` | 运行时无刷新切换主题色板 |
 | `api.setMode('light' \| 'dark' \| 'system')` | 运行时切换浅色、深色或跟随系统 |
 | `api.setLayout('large' \| 'medium' \| 'small')` | 触发带 FLIP 动画的三档响应式布局切换 |
-| `api.setThinking(active, { progress?, label? })` | 开启/关闭全窗口、灵动岛与悬浮球的 Gemini AI 流光与进度环 |
+| `api.setThinking(active, { progress?, label? })` | 开启/关闭全窗口、灵动岛与悬浮球的 AI 思考灵光与进度环 |
 | `api.setMinimized(boolean)` | 两段式液态弹簧收起/展开 **灵动岛** |
 | `api.setOpen(boolean)` | 双轨飞行收起/绽放 **3D 悬浮球** |
 | `api.navigate(pageId)` | 触发 Aether Depth 水平空间景深切页 |

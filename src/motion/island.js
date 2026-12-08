@@ -36,8 +36,9 @@ export function createWindowMorphController({
     shellAnim?.cancel();
     fadeAnim?.cancel();
     shell?.remove();
-    consoleEl.classList.remove('island-morphing');
-    consoleEl.style.opacity = '';
+    consoleEl.classList.remove('island-morphing', 'is-breathing');
+    consoleEl.style.removeProperty('opacity');
+    consoleEl.style.removeProperty('scale');
     syncAuraPosition();
   }
 
@@ -64,25 +65,26 @@ export function createWindowMorphController({
 
     const startMorph = (overrideFromRect) => {
       const fromRect = overrideFromRect || consoleEl.getBoundingClientRect();
-      const fromR = readRadius(consoleEl, fromRect, state.minimized ? 29 : 28);
+      const fromR = readRadius(consoleEl, fromRect, state.minimized ? 27 : 28);
 
+      consoleEl.classList.add('island-morphing');
       applyMinimizedState(target);
       applyGeometry();
 
       const toRect = consoleEl.getBoundingClientRect();
-      const toR = readRadius(consoleEl, toRect, target ? 29 : 28);
+      const toR = readRadius(consoleEl, toRect, target ? 27 : 28);
       if (!fromRect.width || !fromRect.height || !toRect.width || !toRect.height) {
+        consoleEl.classList.remove('island-morphing');
         syncAuraPosition();
         return;
       }
 
       const shell = document.createElement('div');
-      shell.className = 'aether-island-morph-shell';
+      shell.className = target ? 'aether-island-morph-shell' : 'aether-island-morph-shell is-expanding';
       shell.dataset.aetherTheme = consoleEl.dataset.aetherTheme || 'iris';
       shell.dataset.theme = consoleEl.dataset.theme || 'light';
       shadow.append(shell);
 
-      consoleEl.classList.add('island-morphing');
       syncAuraPosition();
       consoleEl.style.opacity = '0';
 
@@ -178,6 +180,10 @@ export function createWindowMorphController({
       const finish = () => {
         if (islandMorphState !== morph) return;
         cancelIslandMorph();
+        if (target) {
+          consoleEl.classList.add('is-breathing');
+          consoleEl.addEventListener('animationend', () => consoleEl.classList.remove('is-breathing'), { once: true });
+        }
       };
       shellAnim.onfinish = finish;
       shellAnim.oncancel = finish;
@@ -196,7 +202,6 @@ export function createWindowMorphController({
         if (islandMorphState !== morph) return;
         const pressedRect = consoleEl.getBoundingClientRect();
         pressAnim.cancel();
-        consoleEl.classList.remove('island-morphing');
         islandMorphState = null;
         startMorph(pressedRect);
       };

@@ -2,7 +2,7 @@
 // @name         Aether UI Starter Script
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.2.1
-// @description  Minimal Tampermonkey userscript built with Aether UI (Neumorphic Materiality × Gemini AI Aura)
+// @description  Minimal Tampermonkey userscript built with Aether UI (Neumorphic Materiality × AI Thinking Aura)
 // @author       Danny Liang
 // @match        *://*/*
 // @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.2.1/dist/aether-ui.iife.js
@@ -29,14 +29,14 @@
         id: 'overview',
         label: 'Overview',
         title: 'AI Operations Console',
-        subtitle: 'Neumorphic Materiality × Gemini AI Aura',
+        subtitle: 'Neumorphic Materiality × AI Thinking Aura',
         icon: 'home',
         render(stage, api) {
           stage.innerHTML = `
             <div class="aether-page-head">
               <div class="aether-eyebrow">Aether UI · Ready</div>
               <h1>Welcome to Your Userscript Console</h1>
-              <p>Switch between Iris and Amber themes, or trigger the Gemini AI thinking aura on the Dynamic Island.</p>
+              <p>Switch between Iris and Amber themes, or trigger the AI thinking aura on the Dynamic Island.</p>
             </div>
             <div class="aether-grid">
               <div class="aether-card elevated aether-thinking" id="demoCard">

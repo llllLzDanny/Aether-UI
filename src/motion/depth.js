@@ -11,13 +11,28 @@ export function computeDepthTravel(viewportWidth = 720) {
 }
 
 const activeExitAnims = new WeakMap();
+const activeHandoffs = new WeakMap();
+
+export function clearDepthHandoff(stageEl) {
+  const handoff = activeHandoffs.get(stageEl);
+  if (!handoff) return;
+  activeHandoffs.delete(stageEl);
+  handoff.enter.onfinish = handoff.enter.oncancel = null;
+  handoff.enter.cancel();
+  if (handoff.leave) {
+    handoff.leave.onfinish = null;
+    handoff.leave.cancel();
+  }
+  handoff.clip?.remove();
+}
 
 export function animateDepthTransition(stageEl, nextNode, { direction = 1, duration = 480 } = {}) {
   if (!stageEl) return;
+  clearDepthHandoff(stageEl);
+
   const reduced = typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-  // Clean up any stale exiting overlays BEFORE picking the active previous page
   for (const stale of [...stageEl.querySelectorAll('[data-aether-exiting]')]) {
     activeExitAnims.get(stale)?.cancel();
     activeExitAnims.delete(stale);
@@ -38,6 +53,57 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
   const easing = 'cubic-bezier(.24, .10, .30, 1)';
   const enterX = direction >= 0 ? travel : -travel;
   const exitX = -enterX * 0.6;
+
+  // When stageEl is mounted in a container (e.g. .aether-stage-wrap), move the outgoing page
+  // into a sibling clip layer so stageEl itself only ever holds a single active page node.
+  if (stageEl.parentElement && typeof stageEl.before === 'function' && typeof stageEl.animate === 'function') {
+    const css = getComputedStyle(stageEl);
+    const px = (k) => parseFloat(css[k]) || 0;
+    const clip = document.createElement('div');
+    const body = document.createElement('div');
+    clip.className = 'aether-handoff-clip';
+    body.className = 'aether-handoff-body';
+    clip.inert = true;
+    clip.setAttribute('aria-hidden', 'true');
+    Object.assign(clip.style, {
+      left: `${stageEl.offsetLeft}px`,
+      top: `${stageEl.offsetTop}px`,
+      width: `${stageEl.clientWidth}px`,
+      height: `${stageEl.clientHeight}px`
+    });
+    Object.assign(body.style, {
+      left: `${px('paddingLeft') - stageEl.scrollLeft}px`,
+      top: `${px('paddingTop') - stageEl.scrollTop}px`,
+      width: `${Math.max(0, stageEl.clientWidth - px('paddingLeft') - px('paddingRight'))}px`
+    });
+    body.append(previous);
+    clip.append(body);
+    stageEl.before(clip);
+    stageEl.replaceChildren(nextNode);
+
+    const leave = clip.animate([
+      { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, transformOrigin: '50% 50%' },
+      { transform: `translate3d(${exitX}px, 0, 0) scale(0.59)`, opacity: 0, transformOrigin: '50% 50%' }
+    ], { duration: Math.round(duration * 0.47), easing, fill: 'both' });
+
+    const enter = stageEl.animate([
+      { transform: `translate3d(${enterX}px, 0, 0) scale(0.68)`, opacity: 0.9, transformOrigin: '50% 50%' },
+      { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, transformOrigin: '50% 50%' }
+    ], { duration, easing, fill: 'both' });
+
+    const handoff = { clip, enter, leave };
+    activeHandoffs.set(stageEl, handoff);
+    leave.onfinish = () => {
+      if (activeHandoffs.get(stageEl) !== handoff) return;
+      clip.remove();
+      leave.cancel();
+      handoff.clip = handoff.leave = null;
+    };
+    enter.onfinish = enter.oncancel = () => {
+      if (activeHandoffs.get(stageEl) === handoff) clearDepthHandoff(stageEl);
+    };
+    return;
+  }
 
   previous.setAttribute('data-aether-exiting', 'true');
   previous.setAttribute('aria-hidden', 'true');

@@ -81,6 +81,7 @@ const exportsList = [
   'sampleSpringFrames',
   'installSpringControls',
   'computeDepthTravel',
+  'clearDepthHandoff',
   'animateDepthTransition',
   'createWindowMorphController',
   'captureResponsiveMotion',
