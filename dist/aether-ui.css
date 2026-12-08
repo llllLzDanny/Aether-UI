@@ -9,6 +9,7 @@
 :host([data-aether-theme="iris"][data-theme="light"]),
 .aether-console[data-aether-theme="iris"][data-theme="light"],
 .aether-console[data-theme="light"],
+.aether-island-morph-shell[data-aether-theme="iris"][data-theme="light"],
 .console[data-aether-theme="iris"][data-theme="light"],
 .console[data-theme="light"],
 .aether-ball[data-aether-theme="iris"][data-theme="light"] {
@@ -71,6 +72,7 @@
 :host([data-aether-theme="iris"][data-theme="dark"]),
 .aether-console[data-aether-theme="iris"][data-theme="dark"],
 .aether-console[data-theme="dark"],
+.aether-island-morph-shell[data-aether-theme="iris"][data-theme="dark"],
 .console[data-aether-theme="iris"][data-theme="dark"],
 .console[data-theme="dark"],
 .aether-ball[data-aether-theme="iris"][data-theme="dark"] {
@@ -132,6 +134,7 @@
 /* ---------- Aether Amber (琥珀暖金) — Light ---------- */
 :host([data-aether-theme="amber"][data-theme="light"]),
 .aether-console[data-aether-theme="amber"][data-theme="light"],
+.aether-island-morph-shell[data-aether-theme="amber"][data-theme="light"],
 .console[data-aether-theme="amber"][data-theme="light"],
 .aether-ball[data-aether-theme="amber"][data-theme="light"] {
   --aether-shell-bg:
@@ -192,6 +195,7 @@
 /* ---------- Aether Amber (琥珀暖金) — Dark ---------- */
 :host([data-aether-theme="amber"][data-theme="dark"]),
 .aether-console[data-aether-theme="amber"][data-theme="dark"],
+.aether-island-morph-shell[data-aether-theme="amber"][data-theme="dark"],
 .console[data-aether-theme="amber"][data-theme="dark"],
 .aether-ball[data-aether-theme="amber"][data-theme="dark"] {
   --aether-shell-bg:
@@ -1031,10 +1035,17 @@ button { -webkit-tap-highlight-color: transparent; }
   transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
+@keyframes aether-checkbox-pop {
+  0% { transform: scale(.86); }
+  58% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
 .aether-check input:checked {
   border-color: transparent;
   background: var(--aether-primary-grad);
   box-shadow: var(--aether-primary-shadow);
+  animation: aether-checkbox-pop 280ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .aether-check input:checked::after {
@@ -1299,6 +1310,29 @@ button { -webkit-tap-highlight-color: transparent; }
   animation: aether-breathe 460ms cubic-bezier(.22, 1, .36, 1);
 }
 
+.aether-console.island-morphing {
+  pointer-events: none !important;
+}
+
+.aether-island-morph-shell {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: var(--aether-island-bg);
+  box-shadow:
+    0 24px 64px -18px rgba(15, 23, 42, .34),
+    0 8px 22px -8px rgba(15, 23, 42, .16),
+    inset 0 1px 1px rgba(255, 255, 255, .65);
+  will-change: left, top, width, height, border-radius, opacity;
+}
+
+.aether-island-morph-shell[data-theme="dark"] {
+  box-shadow:
+    0 28px 72px -18px rgba(0, 0, 0, .72),
+    0 8px 22px -8px rgba(0, 0, 0, .48),
+    inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+
 /* ---------- Dynamic Island Flowing Gemini Aura ---------- */
 .aether-island-aura {
   position: fixed;
@@ -1326,8 +1360,8 @@ button { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 560px;
-  height: 560px;
+  width: max(1280px, 150%);
+  height: max(1280px, 150%);
   background: var(--aether-aura-spectrum);
   animation: aether-aura-rotate 6.4s linear infinite;
   will-change: transform;

@@ -88,6 +88,29 @@
   animation: aether-breathe 460ms cubic-bezier(.22, 1, .36, 1);
 }
 
+.aether-console.island-morphing {
+  pointer-events: none !important;
+}
+
+.aether-island-morph-shell {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: var(--aether-island-bg);
+  box-shadow:
+    0 24px 64px -18px rgba(15, 23, 42, .34),
+    0 8px 22px -8px rgba(15, 23, 42, .16),
+    inset 0 1px 1px rgba(255, 255, 255, .65);
+  will-change: left, top, width, height, border-radius, opacity;
+}
+
+.aether-island-morph-shell[data-theme="dark"] {
+  box-shadow:
+    0 28px 72px -18px rgba(0, 0, 0, .72),
+    0 8px 22px -8px rgba(0, 0, 0, .48),
+    inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+
 /* ---------- Dynamic Island Flowing Gemini Aura ---------- */
 .aether-island-aura {
   position: fixed;
@@ -115,8 +138,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 560px;
-  height: 560px;
+  width: max(1280px, 150%);
+  height: max(1280px, 150%);
   background: var(--aether-aura-spectrum);
   animation: aether-aura-rotate 6.4s linear infinite;
   will-change: transform;

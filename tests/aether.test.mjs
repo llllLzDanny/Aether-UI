@@ -95,6 +95,7 @@ test('dist build artifacts exist and export expected public API', async () => {
   }
   const esm = await import('../dist/aether-ui.esm.js');
   assert.equal(typeof esm.createAetherConsole, 'function');
+  assert.equal(typeof esm.createWindowMorphController, 'function');
   assert.equal(typeof esm.registerTheme, 'function');
   assert.equal(typeof esm.createModeController, 'function');
   assert.ok(esm.AETHER_CSS.includes('--aether-aura-spectrum'));

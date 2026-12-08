@@ -14,6 +14,7 @@ import { getTheme, renderThemeCSS } from '../tokens/themes.js';
 import { createModeController } from '../tokens/mode.js';
 import { installSpringControls } from '../motion/spring.js';
 import { animateDepthTransition } from '../motion/depth.js';
+import { createWindowMorphController } from '../motion/island.js';
 import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
 
@@ -149,7 +150,7 @@ export function createAetherConsole(options = {}) {
   const toast = createToastManager(shadow.getElementById('toasts'));
 
   const syncAuraPosition = () => {
-    if (!minimized || !open || !thinking) {
+    if (!open || !thinking || consoleEl.classList.contains('island-morphing')) {
       islandAuraEl.hidden = true;
       islandAuraEl.classList.remove('is-active');
       return;
@@ -160,6 +161,7 @@ export function createAetherConsole(options = {}) {
     islandAuraEl.style.top = `${r.top}px`;
     islandAuraEl.style.width = `${r.width}px`;
     islandAuraEl.style.height = `${r.height}px`;
+    islandAuraEl.style.borderRadius = getComputedStyle(consoleEl).borderRadius;
     islandAuraEl.classList.add('is-active');
   };
 
@@ -243,24 +245,38 @@ export function createAetherConsole(options = {}) {
     syncAuraPosition();
   };
 
-  const setMinimized = (next) => {
+  const applyMinimizedState = (next) => {
     minimized = Boolean(next);
     consoleEl.classList.toggle('minimized', minimized);
     consoleEl.classList.remove('menu-open');
-    applyGeometry();
-    if (minimized) {
-      consoleEl.classList.remove('is-breathing');
-      void consoleEl.offsetWidth;
-      consoleEl.classList.add('is-breathing');
-    }
   };
 
-  const setOpen = (next) => {
+  const applyOpenState = (next) => {
     open = Boolean(next);
     consoleEl.classList.toggle('is-hidden', !open);
     ballEl.hidden = open;
     if (open) applyGeometry();
     else syncAuraPosition();
+  };
+
+  const morphController = createWindowMorphController({
+    shadow,
+    consoleEl,
+    ballEl,
+    islandAuraEl,
+    getState: () => ({ minimized, open }),
+    applyMinimizedState,
+    applyOpenState,
+    applyGeometry,
+    syncAuraPosition
+  });
+
+  const setMinimized = (next, opts) => {
+    morphController.animateMinimized(next, opts);
+  };
+
+  const setOpen = (next) => {
+    morphController.animateWindowToBall(next);
   };
 
   const navigate = (pageId) => {
@@ -355,7 +371,7 @@ export function createAetherConsole(options = {}) {
   menuToggle.addEventListener('click', () => consoleEl.classList.toggle('menu-open'));
   menuBackdrop.addEventListener('click', () => consoleEl.classList.remove('menu-open'));
   consoleEl.addEventListener('click', (e) => {
-    if (minimized && !e.target.closest('button')) setMinimized(false);
+    if (minimized && !e.target.closest('button')) setMinimized(false, { pressFeedback: true });
   });
   shadow.getElementById('brandBtn').addEventListener('click', () => {
     if (pages[0]) navigate(pages[0].id);
@@ -388,6 +404,7 @@ export function createAetherConsole(options = {}) {
     navigate,
     toast,
     destroy() {
+      morphController.cancel();
       cleanupSprings();
       modeController.destroy();
       document.removeEventListener('visibilitychange', onVisibility);

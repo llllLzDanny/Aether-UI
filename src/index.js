@@ -31,6 +31,8 @@ export {
   animateDepthTransition
 } from './motion/depth.js';
 
+export { createWindowMorphController } from './motion/island.js';
+
 export { AETHER_ICONS, icon } from './shell/icons.js';
 export { createToastManager } from './shell/toast.js';
 export { createAetherConsole } from './shell/console.js';

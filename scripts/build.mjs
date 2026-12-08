@@ -34,6 +34,7 @@ const moduleOrder = [
   'src/tokens/mode.js',
   'src/motion/spring.js',
   'src/motion/depth.js',
+  'src/motion/island.js',
   'src/shell/icons.js',
   'src/shell/toast.js',
   'src/shell/console.js'
@@ -79,6 +80,7 @@ const exportsList = [
   'installSpringControls',
   'computeDepthTravel',
   'animateDepthTransition',
+  'createWindowMorphController',
   'AETHER_ICONS',
   'icon',
   'createToastManager',
