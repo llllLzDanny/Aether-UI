@@ -274,7 +274,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--aether-primary-grad);
-  color: #ffffff;
+  color: var(--aether-primary-ink, #ffffff);
   pointer-events: auto;
   cursor: pointer;
   display: inline-flex;

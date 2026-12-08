@@ -2,6 +2,8 @@
 
 <br />
 
+<img src="./assets/aether-logo.svg" alt="Aether UI Logo" width="400" />
+
 <h1>✦ Aether UI</h1>
 
 <p><strong>以太设计系统 · 把旗舰级 AI 桌面质感，装进你的每一份油猴脚本</strong></p>
@@ -16,7 +18,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square&color=4f86f7&label=CI" alt="CI Status" />
   </a>
   <a href="https://github.com/llllLzDanny/Aether-UI/releases">
-    <img src="https://img.shields.io/badge/version-1.2.1-7c6cf6?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/version-1.3.6-7c6cf6?style=flat-square" alt="Version" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-c084fc?style=flat-square" alt="MIT License" />
@@ -103,9 +105,27 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 | 主题 ID | 正式名称 | 色彩气质 | 标志色阶 | 适用场景 |
 | :--- | :--- | :--- | :--- | :--- |
 | **`iris`** *(默认)* | **Aether Iris · 鸢尾蓝粉** | 柔光蓝紫粉 · 冷瓷白 / 午夜靛蓝 | `#4f86f7` → `#7c6cf6` → `#c084fc` / `#f472b6` | AI 助手、效率控制台、通用自动化脚本 |
-| **`amber`** *(可选)* | **Aether Amber · 琥珀暖金** | 蜂蜜琥珀暖阳 · 暖象牙 / 深焙曜石 | `#f59e0b` → `#f97316` → `#fb7185` | 内容创作、数据看板、通用工具脚本 |
+| **`amber`** *(可选)* | **Aether Amber · 琥珀暖金** | 奶黄柔杏暖橙 · 暖象牙 / 暖棕 | `#fff4cf` → `#ffdc9d` → `#f4ac78` | 内容创作、数据看板、通用工具脚本 |
 
 > 想要自己的专属色系？调用 `registerTheme('emerald', { light, dark })` 只需 10 行代码，详见 [主题扩展指南（docs/THEMING.md）](./docs/THEMING.md)。
+
+---
+
+## ✦ 主题示例图
+
+### Aether Iris
+
+| Light · 日间 | Dark · 夜间 |
+| :---: | :---: |
+| ![Aether/Iris Light-Home](./Aether/Iris%20Light-Home.png) | ![Aether/Iris Dark-Home](./Aether/Iris%20Dark-Home.png) |
+| ![Aether/Iris Light-Dynamic Island](./Aether/Iris%20Light-Dynamic%20Island.png) | ![Aether/Iris Dark-Dynamic Island](./Aether/Iris%20Dark-Dynamic%20Island.png) |
+
+### Aether Amber
+
+| Light · 日间 | Dark · 夜间 |
+| :---: | :---: |
+| ![Aether/Amber Light-Home](./Aether/Amber%20Light-Home.png) | ![Aether/Amber Dark-Home](./Aether/Amber%20Dark-Home.png) |
+| ![Aether/Amber Light-Dynamic Island](./Aether/Amber%20Light-Dynamic%20Island.png) | ![Aether/Amber Dark-Dynamic Island](./Aether/Amber%20Dark-Dynamic%20Island.png) |
 
 ---
 
@@ -329,3 +349,13 @@ const dateTime = createDateTimePicker(otherMount, {
 ## 1.3.4 · 日期时间分栏与炫光交接修正
 
 日期时间融合弹层：开始时间仅占左半栏、结束时间仅占右半栏，另一栏保留日历。灵动岛形变期间参照来客 3.0 隐藏独立光效层，交接完成后在目标位置渐入。
+
+## 1.3.5 · Amber 配色与复选框修正
+
+- Amber 日间主题采用奶黄、柔杏黄与暖橙渐变，夜间主题采用暖棕色系。
+- 修正复选框勾选符号的居中对齐，保留原有弹簧动画。
+
+## 1.3.6 · 拟物复选框与主题展示
+
+- 同步来客操作台复选框的凹陷表面、柔和边缘与勾选弹性动效，保留主题色及居中勾选符号。
+- README 新增 Logo 与八张主题示例图位置。
