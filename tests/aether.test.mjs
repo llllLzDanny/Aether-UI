@@ -193,3 +193,22 @@ test('virtual queue preserves keyed row identity and limits mounted nodes', asyn
     queue.setItems([{id:1}]);assert.equal(queue.mounted,1);queue.destroy();assert.equal(el.children.length,0);
   }finally{globalThis.document=oldDoc;globalThis.cancelAnimationFrame=oldCancel;}
 });
+
+test('segmented control uses one thumb and retargets unequal widths', async () => {
+  const {createSegmentedControl}=await import('../src/components/widgets.js');
+  const old=globalThis.document;
+  class SegmentNode{
+    constructor(){this.children=[];this.style={};this.attrs={};const set=new Set();this.classList={add:(...x)=>x.forEach(v=>set.add(v)),remove:(...x)=>x.forEach(v=>set.delete(v)),toggle:(x,v)=>v?set.add(x):set.delete(x)};}
+    setAttribute(k,v){this.attrs[k]=v;} replaceChildren(...nodes){this.children=nodes;}
+    append(node){node.offsetLeft=this.children.length*50;node.offsetTop=3;node.offsetWidth=this.children.length*40;node.offsetHeight=30;this.children.push(node);}
+    addEventListener(){} getBoundingClientRect(){return {};}
+  }
+  globalThis.document={createElement:()=>new SegmentNode()};
+  try{
+    const root=new SegmentNode();const control=createSegmentedControl(root,[{value:100,label:'100'},{value:10000,label:'10000'}]);
+    const thumb=root.children[0];assert.equal(thumb.style.width,'40px');control.select(10000);
+    assert.equal(root.children[0],thumb);assert.equal(thumb.style.width,'80px');
+    assert.equal(thumb.style.transform,'translate3d(100px,3px,0)');
+    assert.equal(root.children[2].attrs['aria-pressed'],'true');control.destroy();assert.equal(root.children.length,0);
+  }finally{globalThis.document=old;}
+});

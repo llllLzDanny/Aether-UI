@@ -275,3 +275,8 @@ UI Design Author: Danny Liang. 保留 Iris / Amber、浅色 / 深色 / 系统外
 `npm run verify` 重建四个产物并运行 Node 单元测试。
 `npm run test:browser` 执行真实 Chrome 回归，需要可用的 playwright-core（可用 AETHER_PLAYWRIGHT 指向其 ESM 入口）及 Chrome（AETHER_CHROME 指向 executable）。
 当前环境 Chrome 启动被 SIGABRT/EPERM 阻断；真实浏览器视觉等价、连续形变逐帧检查和 CPU/GPU 实测仍待验，不做帧率保证。
+
+### 体验台细节优化（1.3.0）
+- Playground 页面区块间距统一为 14px，卡片内部控件间距 12px，窄窗口卡片内边距适当收紧。
+- `createSegmentedControl` 使用独立选中滑块，380ms 非线性滑动，跟随选项宽度及响应式布局。
+- `createDateRangePicker` 支持 `{popup:true,single:true,min:'YYYY-MM-DD',max:'YYYY-MM-DD'}` 可选参数。双月范围与单日均采用周一开头、固定六周网格、年月导航、区间预览、连续高亮；选择完成、外部点击及 Esc 关闭浮层。默认保留内联展示，日期限制由接入方控制。

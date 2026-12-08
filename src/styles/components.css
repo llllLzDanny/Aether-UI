@@ -497,3 +497,39 @@
 .aether-calendar-day { border:0; background:transparent; color:var(--aether-text); min-height:32px; cursor:pointer; }
 .aether-calendar-day:hover,.aether-calendar-day.in-range { background:var(--aether-btn-bg); }
 .aether-calendar-day.endpoint { border-radius:10px; background:var(--aether-primary-grad); color:white; }
+
+/* Aether Spring · continuous segmented thumb. */
+.aether-segment.has-slider { position:relative; isolation:isolate; max-width:100%; flex-wrap:wrap; }
+.aether-segment.has-slider > .aether-segment-btn { position:relative; z-index:1; min-height:30px; flex:1 1 auto; background:transparent; box-shadow:none; transition:color 160ms ease; }
+.aether-segment.has-slider:not(.slider-ready) > .aether-segment-btn.active { background:var(--aether-card-elevated); box-shadow:var(--aether-btn-shadow); }
+.aether-segment-slider { position:absolute; z-index:0; left:0; top:0; border-radius:10px; background:var(--aether-card-elevated); box-shadow:var(--aether-btn-shadow); pointer-events:none; opacity:0; }
+.slider-ready > .aether-segment-slider { opacity:1; transition:transform 380ms cubic-bezier(.22,1,.36,1),width 380ms cubic-bezier(.22,1,.36,1),height 380ms cubic-bezier(.22,1,.36,1); }
+@media(prefers-reduced-motion:reduce){.slider-ready > .aether-segment-slider{transition:none;}}
+
+/* Aether Surface · matched calendar material and connected range. */
+.aether-calendar { display:block; max-width:530px; min-width:0; }
+.aether-calendar-panel { padding:14px; background:var(--aether-card-elevated); border:0; border-radius:22px; box-shadow:var(--aether-card-shadow); color:var(--aether-text); }
+.aether-calendar-panel[popover] { position:fixed; margin:0; inset:auto; max-height:calc(100dvh - 16px); overflow:auto; pointer-events:auto; }
+.aether-calendar-trigger { width:100%; text-align:left; cursor:pointer; }
+.aether-calendar-head { display:flex; align-items:center; gap:4px; padding-bottom:8px; border-bottom:1px solid var(--aether-line); }
+.aether-calendar-head strong { flex:1; min-width:0; text-align:center; font-size:13px; color:var(--aether-accent); line-height:1.4; }
+.aether-calendar-nav { border:0; border-radius:9px; background:transparent; color:var(--aether-accent); width:28px; height:30px; cursor:pointer; flex-shrink:0; }
+.aether-calendar-nav:disabled,.aether-calendar-day:disabled { opacity:.42; cursor:default; }
+.aether-calendar-nav:not(:disabled):hover { background:var(--aether-accent-soft); }
+.aether-calendar-body { display:flex; gap:12px; margin-top:8px; }
+.aether-calendar-grid { flex:1; min-width:0; gap:3px 0; }
+.aether-calendar-grid > span { font-size:11px; color:var(--aether-muted); padding:5px 0; }
+.aether-calendar-day { border-radius:9px; min-height:32px; font-size:12px; padding:0; }
+.aether-calendar-day.in-range { border-radius:0; background:var(--aether-accent-soft); }
+.aether-calendar-day.endpoint { background:var(--aether-primary-grad); color:white; border-radius:9px; box-shadow:var(--aether-primary-shadow); }
+.aether-calendar-day.range-start:not(.range-end) { border-start-end-radius:0; border-end-end-radius:0; }
+.aether-calendar-day.range-end:not(.range-start) { border-start-start-radius:0; border-end-start-radius:0; }
+.aether-calendar-panel.range-preview .in-range:not(.endpoint) { background:var(--aether-surface-hover); }
+.aether-calendar-day:not(:disabled):hover { box-shadow:inset 0 0 0 1px var(--aether-accent); }
+.aether-calendar-day.outside { background:transparent; }
+.aether-calendar-day.today:not(.endpoint) { color:var(--aether-accent); font-weight:700; }
+.aether-calendar-result { margin-top:10px; color:var(--aether-muted); font-size:12px; text-align:center; }
+.aether-calendar-day:focus-visible,.aether-calendar-nav:focus-visible { outline:2px solid var(--aether-accent); outline-offset:-2px; }
+@media(max-width:460px){.aether-calendar-body{flex-direction:column;}}
+.aether-console.portrait .aether-calendar-panel:not([popover]) .aether-calendar-body { flex-direction:column; }
+.aether-calendar-panel.is-popup:not([popover]) { position:fixed; z-index:100; max-height:calc(100dvh - 16px); overflow:auto; }
