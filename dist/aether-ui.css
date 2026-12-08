@@ -725,8 +725,11 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .aether-menu-toggle {
   display: none;
+  flex: 0 0 auto;
   width: 32px;
   height: 32px;
+  min-width: 32px;
+  aspect-ratio: 1;
   border: 0;
   border-radius: 50%;
   background: var(--aether-glass-btn);
@@ -759,10 +762,17 @@ button { -webkit-tap-highlight-color: transparent; }
   text-overflow: ellipsis;
 }
 
+.aether-console.portrait .aether-subtitle {
+  display: none !important;
+}
+
 .aether-win-btn {
   flex: 0 0 auto;
   width: 31px;
   height: 31px;
+  min-width: 31px;
+  min-height: 31px;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -1250,6 +1260,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Status Pill & Progress ---------- */
 .aether-pill {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1563,7 +1574,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console.minimized .aether-win-btn {
   width: 28px;
   height: 28px;
+  min-width: 28px;
+  min-height: 28px;
   flex: 0 0 28px;
+  aspect-ratio: 1;
   border-radius: 50%;
 }
 

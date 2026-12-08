@@ -139,7 +139,10 @@
 .aether-console.minimized .aether-win-btn {
   width: 28px;
   height: 28px;
+  min-width: 28px;
+  min-height: 28px;
   flex: 0 0 28px;
+  aspect-ratio: 1;
   border-radius: 50%;
 }
 

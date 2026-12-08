@@ -105,6 +105,7 @@ test('dist build artifacts exist and export expected public API', async () => {
   assert.ok(esm.AETHER_CSS.includes('--aether-aura-spectrum'));
   assert.ok(esm.AETHER_CSS.includes('border-radius: 27px !important'));
   assert.ok(esm.AETHER_CSS.includes('.aether-console.minimized .aether-subtitle'));
+  assert.ok(esm.AETHER_CSS.includes('.aether-console.portrait .aether-subtitle'));
   assert.ok(!esm.AETHER_CSS.includes('Gemini'));
 });
 
