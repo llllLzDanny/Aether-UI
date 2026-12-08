@@ -19,6 +19,8 @@ export const AETHER_ICONS = {
   play: '<path d="m8.4 5.6 9.4 6.4-9.4 6.4Z"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
   check: '<path d="m5 12.4 4.4 4.4L19 6.8"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  arrowUp: '<path d="M12 19V5"/><path d="m6.5 10.5 5.5-5.5 5.5 5.5"/>',
   bolt: '<path d="M13 2.5 4.8 13h6.4L10.5 21.5 19.2 11h-6.4Z"/>'
 };
 

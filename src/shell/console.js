@@ -1,13 +1,16 @@
 /**
- * Aether UI · Standalone Userscript Console Shell
+ * Aether UI · Standalone Userscript Console Shell (Full Aether Interaction)
  *
- * Mounts an isolated Shadow DOM floating console with:
- * - Theme selection (`theme: 'iris' | 'amber' | custom`)
- * - Mode selection (`mode: 'light' | 'dark' | 'system'`)
- * - Hover-only zero-reflow icon rail & portrait drawer
- * - Dynamic Island minimize state + Gemini AI thinking aura
- * - 3D glossy floating ball
- * - Aether Spring tactile physics + Aether Depth page transitions
+ * Complete interaction parity with Douyin LaiKe Ops Console:
+ * - Theme (`iris` | `amber` | custom) × Mode (`light` | `dark` | `system`)
+ * - 5-edge resize (left / right / top / bottom / SE) + centered symmetric resize
+ * - Double-click resize edges (width toggles large<->small, height toggles min<->max)
+ * - 3-tier layout hysteresis snapping (large / medium / small) + 280ms FLIP choreography
+ * - Topbar drag + double-click topbar to toggle Dynamic Island + layout toggle button
+ * - Hover-only zero-reflow icon rail + sliding active highlight + hover-open portrait drawer + Escape close
+ * - Two-stage Dynamic Island liquid spring morph + 420ms dual-track 3D Ball flight morph
+ * - Draggable 3D Floating Ball (5px click-vs-drag threshold) + Alt+Shift+L global hotkey
+ * - Custom draggable overlay scrollbar + floating Back-to-Top pill + smooth <details> accordions
  */
 
 import { getTheme, renderThemeCSS } from '../tokens/themes.js';
@@ -15,6 +18,8 @@ import { createModeController } from '../tokens/mode.js';
 import { installSpringControls } from '../motion/spring.js';
 import { animateDepthTransition } from '../motion/depth.js';
 import { createWindowMorphController } from '../motion/island.js';
+import { captureResponsiveMotion, finishResponsiveMotion, installDetailsMotion } from '../motion/responsive.js';
+import { installOverlayScrollbar } from './scrollbar.js';
 import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
 
@@ -22,16 +27,19 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
+const LAYOUT_WIDTHS = { large: 1020, medium: 740, small: 420 };
+
 export function createAetherConsole(options = {}) {
   const {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.0.0', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.0', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
-    width = 860,
-    height = 580,
+    layout: initialLayout = 'large',
+    height = 600,
+    hotkey = true,
     pages = [],
     initialPage = pages[0]?.id || null,
     css = '',
@@ -40,7 +48,6 @@ export function createAetherConsole(options = {}) {
     onModeChange = null
   } = options;
 
-  // Remove existing host with the same id if re-mounting
   document.getElementById(id)?.remove();
 
   const host = document.createElement('div');
@@ -53,12 +60,22 @@ export function createAetherConsole(options = {}) {
   let minimized = false;
   let open = true;
   let thinking = false;
+  let layout = ['large', 'medium', 'small'].includes(initialLayout) ? initialLayout : 'large';
+  let layoutHeights = { [layout]: height };
+  let resizePreviewWidth = null;
+  let layoutTimer = null;
+
+  const targetWidthFor = (tier) => Math.min(LAYOUT_WIDTHS[tier] || 960, Math.max(360, window.innerWidth - 32));
+  const initW = targetWidthFor(layout);
+  const initH = Math.min(height, Math.max(380, window.innerHeight - 48));
+
   let rect = {
-    width: Math.min(width, Math.max(360, window.innerWidth - 48)),
-    height: Math.min(height, Math.max(420, window.innerHeight - 64)),
-    left: Math.max(24, Math.round((window.innerWidth - Math.min(width, window.innerWidth - 48)) / 2)),
-    top: Math.max(24, Math.round((window.innerHeight - Math.min(height, window.innerHeight - 64)) / 2))
+    width: initW,
+    height: initH,
+    left: Math.max(16, Math.round((window.innerWidth - initW) / 2)),
+    top: Math.max(16, Math.round((window.innerHeight - initH) / 2))
   };
+  let ballPos = { right: 26, bottom: 26 };
 
   const ringGradId = `aetherRingGrad-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -69,7 +86,7 @@ export function createAetherConsole(options = {}) {
       <div class="aether-island-aura-halo"><div class="aether-island-aura-spinner"></div></div>
       <div class="aether-island-aura-glow"></div>
     </div>
-    <div class="aether-console" id="console" data-aether-theme="${currentTheme}" data-theme="light">
+    <div class="aether-console" id="console" data-aether-theme="${currentTheme}" data-theme="light" data-layout="${layout}">
       <button class="aether-menu-backdrop" id="menuBackdrop" type="button" aria-label="Close navigation"></button>
       <aside class="aether-rail" id="rail" aria-label="Navigation">
         <button class="aether-brand" id="brandBtn" type="button">
@@ -79,13 +96,15 @@ export function createAetherConsole(options = {}) {
             <span class="aether-brand-name">${brand.name || 'Aether Console'}</span>
           </span>
         </button>
-        <nav class="aether-nav" id="nav"></nav>
+        <nav class="aether-nav" id="nav">
+          <div class="aether-nav-slider" id="navSlider" aria-hidden="true"></div>
+        </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.0.0'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.2.0'}</div>
         </div>
       </aside>
-      <header class="aether-topbar" id="topbar">
+      <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
         <div class="aether-top-left">
           <button class="aether-menu-toggle" id="menuToggle" type="button" aria-label="Menu">${icon('menu')}</button>
           <span class="aether-pill" id="statusPill"><span class="aether-pill-dot"></span><span id="statusPillText">Idle</span></span>
@@ -108,18 +127,27 @@ export function createAetherConsole(options = {}) {
         </div>
         <div class="aether-top-right">
           <div class="aether-top-controls">
-            <button class="aether-win-btn" id="modeBtn" type="button" title="Cycle mode (light / dark / system)">${icon('sun')}</button>
-            <button class="aether-win-btn" id="minBtn" type="button" title="Toggle Dynamic Island">${icon('minus')}</button>
-            <button class="aether-win-btn close" id="closeBtn" type="button" title="Collapse to floating ball">${icon('close')}</button>
+            <button class="aether-win-btn" id="modeBtn" type="button" title="切换外观模式 (light / dark / system)">${icon('sun')}</button>
+            <button class="aether-win-btn" id="minBtn" type="button" title="收起至灵动岛">${icon('minus')}</button>
+            <button class="aether-win-btn" id="layoutBtn" type="button" title="切换大/小布局">${icon('layers')}</button>
+            <button class="aether-win-btn close" id="closeBtn" type="button" title="收起至 3D 悬浮球 (Alt+Shift+L)">${icon('close')}</button>
           </div>
         </div>
       </header>
       <div class="aether-stage-wrap">
         <main class="aether-content" id="content"></main>
+        <div class="aether-scrollbar" id="scrollbar" hidden aria-hidden="true">
+          <div class="aether-scrollbar-thumb" id="scrollbarThumb"></div>
+        </div>
+        <button class="aether-to-top" id="toTop" type="button" title="回到顶部">${icon('arrowUp')}<span>顶部</span></button>
       </div>
-      <div class="aether-resize-se" id="resizeSe" title="Resize"></div>
+      <div class="aether-resize-left" id="resizeLeft" title="左右拖动切换大/中/小布局 · 双击快速切换"></div>
+      <div class="aether-resize-right" id="resizeRight" title="左右拖动切换大/中/小布局 · 双击快速切换"></div>
+      <div class="aether-resize-top" id="resizeTop" title="上下拖动调整高度 · 双击最大/恢复"></div>
+      <div class="aether-resize-bottom" id="resizeBottom" title="上下拖动调整高度 · 双击最大/恢复"></div>
+      <div class="aether-resize-se" id="resizeSe" title="拖动调整窗口尺寸"></div>
     </div>
-    <button class="aether-ball" id="ball" hidden type="button" data-aether-theme="${currentTheme}" data-theme="light" title="Open console">
+    <button class="aether-ball" id="ball" hidden type="button" data-aether-theme="${currentTheme}" data-theme="light" title="单击打开控制台 · 拖动可移动位置">
       <span class="aether-ball-aura" aria-hidden="true"><span class="aether-ball-aura-spinner"></span></span>
       ${icon(brand.icon || 'spark')}
       <span class="aether-ball-label">${ballLabel}</span>
@@ -130,7 +158,9 @@ export function createAetherConsole(options = {}) {
   const consoleEl = shadow.getElementById('console');
   const customThemeStyle = shadow.getElementById('aetherCustomThemeStyle');
   const islandAuraEl = shadow.getElementById('islandAura');
+  const railEl = shadow.getElementById('rail');
   const navEl = shadow.getElementById('nav');
+  const navSliderEl = shadow.getElementById('navSlider');
   const contentEl = shadow.getElementById('content');
   const topbarEl = shadow.getElementById('topbar');
   const crumbEl = shadow.getElementById('crumb');
@@ -142,12 +172,15 @@ export function createAetherConsole(options = {}) {
   const islandPctEl = shadow.getElementById('islandPct');
   const modeBtn = shadow.getElementById('modeBtn');
   const minBtn = shadow.getElementById('minBtn');
+  const layoutBtn = shadow.getElementById('layoutBtn');
   const closeBtn = shadow.getElementById('closeBtn');
   const menuToggle = shadow.getElementById('menuToggle');
   const menuBackdrop = shadow.getElementById('menuBackdrop');
   const ballEl = shadow.getElementById('ball');
-  const resizeSe = shadow.getElementById('resizeSe');
+  const toTopEl = shadow.getElementById('toTop');
   const toast = createToastManager(shadow.getElementById('toasts'));
+
+  const isHorizontallyCentered = (l, w) => Math.abs((l + w / 2) - window.innerWidth / 2) <= 28;
 
   const syncAuraPosition = () => {
     if (!open || !thinking || consoleEl.classList.contains('island-morphing')) {
@@ -165,6 +198,23 @@ export function createAetherConsole(options = {}) {
     islandAuraEl.classList.add('is-active');
   };
 
+  const syncNavSlider = () => {
+    const active = navEl.querySelector('.aether-nav-item.active');
+    if (!active) {
+      navSliderEl.style.opacity = '0';
+      return;
+    }
+    navSliderEl.style.opacity = '1';
+    navSliderEl.style.height = `${active.offsetHeight || 40}px`;
+    navSliderEl.style.transform = `translate3d(0, ${active.offsetTop}px, 0)`;
+  };
+
+  const setMenuOpen = (nextOpen) => {
+    const expanded = Boolean(nextOpen) && consoleEl.classList.contains('portrait') && !minimized;
+    consoleEl.classList.toggle('menu-open', expanded);
+    menuToggle.setAttribute('aria-expanded', String(expanded));
+  };
+
   const applyGeometry = () => {
     if (minimized) {
       const islandW = Math.min(440, window.innerWidth - 24);
@@ -174,23 +224,65 @@ export function createAetherConsole(options = {}) {
       consoleEl.style.width = `${islandW}px`;
       consoleEl.style.height = '58px';
     } else {
-      rect.width = clamp(rect.width, 360, window.innerWidth - 24);
-      rect.height = clamp(rect.height, 360, window.innerHeight - 24);
-      rect.left = clamp(rect.left, 12, Math.max(12, window.innerWidth - rect.width - 12));
-      rect.top = clamp(rect.top, 12, Math.max(12, window.innerHeight - rect.height - 12));
-      consoleEl.style.left = `${rect.left}px`;
-      consoleEl.style.top = `${rect.top}px`;
-      consoleEl.style.width = `${rect.width}px`;
-      consoleEl.style.height = `${rect.height}px`;
-      consoleEl.classList.toggle('portrait', rect.width < 560);
+      const displayW = resizePreviewWidth ?? targetWidthFor(layout);
+      const displayH = layoutHeights[layout] || rect.height;
+      rect.width = clamp(displayW, 360, window.innerWidth - 16);
+      rect.height = clamp(displayH, 320, window.innerHeight - 16);
+      rect.left = clamp(rect.left, -rect.width + 160, Math.max(12, window.innerWidth - 120));
+      rect.top = clamp(rect.top, 8, Math.max(8, window.innerHeight - 64));
+      consoleEl.style.left = `${Math.round(rect.left)}px`;
+      consoleEl.style.top = `${Math.round(rect.top)}px`;
+      consoleEl.style.width = `${Math.round(rect.width)}px`;
+      consoleEl.style.height = `${Math.round(rect.height)}px`;
+      consoleEl.dataset.layout = layout;
+      consoleEl.classList.toggle('portrait', layout === 'small' || rect.width < 560);
+      layoutBtn.title = layout === 'small' ? '切换大布局' : '切换小布局';
     }
     syncAuraPosition();
+    scrollbar.sync();
   };
+
+  const setLayout = (nextLayout) => {
+    const target = ['large', 'medium', 'small'].includes(nextLayout) ? nextLayout : 'large';
+    if (target === layout && !minimized) return;
+    if (minimized) { setMinimized(false); return; }
+
+    const prevRect = consoleEl.getBoundingClientRect();
+    const centered = isHorizontallyCentered(prevRect.left, prevRect.width);
+    const centerX = prevRect.left + prevRect.width / 2;
+    const flipSnapshot = captureResponsiveMotion(consoleEl, layout, target, { open, minimized });
+
+    layout = target;
+    const nextW = targetWidthFor(layout);
+    rect.width = nextW;
+    if (centered) rect.left = clamp(Math.round(centerX - nextW / 2), 12, Math.max(12, window.innerWidth - nextW - 12));
+    else rect.left = clamp(rect.left, 12, Math.max(12, window.innerWidth - nextW - 12));
+
+    consoleEl.classList.add('layout-transition');
+    setMenuOpen(false);
+    applyGeometry();
+    finishResponsiveMotion(consoleEl, flipSnapshot);
+
+    clearTimeout(layoutTimer);
+    layoutTimer = setTimeout(() => {
+      consoleEl.classList.remove('layout-transition');
+      syncAuraPosition();
+      scrollbar.sync();
+    }, 360);
+  };
+
+  const scrollbar = installOverlayScrollbar({
+    consoleEl,
+    contentEl,
+    trackEl: shadow.getElementById('scrollbar'),
+    thumbEl: shadow.getElementById('scrollbarThumb'),
+    isVisible: () => open && !minimized && !consoleEl.classList.contains('menu-open')
+  });
 
   const syncModeIcon = (mode, resolved) => {
     const iconName = mode === 'system' ? 'monitor' : resolved === 'dark' ? 'moon' : 'sun';
     modeBtn.innerHTML = icon(iconName);
-    modeBtn.title = `Mode: ${mode} (${resolved})`;
+    modeBtn.title = `外观模式: ${mode} (${resolved})`;
   };
 
   const applyResolvedAttributes = (themeId, resolvedMode) => {
@@ -201,11 +293,7 @@ export function createAetherConsole(options = {}) {
     ballEl.setAttribute('data-aether-theme', themeId);
     ballEl.setAttribute('data-theme', resolvedMode);
     const themeObj = getTheme(themeId);
-    if (themeId !== 'iris' && themeId !== 'amber') {
-      customThemeStyle.textContent = renderThemeCSS(themeObj);
-    } else {
-      customThemeStyle.textContent = '';
-    }
+    customThemeStyle.textContent = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
   };
 
   const modeController = createModeController(initialMode, ({ mode, resolved }) => {
@@ -232,13 +320,11 @@ export function createAetherConsole(options = {}) {
     ballEl.classList.toggle('is-thinking', thinking);
     statusPillEl.hidden = thinking && progress !== null;
     islandProgressEl.hidden = !(thinking && progress !== null);
-    if (label) statusPillTextEl.textContent = label;
-    else statusPillTextEl.textContent = thinking ? 'AI Thinking…' : 'Idle';
+    statusPillTextEl.textContent = label || (thinking ? 'AI Thinking…' : 'Idle');
 
     if (thinking && progress !== null) {
       const pct = clamp(Math.round(progress), 0, 100);
-      const circumference = 69.115;
-      islandArcEl.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+      islandArcEl.style.strokeDashoffset = String(69.115 * (1 - pct / 100));
       islandPctEl.textContent = `${pct}%`;
       islandProgressEl.classList.toggle('indeterminate', progress < 0);
     }
@@ -248,7 +334,7 @@ export function createAetherConsole(options = {}) {
   const applyMinimizedState = (next) => {
     minimized = Boolean(next);
     consoleEl.classList.toggle('minimized', minimized);
-    consoleEl.classList.remove('menu-open');
+    setMenuOpen(false);
   };
 
   const applyOpenState = (next) => {
@@ -271,13 +357,8 @@ export function createAetherConsole(options = {}) {
     syncAuraPosition
   });
 
-  const setMinimized = (next, opts) => {
-    morphController.animateMinimized(next, opts);
-  };
-
-  const setOpen = (next) => {
-    morphController.animateWindowToBall(next);
-  };
+  const setMinimized = (next, opts) => morphController.animateMinimized(next, opts);
+  const setOpen = (next) => morphController.animateWindowToBall(next);
 
   const navigate = (pageId) => {
     const targetIndex = pages.findIndex((p) => p.id === pageId);
@@ -291,7 +372,8 @@ export function createAetherConsole(options = {}) {
     for (const btn of navEl.querySelectorAll('.aether-nav-item')) {
       btn.classList.toggle('active', btn.dataset.page === page.id);
     }
-    consoleEl.classList.remove('menu-open');
+    setMenuOpen(false);
+    requestAnimationFrame(syncNavSlider);
 
     const stage = document.createElement('div');
     stage.className = 'aether-page-stage';
@@ -305,9 +387,11 @@ export function createAetherConsole(options = {}) {
 
     const direction = prevIndex < 0 || targetIndex >= prevIndex ? 1 : -1;
     animateDepthTransition(contentEl, stage, { direction });
+    contentEl.scrollTop = 0;
+    toTopEl.classList.remove('visible');
+    requestAnimationFrame(() => scrollbar.sync());
   };
 
-  // Build navigation items
   pages.forEach((page) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -318,58 +402,202 @@ export function createAetherConsole(options = {}) {
     navEl.append(btn);
   });
 
-  // Topbar drag
+  /* ---------- Topbar Drag & Double-Click Dynamic Island ---------- */
   let dragState = null;
   topbarEl.addEventListener('pointerdown', (e) => {
     if (minimized || e.button !== 0 || e.target.closest('button')) return;
-    dragState = { startX: e.clientX, startY: e.clientY, left: rect.left, top: rect.top };
+    const r = consoleEl.getBoundingClientRect();
+    dragState = { x: e.clientX - r.left, y: e.clientY - r.top };
     consoleEl.classList.add('is-dragging');
-    topbarEl.setPointerCapture?.(e.pointerId);
-  });
-  topbarEl.addEventListener('pointermove', (e) => {
-    if (!dragState) return;
-    rect.left = dragState.left + (e.clientX - dragState.startX);
-    rect.top = dragState.top + (e.clientY - dragState.startY);
-    applyGeometry();
-  });
-  const endDrag = () => {
-    if (!dragState) return;
-    dragState = null;
-    consoleEl.classList.remove('is-dragging');
-  };
-  topbarEl.addEventListener('pointerup', endDrag);
-  topbarEl.addEventListener('pointercancel', endDrag);
-
-  // SE Resize
-  let resizeState = null;
-  resizeSe.addEventListener('pointerdown', (e) => {
-    if (minimized || e.button !== 0) return;
     e.preventDefault();
-    resizeState = { startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height };
-    consoleEl.classList.add('is-dragging');
-    resizeSe.setPointerCapture?.(e.pointerId);
   });
-  resizeSe.addEventListener('pointermove', (e) => {
-    if (!resizeState) return;
-    rect.width = resizeState.width + (e.clientX - resizeState.startX);
-    rect.height = resizeState.height + (e.clientY - resizeState.startY);
-    applyGeometry();
-  });
-  const endResize = () => {
-    if (!resizeState) return;
-    resizeState = null;
-    consoleEl.classList.remove('is-dragging');
-  };
-  resizeSe.addEventListener('pointerup', endResize);
-  resizeSe.addEventListener('pointercancel', endResize);
+  const onDocMove = (e) => {
+    if (dragState) {
+      rect.left = e.clientX - dragState.x;
+      rect.top = e.clientY - dragState.y;
+      applyGeometry();
+    } else if (resizeState && e.pointerId === resizeState.pointerId) {
+      const s = resizeState;
+      if (s.axis !== 'height') {
+        const maxW = s.centered
+          ? Math.max(360, Math.min(s.centerX - 8, window.innerWidth - s.centerX - 8) * 2)
+          : Math.max(360, s.edge === 'left' ? s.right - 8 : window.innerWidth - s.left - 8);
+        const dx = (e.clientX - s.x) * (s.edge === 'left' ? -1 : 1);
+        resizePreviewWidth = clamp(s.w + (s.centered ? dx * 2 : dx), Math.min(360, maxW), maxW);
+        if (s.centered) rect.left = s.centerX - resizePreviewWidth / 2;
+        else if (s.edge === 'left') rect.left = s.right - resizePreviewWidth;
 
-  // Window controls
+        const prevLayout = layout;
+        let next = layout;
+        if (next === 'large' && resizePreviewWidth < 930) next = 'medium';
+        if (next === 'medium' && resizePreviewWidth < 550) next = 'small';
+        if (next === 'small' && resizePreviewWidth > 650) next = 'medium';
+        if (next === 'medium' && resizePreviewWidth > 1030) next = 'large';
+        if (next !== prevLayout) {
+          const snap = captureResponsiveMotion(consoleEl, prevLayout, next, { open, minimized });
+          layout = next;
+          applyGeometry();
+          finishResponsiveMotion(consoleEl, snap);
+          return;
+        }
+      }
+      if (s.axis !== 'width') {
+        const maxH = Math.max(320, s.edge === 'top' ? s.bottom - 8 : window.innerHeight - s.top - 8);
+        const dy = (e.clientY - s.y) * (s.edge === 'top' ? -1 : 1);
+        const nextH = clamp(s.h + dy, Math.min(320, maxH), maxH);
+        layoutHeights[layout] = nextH;
+        if (s.edge === 'top') rect.top = s.bottom - nextH;
+      }
+      applyGeometry();
+    }
+  };
+  const onDocUp = (e) => {
+    if (dragState) {
+      dragState = null;
+      consoleEl.classList.remove('is-dragging');
+    }
+    if (resizeState && (!e || e.pointerId === resizeState.pointerId)) {
+      const s = resizeState;
+      resizeState = null;
+      resizePreviewWidth = null;
+      consoleEl.classList.remove('is-resizing');
+      consoleEl.style.removeProperty('--aether-resize-cursor');
+      if (s.axis !== 'height') {
+        const settledW = targetWidthFor(layout);
+        if (s.centered) rect.left = clamp(Math.round(s.centerX - settledW / 2), 12, Math.max(12, window.innerWidth - settledW - 12));
+        else if (s.edge === 'left') rect.left = clamp(Math.round(s.right - settledW), 12, Math.max(12, window.innerWidth - settledW - 12));
+      }
+      consoleEl.classList.add('layout-transition');
+      applyGeometry();
+      clearTimeout(layoutTimer);
+      layoutTimer = setTimeout(() => {
+        consoleEl.classList.remove('layout-transition');
+        syncAuraPosition();
+        scrollbar.sync();
+      }, 360);
+      if (s.handle.hasPointerCapture?.(s.pointerId)) s.handle.releasePointerCapture(s.pointerId);
+    }
+  };
+  document.addEventListener('pointermove', onDocMove, { passive: true });
+  document.addEventListener('pointerup', onDocUp);
+  document.addEventListener('pointercancel', onDocUp);
+
+  topbarEl.addEventListener('dblclick', (e) => {
+    if (e.button !== 0 || e.target.closest('button') || dragState || resizeState) return;
+    e.preventDefault();
+    setMinimized(!minimized);
+  });
+
+  /* ---------- 5-Edge Resize + Double-Click Edge Snap ---------- */
+  let resizeState = null;
+  const resizeHandles = [
+    [shadow.getElementById('resizeSe'), 'corner', 'both'],
+    [shadow.getElementById('resizeRight'), 'right', 'width'],
+    [shadow.getElementById('resizeLeft'), 'left', 'width'],
+    [shadow.getElementById('resizeBottom'), 'bottom', 'height'],
+    [shadow.getElementById('resizeTop'), 'top', 'height']
+  ];
+  for (const [handle, edge, axis] of resizeHandles) {
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || minimized || resizeState) return;
+      const r = consoleEl.getBoundingClientRect();
+      clearTimeout(layoutTimer);
+      consoleEl.classList.remove('layout-transition');
+      consoleEl.classList.add('is-resizing');
+      setMenuOpen(false);
+      consoleEl.style.setProperty('--aether-resize-cursor', axis === 'width' ? 'ew-resize' : axis === 'height' ? 'ns-resize' : 'nwse-resize');
+      resizeState = {
+        x: e.clientX, y: e.clientY, w: r.width, h: r.height,
+        left: r.left, top: r.top, right: r.right, bottom: r.bottom,
+        centered: axis !== 'height' && isHorizontallyCentered(r.left, r.width),
+        centerX: r.left + r.width / 2,
+        edge, axis, handle, pointerId: e.pointerId
+      };
+      resizePreviewWidth = r.width;
+      layoutHeights[layout] = r.height;
+      handle.setPointerCapture?.(e.pointerId);
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    handle.addEventListener('dblclick', (e) => {
+      if (e.button !== 0 || minimized) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (axis !== 'height') {
+        setLayout(layout === 'large' ? 'small' : 'large');
+      } else {
+        const maxH = Math.min(820, Math.max(360, window.innerHeight - 24));
+        const minH = Math.min(540, maxH);
+        const r = consoleEl.getBoundingClientRect();
+        layoutHeights[layout] = r.height >= maxH - 16 ? minH : maxH;
+        consoleEl.classList.add('layout-transition');
+        applyGeometry();
+        clearTimeout(layoutTimer);
+        layoutTimer = setTimeout(() => consoleEl.classList.remove('layout-transition'), 360);
+      }
+    });
+  }
+
+  /* ---------- Draggable 3D Floating Ball (5px Drag Threshold) ---------- */
+  const applyBallPos = () => {
+    const bw = ballEl.offsetWidth || 60;
+    const bh = ballEl.offsetHeight || 60;
+    ballPos.right = clamp(ballPos.right, 8, Math.max(8, window.innerWidth - bw - 8));
+    ballPos.bottom = clamp(ballPos.bottom, 8, Math.max(8, window.innerHeight - bh - 8));
+    ballEl.style.right = `${ballPos.right}px`;
+    ballEl.style.bottom = `${ballPos.bottom}px`;
+  };
+  let ballDrag = null;
+  let ballWasDragged = false;
+  ballEl.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || ballDrag) return;
+    const s = getComputedStyle(ballEl);
+    ballDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, right: parseFloat(s.right) || 26, bottom: parseFloat(s.bottom) || 26 };
+    ballWasDragged = false;
+    ballEl.setPointerCapture?.(e.pointerId);
+  });
+  ballEl.addEventListener('pointermove', (e) => {
+    if (!ballDrag || ballDrag.id !== e.pointerId) return;
+    const dx = e.clientX - ballDrag.x;
+    const dy = e.clientY - ballDrag.y;
+    if (!ballWasDragged && Math.hypot(dx, dy) < 5) return;
+    ballWasDragged = true;
+    ballEl.classList.add('dragging');
+    ballPos.right = ballDrag.right - dx;
+    ballPos.bottom = ballDrag.bottom - dy;
+    applyBallPos();
+  });
+  const endBallDrag = (e) => {
+    if (!ballDrag || (e && e.pointerId !== ballDrag.id)) return;
+    ballDrag = null;
+    ballEl.classList.remove('dragging');
+  };
+  ballEl.addEventListener('pointerup', endBallDrag);
+  ballEl.addEventListener('pointercancel', endBallDrag);
+  ballEl.addEventListener('lostpointercapture', endBallDrag);
+  ballEl.addEventListener('click', (e) => {
+    if (e.detail === 0 || !ballWasDragged) setOpen(true);
+  });
+
+  /* ---------- Topbar Controls, Portrait Hover Menu, Back-to-Top, Hotkey ---------- */
   modeBtn.addEventListener('click', () => modeController.cycle());
   minBtn.addEventListener('click', () => setMinimized(!minimized));
+  layoutBtn.addEventListener('click', () => setLayout(layout === 'small' ? 'large' : 'small'));
   closeBtn.addEventListener('click', () => setOpen(false));
-  ballEl.addEventListener('click', () => setOpen(true));
-  menuToggle.addEventListener('click', () => consoleEl.classList.toggle('menu-open'));
-  menuBackdrop.addEventListener('click', () => consoleEl.classList.remove('menu-open'));
+  menuToggle.addEventListener('click', () => setMenuOpen(!consoleEl.classList.contains('menu-open')));
+  menuToggle.addEventListener('mouseenter', () => {
+    if (consoleEl.classList.contains('portrait') && !minimized) setMenuOpen(true);
+  });
+  menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+  railEl.addEventListener('mouseleave', () => {
+    if (consoleEl.classList.contains('portrait') && consoleEl.classList.contains('menu-open')) setMenuOpen(false);
+  });
+  consoleEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && consoleEl.classList.contains('menu-open')) {
+      e.preventDefault();
+      setMenuOpen(false);
+    }
+  });
   consoleEl.addEventListener('click', (e) => {
     if (minimized && !e.target.closest('button')) setMinimized(false, { pressFeedback: true });
   });
@@ -377,16 +605,33 @@ export function createAetherConsole(options = {}) {
     if (pages[0]) navigate(pages[0].id);
   });
 
-  // Pause decorative aura animations when tab is hidden
+  contentEl.addEventListener('scroll', () => {
+    toTopEl.classList.toggle('visible', contentEl.scrollTop > 160);
+  }, { passive: true });
+  toTopEl.addEventListener('click', () => {
+    contentEl.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const onHotkey = (e) => {
+    if (!hotkey) return;
+    if (e.altKey && e.shiftKey && (e.code === 'KeyL' || e.key.toLowerCase() === 'l')) {
+      e.preventDefault();
+      setOpen(!open);
+    }
+  };
+  document.addEventListener('keydown', onHotkey);
+
   const onVisibility = () => {
     consoleEl.classList.toggle('aether-paused', document.hidden);
     islandAuraEl.classList.toggle('aether-paused', document.hidden);
     ballEl.classList.toggle('aether-paused', document.hidden);
   };
   document.addEventListener('visibilitychange', onVisibility);
-  window.addEventListener('resize', applyGeometry);
+  const onWinResize = () => { applyBallPos(); applyGeometry(); };
+  window.addEventListener('resize', onWinResize);
 
   const cleanupSprings = installSpringControls(shadow);
+  const cleanupDetails = installDetailsMotion(shadow);
 
   const api = {
     host,
@@ -398,6 +643,8 @@ export function createAetherConsole(options = {}) {
     setMode,
     getMode: () => modeController.getMode(),
     getResolvedMode: () => modeController.getResolved(),
+    setLayout,
+    getLayout: () => layout,
     setThinking,
     setMinimized,
     setOpen,
@@ -405,10 +652,16 @@ export function createAetherConsole(options = {}) {
     toast,
     destroy() {
       morphController.cancel();
+      scrollbar.destroy();
       cleanupSprings();
+      cleanupDetails();
       modeController.destroy();
+      document.removeEventListener('pointermove', onDocMove);
+      document.removeEventListener('pointerup', onDocUp);
+      document.removeEventListener('pointercancel', onDocUp);
+      document.removeEventListener('keydown', onHotkey);
       document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('resize', applyGeometry);
+      window.removeEventListener('resize', onWinResize);
       host.remove();
     }
   };

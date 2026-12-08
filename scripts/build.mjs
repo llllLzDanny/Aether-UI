@@ -35,8 +35,10 @@ const moduleOrder = [
   'src/motion/spring.js',
   'src/motion/depth.js',
   'src/motion/island.js',
+  'src/motion/responsive.js',
   'src/shell/icons.js',
   'src/shell/toast.js',
+  'src/shell/scrollbar.js',
   'src/shell/console.js'
 ];
 
@@ -81,6 +83,11 @@ const exportsList = [
   'computeDepthTravel',
   'animateDepthTransition',
   'createWindowMorphController',
+  'captureResponsiveMotion',
+  'finishResponsiveMotion',
+  'animateReorder',
+  'installDetailsMotion',
+  'installOverlayScrollbar',
   'AETHER_ICONS',
   'icon',
   'createToastManager',

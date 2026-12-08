@@ -61,9 +61,21 @@ button { -webkit-tap-highlight-color: transparent; }
     inset 0 1px 0 rgba(255, 255, 255, .10);
 }
 
-.aether-console.is-dragging {
-  cursor: grabbing;
+.aether-console.is-dragging,
+.aether-console.is-resizing {
+  cursor: var(--aether-resize-cursor, grabbing);
   --aether-rail-blur: 8px;
+  user-select: none;
+}
+
+.aether-console.layout-transition {
+  transition:
+    left 340ms cubic-bezier(.22, 1, .36, 1),
+    top 340ms cubic-bezier(.22, 1, .36, 1),
+    width 340ms cubic-bezier(.22, 1, .36, 1),
+    height 340ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow .28s ease,
+    border-radius .28s ease;
 }
 
 .aether-console.is-hidden {
@@ -163,6 +175,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-nav {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -172,8 +185,26 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-nav::-webkit-scrollbar { display: none; }
 
+.aether-nav-slider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--aether-card-elevated);
+  box-shadow: var(--aether-card-shadow);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 360ms cubic-bezier(.22, 1, .36, 1),
+    height 260ms cubic-bezier(.22, 1, .36, 1),
+    opacity 180ms ease;
+}
+
 .aether-nav-item {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -199,9 +230,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-nav-item.active {
-  background: var(--aether-card-elevated);
   color: var(--aether-text);
-  box-shadow: var(--aether-card-shadow);
 }
 
 .aether-nav-item.active .aether-ico {
@@ -420,18 +449,100 @@ button { -webkit-tap-highlight-color: transparent; }
   position: relative;
   width: 100%;
   height: 100%;
-  padding: 22px 24px 28px;
+  padding: 22px 24px 36px;
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: var(--aether-line) transparent;
+  scrollbar-width: none;
+}
+.aether-content::-webkit-scrollbar { display: none; }
+
+.aether-scrollbar {
+  position: absolute;
+  top: 12px;
+  right: 5px;
+  bottom: 12px;
+  width: 10px;
+  z-index: 20;
+  cursor: pointer;
+}
+
+.aether-scrollbar-thumb {
+  width: 5px;
+  margin-left: 3px;
+  border-radius: 999px;
+  background: var(--aether-line);
+  transition: background 160ms ease, width 160ms ease;
+  will-change: transform;
+}
+
+.aether-scrollbar:hover .aether-scrollbar-thumb,
+.aether-scrollbar.dragging .aether-scrollbar-thumb {
+  width: 7px;
+  margin-left: 2px;
+  background: var(--aether-accent);
+}
+
+.aether-to-top {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 22;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--aether-rail-flyout-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: var(--aether-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: var(--aether-rail-flyout-shadow);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.aether-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .aether-page-stage {
   will-change: transform, opacity;
 }
 
-/* ---------- Edge Resize Handle ---------- */
+/* ---------- 5-Edge Resize Handles (Left / Right / Top / Bottom / SE) ---------- */
+.aether-resize-left,
+.aether-resize-right {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 30;
+}
+.aether-resize-left { left: 0; }
+.aether-resize-right { right: 0; }
+
+.aether-resize-top,
+.aether-resize-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  height: 8px;
+  cursor: ns-resize;
+  z-index: 30;
+}
+.aether-resize-top { top: 0; }
+.aether-resize-bottom { bottom: 0; }
+
 .aether-resize-se {
   position: absolute;
   right: 0;
@@ -439,7 +550,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 18px;
   height: 18px;
   cursor: nwse-resize;
-  z-index: 30;
+  z-index: 32;
 }
 
 @media (prefers-reduced-motion: reduce) {

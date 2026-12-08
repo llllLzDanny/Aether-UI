@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aether UI · Interactive Playground</title>
+  <title>Aether UI · 以太交互体验台</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -18,7 +18,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       transition: background .3s ease, color .3s ease;
     }
     body.host-dark {
@@ -30,7 +30,7 @@
     }
     .host-note {
       font-size: 12px;
-      opacity: .68;
+      opacity: .72;
       text-align: center;
       user-select: none;
     }
@@ -38,11 +38,11 @@
 </head>
 <body>
   <div class="host-note">
-    Aether UI Interactive Playground · Simulated Host Webpage (Shadow DOM Isolated)
+    Aether UI Playground · 双击标题栏切灵动岛 · 拖动五边缩放/双击边缘切档位 · Alt+Shift+L 切 3D 悬浮球
   </div>
 
   <script type="module">
-    import { createAetherConsole } from '../dist/aether-ui.esm.js';
+    import { createAetherConsole, animateReorder } from '../dist/aether-ui.esm.js';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -50,41 +50,42 @@
     const consoleApi = createAetherConsole({
       theme: 'iris',
       mode: 'light',
+      layout: 'large',
       brand: {
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
-        version: '1.0.0',
+        version: '1.2.0',
         author: 'Danny Liang',
         icon: 'spark'
       },
-      statusText: 'Shadow DOM Isolated',
+      statusText: 'Aether Interaction Ready',
       ballLabel: 'Aether',
-      width: 900,
-      height: 600,
+      height: 620,
       onModeChange: ({ resolved }) => {
         document.body.classList.toggle('host-dark', resolved === 'dark');
       },
       pages: [
         {
           id: 'studio',
-          label: 'Theme Studio',
-          title: 'Aether UI Studio',
-          subtitle: '拟态化物质设计语言 × Gemini AI 思考灵光',
+          label: '以太交互台',
+          title: 'Aether Interaction Studio',
+          subtitle: '拟态化物质设计 × Gemini AI 思考灵光',
           icon: 'palette',
           render(stage, api) {
             const currentTheme = api.getTheme().id;
             const currentMode = api.getMode();
+            const currentLayout = api.getLayout();
             stage.innerHTML = `
               <div class="aether-page-head">
-                <div class="aether-eyebrow">Neumorphic Materiality × Gemini AI Aura</div>
-                <h1>Aether UI 交互体验台</h1>
-                <p>不同主题仅改变色彩 Token（外形、阴影层级、弹簧物理与交互结构完全统一）。抖音来客运营操作台即采用默认主题 <b>Aether Iris（鸢尾蓝粉）</b>。</p>
+                <div class="aether-eyebrow">Aether Interaction · Complete Sync</div>
+                <h1>完整以太交互体验台</h1>
+                <p>体验完整同步的窗口交互逻辑：<b>双击标题栏</b>切换灵动岛、<b>拖动五条边缘</b>对称/单边缩放并自动吸附大/中/小档位、<b>双击边缘</b>极速切档、<b>Alt+Shift+L</b> 收放可拖拽 3D 悬浮球。</p>
               </div>
 
               <div class="aether-grid" style="margin-bottom: 14px;">
                 <div class="aether-card elevated">
                   <h3 class="aether-card-title">主题色板 (theme)</h3>
-                  <p class="aether-card-sub">仅切换色相与灵光光谱，零结构差异。</p>
+                  <p class="aether-card-sub">仅切换色相与灵光光谱，外形与交互零差异。</p>
                   <div class="aether-segment" id="themeSeg">
                     <button class="aether-segment-btn ${currentTheme === 'iris' ? 'active' : ''}" data-theme-val="iris" type="button">Iris · 鸢尾蓝粉</button>
                     <button class="aether-segment-btn ${currentTheme === 'amber' ? 'active' : ''}" data-theme-val="amber" type="button">Amber · 琥珀暖金</button>
@@ -93,22 +94,32 @@
 
                 <div class="aether-card elevated">
                   <h3 class="aether-card-title">外观模式 (mode)</h3>
-                  <p class="aether-card-sub">支持浅色、深色或实时跟随系统外观。</p>
+                  <p class="aether-card-sub">浅色瓷白 / 深色曜黑 / 跟随系统实时切换。</p>
                   <div class="aether-segment" id="modeSeg">
                     <button class="aether-segment-btn ${currentMode === 'light' ? 'active' : ''}" data-mode-val="light" type="button">Light</button>
                     <button class="aether-segment-btn ${currentMode === 'dark' ? 'active' : ''}" data-mode-val="dark" type="button">Dark</button>
                     <button class="aether-segment-btn ${currentMode === 'system' ? 'active' : ''}" data-mode-val="system" type="button">System</button>
                   </div>
                 </div>
+
+                <div class="aether-card elevated">
+                  <h3 class="aether-card-title">三档响应布局 (FLIP)</h3>
+                  <p class="aether-card-sub">切档时可视元素以 280ms 丝滑 FLIP 位移。</p>
+                  <div class="aether-segment" id="layoutSeg">
+                    <button class="aether-segment-btn ${currentLayout === 'large' ? 'active' : ''}" data-layout-val="large" type="button">大</button>
+                    <button class="aether-segment-btn ${currentLayout === 'medium' ? 'active' : ''}" data-layout-val="medium" type="button">中</button>
+                    <button class="aether-segment-btn ${currentLayout === 'small' ? 'active' : ''}" data-layout-val="small" type="button">小</button>
+                  </div>
+                </div>
               </div>
 
               <div class="aether-card elevated aether-thinking" id="aiCard" style="margin-bottom: 14px;">
-                <h3 class="aether-card-title">Gemini AI 思考灵光 (Aether Aura)</h3>
-                <p class="aether-card-sub">启动后将在卡片边缘、灵动岛外环与 3D 悬浮球同步点亮 GPU 合成的流光渐变与进度环。</p>
+                <h3 class="aether-card-title">Gemini AI 思考灵光 &amp; 窗口变形</h3>
+                <p class="aether-card-sub">启动后全窗口外缘、灵动岛与 3D 悬浮球同步流光，收起后依然保持实时进度环与旋转光晕。</p>
                 <div class="aether-row">
                   <button class="aether-btn primary" id="toggleThinking" type="button">启动 AI 思考任务</button>
-                  <button class="aether-btn" id="toIsland" type="button">收起至灵动岛</button>
-                  <button class="aether-btn" id="toBall" type="button">收起至 3D 悬浮球</button>
+                  <button class="aether-btn" id="toIsland" type="button">两段式收起灵动岛</button>
+                  <button class="aether-btn" id="toBall" type="button">双轨飞入 3D 悬浮球</button>
                   <button class="aether-btn ghost" id="toastBtn" type="button">触发 Toast</button>
                 </div>
                 <div style="margin-top: 14px;">
@@ -116,31 +127,55 @@
                 </div>
               </div>
 
-              <div class="aether-grid">
-                <div class="aether-stat"><span class="aether-stat-label">弹簧按键物理</span><span class="aether-stat-value">260 / 12</span></div>
-                <div class="aether-stat"><span class="aether-stat-label">灵动岛流光周期</span><span class="aether-stat-value">6.4s</span></div>
-                <div class="aether-stat"><span class="aether-stat-label">Shadow DOM 隔离</span><span class="aether-stat-value">100%</span></div>
+              <div class="aether-card" style="margin-bottom: 14px;">
+                <div class="aether-row" style="justify-content: space-between; margin-bottom: 12px;">
+                  <div>
+                    <h3 class="aether-card-title" style="margin:0;">FLIP 网格换位动效</h3>
+                    <p class="aether-card-sub" style="margin:2px 0 0;">点击打乱体验列表/卡片平滑换位（Aether Reorder）。</p>
+                  </div>
+                  <button class="aether-btn sm" id="shuffleBtn" type="button">随机换位</button>
+                </div>
+                <div class="aether-grid" id="reorderGrid">
+                  <div class="aether-stat"><span class="aether-stat-label">按钮弹簧物理</span><span class="aether-stat-value">260 / 12</span></div>
+                  <div class="aether-stat"><span class="aether-stat-label">灵动岛弹簧</span><span class="aether-stat-value">340 / 24</span></div>
+                  <div class="aether-stat"><span class="aether-stat-label">球体飞行时长</span><span class="aether-stat-value">420ms</span></div>
+                  <div class="aether-stat"><span class="aether-stat-label">景深切页缩放</span><span class="aether-stat-value">0.68 → 1</span></div>
+                </div>
               </div>
+
+              <details class="aether-details">
+                <summary><span>查看全部窗口手势与快捷键说明（点击丝滑展开）</span><span class="aether-details-chevron">›</span></summary>
+                <div class="aether-details-body">
+                  • <b>双击标题栏</b>：两段式液态弹簧收起/展开灵动岛<br/>
+                  • <b>拖动左/右/上/下/右下角边缘</b>：窗口居中时支持左右对称缩放，松手自动吸附大/中/小三档<br/>
+                  • <b>双击左/右边缘</b>：大/小布局一键切换；<b>双击上/下边缘</b>：最大/默认高度一键切换<br/>
+                  • <b>拖动 3D 悬浮球</b>：5px 防误触阈值，拖动定位、单击双轨飞出打开<br/>
+                  • <b>Alt + Shift + L</b>：全局快捷键秒切窗口与 3D 悬浮球；<b>Esc</b> 关闭窄屏抽屉菜单<br/>
+                  • <b>右侧浮层滚动条 &amp; 回到顶部胶囊</b>：向下滚动页面即可体验拖拽滚动条与浮现回顶按钮
+                </div>
+              </details>
             `;
 
-            const themeSeg = stage.querySelector('#themeSeg');
-            themeSeg.addEventListener('click', (e) => {
-              const btn = e.target.closest('[data-theme-val]');
-              if (!btn) return;
-              const next = btn.dataset.themeVal;
-              const t = api.setTheme(next);
-              for (const b of themeSeg.querySelectorAll('button')) b.classList.toggle('active', b === btn);
+            const bindSeg = (id, attr, handler) => {
+              const seg = stage.querySelector(id);
+              seg.addEventListener('click', (e) => {
+                const btn = e.target.closest(`[${attr}]`);
+                if (!btn) return;
+                for (const b of seg.querySelectorAll('button')) b.classList.toggle('active', b === btn);
+                handler(btn.getAttribute(attr));
+              });
+            };
+
+            bindSeg('#themeSeg', 'data-theme-val', (val) => {
+              const t = api.setTheme(val);
               api.toast(`已切换主题：${t.name} (${t.label})`, 'success');
             });
-
-            const modeSeg = stage.querySelector('#modeSeg');
-            modeSeg.addEventListener('click', (e) => {
-              const btn = e.target.closest('[data-mode-val]');
-              if (!btn) return;
-              const next = btn.dataset.modeVal;
-              const res = api.setMode(next);
-              for (const b of modeSeg.querySelectorAll('button')) b.classList.toggle('active', b === btn);
-              api.toast(`外观模式：${res.mode} (当前解析：${res.resolved})`, 'info');
+            bindSeg('#modeSeg', 'data-mode-val', (val) => {
+              const res = api.setMode(val);
+              api.toast(`外观模式：${res.mode}（当前：${res.resolved}）`, 'info');
+            });
+            bindSeg('#layoutSeg', 'data-layout-val', (val) => {
+              api.setLayout(val);
             });
 
             const aiCard = stage.querySelector('#aiCard');
@@ -156,7 +191,7 @@
                 api.toast('AI 思考任务已暂停', 'info');
                 return;
               }
-              progress = 8;
+              progress = 10;
               aiCard.classList.add('is-thinking');
               toggleBtn.textContent = '停止 AI 思考';
               api.setThinking(true, { progress, label: 'AI 思考中…' });
@@ -172,25 +207,36 @@
             stage.querySelector('#toastBtn').addEventListener('click', () => {
               api.toast('Aether Spring 阻尼弹簧反馈已触发', 'success');
             });
+            stage.querySelector('#shuffleBtn').addEventListener('click', () => {
+              const grid = stage.querySelector('#reorderGrid');
+              animateReorder(grid, () => {
+                const nodes = [...grid.children];
+                for (let i = nodes.length - 1; i > 0; i--) {
+                  const j = Math.floor(Math.random() * (i + 1));
+                  grid.append(nodes[j]);
+                  nodes.splice(j, 1);
+                }
+              });
+            });
           }
         },
         {
           id: 'components',
-          label: 'Components',
+          label: '拟态控件',
           title: 'Aether Surface 控件库',
-          subtitle: '拟态化凹凸质感与阻尼弹簧交互',
+          subtitle: '阻尼弹簧按钮 · 弹性开关 · 3D 复选框',
           icon: 'sliders',
           render(stage) {
             stage.innerHTML = `
               <div class="aether-page-head">
-                <div class="aether-eyebrow">Aether Surface</div>
-                <h1>立体拟态控件体系</h1>
-                <p>所有按钮与开关均由 Aether Spring 驱动，按压时以 0.94→1 阻尼回弹，开关滑块具备弹性形变。</p>
+                <div class="aether-eyebrow">Aether Surface &amp; Spring</div>
+                <h1>立体拟态控件与点按反馈</h1>
+                <p>所有按钮与开关均由真实阻尼谐振子驱动，按压时以 0.94→1 清脆回弹，开关滑块具备弹性形变，复选框自带 3D 弹跳。</p>
               </div>
               <div class="aether-grid">
                 <div class="aether-card elevated">
-                  <h3 class="aether-card-title">按钮与操作态</h3>
-                  <p class="aether-card-sub">按住并松开体验阻尼弹簧回弹。</p>
+                  <h3 class="aether-card-title">阻尼弹簧按钮</h3>
+                  <p class="aether-card-sub">按住并松开，感受 260/12 物理回弹。</p>
                   <div class="aether-row">
                     <button class="aether-btn primary" type="button">主操作按钮</button>
                     <button class="aether-btn" type="button">拟态次按钮</button>
@@ -199,32 +245,32 @@
                   </div>
                 </div>
                 <div class="aether-card elevated">
-                  <h3 class="aether-card-title">开关与复选框</h3>
-                  <p class="aether-card-sub">3D 立体复选框与弹性滑块开关。</p>
+                  <h3 class="aether-card-title">弹性开关 &amp; 3D 复选框</h3>
+                  <p class="aether-card-sub">拨动开关观察滑块果冻拉伸效果。</p>
                   <div style="display:flex;flex-direction:column;gap:12px;">
                     <label class="aether-switch">
                       <input type="checkbox" checked />
                       <span class="aether-switch-track"><span class="aether-switch-knob"></span></span>
-                      <span>开启 AI 思考灵光</span>
+                      <span>开启 Gemini AI 思考灵光</span>
                     </label>
                     <label class="aether-check">
                       <input type="checkbox" checked />
-                      <span>启用 60-120fps 弹簧反馈</span>
+                      <span>启用 60-120fps 阻尼弹簧反馈</span>
                     </label>
                     <label class="aether-check">
                       <input type="checkbox" />
-                      <span>自动吸附窗口边缘</span>
+                      <span>开启窗口居中对称缩放</span>
                     </label>
                   </div>
                 </div>
                 <div class="aether-card">
-                  <h3 class="aether-card-title">内凹输入框</h3>
+                  <h3 class="aether-card-title">内凹表单控件</h3>
                   <div class="aether-field">
                     <label class="aether-label">任务名称</label>
                     <input class="aether-input" type="text" placeholder="例如：批量优化商品主图…" />
                   </div>
                   <div class="aether-field" style="margin-bottom:0;">
-                    <label class="aether-label">执行模式</label>
+                    <label class="aether-label">调度模式</label>
                     <select class="aether-select">
                       <option>标准队列（推荐）</option>
                       <option>极速并发</option>
@@ -233,35 +279,35 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[10:48:01] Aether Engine initialized (Shadow DOM)
-[10:48:02] Theme loaded: Aether Iris (light)
-[10:48:03] Spring physics cached: 260/12, 200/14
-[10:48:05] Aura ready · 60-120fps GPU composited</pre>
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.2.0 mounted (Shadow DOM)
+[11:28:02] Theme: Aether Iris (light) · Layout: large
+[11:28:03] Spring physics cached: 260/12, 200/14, 340/24
+[11:28:05] 5-edge resize + FLIP + Overlay scrollbar ready</pre>
                 </div>
               </div>
             `;
           }
         },
         {
-          id: 'logs',
-          label: 'Design Specs',
-          title: '七大设计子系统',
-          subtitle: 'Aether Design System Architecture',
+          id: 'architecture',
+          label: '七大子系统',
+          title: 'Aether Architecture',
+          subtitle: 'Fluid Motion · Spatial Depth · Effortless Interaction',
           icon: 'layers',
           render(stage) {
             stage.innerHTML = `
               <div class="aether-page-head">
-                <div class="aether-eyebrow">Architecture</div>
+                <div class="aether-eyebrow">Seven Subsystems</div>
                 <h1>七大设计子系统</h1>
-                <p>Fluid Motion. Spatial Depth. Effortless Interaction.</p>
+                <p>从视觉材质到底层交互引擎，完整解耦、零外部依赖。</p>
               </div>
               <div class="aether-grid">
-                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Glass · 以太玻璃</h3><p class="aether-card-sub">自适应悬浮侧栏毛玻璃，交互期间动态降载保帧率。</p></div>
-                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Surface · 以太质感</h3><p class="aether-card-sub">无硬边框的多层柔和投影与顶部高光，雕刻拟态立体材质。</p></div>
-                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Aura · 以太灵光</h3><p class="aether-card-sub">融合 Gemini AI 思考灵光，流光旋转渐变贯穿灵动岛与悬浮球。</p></div>
-                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Spring · 以太弹簧</h3><p class="aether-card-sub">真实阻尼谐振子一次性预采样，WAAPI 零重排回弹。</p></div>
-                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Depth · 以太景深</h3><p class="aether-card-sub">水平空间景深切页，入场 0.68→1、退场 1→0.59。</p></div>
-                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Adaptive · 以太自适应</h3><p class="aether-card-sub">Shadow DOM 完全隔离、悬浮图标栏、三档响应式与拖拽缩放。</p></div>
+                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Glass · 以太玻璃</h3><p class="aether-card-sub">零重排悬浮毛玻璃侧栏，拖拽缩放期间自动降载至 8px 保帧率。</p></div>
+                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Surface · 以太质感</h3><p class="aether-card-sub">无硬边框多层柔和投影与顶部微高光，雕刻温润瓷质与内凹控件。</p></div>
+                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Aura · 以太灵光</h3><p class="aether-card-sub">融合 Gemini AI 思考流光，贯穿全窗口、灵动岛、悬浮球与思考卡片。</p></div>
+                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Spring · 以太弹簧</h3><p class="aether-card-sub">阻尼谐振子预采样，驱动按钮回弹、开关形变与灵动岛两段式液态变形。</p></div>
+                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Depth · 以太景深</h3><p class="aether-card-sub">水平空间景深切页（0.68→1 / 1→0.59），快速连点无缝打断。</p></div>
+                <div class="aether-card elevated"><h3 class="aether-card-title">Aether Adaptive · 以太自适应</h3><p class="aether-card-sub">五边缩放、居中对称缩放、三档迟滞吸附、FLIP 过渡与浮层滚动条。</p></div>
               </div>
             `;
           }

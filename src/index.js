@@ -32,6 +32,13 @@ export {
 } from './motion/depth.js';
 
 export { createWindowMorphController } from './motion/island.js';
+export {
+  captureResponsiveMotion,
+  finishResponsiveMotion,
+  animateReorder,
+  installDetailsMotion
+} from './motion/responsive.js';
+export { installOverlayScrollbar } from './shell/scrollbar.js';
 
 export { AETHER_ICONS, icon } from './shell/icons.js';
 export { createToastManager } from './shell/toast.js';

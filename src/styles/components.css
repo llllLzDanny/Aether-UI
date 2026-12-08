@@ -445,3 +445,42 @@
 .aether-toast.error .aether-toast-glyph {
   background: linear-gradient(135deg, #f43f5e, #e11d48);
 }
+
+/* ---------- Smooth Accordion Details ---------- */
+.aether-details {
+  border-radius: 16px;
+  background: var(--aether-card-bg);
+  box-shadow: var(--aether-card-shadow);
+  overflow: hidden;
+}
+
+.aether-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--aether-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.aether-details > summary::-webkit-details-marker { display: none; }
+
+.aether-details-chevron {
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+  color: var(--aether-muted);
+}
+
+.aether-details[open] > summary .aether-details-chevron {
+  transform: rotate(90deg);
+}
+
+.aether-details-body {
+  padding: 0 16px 14px;
+  font-size: 12.5px;
+  color: var(--aether-muted);
+  line-height: 1.65;
+}

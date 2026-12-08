@@ -237,6 +237,12 @@
   transform: scale(1.06);
 }
 
+.aether-ball.dragging {
+  cursor: grabbing;
+  transform: scale(1.04);
+  transition: none;
+}
+
 .aether-ball-aura {
   position: absolute;
   inset: -6px;
