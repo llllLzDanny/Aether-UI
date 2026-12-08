@@ -34,7 +34,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.0', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.2', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -360,9 +360,14 @@ export function createAetherConsole(options = {}) {
   const setMinimized = (next, opts) => morphController.animateMinimized(next, opts);
   const setOpen = (next) => morphController.animateWindowToBall(next);
 
-  const navigate = (pageId) => {
+  const navigate = (pageId, { force = false } = {}) => {
     const targetIndex = pages.findIndex((p) => p.id === pageId);
     if (targetIndex < 0) return;
+    const hasActiveStage = Boolean(contentEl.querySelector(':scope > :not([data-aether-exiting])'));
+    if (!force && pageId === currentPageId && hasActiveStage) {
+      setMenuOpen(false);
+      return;
+    }
     const prevIndex = pages.findIndex((p) => p.id === currentPageId);
     const page = pages[targetIndex];
     currentPageId = page.id;

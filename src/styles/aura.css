@@ -67,13 +67,17 @@
   grid-template-rows: 58px;
   width: 440px !important;
   height: 58px !important;
-  border-radius: 999px;
+  border-radius: 29px !important;
   background: var(--aether-island-bg);
   cursor: pointer;
 }
 
 .aether-console.minimized .aether-rail,
 .aether-console.minimized .aether-stage-wrap,
+.aether-console.minimized .aether-resize-left,
+.aether-console.minimized .aether-resize-right,
+.aether-console.minimized .aether-resize-top,
+.aether-console.minimized .aether-resize-bottom,
 .aether-console.minimized .aether-resize-se,
 .aether-console.minimized .aether-menu-toggle {
   display: none !important;
@@ -89,6 +93,7 @@
 }
 
 .aether-console.island-morphing {
+  transition: none !important;
   pointer-events: none !important;
 }
 
@@ -96,6 +101,10 @@
   position: fixed;
   z-index: 2147483647;
   pointer-events: none;
+  overflow: hidden;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background: var(--aether-island-bg);
   box-shadow:
     0 24px 64px -18px rgba(15, 23, 42, .34),

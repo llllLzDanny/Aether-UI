@@ -15,7 +15,8 @@ import {
   createModeController,
   sampleIslandSpring,
   sampleSpringFrames,
-  computeDepthTravel
+  computeDepthTravel,
+  animateDepthTransition
 } from '../src/index.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -102,4 +103,60 @@ test('dist build artifacts exist and export expected public API', async () => {
   assert.equal(typeof esm.registerTheme, 'function');
   assert.equal(typeof esm.createModeController, 'function');
   assert.ok(esm.AETHER_CSS.includes('--aether-aura-spectrum'));
+  assert.ok(esm.AETHER_CSS.includes('border-radius: 29px !important'));
+  assert.ok(!esm.AETHER_CSS.includes('.aether-console.minimized {\n  grid-template-columns: 1fr;\n  grid-template-rows: 58px;\n  width: 440px !important;\n  height: 58px !important;\n  border-radius: 999px;'));
+});
+
+test('animateDepthTransition never accumulates duplicate pages on rapid repeated navigation', async () => {
+  function makeNode(name) {
+    const attrs = new Map();
+    const node = {
+      name,
+      style: {},
+      parent: null,
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) { return attrs.get(k); },
+      hasAttribute(k) { return attrs.has(k); },
+      remove() {
+        if (!this.parent) return;
+        const idx = this.parent.children.indexOf(this);
+        if (idx >= 0) this.parent.children.splice(idx, 1);
+        this.parent = null;
+      },
+      animate() {
+        let resolve;
+        const finished = new Promise((r) => { resolve = r; });
+        return {
+          finished,
+          cancel() { resolve(); }
+        };
+      }
+    };
+    return node;
+  }
+
+  const stage = {
+    clientWidth: 720,
+    children: [],
+    get firstElementChild() { return this.children[0] || null; },
+    get lastElementChild() { return this.children[this.children.length - 1] || null; },
+    append(n) { n.parent = this; this.children.push(n); },
+    replaceChildren(n) {
+      for (const c of this.children) c.parent = null;
+      this.children = [];
+      this.append(n);
+    },
+    querySelectorAll(sel) {
+      if (sel === '[data-aether-exiting]') return this.children.filter((c) => c.hasAttribute('data-aether-exiting'));
+      return [];
+    }
+  };
+
+  for (let i = 1; i <= 15; i++) {
+    animateDepthTransition(stage, makeNode(`page-${i}`), { direction: i % 2 ? 1 : -1 });
+    assert.ok(stage.children.length <= 2, `step ${i} leaked children: ${stage.children.length}`);
+    const active = stage.children.filter((c) => !c.hasAttribute('data-aether-exiting'));
+    assert.equal(active.length, 1);
+    assert.equal(active[0].name, `page-${i}`);
+  }
 });

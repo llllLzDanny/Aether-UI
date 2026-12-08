@@ -56,15 +56,21 @@ export function createWindowMorphController({
       return;
     }
 
+    const readRadius = (el, r, fallback) => {
+      const raw = parseFloat(getComputedStyle(el).borderRadius);
+      const val = Number.isFinite(raw) ? raw : fallback;
+      return Math.max(0, Math.min(val, r.width / 2, r.height / 2));
+    };
+
     const startMorph = (overrideFromRect) => {
       const fromRect = overrideFromRect || consoleEl.getBoundingClientRect();
-      const fromR = parseFloat(getComputedStyle(consoleEl).borderRadius) || (state.minimized ? 29 : 28);
+      const fromR = readRadius(consoleEl, fromRect, state.minimized ? 29 : 28);
 
       applyMinimizedState(target);
       applyGeometry();
 
       const toRect = consoleEl.getBoundingClientRect();
-      const toR = parseFloat(getComputedStyle(consoleEl).borderRadius) || (target ? 29 : 28);
+      const toR = readRadius(consoleEl, toRect, target ? 29 : 28);
       if (!fromRect.width || !fromRect.height || !toRect.width || !toRect.height) {
         syncAuraPosition();
         return;

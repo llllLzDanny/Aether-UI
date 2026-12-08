@@ -10,12 +10,25 @@ export function computeDepthTravel(viewportWidth = 720) {
   return Math.round(Math.min(260, Math.max(72, viewportWidth * 0.28)));
 }
 
+const activeExitAnims = new WeakMap();
+
 export function animateDepthTransition(stageEl, nextNode, { direction = 1, duration = 480 } = {}) {
   if (!stageEl) return;
   const reduced = typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-  const previous = stageEl.firstElementChild;
+  // Clean up any stale exiting overlays BEFORE picking the active previous page
+  for (const stale of [...stageEl.querySelectorAll('[data-aether-exiting]')]) {
+    activeExitAnims.get(stale)?.cancel();
+    activeExitAnims.delete(stale);
+    stale.remove();
+  }
+
+  const previous = stageEl.lastElementChild;
+  for (const child of [...stageEl.children]) {
+    if (child !== previous) child.remove();
+  }
+
   if (reduced || !previous || typeof nextNode.animate !== 'function') {
     stageEl.replaceChildren(nextNode);
     return;
@@ -26,10 +39,9 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
   const enterX = direction >= 0 ? travel : -travel;
   const exitX = -enterX * 0.6;
 
-  // Clean up any stale exiting overlay
-  for (const stale of stageEl.querySelectorAll('[data-aether-exiting]')) stale.remove();
-
   previous.setAttribute('data-aether-exiting', 'true');
+  previous.setAttribute('aria-hidden', 'true');
+  previous.inert = true;
   previous.style.position = 'absolute';
   previous.style.inset = '0';
   previous.style.padding = 'inherit';
@@ -42,7 +54,12 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
     { transform: `translate3d(${exitX}px, 0, 0) scale(0.59)`, opacity: 0 }
   ], { duration: Math.round(duration * 0.47), easing, fill: 'forwards' });
 
-  exitAnim.finished.then(() => previous.remove()).catch(() => previous.remove());
+  activeExitAnims.set(previous, exitAnim);
+  const cleanup = () => {
+    activeExitAnims.delete(previous);
+    previous.remove();
+  };
+  exitAnim.finished.then(cleanup, cleanup);
 
   nextNode.animate([
     { transform: `translate3d(${enterX}px, 0, 0) scale(0.68)`, opacity: 0 },
