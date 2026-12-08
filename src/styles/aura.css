@@ -346,3 +346,10 @@
     animation: none !important;
   }
 }
+
+/* Aura is sequenced by the window controller, not competing CSS transitions. */
+.aether-island-aura { transition: none; }
+.aether-island-aura-spinner { width: var(--aether-aura-size,1280px); height: var(--aether-aura-size,1280px); }
+.aether-ball:not(.is-thinking) .aether-ball-aura-spinner { animation: none; will-change: auto; }
+.aether-paused .aether-island-progress.indeterminate .aether-island-ring { animation-play-state: paused; }
+.aether-island-aura.layout-transition { transition:left 340ms cubic-bezier(.22,1,.36,1),top 340ms cubic-bezier(.22,1,.36,1),width 340ms cubic-bezier(.22,1,.36,1),height 340ms cubic-bezier(.22,1,.36,1),border-radius 280ms ease; }

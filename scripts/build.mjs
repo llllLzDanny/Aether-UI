@@ -39,6 +39,7 @@ const moduleOrder = [
   'src/shell/icons.js',
   'src/shell/toast.js',
   'src/shell/scrollbar.js',
+  'src/components/widgets.js',
   'src/shell/console.js'
 ];
 
@@ -92,6 +93,14 @@ const exportsList = [
   'AETHER_ICONS',
   'icon',
   'createToastManager',
+  'createVirtualQueue',
+  'createIncrementalLog',
+  'setConditionalVisible',
+  'setConditionalGroup',
+  'createDateRangePicker',
+  'createTimePicker',
+  'createSegmentedControl',
+  'createTaskToolbar',
   'createAetherConsole'
 ];
 

@@ -623,3 +623,14 @@ button { -webkit-tap-highlight-color: transparent; }
     transition: none !important;
   }
 }
+
+/* Stable rail geometry and transient blur budget. */
+.aether-console:is(.is-dragging,.is-resizing,.layout-transition,.content-scrolling,.island-morphing,.module-exchanging) { --aether-rail-blur: 8px; }
+.aether-console:not(.portrait):not(.minimized) .aether-brand { height: 44px; min-height: 44px; flex-shrink: 0; border-radius: 16px; }
+.aether-console:not(.portrait):not(.minimized) .aether-nav-item { height: 40px; flex-shrink: 0; }
+.aether-brand:hover { background: var(--aether-btn-bg); box-shadow: var(--aether-btn-shadow); }
+.aether-nav-slider { transition-duration: 500ms,260ms,180ms; }
+.aether-nav-branch { width:100%; flex-shrink:0; }
+.aether-nav-branch summary { list-style:none; }
+.aether-nav-branch summary::-webkit-details-marker { display:none; }
+.aether-nav-branch[open] > summary { color:var(--aether-text); }

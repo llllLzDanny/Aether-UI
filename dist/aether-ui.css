@@ -943,6 +943,17 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* Stable rail geometry and transient blur budget. */
+.aether-console:is(.is-dragging,.is-resizing,.layout-transition,.content-scrolling,.island-morphing,.module-exchanging) { --aether-rail-blur: 8px; }
+.aether-console:not(.portrait):not(.minimized) .aether-brand { height: 44px; min-height: 44px; flex-shrink: 0; border-radius: 16px; }
+.aether-console:not(.portrait):not(.minimized) .aether-nav-item { height: 40px; flex-shrink: 0; }
+.aether-brand:hover { background: var(--aether-btn-bg); box-shadow: var(--aether-btn-shadow); }
+.aether-nav-slider { transition-duration: 500ms,260ms,180ms; }
+.aether-nav-branch { width:100%; flex-shrink:0; }
+.aether-nav-branch summary { list-style:none; }
+.aether-nav-branch summary::-webkit-details-marker { display:none; }
+.aether-nav-branch[open] > summary { color:var(--aether-text); }
+
 
 /* ==========================================================================
    Aether UI · Neumorphic Components (Aether Surface)
@@ -1432,6 +1443,18 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.65;
 }
 
+.aether-virtual-queue,.aether-incremental-log { max-height: 240px; overflow:auto; border-radius:12px; background:var(--aether-input-bg); }
+.aether-queue-row { box-sizing:border-box; display:flex; align-items:center; padding:0 12px; overflow:hidden; border-bottom:1px solid var(--aether-line); }
+.aether-log-row { padding:4px 10px; font-family:monospace; overflow-wrap:anywhere; }
+.aether-log-row[data-level="error"] {color:#dc2626}
+.aether-log-row[data-level="success"] {color:#15945a}
+.aether-log-row[data-level="warning"] {color:#b7791f}
+.aether-calendar { display:grid; gap:8px; width:100%; max-width:340px; }
+.aether-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; gap:2px 0; }
+.aether-calendar-day { border:0; background:transparent; color:var(--aether-text); min-height:32px; cursor:pointer; }
+.aether-calendar-day:hover,.aether-calendar-day.in-range { background:var(--aether-btn-bg); }
+.aether-calendar-day.endpoint { border-radius:10px; background:var(--aether-primary-grad); color:white; }
+
 
 /* ==========================================================================
    Aether UI · Aether Aura (AI Thinking Effect + Dynamic Island + Ball)
@@ -1781,3 +1804,10 @@ button { -webkit-tap-highlight-color: transparent; }
     animation: none !important;
   }
 }
+
+/* Aura is sequenced by the window controller, not competing CSS transitions. */
+.aether-island-aura { transition: none; }
+.aether-island-aura-spinner { width: var(--aether-aura-size,1280px); height: var(--aether-aura-size,1280px); }
+.aether-ball:not(.is-thinking) .aether-ball-aura-spinner { animation: none; will-change: auto; }
+.aether-paused .aether-island-progress.indeterminate .aether-island-ring { animation-play-state: paused; }
+.aether-island-aura.layout-transition { transition:left 340ms cubic-bezier(.22,1,.36,1),top 340ms cubic-bezier(.22,1,.36,1),width 340ms cubic-bezier(.22,1,.36,1),height 340ms cubic-bezier(.22,1,.36,1),border-radius 280ms ease; }

@@ -113,7 +113,7 @@ Aether UI 将「结构交互」与「主题色板」彻底解耦——**不同�
 
 | 子系统 | 中文名称 | 职责 |
 | :--- | :--- | :--- |
-| **Aether Glass** | 以太玻璃 | 悬浮毛玻璃侧栏，拖拽缩放期间自动降载至 `8px` 保 60–120fps |
+| **Aether Glass** | 以太玻璃 | 悬浮毛玻璃侧栏，拖拽缩放期间自动降载至 `8px` 以降低运动期间渲染开销 |
 | **Aether Surface** | 以太质感 | 立体卡片、拟态按钮、内凹输入框、3D 复选框、弹性开关、折叠面板与 Toast |
 | **Aether Aura** | 以太灵光 | AI 思考灵光效果，覆盖全窗口、灵动岛、3D 悬浮球与 `.aether-thinking` 卡片 |
 | **Aether Spring** | 以太弹簧 | 真实阻尼谐振子预采样，驱动按钮、开关与灵动岛两段式液态变形 |
@@ -240,3 +240,38 @@ npm run verify  # 一键构建 + 验证
 Made with care by **Danny Liang** · [MIT License](./LICENSE)
 
 </div>
+
+## 1.3.0 · Alpha22 对齐升级
+
+UI Design Author: Danny Liang. 保留 Iris / Amber、浅色 / 深色 / 系统外观及原有 API。新增能力不包含任何来客业务逻辑。
+
+- Aura：280ms 亮起、220ms 熄灭，窗口与球共享 420ms 轨迹；灵动岛跟随两段式形变；旋转纹理按对角线分配。
+- Glass / Adaptive：运动时 8px 模糊、静止 20px；稳定品牌及导航行高；500ms 导航滑块。
+- Depth：保持水平居中 0.68/0.59、47% 提前退场；480/720/960/1320ms 可选。
+- Spring / Engine：可中断条件显示、混合队列、增量日志、组件销毁、重复实例清理。页面 render 可返回清理函数，离开页面及销毁时调用。
+- Playground：总览与七大系统独立交互页面。
+
+### 公共 API（新增，ESM / IIFE）
+
+| API | 用法 |
+| --- | --- |
+| createVirtualQueue(element, options) | setItems(items)、update(id, patch)、size、mounted、destroy()；默认固定行高36px，阈值100、缓冲6 |
+| createIncrementalLog(element, options) | append(message, type)、bottom()、clear()、destroy()；默认保留500条 |
+| setConditionalVisible(element, visible, options) | 条件高度与透明度过渡 |
+| setConditionalGroup(elements, flags, options) | 批量条件控制 |
+| createDateRangePicker(element, options) | 本地日历、年月切换、连续区间、onChange({start,end}) |
+| createTimePicker(element, options) | 小时和分钟并列、onChange(HH:mm) |
+| createSegmentedControl(element, options, config) | value、select(value)、onChange |
+| createTaskToolbar(element, config) | setState(idle/running/paused)、onAction(start/pause/resume/stop) |
+| api.setDepthDuration(ms) | 480 / 720 / 960 / 1320 |
+| api.getDiagnostics() | 当前 UI 状态、DOM 节点数及活动动画数，按需读取 |
+
+可选多级导航：pages 中传入 {id,label,children:[{id,label,render}]}，收起时滑块跟随父级。
+
+可选持久化：createAetherConsole({persistence:{load:()=>saved,save:state=>...}})，由应用自行选择 GM 或其他存储后端；默认不写入存储。保存主题、模式、布局、窗口位置、高度及球位置。
+
+### 验证
+
+`npm run verify` 重建四个产物并运行 Node 单元测试。
+`npm run test:browser` 执行真实 Chrome 回归，需要可用的 playwright-core（可用 AETHER_PLAYWRIGHT 指向其 ESM 入口）及 Chrome（AETHER_CHROME 指向 executable）。
+当前环境 Chrome 启动被 SIGABRT/EPERM 阻断；真实浏览器视觉等价、连续形变逐帧检查和 CPU/GPU 实测仍待验，不做帧率保证。

@@ -485,3 +485,15 @@
   color: var(--aether-muted);
   line-height: 1.65;
 }
+
+.aether-virtual-queue,.aether-incremental-log { max-height: 240px; overflow:auto; border-radius:12px; background:var(--aether-input-bg); }
+.aether-queue-row { box-sizing:border-box; display:flex; align-items:center; padding:0 12px; overflow:hidden; border-bottom:1px solid var(--aether-line); }
+.aether-log-row { padding:4px 10px; font-family:monospace; overflow-wrap:anywhere; }
+.aether-log-row[data-level="error"] {color:#dc2626}
+.aether-log-row[data-level="success"] {color:#15945a}
+.aether-log-row[data-level="warning"] {color:#b7791f}
+.aether-calendar { display:grid; gap:8px; width:100%; max-width:340px; }
+.aether-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; gap:2px 0; }
+.aether-calendar-day { border:0; background:transparent; color:var(--aether-text); min-height:32px; cursor:pointer; }
+.aether-calendar-day:hover,.aether-calendar-day.in-range { background:var(--aether-btn-bg); }
+.aether-calendar-day.endpoint { border-radius:10px; background:var(--aether-primary-grad); color:white; }

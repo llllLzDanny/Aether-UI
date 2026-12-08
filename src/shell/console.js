@@ -16,7 +16,7 @@
 import { getTheme, renderThemeCSS } from '../tokens/themes.js';
 import { createModeController } from '../tokens/mode.js';
 import { installSpringControls } from '../motion/spring.js';
-import { animateDepthTransition } from '../motion/depth.js';
+import { animateDepthTransition, clearDepthHandoff } from '../motion/depth.js';
 import { createWindowMorphController } from '../motion/island.js';
 import { captureResponsiveMotion, finishResponsiveMotion, installDetailsMotion } from '../motion/responsive.js';
 import { installOverlayScrollbar } from './scrollbar.js';
@@ -27,6 +27,7 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
+const aetherInstances = new WeakMap();
 const LAYOUT_WIDTHS = { large: 1020, medium: 740, small: 420 };
 
 export function createAetherConsole(options = {}) {
@@ -34,33 +35,39 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.2.9', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.3.0', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
     height = 600,
     hotkey = true,
-    pages = [],
-    initialPage = pages[0]?.id || null,
+    pages: pageDefinitions = [],
+    depthDuration = 480,
+    persistence = null,
+    initialPage = null,
     css = '',
     container = document.body,
     onThemeChange = null,
     onModeChange = null
   } = options;
 
-  document.getElementById(id)?.remove();
+  const pages = pageDefinitions.flatMap(p=>Array.isArray(p.children)?p.children.map(child=>({...child,parentId:p.id})): [p]);
+  let saved = {};
+  try { saved = persistence?.load?.() || {}; } catch {}
+  const previousHost = document.getElementById(id);
+  if (previousHost) { aetherInstances.get(previousHost)?.destroy(); previousHost.remove(); }
 
   const host = document.createElement('div');
   host.id = id;
   container.append(host);
   const shadow = host.attachShadow({ mode: 'open' });
 
-  let currentTheme = getTheme(initialTheme).id;
-  let currentPageId = initialPage;
+  let currentTheme = getTheme(saved.theme || initialTheme).id;
+  let currentPageId = initialPage || pages[0]?.id || null;
   let minimized = false;
   let open = true;
   let thinking = false;
-  let layout = ['large', 'medium', 'small'].includes(initialLayout) ? initialLayout : 'large';
+  let layout = ['large', 'medium', 'small'].includes(saved.layout || initialLayout) ? (saved.layout || initialLayout) : 'large';
   let layoutHeights = { [layout]: height };
   let resizePreviewWidth = null;
   let layoutTimer = null;
@@ -75,7 +82,11 @@ export function createAetherConsole(options = {}) {
     left: Math.max(16, Math.round((window.innerWidth - initW) / 2)),
     top: Math.max(16, Math.round((window.innerHeight - initH) / 2))
   };
-  let ballPos = { right: 26, bottom: 26 };
+  let ballPos = { right: 26, bottom: 26, ...saved.ballPos };
+  if(Number.isFinite(saved.left))rect.left=saved.left;
+  if(Number.isFinite(saved.top))rect.top=saved.top;
+  if(Number.isFinite(saved.height))layoutHeights[layout]=saved.height;
+  const saveState=()=>{try{persistence?.save?.({theme:currentTheme,mode:modeController.getMode(),layout,left:rect.left,top:rect.top,height:rect.height,ballPos:{...ballPos}});}catch{}};
 
   const ringGradId = `aetherRingGrad-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -101,7 +112,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.2.0'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.3.0'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -180,31 +191,54 @@ export function createAetherConsole(options = {}) {
 
   const isHorizontallyCentered = (l, w) => Math.abs((l + w / 2) - window.innerWidth / 2) <= 28;
 
+  let auraFade = null, auraTarget = false, auraLocked = false;
+  const setAuraVisible = (visible, immediate = false) => {
+    if (!immediate && auraTarget === visible && (auraFade || islandAuraEl.hidden === !visible)) return;
+    const from = islandAuraEl.hidden ? 0 : Number(getComputedStyle(islandAuraEl).opacity || 0);
+    if (auraFade) { auraFade.onfinish = null; auraFade.cancel(); auraFade = null; }
+    auraTarget = visible;
+    islandAuraEl.classList.toggle('is-active', visible);
+    if (immediate || !islandAuraEl.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      islandAuraEl.hidden = !visible; return;
+    }
+    islandAuraEl.hidden = false;
+    const anim = islandAuraEl.animate([{opacity:from},{opacity:visible?1:0}], {
+      duration:visible?280:220,easing:'cubic-bezier(.22,.72,.28,1)',fill:'forwards'
+    });
+    auraFade = anim;
+    anim.onfinish = () => {
+      if (auraFade !== anim) return;
+      islandAuraEl.hidden = !visible; auraFade = null; anim.cancel();
+    };
+  };
   const syncAuraPosition = () => {
-    if (!open || !thinking || consoleEl.classList.contains('island-morphing')) {
-      islandAuraEl.hidden = true;
-      islandAuraEl.classList.remove('is-active');
+    if (auraLocked) {
+      if (!thinking || document.hidden) setAuraVisible(false,true);
       return;
     }
-    const r = consoleEl.getBoundingClientRect();
-    islandAuraEl.hidden = false;
-    islandAuraEl.style.left = `${r.left}px`;
-    islandAuraEl.style.top = `${r.top}px`;
-    islandAuraEl.style.width = `${r.width}px`;
-    islandAuraEl.style.height = `${r.height}px`;
-    islandAuraEl.style.borderRadius = getComputedStyle(consoleEl).borderRadius;
-    islandAuraEl.classList.add('is-active');
+    if (!open || !thinking || document.hidden) {
+      setAuraVisible(false,!open || document.hidden); return;
+    }
+    const measured = consoleEl.getBoundingClientRect();
+    const transitioning = consoleEl.classList.contains('layout-transition');
+    islandAuraEl.classList.toggle('layout-transition',transitioning);
+    const r = transitioning ? {left:parseFloat(consoleEl.style.left),top:parseFloat(consoleEl.style.top),width:parseFloat(consoleEl.style.width),height:parseFloat(consoleEl.style.height)} : measured;
+    if (!r.width || !r.height) return;
+    Object.assign(islandAuraEl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(consoleEl).borderRadius});
+    islandAuraEl.style.setProperty('--aether-aura-size',Math.ceil(Math.hypot(r.width+16,r.height+16))+'px');
+    setAuraVisible(true);
   };
 
   const syncNavSlider = () => {
-    const active = navEl.querySelector('.aether-nav-item.active');
+    let active = navEl.querySelector('.aether-nav-item.active');
+    if(active?.closest('details:not([open])'))active=active.closest('details').querySelector('summary');
     if (!active) {
       navSliderEl.style.opacity = '0';
       return;
     }
     navSliderEl.style.opacity = '1';
     navSliderEl.style.height = `${active.offsetHeight || 40}px`;
-    navSliderEl.style.transform = `translate3d(0, ${active.offsetTop}px, 0)`;
+    navSliderEl.style.transform = `translate3d(0, ${active.getBoundingClientRect().top-navEl.getBoundingClientRect().top+navEl.scrollTop}px, 0)`;
   };
 
   const setMenuOpen = (nextOpen) => {
@@ -270,7 +304,7 @@ export function createAetherConsole(options = {}) {
     consoleEl.classList.add('layout-transition');
     setMenuOpen(false);
     applyGeometry();
-    finishResponsiveMotion(consoleEl, flipSnapshot);
+    finishResponsiveMotion(consoleEl, flipSnapshot); saveState();
 
     clearTimeout(layoutTimer);
     layoutTimer = setTimeout(() => {
@@ -305,7 +339,7 @@ export function createAetherConsole(options = {}) {
     customThemeStyle.textContent = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
   };
 
-  const modeController = createModeController(initialMode, ({ mode, resolved }) => {
+  const modeController = createModeController(saved.mode || initialMode, ({ mode, resolved }) => {
     applyResolvedAttributes(currentTheme, resolved);
     syncModeIcon(mode, resolved);
     onModeChange?.({ mode, resolved });
@@ -318,11 +352,11 @@ export function createAetherConsole(options = {}) {
     const resolvedTheme = getTheme(themeId);
     currentTheme = resolvedTheme.id;
     applyResolvedAttributes(currentTheme, modeController.getResolved());
-    onThemeChange?.(resolvedTheme);
+    onThemeChange?.(resolvedTheme); saveState();
     return resolvedTheme;
   };
 
-  const setMode = (nextMode) => modeController.setMode(nextMode);
+  const setMode = (nextMode) => {const result=modeController.setMode(nextMode);saveState();return result;};
 
   const setThinking = (active, { progress = null, label = null } = {}) => {
     thinking = Boolean(active);
@@ -334,7 +368,7 @@ export function createAetherConsole(options = {}) {
     if (thinking && progress !== null) {
       const pct = clamp(Math.round(progress), 0, 100);
       islandArcEl.style.strokeDashoffset = String(69.115 * (1 - pct / 100));
-      islandPctEl.textContent = `${pct}%`;
+      islandPctEl.textContent = progress < 0 ? '…' : `${pct}%`;
       islandProgressEl.classList.toggle('indeterminate', progress < 0);
     }
     syncAuraPosition();
@@ -359,7 +393,8 @@ export function createAetherConsole(options = {}) {
     consoleEl,
     ballEl,
     islandAuraEl,
-    getState: () => ({ minimized, open }),
+    getState: () => ({ minimized, open, thinking }),
+    lockAura: (locked) => { auraLocked = locked; if (locked && auraFade) { const opacity=getComputedStyle(islandAuraEl).opacity; auraFade.onfinish = null; auraFade.cancel(); auraFade = null; islandAuraEl.style.opacity=opacity; } else if (!locked) { islandAuraEl.style.removeProperty('opacity'); } },
     applyMinimizedState,
     applyOpenState,
     applyGeometry,
@@ -367,8 +402,10 @@ export function createAetherConsole(options = {}) {
   });
 
   const setMinimized = (next, opts) => morphController.animateMinimized(next, opts);
-  const setOpen = (next) => morphController.animateWindowToBall(next);
+  const setOpen = (next) => {clearDepthHandoff(contentEl);morphController.animateWindowToBall(next);};
 
+  let currentDepthDuration = depthDuration;
+  let pageCleanup = null;
   const navigate = (pageId, { force = false } = {}) => {
     const targetIndex = pages.findIndex((p) => p.id === pageId);
     if (targetIndex < 0) return;
@@ -388,32 +425,41 @@ export function createAetherConsole(options = {}) {
     setMenuOpen(false);
     requestAnimationFrame(syncNavSlider);
 
+    pageCleanup?.(); pageCleanup = null;
     const stage = document.createElement('div');
     stage.className = 'aether-page-stage';
     if (typeof page.render === 'function') {
       const res = page.render(stage, api);
-      if (typeof res === 'string') stage.innerHTML = res;
+      if (typeof res === 'function') pageCleanup = res;
+      else if (typeof res === 'string') stage.innerHTML = res;
       else if (res instanceof Node) stage.append(res);
     } else if (typeof page.html === 'string') {
       stage.innerHTML = page.html;
     }
 
     const direction = prevIndex < 0 || targetIndex >= prevIndex ? 1 : -1;
-    animateDepthTransition(contentEl, stage, { direction });
+    animateDepthTransition(contentEl, stage, { direction, duration: currentDepthDuration });
     contentEl.scrollTop = 0;
     toTopEl.classList.remove('visible');
     requestAnimationFrame(() => scrollbar.sync());
   };
 
-  pages.forEach((page) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'aether-nav-item';
-    btn.dataset.page = page.id;
-    btn.innerHTML = `${icon(page.icon || 'layers')}<span class="aether-nav-label">${page.label || page.title || page.id}</span>`;
-    btn.addEventListener('click', () => navigate(page.id));
-    navEl.append(btn);
-  });
+  const addNav = (page,parent) => {
+    const btn=document.createElement('button');btn.type='button';btn.className='aether-nav-item';btn.dataset.page=page.id;
+    btn.insertAdjacentHTML('afterbegin',icon(page.icon || 'layers'));
+    const label=document.createElement('span');label.className='aether-nav-label';label.textContent=page.label||page.title||page.id;
+    btn.append(label);
+    btn.addEventListener('click',()=>navigate(page.id));parent.append(btn);
+  };
+  for(const page of pageDefinitions){
+    if(!Array.isArray(page.children)){addNav(page,navEl);continue;}
+    const branch=document.createElement('details');branch.className='aether-nav-branch';branch.open=true;
+    const summary=document.createElement('summary');summary.className='aether-nav-item';
+    summary.insertAdjacentHTML('afterbegin',icon(page.icon||'layers'));
+    const label=document.createElement('span');label.className='aether-nav-label';label.textContent=page.label||page.id;summary.append(label);branch.append(summary);
+    for(const child of page.children)addNav(child,branch);
+    branch.addEventListener('toggle',syncNavSlider);navEl.append(branch);
+  }
 
   /* ---------- Topbar Drag & Double-Click Dynamic Island ---------- */
   let dragState = null;
@@ -467,7 +513,7 @@ export function createAetherConsole(options = {}) {
   const onDocUp = (e) => {
     if (dragState) {
       dragState = null;
-      consoleEl.classList.remove('is-dragging');
+      consoleEl.classList.remove('is-dragging'); saveState();
     }
     if (resizeState && (!e || e.pointerId === resizeState.pointerId)) {
       const s = resizeState;
@@ -488,6 +534,7 @@ export function createAetherConsole(options = {}) {
         syncAuraPosition();
         scrollbar.sync();
       }, 360);
+      saveState();
       if (s.handle.hasPointerCapture?.(s.pointerId)) s.handle.releasePointerCapture(s.pointerId);
     }
   };
@@ -546,7 +593,7 @@ export function createAetherConsole(options = {}) {
         consoleEl.classList.add('layout-transition');
         applyGeometry();
         clearTimeout(layoutTimer);
-        layoutTimer = setTimeout(() => consoleEl.classList.remove('layout-transition'), 360);
+        layoutTimer = setTimeout(() => {consoleEl.classList.remove('layout-transition');syncAuraPosition();}, 360);
       }
     });
   }
@@ -583,7 +630,7 @@ export function createAetherConsole(options = {}) {
   const endBallDrag = (e) => {
     if (!ballDrag || (e && e.pointerId !== ballDrag.id)) return;
     ballDrag = null;
-    ballEl.classList.remove('dragging');
+    ballEl.classList.remove('dragging'); saveState();
   };
   ballEl.addEventListener('pointerup', endBallDrag);
   ballEl.addEventListener('pointercancel', endBallDrag);
@@ -593,7 +640,7 @@ export function createAetherConsole(options = {}) {
   });
 
   /* ---------- Topbar Controls, Portrait Hover Menu, Back-to-Top, Hotkey ---------- */
-  modeBtn.addEventListener('click', () => modeController.cycle());
+  modeBtn.addEventListener('click', () => {modeController.cycle();saveState();});
   minBtn.addEventListener('click', () => setMinimized(!minimized));
   layoutBtn.addEventListener('click', () => setLayout(layout === 'small' ? 'large' : 'small'));
   closeBtn.addEventListener('click', () => setOpen(false));
@@ -618,7 +665,11 @@ export function createAetherConsole(options = {}) {
     if (pages[0]) navigate(pages[0].id);
   });
 
+  let scrollTimer;
   contentEl.addEventListener('scroll', () => {
+    consoleEl.classList.add('content-scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(()=>consoleEl.classList.remove('content-scrolling'),140);
     toTopEl.classList.toggle('visible', contentEl.scrollTop > 160);
   }, { passive: true });
   toTopEl.addEventListener('click', () => {
@@ -638,6 +689,8 @@ export function createAetherConsole(options = {}) {
     consoleEl.classList.toggle('aether-paused', document.hidden);
     islandAuraEl.classList.toggle('aether-paused', document.hidden);
     ballEl.classList.toggle('aether-paused', document.hidden);
+    if (document.hidden) { clearDepthHandoff(contentEl); morphController.settle(); railRevealAnim?.cancel(); }
+    syncAuraPosition();
   };
   document.addEventListener('visibilitychange', onVisibility);
   const onWinResize = () => { applyBallPos(); applyGeometry(); };
@@ -662,9 +715,19 @@ export function createAetherConsole(options = {}) {
     setMinimized,
     setOpen,
     navigate,
+    setDepthDuration(value) { if ([480,720,960,1320].includes(value)) currentDepthDuration=value; },
+    getDepthDuration: () => currentDepthDuration,
+    getDiagnostics: () => ({open,minimized,thinking,layout,hidden:document.hidden,domNodes:shadow.querySelectorAll('*').length,activeAnimations:shadow.getAnimations?.().filter(a=>a.playState==='running').length ?? Array.from(shadow.querySelectorAll('*')).reduce((n,e)=>n+(e.getAnimations?.().filter(a=>a.playState==='running').length||0),0)}),
     toast,
     destroy() {
+      if (!aetherInstances.has(host)) return;
+      pageCleanup?.(); pageCleanup=null;
+      clearTimeout(layoutTimer); clearTimeout(scrollTimer);
+      clearDepthHandoff(contentEl); railRevealAnim?.cancel();
+      setAuraVisible(false,true); toast.destroy();
       morphController.cancel();
+      shadow.querySelectorAll("*").forEach(el=>el.getAnimations?.().forEach(a=>a.cancel()));
+      aetherInstances.delete(host);
       scrollbar.destroy();
       cleanupSprings();
       cleanupDetails();
@@ -679,7 +742,9 @@ export function createAetherConsole(options = {}) {
     }
   };
 
+  aetherInstances.set(host,api);
   applyGeometry();
+  onVisibility();
   if (currentPageId) navigate(currentPageId);
 
   return api;

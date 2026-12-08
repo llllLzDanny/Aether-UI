@@ -160,3 +160,36 @@ test('animateDepthTransition never accumulates duplicate pages on rapid repeated
     assert.equal(active[0].name, `page-${i}`);
   }
 });
+
+test('1.3 public widgets are exposed by source and standalone bundle', async () => {
+  const source=await import('../src/index.js'), bundle=await import('../dist/aether-ui.esm.js');
+  for(const name of ['createVirtualQueue','createIncrementalLog','setConditionalVisible','setConditionalGroup','createDateRangePicker','createTimePicker','createSegmentedControl','createTaskToolbar']){
+    assert.equal(typeof source[name],'function',name);
+    assert.equal(typeof bundle[name],'function',name);
+  }
+  assert.equal(bundle.AETHER_VERSION,'1.3.0');
+});
+
+test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {
+  const {createVirtualQueue}=await import('../src/components/widgets.js');
+  class FakeNode {
+    constructor(){this.children=[];this.style={};this.classList={add(){}};this.scrollTop=0;this.clientHeight=180;}
+    setAttribute(){} addEventListener(){} removeEventListener(){}
+    replaceChildren(...items){this.children.forEach(n=>n.parent=null);this.children=[];for(const n of items){n.parent=this;this.children.push(n);}}
+    get nextSibling(){return this.parent?.children[this.parent.children.indexOf(this)+1];}
+    after(node){node.remove();node.parent=this.parent;this.parent.children.splice(this.parent.children.indexOf(this)+1,0,node);}
+    remove(){if(this.parent){this.parent.children.splice(this.parent.children.indexOf(this),1);this.parent=null;}}
+  }
+  const oldDoc=globalThis.document,oldCancel=globalThis.cancelAnimationFrame;
+  globalThis.document={createElement:()=>new FakeNode()};globalThis.cancelAnimationFrame=()=>{};
+  try{
+    const el=new FakeNode();const queue=createVirtualQueue(el);
+    queue.setItems(Array.from({length:100},(_,id)=>({id,label:String(id)})));
+    assert.equal(queue.mounted,100);
+    const first=el.children[1];queue.update(1,{label:'updated'});assert.equal(el.children[1],first);
+    queue.setItems(Array.from({length:10000},(_,id)=>({id,label:String(id)})));
+    assert.equal(queue.size,10000);assert.ok(queue.mounted<=12);
+    el.scrollTop=359000;queue.sync();assert.ok(queue.mounted<=18);
+    queue.setItems([{id:1}]);assert.equal(queue.mounted,1);queue.destroy();assert.equal(el.children.length,0);
+  }finally{globalThis.document=oldDoc;globalThis.cancelAnimationFrame=oldCancel;}
+});

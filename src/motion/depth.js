@@ -24,14 +24,18 @@ export function clearDepthHandoff(stageEl) {
     handoff.leave.cancel();
   }
   handoff.clip?.remove();
+  stageEl.closest?.(".aether-console")?.classList.remove("module-exchanging");
 }
 
 export function animateDepthTransition(stageEl, nextNode, { direction = 1, duration = 480 } = {}) {
   if (!stageEl) return;
+  const ongoing = activeHandoffs.has(stageEl);
+  const pose = ongoing ? getComputedStyle(stageEl) : null;
+  const startTransform = pose?.transform || "none", startOpacity = pose?.opacity || 1;
   clearDepthHandoff(stageEl);
 
   const reduced = typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    (document.hidden || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
   for (const stale of [...stageEl.querySelectorAll('[data-aether-exiting]')]) {
     activeExitAnims.get(stale)?.cancel();
@@ -81,8 +85,9 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
     stageEl.before(clip);
     stageEl.replaceChildren(nextNode);
 
+    stageEl.closest?.('.aether-console')?.classList.add('module-exchanging');
     const leave = clip.animate([
-      { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, transformOrigin: '50% 50%' },
+      { transform: startTransform, opacity: startOpacity, transformOrigin: '50% 50%' },
       { transform: `translate3d(${exitX}px, 0, 0) scale(0.59)`, opacity: 0, transformOrigin: '50% 50%' }
     ], { duration: Math.round(duration * 0.47), easing, fill: 'both' });
 

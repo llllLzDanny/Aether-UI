@@ -20,20 +20,24 @@ export function createWindowMorphController({
   applyMinimizedState,
   applyOpenState,
   applyGeometry,
-  syncAuraPosition
+  syncAuraPosition,
+  lockAura = () => {}
 }) {
   let islandMorphState = null;
   let windowToBallAnim = null;
   let ballRevealAnim = null;
   let windowAuraAnim = null;
   let closingToBall = false;
+  let pendingOpen = null;
 
   function cancelIslandMorph() {
     if (!islandMorphState) return;
-    const { shell, shellAnim, fadeAnim, pressAnim } = islandMorphState;
+    const { shell, shellAnim, fadeAnim, pressAnim, auraAnim } = islandMorphState;
     islandMorphState = null;
+    auraAnim?.cancel();
+    lockAura(false);
     pressAnim?.cancel();
-    shellAnim?.cancel();
+    if(shellAnim){shellAnim.onfinish=null;shellAnim.oncancel=null;shellAnim.cancel();}
     fadeAnim?.cancel();
     shell?.remove();
     consoleEl.classList.remove('island-morphing');
@@ -44,6 +48,7 @@ export function createWindowMorphController({
 
   function animateMinimized(targetMinimized, opts = {}) {
     const target = Boolean(targetMinimized);
+    if (pendingOpen !== null) return;
     cancelIslandMorph();
     const state = getState();
     if (target === state.minimized) return;
@@ -67,6 +72,8 @@ export function createWindowMorphController({
       const fromRect = overrideFromRect || consoleEl.getBoundingClientRect();
       const fromR = readRadius(consoleEl, fromRect, state.minimized ? 27 : 28);
 
+      lockAura(true);
+      islandAuraEl.classList.remove("layout-transition");
       consoleEl.classList.add('island-morphing');
       applyMinimizedState(target);
       applyGeometry();
@@ -75,7 +82,7 @@ export function createWindowMorphController({
       const toR = readRadius(consoleEl, toRect, target ? 27 : 28);
       if (!fromRect.width || !fromRect.height || !toRect.width || !toRect.height) {
         consoleEl.classList.remove('island-morphing');
-        syncAuraPosition();
+        lockAura(false); syncAuraPosition();
         return;
       }
 
@@ -175,7 +182,10 @@ export function createWindowMorphController({
         { duration: fadeDuration, delay: fadeDelay, easing: 'ease-out', fill: 'forwards' }
       );
 
-      const morph = { shell, shellAnim, fadeAnim };
+      const auraAnim = state.thinking && !islandAuraEl.hidden ? islandAuraEl.animate(
+        frames.map(({opacity,...frame})=>({...frame,opacity:1})), {duration:totalDuration,easing:'linear',fill:'forwards'}
+      ) : null;
+      const morph = { shell, shellAnim, fadeAnim, auraAnim };
       islandMorphState = morph;
       const finish = () => {
         if (islandMorphState !== morph) return;
@@ -241,9 +251,12 @@ export function createWindowMorphController({
     windowToBallAnim = null;
     closingToBall = false;
 
+    const moveFocus = (open ? ballEl : consoleEl).contains(shadow.activeElement);
     const finish = () => {
+      pendingOpen = null; lockAura(false);
       consoleEl.inert = false;
       applyOpenState(open);
+      if (moveFocus) (open ? shadow.getElementById("closeBtn") : ballEl)?.focus({preventScroll:true});
     };
 
     const reduced = typeof window !== 'undefined' &&
@@ -275,6 +288,9 @@ export function createWindowMorphController({
       ], { duration: 460 });
     }
 
+    pendingOpen = open;
+    islandAuraEl.classList.remove("layout-transition");
+    lockAura(true);
     consoleEl.inert = true;
     closingToBall = !open;
     const timing = {
@@ -309,6 +325,10 @@ export function createWindowMorphController({
   return {
     animateMinimized,
     animateWindowToBall,
+    settle() {
+      cancelIslandMorph();
+      if (pendingOpen !== null) { const target=pendingOpen; pendingOpen=null; windowToBallAnim?.cancel(); windowToBallAnim=null; windowAuraAnim?.cancel(); ballRevealAnim?.cancel(); closingToBall=false; lockAura(false); consoleEl.inert=false; applyOpenState(target); }
+    },
     cancel() {
       cancelIslandMorph();
       windowToBallAnim?.cancel();

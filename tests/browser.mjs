@@ -1,0 +1,36 @@
+import {pathToFileURL} from 'node:url';
+const {chromium}=await import(process.env.AETHER_PLAYWRIGHT || 'playwright-core');
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:process.env.AETHER_CHROME || undefined,headless:true,args:['--allow-file-access-from-files']});
+try{
+const page=await browser.newPage({viewport:{width:1440,height:900}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(new URL('../examples/playground.html',import.meta.url).href);
+await page.waitForFunction(()=>window.__aetherPlayground);
+const run=fn=>page.evaluate(fn);
+await run(()=>{const a=window.__aetherPlayground;a.navigate('aura');a.setThinking(true,{progress:15});});
+await page.waitForTimeout(500);
+await run(()=>{const a=window.__aetherPlayground;a.setOpen(false);a.setThinking(true,{progress:20});});
+await page.waitForTimeout(500);
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),true);
+await run(()=>window.__aetherPlayground.setOpen(true));
+await page.waitForTimeout(500);
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),false);
+await run(()=>window.__aetherPlayground.setMinimized(true));
+await page.waitForTimeout(100);
+assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),false);
+await page.waitForTimeout(1100);
+await run(()=>window.__aetherPlayground.setMinimized(false));
+await page.waitForTimeout(1100);
+await run(()=>{let a=window.__aetherPlayground;for(const id of ['glass','components','spring','depth','adaptive','engine'])a.navigate(id);});
+await page.waitForTimeout(900);
+const stats=await run(()=>window.__aetherPlayground.shadow.querySelector('#stats').textContent);
+console.log(stats);assert.match(stats,/数据 1000/);
+assert.ok(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('.aether-queue-row').length)<30);
+for(const theme of ['iris','amber'])for(const mode of ['light','dark','system'])for(const layout of ['small','medium','large'])await run(()=>{}).then(()=>page.evaluate(([theme,mode,layout])=>{const a=window.__aetherPlayground;a.setTheme(theme);a.setMode(mode);a.setLayout(layout);},[theme,mode,layout]));
+await page.waitForTimeout(500);
+assert.deepEqual(errors,[]);
+await run(()=>window.__aetherPlayground.destroy());
+assert.equal(await run(()=>!!document.getElementById('aether-ui-host')),false);
+console.log('browser scenarios passed');
+}finally{await browser.close();}

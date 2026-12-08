@@ -98,7 +98,7 @@ export function animateReorder(container, mutateFn, { duration = 260 } = {}) {
 
 export function installDetailsMotion(root) {
   if (!root) return () => {};
-  const active = new WeakMap();
+  const active = new Map();
 
   const onClick = (e) => {
     const summary = e.target?.closest?.('details.aether-details > summary');
@@ -109,32 +109,21 @@ export function installDetailsMotion(root) {
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     e.preventDefault();
-    active.get(details)?.cancel();
+    const previous=active.get(details);
+    const isOpen=previous ? !previous.target : !details.open;
+    const from=details.open?body.getBoundingClientRect().height:0;
+    const opacity=details.open?Number(getComputedStyle(body).opacity):0;
+    if(previous){previous.anim.onfinish=null;previous.anim.cancel();}
+    details.open=true;
+    const anim=body.animate([
+      {height:from+'px',opacity,overflow:'hidden'},
+      {height:(isOpen?body.scrollHeight:0)+'px',opacity:isOpen?1:0,overflow:'hidden'}
+    ],{duration:isOpen?240:200,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    const entry={anim,target:isOpen};active.set(details,entry);
+    anim.onfinish=()=>{if(active.get(details)!==entry)return;details.open=isOpen;active.delete(details);anim.cancel();};
 
-    const isOpen = details.open;
-    if (!isOpen) {
-      details.open = true;
-      const targetH = body.scrollHeight;
-      const anim = body.animate([
-        { height: '0px', opacity: 0, overflow: 'hidden' },
-        { height: `${targetH}px`, opacity: 1, overflow: 'hidden' }
-      ], { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-      active.set(details, anim);
-      anim.onfinish = () => { active.delete(details); };
-    } else {
-      const startH = body.scrollHeight;
-      const anim = body.animate([
-        { height: `${startH}px`, opacity: 1, overflow: 'hidden' },
-        { height: '0px', opacity: 0, overflow: 'hidden' }
-      ], { duration: 200, easing: 'cubic-bezier(.4, 0, .2, 1)' });
-      active.set(details, anim);
-      anim.onfinish = () => {
-        details.open = false;
-        active.delete(details);
-      };
-    }
   };
 
   root.addEventListener('click', onClick);
-  return () => root.removeEventListener('click', onClick);
+  return () => {root.removeEventListener('click',onClick);for(const [details,{anim,target}] of active){anim.onfinish=null;anim.cancel();details.open=target;}active.clear();};
 }
