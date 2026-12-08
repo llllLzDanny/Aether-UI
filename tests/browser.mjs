@@ -8,6 +8,26 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(new URL('../examples/playground.html',import.meta.url).href);
 await page.waitForFunction(()=>window.__aetherPlayground);
 const run=fn=>page.evaluate(fn);
+// Theme branding and raised menu press material follow the palette.
+for (const theme of ['iris','amber','iris']) {
+  for (const mode of ['light','dark']) {
+    const result = await page.evaluate(async ([theme,mode])=>{
+      const a=window.__aetherPlayground;
+      a.setTheme(theme);a.setMode(mode);
+      const root=a.shadow;
+      const btn=root.querySelector('.aether-nav-item:not(.active)');
+      btn.setAttribute('data-aether-pressed','');
+      await new Promise(resolve=>setTimeout(resolve,180));
+      const style=getComputedStyle(btn);
+      const result={name:root.querySelector('.aether-brand-name').textContent, background:style.backgroundImage,shadow:style.boxShadow};
+      btn.removeAttribute('data-aether-pressed');
+      return result;
+    },[theme,mode]);
+    assert.equal(result.name,theme==='amber'?'Aether Amber':'Aether Iris');
+    assert.match(result.background,/linear-gradient/);
+    assert.notEqual(result.shadow,'none');
+  }
+}
 await run(()=>{const a=window.__aetherPlayground;a.navigate('studio');a.setMode('light');a.setMinimized(true);});
 await page.waitForTimeout(1200);
 await run(()=>window.__aetherPlayground.shadow.querySelector('#modeBtn svg').dispatchEvent(new MouseEvent('click',{bubbles:true,composed:true})));

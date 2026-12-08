@@ -361,6 +361,7 @@ export function createAetherConsole(options = {}) {
     islandAuraEl.setAttribute('data-theme', resolvedMode);
     islandAuraEl.setAttribute('data-aether-theme', themeId);
     const themeObj = getTheme(themeId);
+    if (brand.followTheme) shadow.querySelector(".aether-brand-name").textContent = themeObj.name;
     customThemeStyle.textContent = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
   };
 

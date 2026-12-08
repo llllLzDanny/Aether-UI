@@ -81,3 +81,7 @@ createAetherConsole({ theme: 'emerald', mode: 'system' });
 | **品牌与主操作** | `--aether-primary-grad`, `--aether-primary-grad-hover`, `--aether-primary-shadow`, `--aether-accent`, `--aether-accent-2`, `--aether-accent-soft`, `--aether-accent-glow` |
 | **AI 思考灵光** | `--aether-aura-spectrum`, `--aether-aura-glow`, `--aether-ring-stop-1`, `--aether-ring-stop-2`, `--aether-ring-stop-3` |
 | **日志终端** | `--aether-log-bg`, `--aether-log-text` |
+
+### 品牌名称跟随主题
+
+设置 `brand: { followTheme: true }` 可使 Logo 旁的名称随当前主题切换（例如 Aether Iris / Aether Amber）。默认保留应用自定义品牌名称。

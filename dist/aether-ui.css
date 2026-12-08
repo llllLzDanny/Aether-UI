@@ -1039,7 +1039,12 @@ button { -webkit-tap-highlight-color: transparent; }
   scale: .94;
   box-shadow: none;
 }
-.aether-nav-item[data-aether-pressed] { background: var(--aether-surface-hover); }
+.aether-nav-item:not(.active)[data-aether-pressed] {
+  background: var(--aether-btn-bg);
+  box-shadow: var(--aether-btn-shadow);
+  color: var(--aether-text);
+}
+.aether-nav-item.active[data-aether-pressed] { background: transparent; }
 
 /* Retain LaiKe's four-layer brand relief with warm shadows for Amber. */
 .aether-console[data-aether-theme="amber"] .aether-brand-mark {
