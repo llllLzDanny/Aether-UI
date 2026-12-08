@@ -36,7 +36,7 @@ export function createWindowMorphController({
     shellAnim?.cancel();
     fadeAnim?.cancel();
     shell?.remove();
-    consoleEl.classList.remove('island-morphing', 'is-breathing');
+    consoleEl.classList.remove('island-morphing');
     consoleEl.style.removeProperty('opacity');
     consoleEl.style.removeProperty('scale');
     syncAuraPosition();
@@ -180,10 +180,6 @@ export function createWindowMorphController({
       const finish = () => {
         if (islandMorphState !== morph) return;
         cancelIslandMorph();
-        if (target) {
-          consoleEl.classList.add('is-breathing');
-          consoleEl.addEventListener('animationend', () => consoleEl.classList.remove('is-breathing'), { once: true });
-        }
       };
       shellAnim.onfinish = finish;
       shellAnim.oncancel = finish;

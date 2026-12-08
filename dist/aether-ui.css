@@ -1569,10 +1569,6 @@ button { -webkit-tap-highlight-color: transparent; }
   border-radius: 50%;
 }
 
-.aether-console.minimized.is-breathing {
-  animation: aether-breathe 440ms cubic-bezier(.22, 1, .36, 1) both;
-}
-
 .aether-console.island-morphing {
   transition: none !important;
   pointer-events: none !important;
