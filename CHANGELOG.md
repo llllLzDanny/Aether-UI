@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 1.5.5 · 修复折叠标题点按回弹档位 · 2026-12-09
+
+- 修复 `.aether-details > summary` 在 `pressTier` 中误落入默认 `button` 档导致按下时无 `data-aether-pressed="soft"` 压缩态、松手时才从 `1` 突跳到 `0.94` 再大幅过冲的“拉扯感”问题；改为 `soft` 档（按下即时压至 `0.975`，松手轻柔回弹至 `1`）。
+
 ## 1.5.4 · 修复折叠面板 CSS 与 JS 动画冲突 · 2026-12-09
 
 - 修复 `.aether-details` 在支持原生 `::details-content` + `interpolate-size: allow-keywords` 的现代浏览器中，与 `installDetailsMotion` JS WAAPI 高度动画同时运行导致的展开/收起抽搐与掉帧问题；现代浏览器直接交由原生 CSS 过渡，仅在不支持的旧浏览器中启用 JS 回退动画。

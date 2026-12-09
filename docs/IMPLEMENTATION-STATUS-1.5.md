@@ -32,3 +32,4 @@
 - 1.5.2：同步 Console beta50–beta54 细节（复选框对称取消勾选回弹 `aether-checkbox-unpop` / 退笔擦除 `aether-check-erase` 及程序化清空辅助 `triggerCheckboxUncheck`、折叠标题圆角 `:focus-visible` 与普通按钮悬停主题强调色）。
 - 1.5.3：修复灵动岛切换回窗口时导航栏激活滑块（`.aether-nav-slider`）在隐藏态被重置为 `0px` 且恢复后未重测导致的错位问题。
 - 1.5.4：修复 `.aether-details` 原生 `::details-content` CSS 过渡与 `installDetailsMotion` JS 高度动画冲突导致的抽搐与掉帧，并完成全量动效冲突排查。
+- 1.5.5：修复 `.aether-details > summary` 弹簧按压档位为 `soft`（按下 `0.975`、松手轻柔回弹），消除按下无压缩、松手拉扯回弹问题。

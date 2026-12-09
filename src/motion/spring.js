@@ -82,7 +82,7 @@ export function installSpringControls(root) {
 
   const pressTier = (btn) => {
     if (btn.matches?.('.aether-dropzone')) return 'subtle';
-    if (btn.matches?.('.aether-select')) return 'soft';
+    if (btn.matches?.('.aether-select, .aether-details > summary')) return 'soft';
     return 'button';
   };
 

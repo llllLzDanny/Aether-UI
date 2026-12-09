@@ -1,4 +1,4 @@
-/*! Aether UI v1.5.4 | MIT License | Author: Danny Liang */
+/*! Aether UI v1.5.5 | MIT License | Author: Danny Liang */
 /**
  * Aether Spring · Damped Harmonic Motion Engine
  *
@@ -83,7 +83,7 @@ function installSpringControls(root) {
 
   const pressTier = (btn) => {
     if (btn.matches?.('.aether-dropzone')) return 'subtle';
-    if (btn.matches?.('.aether-select')) return 'soft';
+    if (btn.matches?.('.aether-select, .aether-details > summary')) return 'soft';
     return 'button';
   };
 
