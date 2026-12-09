@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 1.5.3 · 修复灵动岛切换回窗口时菜单白框错位 · 2026-12-09
+
+- 修复从灵动岛（`minimized`）切换回窗口模式时，左侧导航栏激活指示白框（`.aether-nav-slider`）因隐藏态下被写入 `translate3d(0, 0px, 0)` 且恢复后未重新同步而错位到菜单顶部的问题。
+- 在 `syncNavSlider()` 中跳过不可见状态（`!active.offsetParent || !active.offsetHeight`）的无效测量，并在窗口几何恢复（`applyGeometry`）及竖屏抽屉展开（`setMenuOpen(true)`）时主动同步导航滑块位置。
+
 ## 1.5.2 · 复选框对称动效与交互细节同步 · 2026-12-09
 
 - 复选框新增与勾选态对称的取消勾选动画：`aether-checkbox-unpop`（`280ms`，`1 → 0.82 → 1.05 → 1` 向内收压回弹）与 `aether-check-erase`（`240ms` 对勾反向退笔擦除），并统一勾选动画 `aether-checkbox-pop` / `aether-check-draw`（`300ms`）。

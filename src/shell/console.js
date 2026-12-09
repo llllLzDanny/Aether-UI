@@ -37,7 +37,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.2', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.3', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -124,7 +124,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.2'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.3'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -273,6 +273,7 @@ export function createAetherConsole(options = {}) {
       navSliderEl.style.opacity = '0';
       return;
     }
+    if (!active.offsetParent || !active.offsetHeight) return;
     navSliderEl.style.opacity = '1';
     navSliderEl.style.height = `${active.offsetHeight || 40}px`;
     let top = 0;
@@ -318,6 +319,7 @@ export function createAetherConsole(options = {}) {
     if (!expanded && (consoleEl.classList.contains('menu-open') || minimized || consoleEl.classList.contains('is-resizing') || consoleEl.classList.contains('layout-transition'))) collapseBranches();
     consoleEl.classList.toggle('menu-open', expanded);
     menuToggle.setAttribute('aria-expanded', String(expanded));
+    if (expanded) syncNavSlider();
     pageOverlays?.refresh();
   };
 
@@ -357,6 +359,7 @@ export function createAetherConsole(options = {}) {
       }
       layoutBtn.title = layout === 'small' ? '切换大布局' : '切换小布局';
       if (layoutChanged) host.dispatchEvent(new CustomEvent('aether-layout-change', { detail: { layout } }));
+      syncNavSlider();
     }
     syncAuraPosition();
     scrollbar.sync();
