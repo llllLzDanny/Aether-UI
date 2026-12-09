@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 1.5.4 · 修复折叠面板 CSS 与 JS 动画冲突 · 2026-12-09
+
+- 修复 `.aether-details` 在支持原生 `::details-content` + `interpolate-size: allow-keywords` 的现代浏览器中，与 `installDetailsMotion` JS WAAPI 高度动画同时运行导致的展开/收起抽搐与掉帧问题；现代浏览器直接交由原生 CSS 过渡，仅在不支持的旧浏览器中启用 JS 回退动画。
+- 全量排查 `src/motion/` 与 `src/shell/` 中全部 WAAPI 动画与 CSS 过渡规则，确认其余动效（开关 `scale`/`transform` 分离、侧栏分支 `details.aether-nav-branch`、条件面板与 FLIP 重排等）均无同类冲突。
+
 ## 1.5.3 · 修复灵动岛切换回窗口时菜单白框错位 · 2026-12-09
 
 - 修复从灵动岛（`minimized`）切换回窗口模式时，左侧导航栏激活指示白框（`.aether-nav-slider`）因隐藏态下被写入 `translate3d(0, 0px, 0)` 且恢复后未重新同步而错位到菜单顶部的问题。

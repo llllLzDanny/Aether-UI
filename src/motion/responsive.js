@@ -76,6 +76,10 @@ export function finishResponsiveMotion(consoleEl, items) {
 
 export function installDetailsMotion(root) {
   if (!root) return () => {};
+  const supportsNative = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' &&
+    CSS.supports('interpolate-size: allow-keywords') &&
+    CSS.supports('selector(details::details-content)');
+  if (supportsNative) return () => {};
   const active = new Map();
 
   const onClick = (e) => {
