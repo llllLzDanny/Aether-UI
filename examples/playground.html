@@ -42,7 +42,7 @@
   </div>
 
   <script type="module">
-    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid } from '../dist/aether-ui.esm.js?v=1.5.5';
+    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid } from '../dist/aether-ui.esm.js?v=1.5.6';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -55,7 +55,7 @@
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
         followTheme: true,
-        version: '1.5.5',
+        version: '1.5.6',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -286,7 +286,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v1.5.5 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.5.6 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 8-direction resize + FLIP + Overlay scrollbar ready</pre>
@@ -309,7 +309,7 @@
         {
           id:'spring',label:'Spring · 弹簧',icon:'spark',
           render(stage){
-            stage.innerHTML='<h1>Aether Spring · 以太弹簧</h1><div class="aether-card"><button class="aether-btn primary">按压回弹 260/12</button><label class="aether-check"><input id="expand" type="checkbox">展开配置</label><div id="condition" hidden><input class="aether-input" placeholder="条件配置"><div class="aether-row" id="segments"></div></div><details class="aether-details"><summary>折叠动画</summary><div class="aether-details-body">液态展开与收起</div></details></div><div class="aether-card"><button id="swap" class="aether-btn">换位</button><div id="tiles" class="aether-grid"><div class="aether-stat">A</div><div class="aether-stat">B</div><div class="aether-stat">C</div></div></div><div class="aether-card"><h3>拖动排序</h3><div id="sort-demo"></div><h3>图片网格排序</h3><div id="image-demo"></div></div>';
+            stage.innerHTML='<h1>Aether Spring · 以太弹簧</h1><div class="aether-card aether-stack"><div class="aether-row"><button class="aether-btn primary">按压回弹 260/12</button><label class="aether-check"><input id="expand" type="checkbox">展开配置</label></div><div id="condition" hidden class="aether-stack"><input class="aether-input" placeholder="条件配置"><div class="aether-row" id="segments"></div></div><details class="aether-details"><summary>折叠动画</summary><div class="aether-details-body">液态展开与收起</div></details></div><div class="aether-card aether-stack"><div class="aether-row"><button id="swap" class="aether-btn">换位</button></div><div id="tiles" class="aether-grid"><div class="aether-stat">A</div><div class="aether-stat">B</div><div class="aether-stat">C</div></div></div><div class="aether-card"><h3>拖动排序</h3><div id="sort-demo"></div><h3>图片网格排序</h3><div id="image-demo"></div></div>';
             stage.querySelector('#expand').onchange=e=>setConditionalVisible(stage.querySelector('#condition'),e.target.checked);
             const springSeg=createSegmentedControl(stage.querySelector('#segments'),[{value:'single',label:'单项'},{value:'batch',label:'批量'}]);
             const tiles=stage.querySelector('#tiles');stage.querySelector('#swap').onclick=()=>animateReorder(tiles,()=>tiles.append(tiles.firstElementChild));

@@ -1246,6 +1246,14 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--aether-text);
 }
 
+.aether-card > h3 {
+  margin: 16px 0 10px;
+}
+
+.aether-card > h3:first-child {
+  margin-top: 0;
+}
+
 .aether-card-sub {
   margin: 0 0 14px;
   font-size: 12px;
@@ -1748,6 +1756,7 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--aether-text);
   cursor: pointer;
   user-select: none;
+  transform-origin: left center;
 }
 
 .aether-details > summary::-webkit-details-marker { display: none; }
@@ -1909,6 +1918,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-queue-row-auto { padding-block:8px;white-space:normal;overflow-wrap:anywhere; }
 .aether-virtual-queue { overflow-anchor:none; }
 
+.aether-sortable-list { display:flex;flex-direction:column;gap:10px; }
 .aether-sort-handle { cursor:grab;touch-action:none;flex:none; }
 .aether-sort-handle:active { cursor:grabbing; }
 .aether-sort-dragging { opacity:.72; }

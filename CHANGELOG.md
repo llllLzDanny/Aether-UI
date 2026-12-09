@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 1.5.6 · 修复折叠标题按压原点与列表行间距 · 2026-12-09
+
+- 为 `.aether-details > summary` 设置 `transform-origin: left center`，消除整行宽标题以中心缩放时文字向右偏移弹跳的问题，按下/回弹仅原地轻压文字。
+- 为 `createSortableList` 容器补充 `.aether-sortable-list` 纵向间距（`gap: 10px`），统一 `.aether-card > h3` 标题上下间距，并同步优化 `examples/playground.html` 弹簧示例页卡片行间距。
+
 ## 1.5.5 · 修复折叠标题点按回弹档位 · 2026-12-09
 
 - 修复 `.aether-details > summary` 在 `pressTier` 中误落入默认 `button` 档导致按下时无 `data-aether-pressed="soft"` 压缩态、松手时才从 `1` 突跳到 `0.94` 再大幅过冲的“拉扯感”问题；改为 `soft` 档（按下即时压至 `0.975`，松手轻柔回弹至 `1`）。

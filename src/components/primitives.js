@@ -98,6 +98,7 @@ function moveReorderRows(container,values,from,to,after=()=>{}){
   return true;
 }
 export function createSortableList(container,{items=[],render=(el,item)=>{el.textContent=String(item);},onChange=()=>{},draggable=true}={}){
+  container.classList.add('aether-sortable-list');
   let values=[...items];
   const refresh=()=>[...container.children].forEach((node,index)=>node.querySelectorAll('button[data-aether-sort]').forEach(b=>{const d=Number(b.dataset.aetherSort);b.disabled=index+d<0||index+d>=values.length;b.onclick=()=>move(index,index+d);}));
   function move(from,to){if(moveReorderRows(container,values,from,to,refresh))onChange([...values]);}
