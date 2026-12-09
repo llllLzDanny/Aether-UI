@@ -39,9 +39,14 @@ export {
   installDetailsMotion
 } from './motion/responsive.js';
 export { installOverlayScrollbar } from './shell/scrollbar.js';
+export { syncScrollRatio } from './shell/scroll-ratio.js';
 
 export { AETHER_ICONS, icon } from './shell/icons.js';
 export { createToastManager } from './shell/toast.js';
-export { createAetherConsole } from './shell/console.js';
+export { AETHER_GEOMETRY, createAetherConsole } from './shell/console.js';
 
-export { createVirtualQueue, createIncrementalLog, setConditionalVisible, setConditionalGroup, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
+export { createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
+
+export { createRadioCards, createStepper, createTagEditor, createSearchBox, createSortableList, createImageGrid, createFloatingActions, createLogDock, createPageOverlays } from "./components/primitives.js";
+
+export {setConditionalVisible,setConditionalGroup,resizeConditionalContent} from "./motion/conditional.js";

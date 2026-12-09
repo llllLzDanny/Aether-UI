@@ -56,7 +56,8 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
   const travel = computeDepthTravel(stageEl.clientWidth || 640);
   const easing = 'cubic-bezier(.24, .10, .30, 1)';
   const enterX = direction >= 0 ? travel : -travel;
-  const exitX = -enterX * 0.6;
+  const exitX = -enterX * 0.85;
+  const exitEasing = "cubic-bezier(.22,.61,.36,1)";
 
   // When stageEl is mounted in a container (e.g. .aether-stage-wrap), move the outgoing page
   // into a sibling clip layer so stageEl itself only ever holds a single active page node.
@@ -89,7 +90,7 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
     const leave = clip.animate([
       { transform: startTransform, opacity: startOpacity, transformOrigin: '50% 50%' },
       { transform: `translate3d(${exitX}px, 0, 0) scale(0.59)`, opacity: 0, transformOrigin: '50% 50%' }
-    ], { duration: Math.round(duration * 0.47), easing, fill: 'both' });
+    ], { duration: Math.round(duration * 0.47), easing:exitEasing, fill: 'both' });
 
     const enter = stageEl.animate([
       { transform: `translate3d(${enterX}px, 0, 0) scale(0.68)`, opacity: 0.9, transformOrigin: '50% 50%' },
@@ -123,7 +124,7 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
   const exitAnim = previous.animate([
     { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
     { transform: `translate3d(${exitX}px, 0, 0) scale(0.59)`, opacity: 0 }
-  ], { duration: Math.round(duration * 0.47), easing, fill: 'forwards' });
+  ], { duration: Math.round(duration * 0.47), easing:exitEasing, fill: 'forwards' });
 
   activeExitAnims.set(previous, exitAnim);
   const cleanup = () => {

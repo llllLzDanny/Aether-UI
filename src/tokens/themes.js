@@ -48,6 +48,8 @@ export const BUILTIN_THEMES = {
       '--aether-accent-soft': 'rgba(79, 134, 247, .12)',
       '--aether-accent-glow': 'rgba(79, 134, 247, .24)',
       '--aether-shadow-tint': 'rgba(30, 58, 138, .12)',
+      '--aether-float-bg': 'linear-gradient(180deg, #eef4ff 0%, #e4edff 100%)',
+      '--aether-float-tint': 'rgba(30, 58, 138, .22)',
       '--aether-primary-shadow':
         '0 8px 20px -6px rgba(79, 134, 247, .48), 0 3px 8px -2px rgba(124, 108, 246, .28), inset 0 1px 1px rgba(255, 255, 255, .42)',
       '--aether-aura-spectrum':
@@ -93,6 +95,8 @@ export const BUILTIN_THEMES = {
       '--aether-accent-soft': 'rgba(96, 165, 250, .14)',
       '--aether-accent-glow': 'rgba(96, 165, 250, .26)',
       '--aether-shadow-tint': 'rgba(0, 0, 0, .56)',
+      '--aether-float-bg': 'linear-gradient(180deg, #1d2842 0%, #162036 100%)',
+      '--aether-float-tint': 'rgba(0,0,0,.72)',
       '--aether-primary-shadow':
         '0 10px 24px -6px rgba(79, 134, 247, .46), 0 3px 10px -2px rgba(129, 107, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .28)',
       '--aether-aura-spectrum':
@@ -145,6 +149,8 @@ export const BUILTIN_THEMES = {
       '--aether-accent-soft': 'rgba(166, 107, 53, .12)',
       '--aether-accent-glow': 'rgba(255, 220, 157, .24)',
       '--aether-shadow-tint': 'rgba(217, 197, 169, .12)',
+      '--aether-float-bg': 'linear-gradient(180deg,color-mix(in srgb,var(--aether-accent) 8%,white),color-mix(in srgb,var(--aether-accent) 15%,white))',
+      '--aether-float-tint': 'rgba(217,197,169,.22)',
       '--aether-primary-shadow':
         '0 8px 20px -6px rgba(255, 220, 157, .46), 0 3px 8px -2px rgba(244, 172, 120, .30), inset 0 1px 1px rgba(255, 255, 255, .44)',
       '--aether-aura-spectrum':
@@ -190,6 +196,8 @@ export const BUILTIN_THEMES = {
       '--aether-accent-soft': 'rgba(243, 205, 152, .14)',
       '--aether-accent-glow': 'rgba(243, 205, 152, .26)',
       '--aether-shadow-tint': 'rgba(0, 0, 0, .60)',
+      '--aether-float-bg': 'linear-gradient(180deg,var(--aether-card-elevated),var(--aether-card-bg))',
+      '--aether-float-tint': 'rgba(0,0,0,.72)',
       '--aether-primary-shadow':
         '0 10px 24px -6px rgba(243, 205, 152, .44), 0 3px 10px -2px rgba(230, 165, 109, .34), inset 0 1px 1px rgba(255, 255, 255, .26)',
       '--aether-aura-spectrum':

@@ -21,10 +21,22 @@ export const AETHER_ICONS = {
   check: '<path d="m5 12.4 4.4 4.4L19 6.8"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
   arrowUp: '<path d="M12 19V5"/><path d="m6.5 10.5 5.5-5.5 5.5 5.5"/>',
+  trash: '<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+  search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  shield: '<path d="m12 3 8 3v6c0 4-4 8-8 9-4-1-8-5-8-9V6z"/>',
+  filter: '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+  alert: '<path d="m12 3 10 18H2zM12 9v5M12 17h.01"/>',
+  rotate: '<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>',
+  maximize: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  restore: '<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V4h12v12h-4"/>',
+  drag: '<path d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01" stroke-width="3"/>',
   bolt: '<path d="M13 2.5 4.8 13h6.4L10.5 21.5 19.2 11h-6.4Z"/>'
 };
 
 export function icon(name, cls = '') {
   const body = AETHER_ICONS[name] || AETHER_ICONS.spark;
-  return `<svg class="aether-ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  return `<svg class="aether-ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }

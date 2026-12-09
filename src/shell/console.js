@@ -22,24 +22,27 @@ import { captureResponsiveMotion, finishResponsiveMotion, installDetailsMotion }
 import { installOverlayScrollbar } from './scrollbar.js';
 import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
+import { createPageOverlays } from '../components/primitives.js';
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
 const aetherInstances = new WeakMap();
-const LAYOUT_WIDTHS = { large: 1020, medium: 740, small: 420 };
+export const AETHER_GEOMETRY = Object.freeze({ widths: Object.freeze({ large: 1180, medium: 780, small: 420 }), heights: Object.freeze({ large: 800, medium: 720, small: 760 }), minWidth: 280, minHeight: 160, centerThreshold: 24 });
 
 export function createAetherConsole(options = {}) {
   const {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.4.0', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.0', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
-    height = 600,
+    height,
+    geometry = {},
+    restoreHost = false,
     hotkey = true,
     pages: pageDefinitions = [],
     depthDuration = 480,
@@ -64,30 +67,37 @@ export function createAetherConsole(options = {}) {
   const shadow = host.attachShadow({ mode: 'open' });
 
   let currentTheme = getTheme(saved.theme || initialTheme).id;
-  let currentPageId = initialPage || pages[0]?.id || null;
+  let currentPageId = (pages.some(p => p.id === saved.activePage) ? saved.activePage : initialPage) || pages[0]?.id || null;
+  let pageOverlays = null;
   let minimized = false;
   let open = true;
   let thinking = false;
   let layout = ['large', 'medium', 'small'].includes(saved.layout || initialLayout) ? (saved.layout || initialLayout) : 'large';
-  let layoutHeights = { [layout]: height };
+  const widths = {...AETHER_GEOMETRY.widths, ...geometry.widths};
+  const minWidth = geometry.minWidth ?? AETHER_GEOMETRY.minWidth, minHeight = geometry.minHeight ?? AETHER_GEOMETRY.minHeight;
+  let layoutHeights = {...AETHER_GEOMETRY.heights, ...geometry.heights};
+  for (const tier of Object.keys(layoutHeights)) if(Number.isFinite(saved.layoutHeights?.[tier])) layoutHeights[tier]=saved.layoutHeights[tier];
+  if(Number.isFinite(height)) layoutHeights[layout]=height;
   let resizePreviewWidth = null;
   let layoutTimer = null;
 
-  const targetWidthFor = (tier) => Math.min(LAYOUT_WIDTHS[tier] || 960, Math.max(360, window.innerWidth - 32));
+  const targetWidthFor = (tier) => Math.min(widths[tier] || 960, Math.max(1, window.innerWidth - 16));
   const initW = targetWidthFor(layout);
-  const initH = Math.min(height, Math.max(380, window.innerHeight - 48));
+  const initH = Math.min(layoutHeights[layout], Math.max(1, window.innerHeight - 16));
 
   let rect = {
     width: initW,
     height: initH,
     left: Math.max(16, Math.round((window.innerWidth - initW) / 2)),
-    top: Math.max(16, Math.round((window.innerHeight - initH) / 2))
+    top: Math.max(8, Math.round((window.innerHeight - initH) / 2)-8)
   };
   let ballPos = { right: 26, bottom: 26, ...saved.ballPos };
   if(Number.isFinite(saved.left))rect.left=saved.left;
   if(Number.isFinite(saved.top))rect.top=saved.top;
   if(Number.isFinite(saved.height))layoutHeights[layout]=saved.height;
-  const saveState=()=>{try{persistence?.save?.({theme:currentTheme,mode:modeController.getMode(),layout,left:rect.left,top:rect.top,height:rect.height,ballPos:{...ballPos}});}catch{}};
+  let saveTimer;
+  const flushState=()=>{try{persistence?.save?.({theme:currentTheme,mode:modeController.getMode(),layout,left:rect.left,top:rect.top,width:rect.width,height:rect.height,layoutHeights:{...layoutHeights},activePage:currentPageId,open,minimized,ballPos:{...ballPos}});}catch{}};
+  const saveState=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(flushState,160);};
 
   const ringGradId = `aetherRingGrad-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -113,13 +123,13 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b> · ` : ''}v${brand.version || '1.4.0'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.0'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
         <div class="aether-top-left">
           <button class="aether-menu-toggle" id="menuToggle" type="button" aria-label="Menu">${icon('menu')}</button>
-          <span class="aether-pill" id="statusPill"><span class="aether-pill-dot"></span><span id="statusPillText">Idle</span></span>
+          <span class="aether-pill" id="statusPill" role="status" aria-live="polite"><span class="aether-pill-dot"></span><span id="statusPillText">Idle</span></span>
           <div class="aether-island-progress" id="islandProgress" hidden>
             <svg class="aether-island-ring" viewBox="0 0 28 28" aria-hidden="true">
               <defs>
@@ -135,8 +145,10 @@ export function createAetherConsole(options = {}) {
             <span class="aether-island-pct" id="islandPct">0%</span>
           </div>
           <span class="aether-crumb" id="crumb">${brand.name || 'Overview'}</span>
+          <span class="aether-page-state" id="pageState" hidden></span>
         </div>
         <div class="aether-top-right">
+          <div class="aether-shortcuts" id="shortcuts"></div>
           <div class="aether-top-controls">
             <button class="aether-win-btn" id="modeBtn" type="button" title="切换外观模式 (light / dark / system)">${icon('sun')}</button>
             <button class="aether-win-btn" id="minBtn" type="button" title="收起至灵动岛">${icon('minus')}</button>
@@ -205,7 +217,7 @@ export function createAetherConsole(options = {}) {
   const toTopEl = shadow.getElementById('toTop');
   const toast = createToastManager(shadow.getElementById('toasts'));
 
-  const isHorizontallyCentered = (l, w) => Math.abs((l + w / 2) - window.innerWidth / 2) <= 28;
+  const isHorizontallyCentered = (l, w) => Math.abs((l + w / 2) - window.innerWidth / 2) <= (geometry.centerThreshold ?? AETHER_GEOMETRY.centerThreshold);
 
   let auraFade = null, auraTarget = false, auraLocked = false, auraFrame = 0;
   const setAuraVisible = (visible, immediate = false) => {
@@ -241,9 +253,9 @@ export function createAetherConsole(options = {}) {
     islandAuraEl.classList.remove('layout-transition');
     islandAuraEl.classList.toggle('minimized',minimized);
     Object.assign(islandAuraEl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(consoleEl).borderRadius});
-    // Stable spinner texture for the entire viewport: resizing never reallocates it.
-    const size=Math.ceil(Math.hypot(window.innerWidth+36,window.innerHeight+36))+'px';
-    if(islandAuraEl.style.getPropertyValue('--aether-aura-size')!==size)islandAuraEl.style.setProperty('--aether-aura-size',size);
+    // Bound aura texture to the window; freeze size during active geometry gestures.
+    const size=Math.ceil(Math.hypot(r.width+16,r.height+16))+'px';
+    if((!consoleEl.matches('.is-resizing,.layout-transition') || !islandAuraEl.style.getPropertyValue('--aether-aura-size')) && islandAuraEl.style.getPropertyValue('--aether-aura-size')!==size)islandAuraEl.style.setProperty('--aether-aura-size',size);
     if(consoleEl.classList.contains('layout-transition')&&!auraFrame){
       auraFrame=requestAnimationFrame(()=>{auraFrame=0;syncAuraPosition();});
     }
@@ -304,6 +316,7 @@ export function createAetherConsole(options = {}) {
     if (!expanded && (consoleEl.classList.contains('menu-open') || minimized || consoleEl.classList.contains('is-resizing') || consoleEl.classList.contains('layout-transition'))) collapseBranches();
     consoleEl.classList.toggle('menu-open', expanded);
     menuToggle.setAttribute('aria-expanded', String(expanded));
+    pageOverlays?.refresh();
   };
 
   let railRevealAnim = null;
@@ -319,9 +332,9 @@ export function createAetherConsole(options = {}) {
     } else {
       const displayW = resizePreviewWidth ?? targetWidthFor(layout);
       const displayH = layoutHeights[layout] || rect.height;
-      rect.width = clamp(displayW, 360, window.innerWidth - 16);
-      rect.height = clamp(displayH, 320, window.innerHeight - 16);
-      rect.left = clamp(rect.left, -rect.width + 160, Math.max(12, window.innerWidth - 120));
+      rect.width = clamp(displayW, Math.min(minWidth,window.innerWidth-16), Math.max(1,window.innerWidth - 16));
+      rect.height = clamp(displayH, Math.min(minHeight,window.innerHeight-16), Math.max(1,window.innerHeight - 16));
+      rect.left = clamp(rect.left, -rect.width + 160, Math.max(12, window.innerWidth - 160));
       rect.top = clamp(rect.top, 8, Math.max(8, window.innerHeight - 64));
       consoleEl.style.left = `${Math.round(rect.left)}px`;
       consoleEl.style.top = `${Math.round(rect.top)}px`;
@@ -345,6 +358,7 @@ export function createAetherConsole(options = {}) {
     }
     syncAuraPosition();
     scrollbar.sync();
+    pageOverlays?.refresh();
   };
 
   const setLayout = (nextLayout) => {
@@ -363,6 +377,7 @@ export function createAetherConsole(options = {}) {
     if (centered) rect.left = clamp(Math.round(centerX - nextW / 2), 12, Math.max(12, window.innerWidth - nextW - 12));
     else rect.left = clamp(rect.left, 12, Math.max(12, window.innerWidth - nextW - 12));
 
+    delete consoleEl.dataset.resizeAxis;
     consoleEl.classList.add('layout-transition');
     setMenuOpen(false);
     applyGeometry();
@@ -400,6 +415,7 @@ export function createAetherConsole(options = {}) {
     islandAuraEl.setAttribute('data-theme', resolvedMode);
     islandAuraEl.setAttribute('data-aether-theme', themeId);
     const themeObj = getTheme(themeId);
+    shadow.getElementById("themeCredit").textContent = themeObj.name.replace("Aether ", "Aether / ");
     if (brand.followTheme) shadow.querySelector(".aether-brand-name").textContent = themeObj.name;
     customThemeStyle.textContent = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
   };
@@ -428,27 +444,43 @@ export function createAetherConsole(options = {}) {
     thinking = Boolean(active);
     ballEl.classList.toggle('is-thinking', thinking);
     const indeterminate = thinking && (progress === null || progress < 0 || !Number.isFinite(progress));
-    const ballPct = thinking ? (indeterminate ? 12 : clamp(progress, 0, 100)) : 0;
+    const ballPct = thinking ? (indeterminate ? 12 : Math.max(2,clamp(progress, 0, 100))) : 0;
     ballEl.classList.toggle('indeterminate', indeterminate);
     ballArcEl.style.strokeDashoffset = String(2 * Math.PI * 28 * (1 - ballPct / 100));
     ballEl.setAttribute('aria-label', thinking ? (indeterminate ? '打开控制台 · 任务运行中' : `打开控制台 · 任务进度 ${Math.round(ballPct)}%`) : '打开控制台');
-    statusPillEl.hidden = thinking && progress !== null;
-    islandProgressEl.hidden = !(thinking && progress !== null);
+    statusPillEl.hidden = false;
+    islandProgressEl.hidden = !thinking;
     statusPillTextEl.textContent = label || (thinking ? 'AI Thinking…' : 'Idle');
 
-    if (thinking && progress !== null) {
-      const pct = clamp(Math.round(progress), 0, 100);
-      islandArcEl.style.strokeDashoffset = String(69.115 * (1 - pct / 100));
-      islandPctEl.textContent = progress < 0 ? '…' : `${pct}%`;
-      islandProgressEl.classList.toggle('indeterminate', progress < 0);
+    if (thinking) {
+      const pct = indeterminate ? 28 : clamp(Math.round(progress), 0, 100);
+      islandArcEl.style.strokeDashoffset = String(69.115 * (1 - Math.max(6,pct) / 100));
+      islandPctEl.textContent = indeterminate ? '…' : `${pct}%`;
+      islandProgressEl.classList.toggle('indeterminate', indeterminate);
     }
     syncAuraPosition();
   };
+
+  let taskState = {status:"idle"};
+  const setTaskState = (next = {}) => {
+    taskState = {...next};
+    const running = next.status === "running", paused = next.status === "paused";
+    const known = Number.isFinite(next.total) && next.total > 0 && Number.isFinite(next.completed);
+    const pct = known ? clamp(next.completed / next.total * 100,0,100) : null;
+    const label = [next.name || (paused ? "已暂停" : running ? "运行中" : "空闲"), known ? next.completed+"/"+next.total : running ? "…" : ""].filter(Boolean).join(" ");
+    setThinking(running,{progress:pct,label});
+    consoleEl.dataset.taskState = next.status || "idle";
+    if(paused && known){ ballArcEl.style.strokeDashoffset=String(2*Math.PI*28*(1-pct/100)); islandProgressEl.hidden=false; islandPctEl.textContent=Math.round(pct)+"%"; islandArcEl.style.strokeDashoffset=String(69.115*(1-pct/100)); }
+    for(const item of navEl.querySelectorAll("[data-page]")) item.classList.toggle("task-running",running && item.dataset.page===next.moduleId);
+    pageOverlays?.refresh();
+  };
+  const setPageState = (label, tone="muted") => {const el=shadow.getElementById("pageState");el.textContent=label||"";el.hidden=!label;el.dataset.tone=tone;};
 
   const applyMinimizedState = (next) => {
     minimized = Boolean(next);
     consoleEl.classList.toggle('minimized', minimized);
     setMenuOpen(false);
+    saveState();
   };
 
   const applyOpenState = (next) => {
@@ -457,6 +489,8 @@ export function createAetherConsole(options = {}) {
     ballEl.hidden = open;
     if (open) applyGeometry();
     else syncAuraPosition();
+    pageOverlays?.refresh();
+    saveState();
   };
 
   const morphController = createWindowMorphController({
@@ -472,7 +506,7 @@ export function createAetherConsole(options = {}) {
     syncAuraPosition
   });
 
-  const setMinimized = (next, opts) => { clearTimeout(layoutTimer); consoleEl.classList.remove('layout-transition'); cancelAnimationFrame(auraFrame); auraFrame=0; morphController.animateMinimized(next, opts); };
+  const setMinimized = (next, opts) => { delete consoleEl.dataset.resizeAxis; clearTimeout(layoutTimer); consoleEl.classList.remove('layout-transition'); cancelAnimationFrame(auraFrame); auraFrame=0; morphController.animateMinimized(next, opts); };
   const setOpen = (next) => {if (!next) collapseBranches(false); clearDepthHandoff(contentEl);morphController.animateWindowToBall(next);};
 
   let currentDepthDuration = depthDuration;
@@ -488,6 +522,7 @@ export function createAetherConsole(options = {}) {
     const prevIndex = pages.findIndex((p) => p.id === currentPageId);
     const page = pages[targetIndex];
     currentPageId = page.id;
+    saveState();
 
     crumbEl.textContent = page.label || page.title || page.id;
     for (const btn of navEl.querySelectorAll('.aether-nav-item')) {
@@ -498,6 +533,7 @@ export function createAetherConsole(options = {}) {
     setMenuOpen(false);
     requestAnimationFrame(syncNavSlider);
 
+    pageOverlays?.destroy(); pageOverlays=null;
     pageCleanup?.(); pageCleanup = null;
     const stage = document.createElement('div');
     stage.className = 'aether-page-stage';
@@ -513,6 +549,16 @@ export function createAetherConsole(options = {}) {
     const direction = prevIndex < 0 || targetIndex >= prevIndex ? 1 : -1;
     animateDepthTransition(contentEl, stage, { direction, duration: currentDepthDuration });
     contentEl.scrollTop = 0;
+    if(page.logDock || page.floatingActions?.length){
+      const source=page.logDock?.selector?stage.querySelector(page.logDock.selector):null;
+      pageOverlays=createPageOverlays(contentEl.parentElement,contentEl,{
+        source, title:page.logDock?.title,actions:page.floatingActions||[],
+        getState:()=>({visible:open&&!minimized&&!consoleEl.classList.contains('menu-open')&&!consoleEl.classList.contains('is-resizing'),running:taskState.status==='running'&&(!taskState.moduleId||taskState.moduleId===page.id),paused:taskState.status==='paused'&&(!taskState.moduleId||taskState.moduleId===page.id)}),
+        onAction:id=>{if(id==='top')contentEl.scrollTo({top:0,behavior:'smooth'});else page.onFloatingAction?.(id,api);}
+      });
+      const overlays=pageOverlays;
+      for(const animation of contentEl.getAnimations?.()||[])animation.finished.then(()=>overlays.refresh(),()=>overlays.refresh());
+    }
     toTopEl.classList.remove('visible');
     requestAnimationFrame(() => scrollbar.sync());
   };
@@ -565,10 +611,10 @@ export function createAetherConsole(options = {}) {
       let pendingResizeMotion = null;
       if (s.axis !== 'height') {
         const maxW = s.centered
-          ? Math.max(360, Math.min(s.centerX - 8, window.innerWidth - s.centerX - 8) * 2)
-          : Math.max(360, s.edge.includes('left') ? s.right - 8 : window.innerWidth - s.left - 8);
+          ? Math.max(minWidth, Math.min(s.centerX - 8, window.innerWidth - s.centerX - 8) * 2)
+          : Math.max(minWidth, s.edge.includes('left') ? s.right - 8 : window.innerWidth - s.left - 8);
         const dx = (e.clientX - s.x) * (s.edge.includes('left') ? -1 : 1);
-        resizePreviewWidth = clamp(s.w + (s.centered ? dx * 2 : dx), Math.min(360, maxW), maxW);
+        resizePreviewWidth = clamp(s.w + (s.centered ? dx * 2 : dx), Math.min(minWidth, maxW), maxW);
         if (s.centered) rect.left = s.centerX - resizePreviewWidth / 2;
         else if (s.edge.includes('left')) rect.left = s.right - resizePreviewWidth;
 
@@ -586,9 +632,9 @@ export function createAetherConsole(options = {}) {
         }
       }
       if (s.axis !== 'width') {
-        const maxH = Math.max(320, s.edge.includes('top') ? s.bottom - 8 : window.innerHeight - s.top - 8);
+        const maxH = Math.max(minHeight, s.edge.includes('top') ? s.bottom - 8 : window.innerHeight - s.top - 8);
         const dy = (e.clientY - s.y) * (s.edge.includes('top') ? -1 : 1);
-        const nextH = clamp(s.h + dy, Math.min(320, maxH), maxH);
+        const nextH = clamp(s.h + dy, Math.min(minHeight, maxH), maxH);
         layoutHeights[layout] = nextH;
         if (s.edge.includes('top')) rect.top = s.bottom - nextH;
       }
@@ -612,11 +658,13 @@ export function createAetherConsole(options = {}) {
         if (s.centered) rect.left = clamp(Math.round(s.centerX - settledW / 2), 12, Math.max(12, window.innerWidth - settledW - 12));
         else if (s.edge.includes('left')) rect.left = clamp(Math.round(s.right - settledW), 12, Math.max(12, window.innerWidth - settledW - 12));
       }
+      consoleEl.dataset.resizeAxis = s.axis;
       consoleEl.classList.add('layout-transition');
       applyGeometry();
       clearTimeout(layoutTimer);
       layoutTimer = setTimeout(() => {
         consoleEl.classList.remove('layout-transition');
+        delete consoleEl.dataset.resizeAxis;
         syncAuraPosition();
         scrollbar.sync();
       }, 360);
@@ -652,6 +700,7 @@ export function createAetherConsole(options = {}) {
       const r = consoleEl.getBoundingClientRect();
       clearTimeout(layoutTimer);
       consoleEl.classList.remove('layout-transition');
+      delete consoleEl.dataset.resizeAxis;
       consoleEl.classList.add('is-resizing');
       setMenuOpen(false);
       consoleEl.style.setProperty('--aether-resize-cursor', axis === 'width' ? 'ew-resize' : axis === 'height' ? 'ns-resize' : (edge === 'top-right' || edge === 'bottom-left' ? 'nesw-resize' : 'nwse-resize'));
@@ -679,14 +728,15 @@ export function createAetherConsole(options = {}) {
         if (edge.includes('left') && !isHorizontallyCentered(before.left,before.width)) rect.left = clamp(before.right-targetWidthFor(layout),8,Math.max(8,window.innerWidth-targetWidthFor(layout)-8));
       }
       if (axis !== 'width') {
-        const maxH = Math.min(820, Math.max(360, window.innerHeight - 24));
+        const maxH = Math.min(820, Math.max(minWidth, window.innerHeight - 24));
         const minH = Math.min(540, maxH);
         layoutHeights[layout] = before.height >= maxH - 16 ? minH : maxH;
         if (edge.includes('top')) rect.top = clamp(before.bottom-layoutHeights[layout],8,Math.max(8,window.innerHeight-layoutHeights[layout]-8));
+        consoleEl.dataset.resizeAxis = axis;
         consoleEl.classList.add('layout-transition');
         applyGeometry();
         clearTimeout(layoutTimer);
-        layoutTimer = setTimeout(() => {consoleEl.classList.remove('layout-transition');syncAuraPosition();}, 360);
+        layoutTimer = setTimeout(() => {consoleEl.classList.remove('layout-transition');delete consoleEl.dataset.resizeAxis;syncAuraPosition();}, 360);
       }
       applyGeometry(); saveState();
     });
@@ -694,8 +744,8 @@ export function createAetherConsole(options = {}) {
 
   /* ---------- Draggable 3D Floating Ball (5px Drag Threshold) ---------- */
   const applyBallPos = () => {
-    const bw = ballEl.offsetWidth || 60;
-    const bh = ballEl.offsetHeight || 60;
+    const bw = ballEl.offsetWidth || 64;
+    const bh = ballEl.offsetHeight || 64;
     ballPos.right = clamp(ballPos.right, 8, Math.max(8, window.innerWidth - bw - 8));
     ballPos.bottom = clamp(ballPos.bottom, 8, Math.max(8, window.innerHeight - bh - 8));
     ballEl.style.right = `${ballPos.right}px`;
@@ -769,7 +819,7 @@ export function createAetherConsole(options = {}) {
     consoleEl.classList.add('content-scrolling');
     clearTimeout(scrollTimer);
     scrollTimer=setTimeout(()=>consoleEl.classList.remove('content-scrolling'),140);
-    toTopEl.classList.toggle('visible', contentEl.scrollTop > 160);
+    toTopEl.classList.toggle('visible', contentEl.scrollTop > 160&&!pageOverlays?.controls);
   }, { passive: true });
   toTopEl.addEventListener('click', () => {
     contentEl.scrollTo({ top: 0, behavior: 'smooth' });
@@ -792,7 +842,11 @@ export function createAetherConsole(options = {}) {
     syncAuraPosition();
   };
   document.addEventListener('visibilitychange', onVisibility);
-  const onWinResize = () => { applyBallPos(); applyGeometry(); };
+  const onWinResize = () => { clearDepthHandoff(contentEl); applyBallPos(); applyGeometry(); };
+  const hostObserver = restoreHost && typeof MutationObserver !== "undefined" ? new MutationObserver(()=>{if(!host.isConnected && container.isConnected)container.append(host);}) : null;
+  hostObserver?.observe(container,{childList:true});
+  window.visualViewport?.addEventListener("resize",onWinResize);
+  window.addEventListener("pageshow",onWinResize);
   window.addEventListener('resize', onWinResize);
 
   const cleanupSprings = installSpringControls(shadow);
@@ -811,6 +865,10 @@ export function createAetherConsole(options = {}) {
     setLayout,
     getLayout: () => layout,
     setThinking,
+    setTaskState,
+    setPageState,
+    getTaskState:()=>({...taskState}),
+    shortcutsEl:shadow.getElementById("shortcuts"),
     setMinimized,
     setOpen,
     navigate,
@@ -820,7 +878,10 @@ export function createAetherConsole(options = {}) {
     toast,
     destroy() {
       if (!aetherInstances.has(host)) return;
+      pageOverlays?.destroy();pageOverlays=null;
       pageCleanup?.(); pageCleanup=null;
+      clearTimeout(saveTimer); flushState(); hostObserver?.disconnect();
+      window.visualViewport?.removeEventListener("resize",onWinResize);window.removeEventListener("pageshow",onWinResize);
       clearTimeout(layoutTimer); clearTimeout(scrollTimer); cancelAnimationFrame(auraFrame);
       clearDepthHandoff(contentEl); railRevealAnim?.cancel();
       setAuraVisible(false,true); toast.destroy();
@@ -845,6 +906,8 @@ export function createAetherConsole(options = {}) {
   };
 
   aetherInstances.set(host,api);
+  if(saved.minimized===true) applyMinimizedState(true);
+  if(saved.open===false) applyOpenState(false);
   applyGeometry();
   onVisibility();
   if (currentPageId) navigate(currentPageId);

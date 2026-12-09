@@ -167,7 +167,7 @@ test('1.3 public widgets are exposed by source and standalone bundle', async () 
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.4.0');
+  assert.equal(bundle.AETHER_VERSION,'1.5.0');
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {
@@ -180,18 +180,26 @@ test('virtual queue preserves keyed row identity and limits mounted nodes', asyn
     after(node){node.remove();node.parent=this.parent;this.parent.children.splice(this.parent.children.indexOf(this)+1,0,node);}
     remove(){if(this.parent){this.parent.children.splice(this.parent.children.indexOf(this),1);this.parent=null;}}
   }
-  const oldDoc=globalThis.document,oldCancel=globalThis.cancelAnimationFrame;
-  globalThis.document={createElement:()=>new FakeNode()};globalThis.cancelAnimationFrame=()=>{};
+  const oldDoc=globalThis.document,oldCancel=globalThis.cancelAnimationFrame,oldRAF=globalThis.requestAnimationFrame;
+  globalThis.document={createElement:()=>new FakeNode()};globalThis.cancelAnimationFrame=()=>{};globalThis.requestAnimationFrame=()=>1;
   try{
-    const el=new FakeNode();const queue=createVirtualQueue(el);
+    const el=new FakeNode();let keyReads=0;const queue=createVirtualQueue(el,{key(item){keyReads++;return item.id;}});
     queue.setItems(Array.from({length:100},(_,id)=>({id,label:String(id)})));
     assert.equal(queue.mounted,100);
     const first=el.children[1];queue.update(1,{label:'updated'});assert.equal(el.children[1],first);
     queue.setItems(Array.from({length:10000},(_,id)=>({id,label:String(id)})));
     assert.equal(queue.size,10000);assert.ok(queue.mounted<=12);
+    keyReads=0;queue.update(9999,{label:"offscreen update"});assert.ok(keyReads<=2);
     el.scrollTop=359000;queue.sync();assert.ok(queue.mounted<=18);
     queue.setItems([{id:1}]);assert.equal(queue.mounted,1);queue.destroy();assert.equal(el.children.length,0);
-  }finally{globalThis.document=oldDoc;globalThis.cancelAnimationFrame=oldCancel;}
+    const variable=createVirtualQueue(el,{rowHeight:item=>item.height,threshold:10,overscan:2});
+    variable.setItems(Array.from({length:1000},(_,id)=>({id,height:id%2?60:30})));
+    assert.equal(variable.totalHeight,45000);
+    el.scrollTop=22500;variable.sync();assert.ok(variable.mounted<15);
+    variable.update(0,{height:50});assert.equal(variable.totalHeight,45020);assert.equal(el.scrollTop,22520);
+    el.scrollTop=44900;variable.sync();assert.equal(el.children.at(-2).textContent,'999');
+    variable.destroy();
+  }finally{globalThis.document=oldDoc;globalThis.cancelAnimationFrame=oldCancel;globalThis.requestAnimationFrame=oldRAF;}
 });
 
 test('segmented control uses one thumb and retargets unequal widths', async () => {
@@ -211,4 +219,72 @@ test('segmented control uses one thumb and retargets unequal widths', async () =
     assert.equal(thumb.style.transform,'translate3d(100px,3px,0)');
     assert.equal(root.children[2].attrs['aria-pressed'],'true');control.destroy();assert.equal(root.children.length,0);
   }finally{globalThis.document=old;}
+});
+
+test('1.5 geometry and primitive exports are consistent with the bundle', async () => {
+  const source = await import('../src/index.js');
+  const bundle = await import('../dist/aether-ui.esm.js');
+  assert.deepEqual(source.AETHER_GEOMETRY.widths,{large:1180,medium:780,small:420});
+  assert.deepEqual(bundle.AETHER_GEOMETRY,source.AETHER_GEOMETRY);
+  for(const name of ['createRadioCards','createStepper','createTagEditor','createSearchBox','createSortableList','createImageGrid','createFloatingActions','createLogDock','createPageOverlays']){
+    assert.equal(typeof source[name],'function');assert.equal(typeof bundle[name],'function');
+  }
+});
+test('single-theme token artifacts exclude the other palette', async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const iris=await readFile(new URL('../dist/aether-tokens-iris.css',import.meta.url),'utf8');
+  const amber=await readFile(new URL('../dist/aether-tokens-amber.css',import.meta.url),'utf8');
+  assert.doesNotMatch(iris,/data-aether-theme="amber"/);
+  assert.doesNotMatch(amber,/data-aether-theme="iris"/);
+  for(const css of [iris,amber]){assert.match(css,/--aether-window-shadow/);assert.match(css,/--aether-island-shadow/);}
+});
+
+test('shared reorder supports replaced cards and preserves index-based swap geometry', async () => {
+  const { animateReorder } = await import('../src/motion/reorder.js');
+  const frames = [];
+  const card = left => ({getBoundingClientRect: () => ({left, top: 0}), animate: (keys, timing) => frames.push({keys,timing})});
+  const list = {children:[card(0),card(100)]};
+  let mutations = 0;
+  animateReorder(list, () => { mutations++; list.children = [card(0),card(100)]; }, {swap:[0,1],duration:300});
+  assert.equal(mutations,1);
+  assert.equal(frames.length,2);
+  assert.equal(frames[0].keys[0].transform,'translate3d(100px, 0px, 0)');
+  assert.equal(frames[1].keys[0].transform,'translate3d(-100px, 0px, 0)');
+});
+
+test('conditional adapter initializes first render without layout or animation', async () => {
+  const {setConditionalVisible,setConditionalGroup} = await import('../src/motion/conditional.js');
+  const a={hidden:false},b={hidden:true};
+  setConditionalVisible(a,false,{initialImmediate:true,compact:true});
+  assert.equal(a.hidden,true);
+  assert.equal(a.inert,true);
+  setConditionalGroup([a,b],[false,true],{initialImmediate:true});
+  assert.equal(b.hidden,false);
+  assert.equal(b.inert,false);
+});
+
+test('popup geometry flips above the anchor and stays within narrow viewports',async()=>{
+  const {computePopupPosition}=await import('../src/components/widgets.js');
+  const p=computePopupPosition({top:660,bottom:700,left:290},{width:550,height:300,viewportWidth:320,viewportHeight:740});
+  assert.deepEqual(p,{width:304,left:8,top:354});
+  const q=computePopupPosition({top:20,bottom:50,left:20},{width:200,height:120,viewportWidth:320,viewportHeight:740});
+  assert.deepEqual(q,{width:200,left:20,top:56});
+});
+
+test('relative log scroll works for different heights and clamps overscroll',async()=>{
+  const {syncScrollRatio}=await import('../src/shell/scroll-ratio.js');
+  const from={scrollHeight:1000,clientHeight:200,scrollTop:400},to={scrollHeight:1000,clientHeight:400,scrollTop:0};
+  syncScrollRatio(from,to);assert.equal(to.scrollTop,300);
+  from.scrollTop=900;syncScrollRatio(from,to);assert.equal(to.scrollTop,600);
+  from.scrollHeight=100;syncScrollRatio(from,to);assert.equal(to.scrollTop,600);
+});
+
+test('rapid FLIP reorder cancels prior animations without stacking transforms',async()=>{
+  const {animateReorder}=await import('../src/motion/reorder.js');
+  const list={children:[]},animations=[];
+  const card=()=>({getBoundingClientRect(){return {left:list.children.indexOf(this)*100,top:0};},animate(){const a={cancelled:false,cancel(){this.cancelled=true;this.oncancel?.();}};animations.push(a);return a;}});
+  list.children=[card(),card()];
+  animateReorder(list,()=>list.children.reverse());
+  animateReorder(list,()=>list.children.reverse());
+  assert.equal(animations.length,4);assert.ok(animations.slice(0,2).every(a=>a.cancelled));assert.ok(animations.slice(2).every(a=>!a.cancelled));
 });

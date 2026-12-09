@@ -27,6 +27,12 @@ const styleOrder = [
 ];
 
 const tokensCSS = read('src/styles/themes.css');
+// Theme sections are authored separately; shared elevation remains in every build.
+const amberStart = tokensCSS.indexOf('/* ---------- Aether Amber');
+const sharedStart = tokensCSS.indexOf('/* ---------- Shared Structural');
+if (amberStart < 0 || sharedStart < amberStart) throw new Error('Theme section boundaries missing');
+const irisCSS = tokensCSS.slice(0,amberStart) + tokensCSS.slice(sharedStart);
+const amberCSS = tokensCSS.slice(amberStart,sharedStart) + tokensCSS.slice(sharedStart);
 const fullCSS = styleOrder.map(read).join('\n\n');
 
 const moduleOrder = [
@@ -35,17 +41,22 @@ const moduleOrder = [
   'src/motion/spring.js',
   'src/motion/depth.js',
   'src/motion/island.js',
+  'src/motion/reorder.js',
   'src/motion/responsive.js',
+  'src/motion/conditional.js',
   'src/shell/icons.js',
   'src/shell/toast.js',
   'src/shell/scrollbar.js',
+  'src/shell/scroll-ratio.js',
   'src/components/widgets.js',
+  'src/components/primitives.js',
   'src/shell/console.js'
 ];
 
 function stripModuleSyntax(source) {
   return source
     .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^\s*export\s*\{[^}]*\}\s*from\s*['"][^'"]+['"];?\s*$/gm, '')
     .replace(/\bexport\s+(?=(?:const|let|var|function|class)\b)/g, '')
     .trim();
 }
@@ -90,6 +101,7 @@ const exportsList = [
   'animateReorder',
   'installDetailsMotion',
   'installOverlayScrollbar',
+  'syncScrollRatio',
   'AETHER_ICONS',
   'icon',
   'createToastManager',
@@ -97,12 +109,16 @@ const exportsList = [
   'createIncrementalLog',
   'setConditionalVisible',
   'setConditionalGroup',
+  'resizeConditionalContent',
+  'computePopupPosition',
   'createDateRangePicker',
   'createTimePicker',
   'createDateTimePicker',
   'createDateTimeRangePicker',
   'createSegmentedControl',
   'createTaskToolbar',
+  'AETHER_GEOMETRY',
+  'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
   'createAetherConsole'
 ];
 
@@ -114,7 +130,16 @@ const iifeBundle = `${banner}(function (globalScope) {\n  "use strict";\n\n${com
 new Script(iifeBundle);
 
 fs.mkdirSync(distDir, { recursive: true });
+const motionBridge = banner + ['src/motion/spring.js', 'src/motion/reorder.js', 'src/shell/scroll-ratio.js'].map(file => stripModuleSyntax(read(file))).join('\n') + '\n';
+new Script(motionBridge);
+fs.writeFileSync(path.join(distDir, 'aether-motion.js'), motionBridge);
+const conditionalBridge = banner + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent};\n})();\n';
+new Script(conditionalBridge);
+fs.writeFileSync(path.join(distDir, 'aether-conditional.js'), conditionalBridge);
+
 fs.writeFileSync(path.join(distDir, 'aether-tokens.css'), tokensCSS);
+fs.writeFileSync(path.join(distDir, 'aether-tokens-iris.css'), irisCSS);
+fs.writeFileSync(path.join(distDir, 'aether-tokens-amber.css'), amberCSS);
 fs.writeFileSync(path.join(distDir, 'aether-ui.css'), fullCSS);
 fs.writeFileSync(path.join(distDir, 'aether-ui.esm.js'), esmBundle);
 fs.writeFileSync(path.join(distDir, 'aether-ui.iife.js'), iifeBundle);

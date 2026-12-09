@@ -38,28 +38,20 @@ button { -webkit-tap-highlight-color: transparent; }
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   grid-template-rows: var(--aether-header-height,64px) minmax(0, 1fr);
-  border-radius: 28px;
+  border-radius: var(--aether-radius-window,30px);
   overflow: hidden;
   pointer-events: auto;
   color: var(--aether-text);
   background: var(--aether-shell-bg);
   font-size: 13px;
-  font-weight: 450;
-  line-height: 1.55;
-  box-shadow:
-    0 42px 104px -26px rgba(15, 23, 42, .42),
-    0 14px 32px -12px rgba(15, 23, 42, .20),
-    0 0 0 1px var(--aether-hairline),
-    inset 0 1px 0 rgba(255, 255, 255, .42);
+  font-weight: 400;
+  line-height: 1.6;
+  box-shadow: var(--aether-window-shadow);
   transition: box-shadow .28s ease, border-radius .28s ease;
 }
 
 .aether-console[data-theme="dark"] {
-  box-shadow:
-    0 48px 116px -26px rgba(0, 0, 0, .78),
-    0 14px 34px -12px rgba(0, 0, 0, .54),
-    0 0 0 1px rgba(255, 255, 255, .10),
-    inset 0 1px 0 rgba(255, 255, 255, .10);
+  box-shadow: var(--aether-window-shadow);
 }
 
 .aether-console.is-dragging,
@@ -73,13 +65,16 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow: hidden !important;
   contain: layout paint;
   transition:
-    left 340ms cubic-bezier(.22, 1, .36, 1),
-    top 340ms cubic-bezier(.22, 1, .36, 1),
-    width 340ms cubic-bezier(.22, 1, .36, 1),
-    height 340ms cubic-bezier(.22, 1, .36, 1),
+    left 320ms cubic-bezier(.22, 1, .36, 1),
+    top 320ms cubic-bezier(.22, 1, .36, 1),
+    width 320ms cubic-bezier(.22, 1, .36, 1),
+    height 320ms cubic-bezier(.22, 1, .36, 1),
     box-shadow .28s ease,
     border-radius .28s ease;
 }
+
+.aether-console.layout-transition[data-resize-axis="width"] { transition-property: width, left; }
+.aether-console.layout-transition[data-resize-axis="height"] { transition-property: height, top; }
 
 .aether-console.layout-transition .aether-content {
   overflow: hidden !important;
@@ -178,7 +173,7 @@ button { -webkit-tap-highlight-color: transparent; }
   min-width: 0;
   opacity: 0;
   transform: translateX(-4px);
-  transition: opacity 300ms cubic-bezier(.25,.65,.25,1), transform 340ms cubic-bezier(.25,.65,.25,1);
+  transition: opacity 300ms cubic-bezier(.25,.65,.25,1), transform 320ms cubic-bezier(.25,.65,.25,1);
 }
 
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing, .layout-transition) .aether-rail:hover .aether-brand-text,
@@ -274,7 +269,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-nav-label {
   opacity: 0;
   transform: translateX(-4px);
-  transition: opacity 300ms cubic-bezier(.25,.65,.25,1), transform 340ms cubic-bezier(.25,.65,.25,1);
+  transition: opacity 300ms cubic-bezier(.25,.65,.25,1), transform 320ms cubic-bezier(.25,.65,.25,1);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -407,7 +402,8 @@ button { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 18px 0 14px;
+  padding: 28px 18px 12px 14px;
+  height:76px;
   cursor: grab;
   user-select: none;
   position: relative;
@@ -515,7 +511,7 @@ button { -webkit-tap-highlight-color: transparent; }
   position: relative;
   min-height: 0;
   margin: var(--aether-stage-top,22px) var(--aether-stage-inset,24px) var(--aether-stage-inset,24px) 8px;
-  border-radius: 22px;
+  border-radius: var(--aether-radius-stage,26px);
   background: var(--aether-stage-bg);
   box-shadow: var(--aether-stage-shadow);
   overflow: visible;
@@ -650,7 +646,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-page-stage {
-  will-change: transform, opacity;
+  will-change: auto;
 }
 
 .aether-handoff-clip {
@@ -658,7 +654,7 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
-  will-change: transform, opacity;
+  will-change: auto;
 }
 
 .aether-handoff-body {
@@ -786,3 +782,19 @@ button { -webkit-tap-highlight-color: transparent; }
     0 2px 7px -2px rgba(0,0,0,.22), 0 0 0 1px rgba(255,255,255,.10),
     inset 0 1px 0 rgba(255,255,255,.12);
 }
+
+
+/* Aether Geometry / Depth / Pulse */
+.aether-console.portrait:not(.minimized) { border-radius:26px; }
+.aether-page-state { color:var(--aether-muted); font-size:11px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.aether-page-state[data-tone="ok"] { color:#10b981; }
+.aether-page-state[data-tone="warn"] { color:#d97706; }
+.aether-shortcuts { display:flex; gap:6px; }
+.aether-shortcuts:empty,.aether-console.portrait .aether-shortcuts,.aether-console.portrait .aether-page-state { display:none; }
+.aether-nav-item.task-running::after { content:""; width:6px;height:6px;border-radius:50%;background:#10b981;flex:none; }
+.aether-rail-foot { font-size:11px; }
+.aether-dot-live { background:#10b981; }
+.aether-to-top { border-radius:14px; background:var(--aether-float-bg); box-shadow:var(--aether-float-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; }
+.aether-console.minimized .aether-page-state,.aether-console.minimized .aether-shortcuts { display:none; }
+.aether-console[data-task-state="paused"] .aether-pill-dot { background:#d97706; }
+.aether-page-stage { min-width:0; }

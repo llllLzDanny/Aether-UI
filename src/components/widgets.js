@@ -1,31 +1,65 @@
+export { setConditionalVisible, setConditionalGroup } from "../motion/conditional.js";
 /** Generic Aether widgets; no merchant or storage dependencies. */
-export function createVirtualQueue(container, {rowHeight=36, threshold=100, overscan=6, key=item=>item.id, render=(row,item)=>{row.textContent=String(item.label??item.id);}}={}) {
-  let items=[], rows=new Map(), frame=0, disposed=false;
+/** Prefix height index: logarithmic offset lookup and row resize. */
+class QueueHeightIndex {
+  constructor(values){this.values=values;this.tree=new Float64Array(values.length+1);for(let i=1;i<=values.length;i++){this.tree[i]+=values[i-1];const parent=i+(i&-i);if(parent<=values.length)this.tree[parent]+=this.tree[i];}}
+  prefix(count){let sum=0;for(let i=count;i>0;i-=i&-i)sum+=this.tree[i];return sum;}
+  set(index,value){const delta=value-this.values[index];if(!delta)return;this.values[index]=value;for(let i=index+1;i<this.tree.length;i+=i&-i)this.tree[i]+=delta;}
+  at(offset){let i=0,sum=0,step=1;while(step*2<this.tree.length)step*=2;for(;step;step=Math.floor(step/2)){const next=i+step;if(next<this.tree.length&&sum+this.tree[next]<=offset){i=next;sum+=this.tree[next];}}return Math.min(i,Math.max(0,this.values.length-1));}
+}
+export function createVirtualQueue(container, {
+  rowHeight=36, estimatedRowHeight=48, threshold=100, overscan=6,
+  key=item=>item.id, render=(row,item)=>{row.textContent=String(item.label??item.id);}
+}={}) {
+  let items=[], rows=new Map(), indices=new Map(), frame=0, disposed=false;
+  const auto=rowHeight==='auto',variable=auto||typeof rowHeight==='function';
+  const validHeight=value=>Number.isFinite(value)&&value>0?value:48;
+  const fixed=validHeight(rowHeight),estimate=validHeight(estimatedRowHeight);
+  const heightOf=(item)=>auto?estimate:validHeight(typeof rowHeight==='function'?rowHeight(item):rowHeight);
+  let heights=new QueueHeightIndex([]);
   const top=document.createElement('div'), bottom=document.createElement('div');
   top.setAttribute('aria-hidden','true'); bottom.setAttribute('aria-hidden','true');
-  container.classList.add('aether-virtual-queue'); container.replaceChildren(top,bottom);
-  function sync(){
-    frame=0; if(disposed)return;
-    const virtual=items.length>threshold;
-    const start=virtual?Math.max(0,Math.floor(container.scrollTop/rowHeight)-overscan):0;
-    const end=virtual?Math.min(items.length,Math.ceil((container.scrollTop+(container.clientHeight||180))/rowHeight)+overscan):items.length;
-    const keep=new Set();
-    let cursor=top;
-    for(let i=start;i<end;i++){
-      const item=items[i], id=key(item); keep.add(id);
-      let entry=rows.get(id);
-      if(!entry){const row=document.createElement('div');row.className='aether-queue-row';entry={row};rows.set(id,entry);}
-      entry.row.style.height=rowHeight+'px';
-      if(entry.item!==item){render(entry.row,item);entry.item=item;}
-      if(cursor.nextSibling!==entry.row)cursor.after(entry.row); cursor=entry.row;
-    }
-    for(const [id,entry] of rows)if(!keep.has(id)){entry.row.remove();rows.delete(id);}
-    top.style.height=start*rowHeight+'px'; bottom.style.height=(items.length-end)*rowHeight+'px';
-  }
+  container.classList.add('aether-virtual-queue');container.replaceChildren(top,bottom);
+  const offset=index=>variable?heights.prefix(index):index*fixed;
+  const indexAt=value=>variable?heights.at(value):Math.min(Math.max(0,items.length-1),Math.floor(value/fixed));
+  const rowIds=new WeakMap();
   const schedule=()=>{if(!frame&&!disposed)frame=requestAnimationFrame(sync);};
+  const measure=auto&&typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+    if(disposed||!items.length)return;
+    const anchor=indexAt(container.scrollTop),inset=container.scrollTop-offset(anchor);
+    let changed=false;
+    for(const entry of entries){
+      const id=rowIds.get(entry.target),index=indices.get(id);
+      if(index===undefined||rows.get(id)?.row!==entry.target)continue;
+      const actual=entry.borderBoxSize?.[0]?.blockSize??entry.target.getBoundingClientRect().height;
+      if(actual>0&&Math.abs(actual-heights.values[index])>.5){heights.set(index,actual);changed=true;}
+    }
+    if(changed){const next=offset(anchor)+Math.min(inset,Math.max(0,heights.values[anchor]-1));sync();container.scrollTop=next;schedule();}
+  }):null;
+  function sync(){
+    if(frame){cancelAnimationFrame(frame);frame=0;}if(disposed)return;
+    const virtual=items.length>threshold;
+    const start=virtual?Math.max(0,indexAt(container.scrollTop)-overscan):0;
+    const end=virtual?Math.min(items.length,indexAt(container.scrollTop+(container.clientHeight||180))+1+overscan):items.length;
+    const keep=new Set();let cursor=top;
+    for(let i=start;i<end;i++){
+      const item=items[i],id=key(item);keep.add(id);let entry=rows.get(id);
+      if(!entry){const row=document.createElement('div');row.className='aether-queue-row';entry={row};rows.set(id,entry);rowIds.set(row,id);if(auto){row.style.height='auto';row.style.minHeight='1px';row.classList.add('aether-queue-row-auto');measure?.observe(row);}}
+      if(!auto)entry.row.style.height=(variable?heights.values[i]:fixed)+'px';
+      if(entry.item!==item){render(entry.row,item);entry.item=item;}
+      if(cursor.nextSibling!==entry.row)cursor.after(entry.row);cursor=entry.row;
+    }
+    for(const [id,entry] of rows)if(!keep.has(id)){measure?.unobserve(entry.row);entry.row.remove();rows.delete(id);}
+    top.style.height=offset(start)+'px';bottom.style.height=(offset(items.length)-offset(end))+'px';
+  }
   container.addEventListener('scroll',schedule,{passive:true});
   const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(schedule):null;observer?.observe(container);
-  return {setItems(next){items=[...next];container.scrollTop=Math.min(container.scrollTop,Math.max(0,items.length*rowHeight-container.clientHeight));sync();},update(id,patch){items=items.map(item=>key(item)===id?{...item,...patch}:item);sync();},sync,get size(){return items.length;},get mounted(){return rows.size;},destroy(){disposed=true;cancelAnimationFrame(frame);observer?.disconnect();container.removeEventListener('scroll',schedule);rows.clear();container.replaceChildren();}};
+  return {
+    setItems(next){if(disposed)return;const oldIndices=indices,oldHeights=heights;items=[...next];indices=new Map(items.map((item,index)=>[key(item),index]));if(variable)heights=new QueueHeightIndex(items.map(item=>auto?(oldHeights.values[oldIndices.get(key(item))]??estimate):heightOf(item)));const wanted=Math.min(container.scrollTop,Math.max(0,offset(items.length)-container.clientHeight));sync();if(Math.abs(container.scrollTop-wanted)>.5){container.scrollTop=wanted;sync();}},
+    update(id,patch){const index=indices.get(id);if(index===undefined||disposed)return;const item={...items[index],...patch},nextId=key(item);if(nextId!==id){indices.delete(id);indices.set(nextId,index);}items[index]=item;const anchor=indexAt(container.scrollTop),inset=container.scrollTop-offset(anchor);const before=offset(items.length);if(variable&&!auto)heights.set(index,heightOf(item));if(before!==offset(items.length)){sync();container.scrollTop=offset(anchor)+Math.max(0,Math.min(inset,heights.values[anchor]-1));schedule();}else if(rows.has(id)||rows.has(nextId))sync();},
+    sync,get size(){return items.length;},get mounted(){return rows.size;},get totalHeight(){return offset(items.length);},
+    destroy(){disposed=true;cancelAnimationFrame(frame);observer?.disconnect();measure?.disconnect();container.removeEventListener('scroll',schedule);rows.clear();indices.clear();items=[];heights=new QueueHeightIndex([]);container.replaceChildren();}
+  };
 }
 
 export function createIncrementalLog(container,{limit=500}={}){
@@ -34,27 +68,45 @@ export function createIncrementalLog(container,{limit=500}={}){
   return {append(message,type='info'){const atBottom=follow();const row=document.createElement('div');row.className='aether-log-row';row.dataset.level=type;row.textContent=String(message);container.append(row);while(container.children.length>limit)container.firstElementChild.remove();if(atBottom)container.scrollTop=container.scrollHeight;},bottom(){container.scrollTop=container.scrollHeight;},clear(){container.replaceChildren();},destroy(){container.replaceChildren();}};
 }
 
-const conditionalStates=new WeakMap();
-export function setConditionalVisible(node,visible,{duration=240,immediate=false}={}){
-  const old=conditionalStates.get(node);
-  const wasHidden=node.hidden;
-  const style=getComputedStyle(node),parent=node.parentElement,ps=parent&&getComputedStyle(parent);
-  const gap=ps&&((ps.display.includes('flex')&&ps.flexDirection==='column')||ps.display.includes('grid'))&&Array.from(parent.children).some(n=>n!==node&&!n.hidden)?parseFloat(ps.rowGap)||0:0;
-  const props=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth','marginTop','marginBottom'];
-  const from={height:(wasHidden?0:node.getBoundingClientRect().height)+'px',opacity:wasHidden?0:Number(style.opacity),overflow:'hidden',minHeight:'0px'};
-  for(const prop of props)from[prop]=wasHidden?(prop==='marginBottom'?-gap+'px':'0px'):style[prop];
-  if(old){old.onfinish=null;old.cancel();}
-  conditionalStates.delete(node);
-  node.hidden=false;
-  if(immediate||!node.animate||document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches){node.hidden=!visible;return;}
-  const natural=getComputedStyle(node),to={height:(visible?node.getBoundingClientRect().height:0)+'px',opacity:visible?1:0,overflow:'hidden',minHeight:'0px'};
-  for(const prop of props)to[prop]=visible?natural[prop]:(prop==='marginBottom'?-gap+'px':'0px');
-  const anim=node.animate([from,to],{duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-  conditionalStates.set(node,anim);
-  anim.onfinish=()=>{if(conditionalStates.get(node)!==anim)return;node.hidden=!visible;conditionalStates.delete(node);anim.cancel();};
+/** Fixed popup geometry, shared by date, time and fused date-time pickers. */
+export function computePopupPosition(anchor,{width,height,viewportWidth,viewportHeight,gutter=8,gap=6}){
+  const w=Math.min(width,Math.max(1,viewportWidth-gutter*2));
+  const below=viewportHeight-anchor.bottom-gap-gutter;
+  const above=anchor.top-gap-gutter;
+  const preferred=below<height&&above>below?anchor.top-gap-height:anchor.bottom+gap;
+  return {width:w,left:Math.max(gutter,Math.min(anchor.left,viewportWidth-w-gutter)),top:Math.max(gutter,Math.min(preferred,viewportHeight-height-gutter))};
 }
-export function setConditionalGroup(nodes,flags,options){nodes.forEach((node,i)=>setConditionalVisible(node,!!flags[i],options));}
-
+const popupRootBindings=new WeakMap();
+function positionAnchoredPopup(trigger,panel,width){
+  if(panel.hidden||!trigger.isConnected)return;
+  popupRootBindings.get(panel)?.();
+  const vw=window.innerWidth,vh=window.innerHeight;
+  panel.style.width=Math.min(width,Math.max(1,vw-16))+'px';
+  const result=computePopupPosition(trigger.getBoundingClientRect(),{width,height:panel.offsetHeight,viewportWidth:vw,viewportHeight:vh});
+  panel.style.left=result.left+'px';panel.style.top=result.top+'px';
+}
+function trackAnchoredPopup(container,trigger,panel,position,close,signal){
+  let frame=0;
+  const schedule=event=>{
+    if(panel.hidden||event?.composedPath?.().includes(panel)||frame)return;
+    frame=requestAnimationFrame(()=>{
+      frame=0;if(panel.hidden)return;
+      if(!trigger.isConnected){close();return;}
+      const rect=trigger.getBoundingClientRect();
+      const stage=trigger.closest('.aether-content');
+      const bounds=stage?.getBoundingClientRect()||{top:0,left:0,right:window.innerWidth,bottom:window.innerHeight};
+      if(rect.bottom<=Math.max(0,bounds.top)||rect.top>=Math.min(window.innerHeight,bounds.bottom)||rect.right<=Math.max(0,bounds.left)||rect.left>=Math.min(window.innerWidth,bounds.right)){close();return;}
+      position();
+    });
+  };
+  let root=null;
+  const bindRoot=()=>{const next=container.getRootNode();if(next===root)return;root?.removeEventListener('scroll',schedule,true);root=next;root.addEventListener('scroll',schedule,{capture:true,passive:true,signal});};
+  popupRootBindings.set(panel,bindRoot);bindRoot();
+  window.addEventListener('scroll',schedule,{capture:true,passive:true,signal});
+  window.addEventListener('resize',schedule,{signal});
+  window.visualViewport?.addEventListener('resize',schedule,{signal});
+  signal.addEventListener('abort',()=>{cancelAnimationFrame(frame);popupRootBindings.delete(panel);},{once:true});
+}
 /** Aether calendar: Alpha22-style Monday-first, two-month range and popup. */
 export function createDateRangePicker(container,{start='',end='',single=false,popup=false,min='',max='',onChange=()=>{}}={}){
   const abort=new AbortController(),signal=abort.signal;
@@ -87,7 +139,7 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
     }
   }
   function close(){clearTimeout(closeTimer);first='';if(!popup){paint();return;}if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
-  function position(){if(!popup||panel.hidden)return;const a=trigger.getBoundingClientRect(),w=Math.min(single?300:530,window.innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(a.left,window.innerWidth-w-8))+'px';panel.style.top=Math.max(8,Math.min(a.bottom+6,window.innerHeight-panel.offsetHeight-8))+'px';}
+  function position(){if(popup)positionAnchoredPopup(trigger,panel,single?300:530);}
   function choose(day){if(!single&&!first){first=day;paint(day);return;}[start,end]=single?[day,day]:[first,day].sort();first='';display();paint();if(popup){close();trigger.focus();}onChange({start,end});}
   function draw(){
     header.replaceChildren();body.replaceChildren();
@@ -120,7 +172,7 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
     panel.onpointerenter=()=>clearTimeout(closeTimer);panel.onpointerleave=scheduleClose;
     document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
     container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
-    window.addEventListener('resize',position,{signal});
+    trackAnchoredPopup(container,trigger,panel,position,close,signal);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
   }else body.onpointerleave=()=>paint();
   display();draw();
@@ -148,13 +200,13 @@ export function createTimePicker(container,{value='00:00',seconds=value.split(':
   panel.append(columns,done);container.replaceChildren(trigger,panel);
   if(inline){panel.classList.add("is-inline");container.replaceChildren(panel);panel.hidden=false;done.hidden=true;}
   function paint(){trigger.textContent=value;lists.forEach((list,i)=>Array.from(list.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===value.split(':')[i]))));}
-  function position(){if(panel.hidden)return;const r=trigger.getBoundingClientRect(),w=Math.min(seconds?288:230,window.innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';panel.style.top=Math.max(8,Math.min(r.bottom+6,window.innerHeight-panel.offsetHeight-8))+'px';}
+  function position(){if(!inline)positionAnchoredPopup(trigger,panel,seconds?288:230);}
   function open(){if(!panel.hidden)return;panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');position();lists.forEach(list=>{const active=list.querySelector('[aria-pressed="true"]');list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;});}
   function close(){if(inline)return;if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
   trigger.onclick=()=>panel.hidden?open():close();
   document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
   container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
-  window.addEventListener('resize',position,{signal});
+  if(!inline)trackAnchoredPopup(container,trigger,panel,position,close,signal);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
   if(!inline)close();paint();
   return {get value(){return value;},open,close,restore(v){value=normalize(v);paint();},destroy(){close();abort.abort();container.replaceChildren();}};
@@ -192,13 +244,13 @@ export function createDateTimeRangePicker(container,{startDate='',endDate='',sta
   done.onclick=()=>{if(calendar.pending||!draft.startDate||!draft.endDate||draft.startDate+'T'+draft.startTime>draft.endDate+'T'+draft.endTime){error.textContent='请选择有效的开始和结束日期时间';return;}committed={...draft};close();onChange({...committed});trigger.focus();};
   panel.append(dateHost,foot,error,done);container.replaceChildren(trigger,panel);
   function paint(){trigger.textContent=committed.startDate?committed.startDate+' '+committed.startTime+' ～ '+committed.endDate+' '+committed.endTime:'开始日期时间 —— 结束日期时间';for(const {key,type,b} of buttons){b.textContent=draft[key+type]||(type==='Date'?'选择日期':'00:00:00');b.setAttribute('aria-pressed',String(type==='Time'?side===key:side!==key));}error.textContent='';}
-  function position(){if(panel.hidden)return;const r=trigger.getBoundingClientRect(),w=Math.min(550,window.innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';panel.style.top=Math.max(8,Math.min(r.bottom+6,window.innerHeight-panel.offsetHeight-8))+'px';}
+  function position(){positionAnchoredPopup(trigger,panel,550);}
   function open(){if(!panel.hidden)return;draft={...committed};side='';calendar.setSideContent(0,null);calendar.restore({start:draft.startDate,end:draft.endDate});panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');paint();position();}
   function close(){if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');paint();}
   trigger.onclick=()=>panel.hidden?open():close();
   document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
   container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
-  window.addEventListener('resize',position,{signal});
+  trackAnchoredPopup(container,trigger,panel,position,close,signal);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
   close();
   return {get value(){return {...committed};},open,close,restore(v){committed={...committed,...v};draft={...committed};close();},destroy(){close();abort.abort();calendar.destroy();clock.destroy();container.replaceChildren();}};
@@ -228,6 +280,6 @@ export function createTaskToolbar(container,{onAction=()=>{}}={}){
   let state='idle';const buttons=new Map();container.replaceChildren();
   const enabled={idle:['start'],running:['pause','stop'],paused:['resume','stop']};
   function setState(next){if(!enabled[next])return;state=next;for(const [k,b] of buttons)b.disabled=!enabled[state].includes(k);}
-  for(const [k,label] of actions){const b=document.createElement('button');b.type='button';b.className='aether-btn'+(k==='start'?' primary':'');b.textContent=label;b.addEventListener('click',()=>onAction(k));buttons.set(k,b);container.append(b);}
+  for(const [k,label] of actions){const b=document.createElement('button');b.type='button';b.className='aether-btn'+(k==='start'?' primary':'');b.textContent=label;b.dataset.action=k;b.addEventListener('click',()=>onAction(k));buttons.set(k,b);container.append(b);}
   setState(state);return {setState,get state(){return state;},destroy(){container.replaceChildren();}};
 }

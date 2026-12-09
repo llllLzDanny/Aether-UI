@@ -69,6 +69,7 @@
   height: 54px !important;
   border-radius: 27px !important;
   background: var(--aether-island-bg);
+  box-shadow:var(--aether-island-shadow);
   cursor: pointer;
 }
 
@@ -90,6 +91,7 @@
 }
 
 .aether-console.minimized .aether-topbar {
+  height:100%;
   grid-column: 1;
   padding: 0 10px 0 12px;
   gap: 8px;
@@ -151,10 +153,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: var(--aether-island-bg);
-  box-shadow:
-    0 24px 64px -18px rgba(15, 23, 42, .34),
-    0 8px 22px -8px rgba(15, 23, 42, .16),
-    inset 0 1px 1px rgba(255, 255, 255, .65);
+  box-shadow: var(--aether-window-shadow);
   will-change: left, top, width, height, border-radius, opacity;
 }
 
@@ -163,10 +162,7 @@
 }
 
 .aether-island-morph-shell[data-theme="dark"] {
-  box-shadow:
-    0 28px 72px -18px rgba(0, 0, 0, .72),
-    0 8px 22px -8px rgba(0, 0, 0, .48),
-    inset 0 1px 0 rgba(255, 255, 255, .14);
+  box-shadow: var(--aether-window-shadow);
 }
 
 /* ---------- Dynamic Island Flowing AI Aura ---------- */
@@ -271,12 +267,12 @@
   position: fixed;
   right: 26px;
   bottom: 26px;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--aether-primary-grad);
+  background: var(--aether-orb-bg,var(--aether-primary-grad));
   color: var(--aether-primary-ink, #ffffff);
   pointer-events: auto;
   cursor: pointer;
@@ -285,11 +281,8 @@
   align-items: center;
   justify-content: center;
   gap: 1px;
-  box-shadow:
-    var(--aether-primary-shadow),
-    0 14px 32px -8px rgba(15, 23, 42, .38),
-    inset 0 2px 3px rgba(255, 255, 255, .48),
-    inset 0 -4px 8px rgba(15, 23, 42, .22);
+  box-shadow: var(--aether-orb-shadow);
+  border:1px solid var(--aether-orb-rim);
   transition: transform 200ms cubic-bezier(.22, 1, .36, 1), box-shadow 200ms ease;
   isolation: isolate;
 }
@@ -364,17 +357,17 @@
 .aether-island-aura.minimized[data-theme="dark"] .aether-island-aura-halo { opacity:.76; filter:blur(18px); }
 .aether-island-aura[data-theme="dark"] .aether-island-aura-glow { opacity:.64; filter:blur(20px); }
 
-/* LaiKe-style inner progress ring, with an instance-local theme gradient. */
+/* Aether Orb outer progress ring, with an instance-local theme gradient. */
 .aether-ball-ring {
   position: absolute;
-  inset: 4px;
-  width: calc(100% - 8px);
-  height: calc(100% - 8px);
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
   transform: rotate(-90deg);
   pointer-events: none;
   z-index: 1;
 }
-.aether-ball-ring circle { fill: none; stroke-width: 3; }
+.aether-ball-ring circle { fill: none; stroke-width: 3.2; }
 .aether-ball-track { stroke: rgba(255,255,255,.28); }
 .aether-ball[data-theme="dark"] .aether-ball-track { stroke: rgba(255,255,255,.24); }
 .aether-ball-fill {

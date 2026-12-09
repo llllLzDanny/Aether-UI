@@ -49,7 +49,7 @@ export function installSpringControls(root) {
 
   const btnSpring = sampleSpringFrames(260, 12, 0.94, 1);
   const btnKeyframes = btnSpring.frames.map((scale) => ({ scale: String(scale) }));
-  const switchSpring = sampleSpringFrames(200, 14, 1.32, 1);
+  const switchSpring = sampleSpringFrames(200, 14, 1.35, 1);
 
   const findButton = (event) => {
     const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled)');
@@ -91,7 +91,7 @@ export function installSpringControls(root) {
     const arrival = moveDuration / total;
     animations.set(knob, knob.animate([
       { scale: '1 1', offset: 0, easing: 'ease-out' },
-      { scale: '1.32 1', offset: arrival * 0.55 },
+      { scale: '1.35 1', offset: arrival * 0.55 },
       ...switchSpring.frames.map((scale, i, arr) => ({
         scale: `${scale} 1`,
         offset: arrival + ((1 - arrival) * i) / (arr.length - 1)

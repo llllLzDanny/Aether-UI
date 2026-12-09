@@ -17,15 +17,17 @@ for (const theme of ['iris','amber','iris']) {
       const root=a.shadow;
       const btn=root.querySelector('.aether-nav-item:not(.active)');
       btn.setAttribute('data-aether-pressed','');
-      await new Promise(resolve=>setTimeout(resolve,180));
+      await new Promise(resolve=>setTimeout(resolve,350));
       const style=getComputedStyle(btn);
-      const result={name:root.querySelector('.aether-brand-name').textContent, background:style.backgroundImage,shadow:style.boxShadow};
+      const probe=document.createElement('span');probe.style.cssText='position:absolute;pointer-events:none;box-shadow:var(--aether-window-shadow)';a.consoleEl.append(probe);
+      const result={name:root.querySelector('.aether-brand-name').textContent, background:style.backgroundImage,shadow:style.boxShadow,windowShadow:getComputedStyle(a.consoleEl).boxShadow,tokenShadow:getComputedStyle(probe).boxShadow};probe.remove();
       btn.removeAttribute('data-aether-pressed');
       return result;
     },[theme,mode]);
     assert.equal(result.name,theme==='amber'?'Aether Amber':'Aether Iris');
     assert.match(result.background,/linear-gradient/);
     assert.notEqual(result.shadow,'none');
+    assert.equal(result.windowShadow,result.tokenShadow);
   }
 }
 await run(()=>{const a=window.__aetherPlayground;a.navigate('studio');a.setMode('light');a.setMinimized(true);});
@@ -33,6 +35,10 @@ await page.waitForTimeout(1200);
 await run(()=>window.__aetherPlayground.shadow.querySelector('#modeBtn svg').dispatchEvent(new MouseEvent('click',{bubbles:true,composed:true})));
 assert.equal(await run(()=>window.__aetherPlayground.getDiagnostics().minimized),true);
 assert.equal(await run(()=>window.__aetherPlayground.getMode()),'dark');
+await page.waitForTimeout(350);
+const islandShadow=await run(()=>{const a=window.__aetherPlayground,p=document.createElement('span');p.style.cssText='position:absolute;box-shadow:var(--aether-island-shadow)';a.consoleEl.append(p);const result=[getComputedStyle(a.consoleEl).boxShadow,getComputedStyle(p).boxShadow];p.remove();return result;});
+assert.equal(islandShadow[0],islandShadow[1]);
+
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#modeSeg .active').textContent),'Dark');
 await run(()=>window.__aetherPlayground.setMinimized(false));
 await page.waitForTimeout(1200);
@@ -91,11 +97,9 @@ await page.waitForTimeout(500);
 await run(()=>{const a=window.__aetherPlayground;a.navigate('aura');a.setThinking(true,{progress:15});});
 await page.waitForTimeout(500);
 await run(()=>{const a=window.__aetherPlayground;a.setOpen(false);a.setThinking(true,{progress:20});});
-await page.waitForTimeout(500);
-assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),true);
+await page.waitForFunction(()=>{const a=window.__aetherPlayground;return !a.getDiagnostics().open&&!a.consoleEl.inert&&a.shadow.querySelector('#islandAura').hidden;},undefined,{timeout:1800});
 await run(()=>window.__aetherPlayground.setOpen(true));
-await page.waitForTimeout(500);
-assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),false);
+await page.waitForFunction(()=>{const a=window.__aetherPlayground;return a.getDiagnostics().open&&!a.consoleEl.inert&&!a.shadow.querySelector('#islandAura').hidden;},undefined,{timeout:1800});
 await run(()=>window.__aetherPlayground.setMinimized(true));
 await page.waitForTimeout(100);
 assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#islandAura').hidden),true);
@@ -143,6 +147,84 @@ assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('#c
 await run(()=>window.__aetherPlayground.shadow.querySelector('#counts button:last-child').click());
 await page.waitForTimeout(450);
 assert.match(await run(()=>window.__aetherPlayground.shadow.querySelector('#stats').textContent),/数据 10000/);
+const primitiveResult=await run(async()=>{
+  const {createSortableList,createLogDock}=await import('../dist/aether-ui.esm.js');
+  const host=document.createElement('div');document.body.append(host);
+  const rows=document.createElement('div');host.append(rows);
+  const sortable=createSortableList(rows,{items:['A','B','C']});
+  const first=rows.firstElementChild;
+  sortable.move(0,2);
+  const result={order:sortable.value,identity:rows.lastElementChild===first};
+  const source=document.createElement('div');source.style.cssText='height:50px;overflow:auto';source.textContent=Array.from({length:40},(_,i)=>'line '+i).join('\n');source.style.whiteSpace='pre';host.append(source);
+  const dock=createLogDock(host,source);const log=dock.element.querySelector('pre');log.style.cssText='height:100px;overflow:auto';
+  source.scrollTop=(source.scrollHeight-source.clientHeight)/2;source.dispatchEvent(new Event('scroll'));
+  result.ratio=log.scrollTop/Math.max(1,log.scrollHeight-log.clientHeight);
+  dock.destroy();sortable.destroy();host.remove();return result;
+});
+assert.deepEqual(primitiveResult.order,['B','C','A']);
+assert.equal(primitiveResult.identity,true);
+assert.ok(Math.abs(primitiveResult.ratio-.5)<.04);
+// Real pointer drag, keyboard alternative, image selection and measured queue sizing.
+await run(async()=>{
+  const {createSortableList,createImageGrid,createVirtualQueue}=await import('../dist/aether-ui.esm.js');
+  const host=document.createElement('section');host.id='reorder-fixture';host.style.cssText='position:fixed;left:12px;top:12px;width:300px;background:white;z-index:2147483647;padding:8px';document.body.append(host);
+  const list=document.createElement('div'),grid=document.createElement('div'),queueNode=document.createElement('div');
+  list.id='drag-list';grid.id='drag-images';queueNode.id='auto-queue';grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:6px';queueNode.style.cssText='height:160px;overflow:auto;overflow-anchor:none';
+  host.append(list,grid,queueNode);
+  const sortable=createSortableList(list,{items:['A','B','C']});[...list.children].forEach(row=>row.style.cssText='display:flex;align-items:center;height:38px');
+  const svg='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#a5b4fc"/></svg>');
+  let selected=null;const images=createImageGrid(grid,{draggable:true,items:[1,2,3].map(id=>({id,src:svg,alt:String(id)})),onSelect:item=>selected=item.id});
+  [...grid.children].forEach(tile=>{tile.style.cssText='position:relative;height:86px;min-width:0';tile.querySelector('img').style.width='70px';const h=tile.querySelector('[data-aether-drag-handle]');h.style.cssText='position:absolute;top:0;right:0';});
+  const queue=createVirtualQueue(queueNode,{rowHeight:'auto',estimatedRowHeight:40,threshold:10,overscan:3,render(row,item){row.textContent=item.label;row.style.minHeight=item.height+'px';}});
+  queue.setItems(Array.from({length:1000},(_,id)=>({id,label:String(id),height:id%2?64:32})));
+  window.__reorderFixture={host,sortable,images,queue,queueNode,get selected(){return selected;}};
+});
+const firstDrag=await page.locator('#drag-list > div:first-child [data-aether-drag-handle]').boundingBox();
+const lastRow=await page.locator('#drag-list > div:last-child').boundingBox();
+await page.mouse.move(firstDrag.x+firstDrag.width/2,firstDrag.y+firstDrag.height/2);
+await page.mouse.down();await page.mouse.move(lastRow.x+lastRow.width/2,lastRow.y+lastRow.height/2,{steps:8});await page.mouse.up();
+assert.deepEqual(await run(()=>window.__reorderFixture.sortable.value),['B','C','A']);
+await page.waitForTimeout(350);
+const imageHandle=page.locator('#drag-images > div:first-child [data-aether-drag-handle]');
+await imageHandle.focus();await imageHandle.press('ArrowRight');
+assert.deepEqual(await run(()=>window.__reorderFixture.images.value.map(x=>x.id)),[2,1,3]);
+await page.waitForTimeout(350);
+const imageFirst=await page.locator('#drag-images > div:first-child [data-aether-drag-handle]').boundingBox();
+const imageLast=await page.locator('#drag-images > div:last-child').boundingBox();
+await page.mouse.move(imageFirst.x+imageFirst.width/2,imageFirst.y+imageFirst.height/2);await page.mouse.down();await page.mouse.move(imageLast.x+imageLast.width/2,imageLast.y+imageLast.height/2,{steps:8});await page.mouse.up();
+assert.deepEqual(await run(()=>window.__reorderFixture.images.value.map(x=>x.id)),[1,3,2]);
+await page.waitForTimeout(350);
+await page.locator('#drag-images > div:first-child button:not([data-aether-drag-handle])').click();
+assert.equal(await run(()=>window.__reorderFixture.selected),1);
+await page.waitForFunction(()=>window.__reorderFixture.queue.totalHeight>40000);
+assert.ok(await run(()=>window.__reorderFixture.queue.mounted)<20);
+await run(()=>{const f=window.__reorderFixture;f.queueNode.scrollTop=f.queue.totalHeight;f.queue.sync();});
+await page.waitForFunction(()=>[...window.__reorderFixture.queueNode.children].some(n=>n.textContent==='999'));
+await run(()=>{const f=window.__reorderFixture;f.sortable.destroy();f.images.destroy();f.queue.destroy();f.host.remove();delete window.__reorderFixture;});
+// Page-scoped overlays: active out-of-view log, pause/resume actions and cleanup.
+await run(async()=>{
+  const {createAetherConsole,createDateRangePicker}=await import('../dist/aether-ui.esm.js');
+  window.__overlayFixture=createAetherConsole({id:'overlay-fixture',mode:'light',pages:[
+    {id:'task',label:'Task',html:'<div style="height:1200px"></div><pre id="taskLog" style="height:100px;overflow:auto">test log</pre>',logDock:{selector:'#taskLog'},floatingActions:[{id:'top',label:'Top'},{id:'pause',label:'Pause',when:'running'},{id:'resume',label:'Resume',when:'paused'}],onFloatingAction(id,api){api.setTaskState({status:id==='pause'?'paused':'running',moduleId:'task'});}},
+    {id:'other',label:'Other',render(stage){stage.innerHTML='<div id="scrollDate"></div><div style="height:1800px"></div>';const date=createDateRangePicker(stage.querySelector('#scrollDate'),{popup:true});return ()=>date.destroy();}}
+  ]});
+  window.__overlayFixture.setTaskState({status:'running',moduleId:'task'});
+});
+await page.waitForFunction(()=>!window.__overlayFixture.shadow.querySelector('.aether-auto-dock').hidden);
+await run(()=>window.__overlayFixture.shadow.querySelector('.aether-floating-actions button:nth-child(3)').click());
+await page.waitForFunction(()=>window.__overlayFixture.shadow.querySelector('.aether-auto-dock').hidden&&!window.__overlayFixture.shadow.querySelector('.aether-floating-actions button:nth-child(4)').hidden);
+await run(()=>window.__overlayFixture.shadow.querySelector('.aether-floating-actions button:nth-child(4)').click());
+await page.waitForFunction(()=>!window.__overlayFixture.shadow.querySelector('.aether-auto-dock').hidden);
+await run(()=>{const a=window.__overlayFixture;a.contentEl.scrollTop=a.contentEl.scrollHeight;});
+await page.waitForFunction(()=>window.__overlayFixture.shadow.querySelector('.aether-auto-dock').hidden);
+await run(()=>{const a=window.__overlayFixture;a.navigate('other');});
+assert.equal(await run(()=>window.__overlayFixture.shadow.querySelector('.aether-auto-dock')),null);
+await page.waitForTimeout(600);
+await run(()=>window.__overlayFixture.shadow.querySelector('#scrollDate .aether-calendar-trigger').click());
+assert.equal(await run(()=>window.__overlayFixture.shadow.querySelector('#scrollDate .aether-calendar-panel').hidden),false);
+await run(()=>{const a=window.__overlayFixture;a.contentEl.scrollTop=1000;});
+await page.waitForFunction(()=>window.__overlayFixture.shadow.querySelector('#scrollDate .aether-calendar-panel').hidden);
+await run(()=>window.__overlayFixture.destroy());
 await run(()=>window.__aetherPlayground.destroy());
 assert.equal(await run(()=>!!document.getElementById('aether-ui-host')),false);
 console.log('browser scenarios passed');

@@ -1,0 +1,146 @@
+diff --git a/src/runtime/shell/geometry.js b/src/runtime/shell/geometry.js
+--- a/src/runtime/shell/geometry.js
++++ b/src/runtime/shell/geometry.js
+@@ -223,8 +223,7 @@
+   toast('窗口位置已重置', 'success');
+ }
+ 
+-/* ---------- 主题 (Aether UI: theme iris|amber × mode light|dark|system) ---------- */
+-let aetherTheme = 'iris';
++/* ---------- 主题 (Aether UI: Iris × mode light|dark|system) ---------- */
+ function resolveColorMode(mode) {
+   if (mode === 'dark' || mode === 'light') return mode;
+   try {
+@@ -234,7 +233,7 @@
+ }
+ function applyTheme() {
+   const resolved = resolveColorMode(uiState.theme);
+-  consoleEl.dataset.aetherTheme = aetherTheme;
++  consoleEl.dataset.aetherTheme = 'iris';
+   consoleEl.dataset.theme = resolved;
+   syncWindowAura();
+   ballEl.classList.toggle('dark', resolved === 'dark');
+@@ -250,10 +249,6 @@
+   applyTheme();
+   saveUI();
+ }
+-function setAetherTheme(nextTheme) {
+-  aetherTheme = ['iris', 'amber'].includes(nextTheme) ? nextTheme : 'iris';
+-  applyTheme();
+-}
+ try {
+   const sysMq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+   const onSystemThemeChange = () => {
+diff --git a/scripts/runtime.mjs b/scripts/runtime.mjs
+--- a/scripts/runtime.mjs
++++ b/scripts/runtime.mjs
+@@ -16,12 +16,12 @@
+ }
+ export function readAetherTokensCSS() {
+   for (const candidate of [
+-    path.join(root, 'node_modules/aether-ui/dist/aether-tokens.css'),
+-    path.join(root, '../Aether-UI/dist/aether-tokens.css')
++    path.join(root, 'node_modules/aether-ui/dist/aether-tokens-iris.css'),
++    path.join(root, '../Aether-UI/dist/aether-tokens-iris.css')
+   ]) {
+     if (fs.existsSync(candidate)) return fs.readFileSync(candidate, 'utf8') + '\n';
+   }
+-  return '';
++  throw new Error('Aether Iris token artifact missing; build Aether UI first');
+ }
+ export function bootstrap(channel,edition,files) {
+   const {metadata} = channels[channel][edition];
+diff --git a/src/runtime/shell/window.js b/src/runtime/shell/window.js
+--- a/src/runtime/shell/window.js
++++ b/src/runtime/shell/window.js
+@@ -17,7 +17,7 @@
+       <nav class="nav" id="nav"></nav>
+       <div class="rail-foot">
+         <div class="rail-status"><span class="dot-live"></span><span>life.douyin.com 已连接</span></div>
+-        <div class="rail-credit">Built by <b>${AUTHOR}</b><br>v${VERSION}</div>
++        <div class="rail-credit">Built by <b>${AUTHOR}</b><br>Aether / Iris · v${VERSION}</div>
+       </div>
+     </aside>
+     <header class="topbar" id="topbar">
+diff --git a/src/runtime/storage/window.js b/src/runtime/storage/window.js
+--- a/src/runtime/storage/window.js
++++ b/src/runtime/storage/window.js
+@@ -1,4 +1,6 @@
+-const UI_KEY = isLiveConsole ? 'laike-console-ui-live-v1' : 'laike-console-ui-liquid-glass-v1';
++const UI_KEY = isLiveConsole ? 'laike-console-ui-live-v1' : 'laike-console-ui-aether-iris-v1';
++const legacyUIKey = 'laike-console-ui-liquid-glass-v1';
++const savedUI = GM_getValue(UI_KEY, null) || (!isLiveConsole ? GM_getValue(legacyUIKey, null) : null);
+ const uiState = mergeDefaults({
+   activeTool: isLiveConsole ? 'live-coupon' : 'home',
+   open: true,
+@@ -11,7 +13,7 @@
+   layout: 'large',
+   layoutHeights: {},
+   theme: 'system'
+-}, GM_getValue(UI_KEY, null) || {});
++}, savedUI || {});
+ if (!['home', ...TOOLS.map(t => t.id)].includes(uiState.activeTool)) uiState.activeTool = 'home';
+ if (!['large', 'medium', 'small'].includes(uiState.layout)) uiState.layout = 'large';
+ if (!['light', 'dark', 'system'].includes(uiState.theme)) uiState.theme = 'system';
+diff --git a/src/runtime/design/theme.css b/src/runtime/design/theme.css
+--- a/src/runtime/design/theme.css
++++ b/src/runtime/design/theme.css
+@@ -1,11 +1,11 @@
+-/* Alpha 2.7.3-alpha2: Refined low-load Gemini pastel blue-pink neumorphic UI.
++/* Aether / Iris-alpha2: Refined low-load Gemini pastel blue-pink neumorphic UI.
+    - Hover-only zero-reflow icon rail (auto-collapses when pointer leaves even after click)
+    - Airy whitespace between top-left logo and nav list, clean borderless drawer with natural shadow
+    - Immersive low-load glass topbar buttons & status pill, removed titlebar separator dot
+    - Cohesive pastel blue-pink Gemini palette across main panel, Dynamic Island, primary CTAs, and home layout
+    - Sculpted 3D neumorphic buttons, checkboxes, and elevated module cards; zero functional changes. */
+ 
+-/* ==================== 1. Aether UI Color Tokens Bridge (Aether Iris default / Amber optional) ==================== */
++/* ==================== 1. Aether UI Color Tokens Bridge (Aether / Iris) ==================== */
+ .console[data-theme="light"] {
+   --alpha-shell-bg: var(--aether-shell-bg);
+   --alpha-island-bg: var(--aether-island-bg);
+@@ -127,7 +127,7 @@
+ }
+ 
+ /* ==================== 2. Dimensional Shell, Borderless Topbar & Elevated Stage ==================== */
+-/* Remove invisible 36px full-window backdrop-filter from legacy Liquid Glass for 60-120fps ball/turn animations */
++/* Remove invisible 36px full-window backdrop-filter from legacy Aether / Iris for 60-120fps ball/turn animations */
+ .console {
+   backdrop-filter: none !important;
+   -webkit-backdrop-filter: none !important;
+diff --git a/src/runtime/design/surfaces.css b/src/runtime/design/surfaces.css
+--- a/src/runtime/design/surfaces.css
++++ b/src/runtime/design/surfaces.css
+@@ -1,4 +1,4 @@
+-/* Liquid Glass · official theme */
++/* Aether / Iris · official theme */
+ .console {
+   --window-radius: 32px;
+   --accent: #c42b65; --accent-2: #6878da;
+diff --git a/src/runtime/design/island.css b/src/runtime/design/island.css
+--- a/src/runtime/design/island.css
++++ b/src/runtime/design/island.css
+@@ -1,4 +1,4 @@
+-/* Beta Dynamic Island v3: unified Liquid Glass palette across expanded/morph/island states,
++/* Aether Dynamic Island: unified Aether / Iris palette across expanded/morph/island states,
+    GPU-composited ROG flowing aura, partitioned topbar, and distortion-free glass morph shell. */
+ @keyframes lk-island-aura-rotate {
+   from { transform: translate(-50%, -50%) rotate(0deg); }
+@@ -208,7 +208,7 @@
+     inset 0 0 14px -4px rgba(0, 0, 0, .46);
+ }
+ 
+-/* Distortion-free morph shell: shares the exact Liquid Glass palette and pure shadow depth. */
++/* Distortion-free morph shell: shares the exact Aether / Iris palette and pure shadow depth. */
+ .island-morph-shell {
+   position: fixed;
+   z-index: 2147483645;
+@@ -245,7 +245,7 @@
+   pointer-events: none !important;
+ }
+ 
+-/* Dynamic Island uses the exact same Liquid Glass surface palette and pure shadow depth. */
++/* Dynamic Island uses the exact same Aether / Iris surface palette and pure shadow depth. */
+ .console[data-theme].minimized {
+   width: min(548px, calc(100vw - 16px)) !important;
+   height: 54px !important;

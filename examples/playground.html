@@ -42,7 +42,7 @@
   </div>
 
   <script type="module">
-    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from '../dist/aether-ui.esm.js?v=1.4.0';
+    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid } from '../dist/aether-ui.esm.js?v=1.5.0';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -55,13 +55,12 @@
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
         followTheme: true,
-        version: '1.4.0',
+        version: '1.5.0',
         author: 'Danny Liang',
         icon: 'spark'
       },
       statusText: 'Aether Interaction Ready',
       ballLabel: 'Aether',
-      height: 620,
       onModeChange: ({ resolved }) => {
         document.body.classList.toggle('host-dark', resolved === 'dark');
       },
@@ -287,7 +286,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v1.4.0 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.5.0 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 8-direction resize + FLIP + Overlay scrollbar ready</pre>
@@ -310,11 +309,13 @@
         {
           id:'spring',label:'Spring · 弹簧',icon:'spark',
           render(stage){
-            stage.innerHTML='<h1>Aether Spring · 以太弹簧</h1><div class="aether-card"><button class="aether-btn primary">按压回弹 260/12</button><label class="aether-check"><input id="expand" type="checkbox">展开配置</label><div id="condition" hidden><input class="aether-input" placeholder="条件配置"><div class="aether-row" id="segments"></div></div><details class="aether-details"><summary>折叠动画</summary><div class="aether-details-body">液态展开与收起</div></details></div><div class="aether-card"><button id="swap" class="aether-btn">换位</button><div id="tiles" class="aether-grid"><div class="aether-stat">A</div><div class="aether-stat">B</div><div class="aether-stat">C</div></div></div>';
+            stage.innerHTML='<h1>Aether Spring · 以太弹簧</h1><div class="aether-card"><button class="aether-btn primary">按压回弹 260/12</button><label class="aether-check"><input id="expand" type="checkbox">展开配置</label><div id="condition" hidden><input class="aether-input" placeholder="条件配置"><div class="aether-row" id="segments"></div></div><details class="aether-details"><summary>折叠动画</summary><div class="aether-details-body">液态展开与收起</div></details></div><div class="aether-card"><button id="swap" class="aether-btn">换位</button><div id="tiles" class="aether-grid"><div class="aether-stat">A</div><div class="aether-stat">B</div><div class="aether-stat">C</div></div></div><div class="aether-card"><h3>拖动排序</h3><div id="sort-demo"></div><h3>图片网格排序</h3><div id="image-demo"></div></div>';
             stage.querySelector('#expand').onchange=e=>setConditionalVisible(stage.querySelector('#condition'),e.target.checked);
             const springSeg=createSegmentedControl(stage.querySelector('#segments'),[{value:'single',label:'单项'},{value:'batch',label:'批量'}]);
             const tiles=stage.querySelector('#tiles');stage.querySelector('#swap').onclick=()=>animateReorder(tiles,()=>tiles.append(tiles.firstElementChild));
-            return ()=>springSeg.destroy();
+            const sortable=createSortableList(stage.querySelector('#sort-demo'),{items:['配置项 A','配置项 B','配置项 C']});
+            const images=createImageGrid(stage.querySelector('#image-demo'),{draggable:true,items:['#a5b4fc','#f9a8d4','#fbbf77'].map((color,i)=>({alt:'示例 '+(i+1),src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="'+color+'"/><text x="60" y="70" text-anchor="middle" font-size="28" fill="#334155">'+(i+1)+'</text></svg>')}))});
+            return ()=>{springSeg.destroy();sortable.destroy();images.destroy();};
           }
         },
         {
@@ -349,6 +350,8 @@
         },
         {
           id:'engine',label:'Engine · 渲染引擎',icon:'console',
+          logDock:{selector:'#log'},floatingActions:[{id:'top',label:'顶部'},{id:'pause',label:'暂停',when:'running'},{id:'resume',label:'继续',when:'paused'}],
+          onFloatingAction(id,api){api.contentEl.querySelector('#toolbar [data-action='+id+']')?.click();},
           render(stage,api){
             stage.innerHTML='<h1>Aether Engine · 以太渲染引擎</h1><div class="aether-card"><div id="counts"></div><p id="stats"></p><div id="queue"></div><div class="aether-row" id="toolbar"></div><div id="log"></div><button class="aether-btn" id="bottom">日志底部</button></div>';
             const queue=createVirtualQueue(stage.querySelector('#queue'),{render:(row,item)=>{row.textContent=item.label+" · "+item.status;}});
@@ -357,10 +360,10 @@
             function report(){stage.querySelector('#stats').textContent='数据 '+queue.size+' · 已挂载 '+queue.mounted+' · DOM 节点 '+api.shadow.querySelectorAll('*').length+' · 活动动画 '+Array.from(api.shadow.querySelectorAll('*')).reduce((n,e)=>n+(e.getAnimations?.().length||0),0);}
             function load(n){queue.setItems(Array.from({length:n},(_,id)=>({id,label:"任务 "+(id+1),status:"等待"})));index=0;report();}
             const countSeg=createSegmentedControl(stage.querySelector('#counts'),[100,101,1000,10000].map(value=>({value,label:String(value)})),{value:1000,onChange:load});load(1000);
-            const toolbar=createTaskToolbar(stage.querySelector('#toolbar'),{onAction(action){clearInterval(timer);timer=null;if(action==='start'||action==='resume'){toolbar.setState('running');timer=setInterval(()=>{if(document.hidden)return;if(index>=queue.size){clearInterval(timer);timer=null;toolbar.setState('idle');return;}queue.update(index,{status:'完成'});log.append('任务 '+(++index)+' 完成','success');report();},120);}else toolbar.setState(action==='pause'?'paused':'idle');}});
+            const toolbar=createTaskToolbar(stage.querySelector('#toolbar'),{onAction(action){clearInterval(timer);timer=null;if(action==='start'||action==='resume'){toolbar.setState('running');api.setTaskState({status:'running',moduleId:'engine',name:'示例任务',completed:index,total:queue.size});timer=setInterval(()=>{if(document.hidden)return;if(index>=queue.size){clearInterval(timer);timer=null;toolbar.setState('idle');api.setTaskState({status:'idle'});return;}queue.update(index,{status:'完成'});log.append('任务 '+(++index)+' 完成','success');api.setTaskState({status:'running',moduleId:'engine',name:'示例任务',completed:index,total:queue.size});report();},120);}else{const status=action==='pause'?'paused':'idle';toolbar.setState(status);api.setTaskState({status,moduleId:'engine',name:'示例任务',completed:index,total:queue.size});}}});
             stage.querySelector('#bottom').onclick=()=>log.bottom();
             stage.querySelector('#queue').addEventListener('scroll',()=>requestAnimationFrame(report),{passive:true});
-            return ()=>{clearInterval(timer);countSeg.destroy();queue.destroy();log.destroy();toolbar.destroy();};
+            return ()=>{clearInterval(timer);api.setTaskState({status:'idle'});countSeg.destroy();queue.destroy();log.destroy();toolbar.destroy();};
           }
         }
       ]
