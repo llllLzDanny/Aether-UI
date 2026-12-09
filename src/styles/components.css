@@ -106,8 +106,18 @@
   box-shadow: var(--aether-card-shadow-hover);
 }
 
+.aether-btn:not(.primary):not(.danger):hover:not(:disabled) {
+  color: var(--aether-accent);
+}
+
 .aether-btn[data-aether-pressed] {
   scale: 0.94;
+}
+[data-aether-pressed="soft"] {
+  scale: 0.975;
+}
+[data-aether-pressed="subtle"] {
+  scale: 0.985;
 }
 
 .aether-btn.primary {
@@ -140,8 +150,18 @@
 }
 
 .aether-btn:disabled {
-  opacity: .45;
+  opacity: 1;
+  background: var(--aether-btn-disabled-bg);
+  color: var(--aether-btn-disabled-color);
+  box-shadow: var(--aether-btn-disabled-shadow);
   cursor: not-allowed;
+}
+
+.aether-btn.primary:disabled {
+  opacity: 1;
+  background: var(--aether-primary-disabled-bg);
+  color: var(--aether-primary-disabled-color);
+  box-shadow: var(--aether-primary-disabled-shadow);
 }
 
 /* ---------- Recessed Tactile Inputs ---------- */
@@ -291,10 +311,27 @@
 }
 
 @keyframes aether-checkbox-pop {
-  0% { transform: scale(.8); }
-  62% { transform: scale(1.13); }
-  82% { transform: scale(.98); }
-  100% { transform: scale(1); }
+  0% { scale: .8; }
+  62% { scale: 1.13; }
+  82% { scale: .98; }
+  100% { scale: 1; }
+}
+
+@keyframes aether-checkbox-unpop {
+  0% { scale: 1; }
+  38% { scale: .82; }
+  74% { scale: 1.05; }
+  100% { scale: 1; }
+}
+
+@keyframes aether-check-draw {
+  from { stroke-dashoffset: 21; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes aether-check-erase {
+  from { stroke-dashoffset: 0; opacity: 1; }
+  to { stroke-dashoffset: 21; opacity: 0; }
 }
 
 .aether-console input[type="checkbox"]:not(.aether-switch input):checked,
@@ -305,6 +342,30 @@
     0 4px 10px -3px var(--aether-accent-glow),
     inset 0 1px 1px rgba(255, 255, 255, .40);
   animation: aether-checkbox-pop 300ms both;
+}
+
+.aether-console input[type="checkbox"]:not(.aether-switch input)[data-aether-checkbox-uncheck],
+.aether-check input[type="checkbox"][data-aether-checkbox-uncheck],
+.aether-check-mark[data-aether-checkbox-uncheck] {
+  animation: aether-checkbox-unpop 280ms both;
+}
+
+.aether-check-mark path {
+  stroke-dasharray: 21;
+  stroke-dashoffset: 21;
+}
+
+.aether-check input[type="checkbox"]:checked + .aether-check-mark {
+  animation: aether-checkbox-pop 300ms both;
+}
+
+.aether-check input[type="checkbox"]:checked + .aether-check-mark path {
+  animation: aether-check-draw 300ms ease-out both;
+}
+
+.aether-check-mark[data-aether-checkbox-uncheck] path {
+  stroke-dasharray: 21;
+  animation: aether-check-erase 240ms ease-in both;
 }
 
 .aether-console input[type="checkbox"]:not(.aether-switch input):checked::after,
@@ -322,7 +383,9 @@
   .aether-console input[type="checkbox"]:not(.aether-switch input),
   .aether-console input[type="checkbox"]:not(.aether-switch input)::after,
   .aether-check input[type="checkbox"],
-  .aether-check input[type="checkbox"]::after {
+  .aether-check input[type="checkbox"]::after,
+  .aether-check-mark,
+  .aether-check-mark path {
     animation: none !important;
     transition: none !important;
   }
@@ -517,6 +580,12 @@
 }
 
 .aether-details > summary::-webkit-details-marker { display: none; }
+.aether-details > summary:focus:not(:focus-visible) { outline: none; }
+.aether-details > summary:focus-visible {
+  border-radius: 16px;
+  outline: 2px solid var(--aether-accent);
+  outline-offset: -2px;
+}
 
 .aether-details-chevron {
   transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
@@ -676,3 +745,246 @@
 .aether-image-tile { position:relative;min-width:0; }
 .aether-image-tile>.aether-btn:not(.aether-sort-handle) { width:100%; }
 .aether-image-tile>.aether-sort-handle { position:absolute;right:6px;top:6px;z-index:1; }
+
+/* ---------- Native Customizable <select> (Progressive Enhancement) ---------- */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .aether-select, .aether-select::picker(select) { appearance: base-select; }
+  .aether-select { background-image: none; padding-right: 13px; align-items: center; gap: 6px; cursor: pointer; }
+  .aether-select::picker-icon { color: var(--aether-muted); transition: rotate 180ms ease; }
+  .aether-select:open::picker-icon { rotate: 180deg; }
+  .aether-select::picker(select) {
+    background: var(--aether-card-elevated);
+    color: var(--aether-text);
+    border: 1px solid var(--aether-hairline);
+    border-radius: 14px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: var(--aether-btn-shadow);
+    max-height: 260px;
+    overflow: auto;
+  }
+  .aether-select option {
+    padding: 8px 10px;
+    border-radius: 9px;
+    min-height: 32px;
+    gap: 8px;
+    transition: background 140ms ease, scale 140ms cubic-bezier(.22, .8, .2, 1);
+  }
+  .aether-select option:not(:disabled):active { scale: .975; }
+  .aether-select option:checked {
+    background: var(--aether-accent-soft);
+    color: var(--aether-accent);
+    font-weight: 600;
+  }
+  .aether-select option:not(:disabled):hover,
+  .aether-select option:not(:disabled):focus-visible {
+    background: var(--aether-surface-hover);
+    outline: none;
+  }
+  .aether-select option:disabled { opacity: .4; }
+  @media (prefers-reduced-motion: no-preference) {
+    .aether-select:open::picker(select) { animation: aether-picker-in 160ms ease-out; }
+    @keyframes aether-picker-in {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
+
+/* ---------- 3D Sculpted Radio Button ---------- */
+.aether-console input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin: 0;
+  border-radius: 50%;
+  border: 0;
+  background: var(--aether-btn-bg);
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, .14),
+    0 1px 4px -1px var(--aether-shadow-tint),
+    0 0 0 1px var(--aether-line);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background 150ms ease, box-shadow 150ms ease;
+}
+.aether-console[data-theme="dark"] input[type="radio"] {
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, .58),
+    0 0 0 1px rgba(255, 255, 255, .12);
+}
+.aether-console input[type="radio"]::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aether-primary-ink, #ffffff);
+  transform: scale(0);
+  transition: transform 140ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.aether-console input[type="radio"]:checked {
+  background: var(--aether-primary-grad);
+  box-shadow:
+    0 3px 8px -2px var(--aether-accent-glow),
+    inset 0 1px 1px rgba(255, 255, 255, .42);
+}
+.aether-console input[type="radio"]:checked::after { transform: scale(1); }
+
+/* ---------- Recessed Stat Well, Subpanel, Dropzone & Smooth Accordion ---------- */
+.aether-stat.recessed {
+  background: var(--aether-recessed-bg);
+  box-shadow: var(--aether-recessed-shadow);
+}
+.aether-subpanel {
+  border: 0;
+  border-radius: 18px;
+  padding: 14px 16px;
+  background: var(--aether-card-bg);
+  box-shadow: var(--aether-subpanel-shadow);
+}
+.aether-dropzone {
+  border: 1.5px dashed color-mix(in srgb, var(--aether-accent) 36%, transparent);
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: var(--aether-card-bg);
+  box-shadow: var(--aether-card-shadow);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 180ms ease;
+}
+.aether-dropzone:hover, .aether-dropzone.dragging {
+  border-color: var(--aether-accent);
+  background: var(--aether-surface-hover);
+  box-shadow: 0 0 0 4px var(--aether-accent-soft), var(--aether-card-shadow-hover);
+}
+.aether-virtual-queue, .aether-log { contain: layout style paint; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .aether-details::details-content {
+      display: flow-root;
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      contain: layout style paint;
+      transition: block-size 260ms cubic-bezier(.22, 1, .36, 1),
+        opacity 200ms ease, content-visibility 260ms allow-discrete;
+    }
+    .aether-details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- In-Console Confirmation Dialog with Flowing Aether Aura ---------- */
+@keyframes aether-confirm-dot-pulse {
+  0%, 100% { opacity: .65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+.aether-confirm-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: inherit;
+  background: rgba(15, 23, 42, .22);
+  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(8px) saturate(125%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.aether-console[data-theme="dark"] .aether-confirm-backdrop { background: rgba(6, 10, 22, .48); }
+.aether-confirm-backdrop.in { opacity: 1; }
+.aether-confirm-dialog {
+  position: relative;
+  width: min(380px, 100%);
+  border-radius: 24px;
+  overflow: visible;
+  transform: translateY(8px) scale(.96);
+  opacity: 0;
+  transition: transform 240ms cubic-bezier(.22, .8, .2, 1), opacity 200ms ease;
+}
+.aether-confirm-backdrop.in .aether-confirm-dialog { transform: translateY(0) scale(1); opacity: 1; }
+.aether-confirm-aura {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+.aether-confirm-aura-halo {
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  overflow: hidden;
+  filter: blur(22px);
+  opacity: .52;
+}
+.aether-console[data-theme="dark"] .aether-confirm-aura-halo { opacity: .66; filter: blur(24px); }
+.aether-confirm-aura-glow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -12px;
+  height: 24px;
+  background: var(--aether-aura-glow);
+  border-radius: 999px;
+  overflow: hidden;
+  filter: blur(18px);
+  opacity: .48;
+}
+.aether-console[data-theme="dark"] .aether-confirm-aura-glow { opacity: .64; filter: blur(20px); }
+.aether-confirm-aura-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 680px;
+  height: 680px;
+  will-change: transform;
+  background: var(--aether-aura-spectrum);
+  animation: aether-aura-rotate 6.4s linear infinite;
+}
+.aether-confirm-surface {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-radius: 24px;
+  padding: 20px 22px 18px;
+  background: var(--aether-card-elevated);
+  color: var(--aether-text);
+  box-shadow: var(--aether-card-shadow);
+}
+.aether-console[data-theme="dark"] .aether-confirm-surface { background: var(--aether-card-bg); }
+.aether-confirm-head { display: flex; flex-direction: column; gap: 6px; }
+.aether-confirm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--aether-accent);
+}
+.aether-confirm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aether-accent);
+  box-shadow: 0 0 0 3px var(--aether-accent-soft);
+  animation: aether-confirm-dot-pulse 2s ease-in-out infinite;
+}
+.aether-confirm-title { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.015em; color: var(--aether-text); }
+.aether-confirm-msg { margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--aether-muted); }
+.aether-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.aether-confirm-actions .aether-btn { min-width: 84px; justify-content: center; }
+@media (prefers-reduced-motion: reduce) {
+  .aether-confirm-aura-spinner, .aether-confirm-dot { animation: none !important; }
+  .aether-confirm-backdrop, .aether-confirm-dialog { transition: none !important; }
+}

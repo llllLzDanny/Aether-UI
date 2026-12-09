@@ -1,4 +1,4 @@
-/*! Aether UI v1.5.0 | MIT License | Author: Danny Liang */
+/*! Aether UI v1.5.2 | MIT License | Author: Danny Liang */
 /**
  * Aether Spring · Damped Harmonic Motion Engine
  *
@@ -42,6 +42,26 @@ function sampleSpringFrames(stiffness, damping, from, to) {
   return { frames, duration };
 }
 
+const AETHER_SPRING_PRESETS = Object.freeze({
+  button: Object.freeze({ stiffness: 260, damping: 12, from: 0.94, to: 1 }),
+  soft: Object.freeze({ stiffness: 240, damping: 15, from: 0.975, to: 1 }),
+  subtle: Object.freeze({ stiffness: 240, damping: 16, from: 0.985, to: 1 }),
+  switchKnob: Object.freeze({ stiffness: 200, damping: 14, from: 1.35, to: 1 })
+});
+
+const checkboxUncheckTimers = new WeakMap();
+
+function triggerCheckboxUncheck(input) {
+  if (!input || typeof window === 'undefined') return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const mark = input.closest?.('.aether-check')?.querySelector('.aether-check-mark') || input;
+  clearTimeout(checkboxUncheckTimers.get(mark));
+  mark.removeAttribute('data-aether-checkbox-uncheck');
+  void mark.offsetWidth;
+  mark.setAttribute('data-aether-checkbox-uncheck', '');
+  checkboxUncheckTimers.set(mark, setTimeout(() => mark.removeAttribute('data-aether-checkbox-uncheck'), 300));
+}
+
 function installSpringControls(root) {
   if (!root || typeof window === 'undefined') return () => {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,11 +70,21 @@ function installSpringControls(root) {
 
   const btnSpring = sampleSpringFrames(260, 12, 0.94, 1);
   const btnKeyframes = btnSpring.frames.map((scale) => ({ scale: String(scale) }));
+  const softSpring = sampleSpringFrames(240, 15, 0.975, 1);
+  const softKeyframes = softSpring.frames.map((scale) => ({ scale: String(scale) }));
+  const subtleSpring = sampleSpringFrames(240, 16, 0.985, 1);
+  const subtleKeyframes = subtleSpring.frames.map((scale) => ({ scale: String(scale) }));
   const switchSpring = sampleSpringFrames(200, 14, 1.35, 1);
 
   const findButton = (event) => {
-    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled)');
+    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-details > summary, .aether-select:not(:disabled), .aether-dropzone');
     return btn && !btn.disabled ? btn : null;
+  };
+
+  const pressTier = (btn) => {
+    if (btn.matches?.('.aether-dropzone')) return 'subtle';
+    if (btn.matches?.('.aether-select')) return 'soft';
+    return 'button';
   };
 
   const beginPress = (event, id) => {
@@ -62,7 +92,8 @@ function installSpringControls(root) {
     if (!btn || reducedMotion.matches || pressed.has(id)) return;
     animations.get(btn)?.cancel();
     pressed.set(id, btn);
-    btn.setAttribute('data-aether-pressed', '');
+    const tier = pressTier(btn);
+    btn.setAttribute('data-aether-pressed', tier === 'button' ? '' : tier);
   };
 
   const endPress = (id) => {
@@ -72,7 +103,10 @@ function installSpringControls(root) {
     if ([...pressed.values()].includes(btn)) return;
     btn.removeAttribute('data-aether-pressed');
     if (!btn.isConnected || btn.disabled || reducedMotion.matches || typeof btn.animate !== 'function') return;
-    animations.set(btn, btn.animate(btnKeyframes, btnSpring.duration));
+    const tier = pressTier(btn);
+    const spring = tier === 'subtle' ? subtleSpring : tier === 'soft' ? softSpring : btnSpring;
+    const keyframes = tier === 'subtle' ? subtleKeyframes : tier === 'soft' ? softKeyframes : btnKeyframes;
+    animations.set(btn, btn.animate(keyframes, spring.duration));
   };
 
   const onPointerDown = (e) => { if (e.button === 0) beginPress(e, e.pointerId); };
@@ -83,21 +117,31 @@ function installSpringControls(root) {
 
   const onChange = (e) => {
     const input = e.target;
-    if (!input?.matches?.('.aether-switch input[type="checkbox"]') || reducedMotion.matches) return;
-    const knob = input.nextElementSibling?.querySelector?.('.aether-switch-knob');
-    if (!knob || typeof knob.animate !== 'function') return;
-    animations.get(knob)?.cancel();
-    const moveDuration = 160;
-    const total = moveDuration + switchSpring.duration;
-    const arrival = moveDuration / total;
-    animations.set(knob, knob.animate([
-      { scale: '1 1', offset: 0, easing: 'ease-out' },
-      { scale: '1.35 1', offset: arrival * 0.55 },
-      ...switchSpring.frames.map((scale, i, arr) => ({
-        scale: `${scale} 1`,
-        offset: arrival + ((1 - arrival) * i) / (arr.length - 1)
-      }))
-    ], total));
+    if (!input?.matches?.('input[type="checkbox"]') || reducedMotion.matches) return;
+    if (input.matches('.aether-switch input[type="checkbox"]')) {
+      const knob = input.nextElementSibling?.querySelector?.('.aether-switch-knob');
+      if (!knob || typeof knob.animate !== 'function') return;
+      animations.get(knob)?.cancel();
+      const moveDuration = 160;
+      const total = moveDuration + switchSpring.duration;
+      const arrival = moveDuration / total;
+      animations.set(knob, knob.animate([
+        { scale: '1 1', offset: 0, easing: 'ease-out' },
+        { scale: '1.35 1', offset: arrival * 0.55 },
+        ...switchSpring.frames.map((scale, i, arr) => ({
+          scale: `${scale} 1`,
+          offset: arrival + ((1 - arrival) * i) / (arr.length - 1)
+        }))
+      ], total));
+      return;
+    }
+    if (input.checked) {
+      const mark = input.closest?.('.aether-check')?.querySelector('.aether-check-mark') || input;
+      clearTimeout(checkboxUncheckTimers.get(mark));
+      mark.removeAttribute('data-aether-checkbox-uncheck');
+      return;
+    }
+    triggerCheckboxUncheck(input);
   };
 
   root.addEventListener('pointerdown', onPointerDown, true);

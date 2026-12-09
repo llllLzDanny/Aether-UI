@@ -118,6 +118,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing,.layout-transition) .aether-rail:hover {
   width: 232px;
+  overflow: visible;
   transition: width 460ms cubic-bezier(.25,.65,.25,1);
 }
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing,.layout-transition) .aether-rail:hover::before {
@@ -532,6 +533,8 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
+  will-change: scroll-position;
+  transform: translateZ(0);
 }
 .aether-content::-webkit-scrollbar { display: none; }
 
@@ -773,14 +776,23 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-console {
-  --aether-menu-shadow: 0 8px 20px -8px rgba(15,28,56,.14),
-    0 2px 6px -2px rgba(15,23,42,.06), 0 0 0 1px rgba(255,255,255,.75),
-    inset 0 1px 1px rgba(255,255,255,.92);
+  --aether-menu-shadow: var(--aether-window-shadow);
 }
 .aether-console[data-theme="dark"] {
-  --aether-menu-shadow: 0 8px 22px -8px rgba(0,0,0,.45),
-    0 2px 7px -2px rgba(0,0,0,.22), 0 0 0 1px rgba(255,255,255,.10),
-    inset 0 1px 0 rgba(255,255,255,.12);
+  --aether-menu-shadow: var(--aether-window-shadow);
+}
+
+/* Strict horizontal centerline alignment for icon + text controls & chevron fade decoupling */
+.aether-rail .aether-nav-item { display: flex; align-items: center; line-height: 1; }
+.aether-rail .aether-nav-item > .aether-ico { display: block; width: 18px; height: 18px; flex: 0 0 18px; align-self: center; }
+.aether-rail .aether-nav-item > .aether-nav-label { display: block; min-width: 0; line-height: 18px; }
+.aether-rail .aether-nav-branch-chevron { display: block; align-self: center; margin-inline-start: auto; opacity: 0; pointer-events: none; transition: opacity 140ms ease, transform .2s ease; }
+.aether-console:not(.minimized):not(.portrait):not(.is-resizing,.layout-transition) .aether-rail:hover .aether-nav-branch-chevron,
+.aether-console.portrait.menu-open .aether-rail .aether-nav-branch-chevron { opacity: 1; pointer-events: auto; transition: opacity 280ms ease 85ms, transform .2s ease; }
+.aether-rail .aether-nav-branch-body .aether-nav-label { transform: none; transition: opacity 220ms ease 0ms; }
+.aether-console :is(.aether-card-title, .aether-btn, .aether-details > summary, .aether-pill, .aether-eyebrow, .aether-to-top) > .aether-ico { display: block; flex-shrink: 0; align-self: center; }
+@media (prefers-reduced-motion: reduce) {
+  .aether-rail .aether-nav-branch-chevron { transition: none !important; }
 }
 
 

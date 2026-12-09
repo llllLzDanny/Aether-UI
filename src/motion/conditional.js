@@ -55,20 +55,16 @@ function animateFollowingGridSiblings(parent, closingNodes) {
 }
 function collapsedRowGap(node, rect) {
   const parent = node.parentElement;
-  if (!parent) return 0;
+  if (!parent || !parent.children || parent.children.length < 2) return 0;
   const pStyle = getComputedStyle(parent);
   const display = pStyle.display || '';
-  const isColFlex = display.includes('flex') && (pStyle.flexDirection || '').startsWith('column');
-  if (!isColFlex) return 0;
+  if (!display.includes('flex') || !(pStyle.flexDirection || '').startsWith('column')) return 0;
   const rowGap = parseFloat(pStyle.rowGap);
   if (!Number.isFinite(rowGap) || rowGap <= 0) return 0;
-  if (!parent.children || parent.children.length < 2) return 0;
   for (const sib of parent.children) {
     if (sib === node || sib.hidden) continue;
     const sRect = sib.getBoundingClientRect?.();
     if (!sRect || (sRect.width === 0 && sRect.height === 0)) continue;
-    const sStyle = getComputedStyle(sib);
-    if (sStyle.position === 'absolute' || sStyle.position === 'fixed') continue;
     if (sRect.bottom <= rect.top + 1 || sRect.top >= rect.bottom - 1) return rowGap;
   }
   return 0;
@@ -113,9 +109,9 @@ function applyConditionalVisible(node, show, immediate = false, compact = false,
     node.inert = !show;
     return;
   }
-  const style = compact ? null : getComputedStyle(node);
   const rect = node.getBoundingClientRect();
   const full = rect.height;
+  const style = compact ? null : getComputedStyle(node);
   const gap = collapsedRowGap(node, rect);
   const gapMargin = gap ? -gap + 'px' : '0px';
   const expanded = compact
@@ -133,7 +129,7 @@ function applyConditionalVisible(node, show, immediate = false, compact = false,
     : (old > 0 ? expanded : collapsed);
   const to = show ? expanded : collapsed;
   node.inert = !show;
-  const effect = node.animate([from, to].map(frame => ({ ...frame, boxSizing: 'border-box', overflow: 'clip', overflowClipMargin: '18px', minHeight: '0px' })),
+  const effect = node.animate([from, to].map(frame => ({ ...frame, boxSizing: 'border-box', overflow: 'clip', contain: 'layout style', minHeight: '0px' })),
     { duration: 240, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'both' });
   state.animation = effect;
   if (parent) {

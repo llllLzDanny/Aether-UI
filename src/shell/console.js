@@ -22,6 +22,7 @@ import { captureResponsiveMotion, finishResponsiveMotion, installDetailsMotion }
 import { installOverlayScrollbar } from './scrollbar.js';
 import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
+import { createConfirmDialog } from './confirm.js';
 import { createPageOverlays } from '../components/primitives.js';
 
 function clamp(val, min, max) {
@@ -36,7 +37,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.0', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.2', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -123,7 +124,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.0'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.2'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -216,6 +217,7 @@ export function createAetherConsole(options = {}) {
   const ballArcEl = shadow.getElementById('ballArc');
   const toTopEl = shadow.getElementById('toTop');
   const toast = createToastManager(shadow.getElementById('toasts'));
+  const confirm = createConfirmDialog(consoleEl);
 
   const isHorizontallyCentered = (l, w) => Math.abs((l + w / 2) - window.innerWidth / 2) <= (geometry.centerThreshold ?? AETHER_GEOMETRY.centerThreshold);
 
@@ -876,6 +878,7 @@ export function createAetherConsole(options = {}) {
     getDepthDuration: () => currentDepthDuration,
     getDiagnostics: () => ({open,minimized,thinking,layout,hidden:document.hidden,domNodes:shadow.querySelectorAll('*').length,activeAnimations:shadow.getAnimations?.().filter(a=>a.playState==='running').length ?? Array.from(shadow.querySelectorAll('*')).reduce((n,e)=>n+(e.getAnimations?.().filter(a=>a.playState==='running').length||0),0)}),
     toast,
+    confirm,
     destroy() {
       if (!aetherInstances.has(host)) return;
       pageOverlays?.destroy();pageOverlays=null;
@@ -884,7 +887,7 @@ export function createAetherConsole(options = {}) {
       window.visualViewport?.removeEventListener("resize",onWinResize);window.removeEventListener("pageshow",onWinResize);
       clearTimeout(layoutTimer); clearTimeout(scrollTimer); cancelAnimationFrame(auraFrame);
       clearDepthHandoff(contentEl); railRevealAnim?.cancel();
-      setAuraVisible(false,true); toast.destroy();
+      setAuraVisible(false,true); toast.destroy(); confirm.destroy();
       morphController.cancel();
       shadow.querySelectorAll("*").forEach(el=>el.getAnimations?.().forEach(a=>a.cancel()));
       aetherInstances.delete(host);

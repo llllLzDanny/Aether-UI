@@ -25,4 +25,8 @@
 - 本轮新增真实鼠标拖动、键盘排序、图片点击与自动行高队列浏览器测试；Chrome 渲染线程采样见 [PERFORMANCE-1.5.md](PERFORMANCE-1.5.md)。
 
 - 当前渠道规范见两项目 AGENTS.md；Console 历史 78 个文件已归档，构建来源受强制白名单与指纹校验。
-- 新增连续 FLIP 动画取消及公共窗口、灵动岛、形变壳阴影 Token；视觉属性一致性测试与最终回归进行中。
+- 新增连续 FLIP 动画取消及公共窗口、灵动岛、形变壳阴影 Token；Aether 16 项单元测试及 Chrome 完整场景通过（含日夜窗口、灵动岛阴影实际计算值断言）；Console Beta3 30 项单元测试、12 组 Chrome 模拟场景通过。
+
+- 新增共享拟物边缘与分区阴影，响应式换位保留原透明度；本轮真实后台及逐帧视觉待验。
+- 1.5.1：同步 Console 3.0 全部细节（窗口内流光二次确认弹窗 `createConfirmDialog`、三级弹簧预设 `AETHER_SPRING_PRESETS`、侧栏浮层 `window-shadow` 与箭头独立 `140ms` 淡出、图标文字 `18px` 中线对齐、禁用态 3D 拟物按钮、原生 `base-select` 下拉框、3D 单选框、凹陷统计槽、内嵌分区、拖拽上传区、GPU 滚动合成层与 `marketing`/`calendarCheck` 图标），并将 Console 残留活跃旧 Liquid Glass 元素统一迁移为 Aether UI。
+- 1.5.2：同步 Console beta50–beta54 细节（复选框对称取消勾选回弹 `aether-checkbox-unpop` / 退笔擦除 `aether-check-erase` 及程序化清空辅助 `triggerCheckboxUncheck`、折叠标题圆角 `:focus-visible` 与普通按钮悬停主题强调色）。

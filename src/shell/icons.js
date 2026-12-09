@@ -33,7 +33,9 @@ export const AETHER_ICONS = {
   maximize: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
   restore: '<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V4h12v12h-4"/>',
   drag: '<path d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01" stroke-width="3"/>',
-  bolt: '<path d="M13 2.5 4.8 13h6.4L10.5 21.5 19.2 11h-6.4Z"/>'
+  bolt: '<path d="M13 2.5 4.8 13h6.4L10.5 21.5 19.2 11h-6.4Z"/>',
+  marketing: '<path d="m3 11 14-5v12L3 13v-2Z"/><path d="M17 9.5a3.2 3.2 0 0 1 0 5"/><path d="M7.2 13.8 8.6 19a1.4 1.4 0 0 0 1.35 1h1.15a1.2 1.2 0 0 0 1.15-1.5L11 14.2"/>',
+  calendarCheck: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M7 14h4m-4 3h3m3-2 1.8 1.8 3-3"/>'
 };
 
 export function icon(name, cls = '') {

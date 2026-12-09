@@ -229,19 +229,18 @@
 :host([data-theme="light"]), .console[data-theme="light"], .aether-console[data-theme="light"] {
   --aether-glass-shadow: 0 4px 12px -4px var(--aether-shadow-tint),
     inset 0 1px 1px rgba(255, 255, 255, .92);
-  --aether-stage-shadow: 0 18px 42px -16px var(--aether-shadow-tint),
-    0 6px 16px -6px rgba(15, 23, 42, .06),
-    inset 0 1px 0 rgba(255, 255, 255, .96);
-  --aether-card-shadow: 0 10px 26px -10px var(--aether-shadow-tint),
-    0 3px 8px -2px rgba(15, 23, 42, .05),
-    inset 0 1px 1px rgba(255, 255, 255, .95);
-  --aether-card-shadow-hover: 0 16px 34px -10px var(--aether-accent-glow),
-    0 4px 12px -2px rgba(15, 23, 42, .07),
-    inset 0 1px 1px rgba(255, 255, 255, .98);
-  --aether-rail-flyout-shadow: 0 8px 20px -8px rgba(15, 28, 56, .14),
-    0 2px 6px -2px rgba(15, 23, 42, .06),
-    0 0 0 1px rgba(255, 255, 255, .75),
-    inset 0 1px 1px rgba(255, 255, 255, .92);
+  --aether-stage-shadow: 0 1px 3px rgba(15, 23, 42, .10),
+    0 14px 36px -12px var(--aether-shadow-tint),
+    0 6px 16px -6px rgba(15, 23, 42, .08), var(--aether-relief-edge);
+  --aether-card-shadow: 0 1px 3px rgba(15, 23, 42, .10),
+    0 10px 26px -8px var(--aether-shadow-tint),
+    0 3px 8px -2px rgba(15, 23, 42, .06), var(--aether-relief-edge);
+  --aether-card-shadow-hover: 0 1px 3px rgba(15, 23, 42, .12),
+    0 16px 34px -8px var(--aether-accent-glow),
+    0 4px 12px -2px rgba(15, 23, 42, .08), var(--aether-relief-edge);
+  --aether-rail-flyout-shadow: 0 1px 3px rgba(15, 23, 42, .12),
+    0 10px 26px -6px rgba(20, 34, 62, .20),
+    0 20px 46px -14px rgba(15, 28, 56, .22), var(--aether-relief-edge);
   --aether-btn-shadow: 0 4px 10px -3px var(--aether-shadow-tint),
     0 1px 3px rgba(15, 23, 42, .06),
     inset 0 1px 1px rgba(255, 255, 255, .96),
@@ -249,24 +248,44 @@
   --aether-input-shadow:
     inset 0 2px 5px rgba(15, 23, 42, .05),
     0 1px 0 rgba(255, 255, 255, .92);
+  --aether-recessed-bg: rgba(75, 100, 147, .035);
+  --aether-recessed-shadow:
+    inset 0 2px 5px rgba(15, 23, 42, .065),
+    inset 0 6px 14px -5px rgba(30, 58, 138, .085),
+    inset 0 0 0 1px rgba(15, 23, 42, .035),
+    inset 0 -1px 1px rgba(255, 255, 255, .88),
+    0 1px 0 rgba(255, 255, 255, .92);
+  --aether-btn-disabled-bg: linear-gradient(180deg, #f4f7fa 0%, #ecf0f6 100%);
+  --aether-btn-disabled-color: rgba(86, 100, 122, .62);
+  --aether-btn-disabled-shadow:
+    0 1px 2px rgba(15, 23, 42, .07),
+    0 5px 14px -5px var(--aether-shadow-tint),
+    0 2px 5px -1px rgba(15, 23, 42, .04),
+    var(--aether-relief-edge);
+  --aether-primary-disabled-bg: linear-gradient(135deg, #c4cddf 0%, #b0bdd1 100%);
+  --aether-primary-disabled-color: rgba(255, 255, 255, .89);
+  --aether-primary-disabled-shadow:
+    0 4px 12px -4px rgba(71, 85, 105, .24),
+    0 1px 4px -1px rgba(15, 23, 42, .10),
+    inset 0 1px 1px rgba(255, 255, 255, .40),
+    inset 0 -1px 3px rgba(51, 65, 85, .15);
 }
 
 :host([data-theme="dark"]), .console[data-theme="dark"], .aether-console[data-theme="dark"] {
   --aether-glass-shadow: 0 4px 12px -4px rgba(0, 0, 0, .45),
     inset 0 1px 0 rgba(255, 255, 255, .12);
-  --aether-stage-shadow: 0 20px 48px -14px rgba(0, 0, 0, .64),
-    0 6px 16px -4px rgba(0, 0, 0, .42),
-    inset 0 1px 0 rgba(255, 255, 255, .06);
-  --aether-card-shadow: 0 12px 28px -10px rgba(0, 0, 0, .56),
-    0 3px 10px -2px rgba(0, 0, 0, .38),
-    inset 0 1px 0 rgba(255, 255, 255, .08);
-  --aether-card-shadow-hover: 0 18px 36px -10px var(--aether-accent-glow),
-    0 4px 14px -2px rgba(0, 0, 0, .50),
-    inset 0 1px 0 rgba(255, 255, 255, .13);
-  --aether-rail-flyout-shadow: 0 8px 22px -8px rgba(0, 0, 0, .45),
-    0 2px 7px -2px rgba(0, 0, 0, .22),
-    0 0 0 1px rgba(255, 255, 255, .10),
-    inset 0 1px 0 rgba(255, 255, 255, .12);
+  --aether-stage-shadow: 0 1px 4px rgba(0, 0, 0, .46),
+    0 18px 44px -12px rgba(0, 0, 0, .62),
+    0 6px 16px -4px rgba(0, 0, 0, .44), var(--aether-relief-edge);
+  --aether-card-shadow: 0 1px 4px rgba(0, 0, 0, .44),
+    0 12px 28px -8px rgba(0, 0, 0, .56),
+    0 3px 10px -2px rgba(0, 0, 0, .40), var(--aether-relief-edge);
+  --aether-card-shadow-hover: 0 1px 4px rgba(0, 0, 0, .48),
+    0 18px 36px -8px var(--aether-accent-glow),
+    0 4px 14px -2px rgba(0, 0, 0, .50), var(--aether-relief-edge);
+  --aether-rail-flyout-shadow: 0 1px 4px rgba(0, 0, 0, .48),
+    0 12px 30px -6px rgba(0, 0, 0, .58),
+    0 24px 54px -14px rgba(0, 0, 0, .68), var(--aether-relief-edge);
   --aether-btn-shadow: 0 6px 14px -4px rgba(0, 0, 0, .52),
     0 1px 3px rgba(0, 0, 0, .36),
     inset 0 1px 0 rgba(255, 255, 255, .12),
@@ -274,6 +293,27 @@
   --aether-input-shadow:
     inset 0 2px 6px rgba(0, 0, 0, .42),
     0 1px 0 rgba(255, 255, 255, .06);
+  --aether-recessed-bg: rgba(15, 23, 42, .26);
+  --aether-recessed-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, .34),
+    inset 0 7px 16px -6px rgba(0, 0, 0, .40),
+    inset 0 0 0 1px rgba(0, 0, 0, .18),
+    inset 0 -1px 0 rgba(255, 255, 255, .07),
+    0 1px 0 rgba(255, 255, 255, .06);
+  --aether-btn-disabled-bg: linear-gradient(180deg, rgba(49, 61, 84, .73) 0%, rgba(37, 47, 66, .78) 100%);
+  --aether-btn-disabled-color: rgba(158, 172, 194, .57);
+  --aether-btn-disabled-shadow:
+    0 1px 3px rgba(0, 0, 0, .32),
+    0 6px 16px -6px rgba(0, 0, 0, .42),
+    0 2px 6px -2px rgba(0, 0, 0, .28),
+    var(--aether-relief-edge);
+  --aether-primary-disabled-bg: linear-gradient(135deg, #424f67 0%, #364258 100%);
+  --aether-primary-disabled-color: rgba(226, 232, 240, .65);
+  --aether-primary-disabled-shadow:
+    0 4px 14px -4px rgba(0, 0, 0, .40),
+    0 1px 4px -1px rgba(0, 0, 0, .26),
+    inset 0 1px 0 rgba(255, 255, 255, .13),
+    inset 0 -1px 3px rgba(0, 0, 0, .31);
 }
 
 /* Aether Depth · shared geometry and material */
@@ -288,18 +328,28 @@
   --aether-duration-conditional:240ms;
 }
 :host([data-theme="light"]), .console[data-theme="light"], .aether-console[data-theme="light"], .aether-ball[data-theme="light"], .aether-island-morph-shell[data-theme="light"], .island-morph-shell[data-theme="light"] {
-  --aether-island-shadow:0 1px 3px rgba(15,23,42,.12),0 10px 24px -6px rgba(20,34,62,.20),0 20px 46px -14px rgba(15,28,56,.22),inset 0 -2px 6px rgba(28,45,82,.08),inset 0 0 12px -4px rgba(28,45,82,.09);
-  --aether-window-shadow:0 1px 3px rgba(15,23,42,.12),0 10px 26px -6px rgba(20,34,62,.20),0 24px 56px -16px rgba(15,28,56,.24),inset 0 -2px 6px rgba(28,45,82,.08),inset 0 0 12px -4px rgba(28,45,82,.09);
-  --aether-float-shadow:0 14px 34px -10px var(--aether-float-tint,var(--aether-shadow-tint)),0 4px 12px -4px rgba(15,23,42,.08),inset 0 1px 1px rgba(255,255,255,.92);
+  --aether-island-shadow:0 1px 3px rgba(15,23,42,.12),0 10px 24px -6px rgba(20,34,62,.20),0 20px 46px -14px rgba(15,28,56,.22), var(--aether-relief-edge);
+  --aether-window-shadow:0 1px 3px rgba(15,23,42,.12),0 10px 26px -6px rgba(20,34,62,.20),0 24px 56px -16px rgba(15,28,56,.24), var(--aether-relief-edge);
+  --aether-float-shadow:0 1px 3px rgba(15,23,42,.12),0 14px 34px -10px var(--aether-float-tint,var(--aether-shadow-tint)),0 4px 12px -4px rgba(15,23,42,.08), var(--aether-relief-edge);
   --aether-orb-bg:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--aether-accent) 42%,white),var(--aether-accent) 46%,var(--aether-accent-2) 100%);
   --aether-orb-shadow:0 14px 30px -6px var(--aether-accent-glow),0 5px 14px -2px var(--aether-shadow-tint),inset 0 3px 6px rgba(255,255,255,.64),inset 0 -5px 10px rgba(55,48,80,.42);
   --aether-orb-rim:rgba(255,255,255,.48);
 }
 :host([data-theme="dark"]), .console[data-theme="dark"], .aether-console[data-theme="dark"], .aether-ball[data-theme="dark"], .aether-island-morph-shell[data-theme="dark"], .island-morph-shell[data-theme="dark"] {
-  --aether-island-shadow:0 1px 4px rgba(0,0,0,.50),0 12px 28px -6px rgba(0,0,0,.58),0 24px 54px -14px rgba(0,0,0,.68),inset 0 -2px 6px rgba(0,0,0,.44),inset 0 0 14px -4px rgba(0,0,0,.46);
-  --aether-window-shadow:0 1px 4px rgba(0,0,0,.48),0 12px 30px -6px rgba(0,0,0,.58),0 28px 64px -16px rgba(0,0,0,.68),inset 0 -2px 6px rgba(0,0,0,.44),inset 0 0 14px -4px rgba(0,0,0,.46);
-  --aether-float-shadow:0 18px 42px -10px rgba(0,0,0,.72),0 4px 14px -4px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.10);
+  --aether-island-shadow:0 1px 4px rgba(0,0,0,.50),0 12px 28px -6px rgba(0,0,0,.58),0 24px 54px -14px rgba(0,0,0,.68), var(--aether-relief-edge);
+  --aether-window-shadow:0 1px 4px rgba(0,0,0,.48),0 12px 30px -6px rgba(0,0,0,.58),0 28px 64px -16px rgba(0,0,0,.68), var(--aether-relief-edge);
+  --aether-float-shadow:0 1px 4px rgba(0,0,0,.48),0 18px 42px -10px rgba(0,0,0,.72),0 4px 14px -4px rgba(0,0,0,.48), var(--aether-relief-edge);
   --aether-orb-bg:radial-gradient(circle at 30% 22%,var(--aether-ring-stop-2),var(--aether-accent) 48%,var(--aether-accent-2) 100%);
   --aether-orb-shadow:0 16px 34px -6px var(--aether-accent-glow),0 5px 14px -2px var(--aether-shadow-tint),inset 0 2px 5px rgba(255,255,255,.48),inset 0 -5px 10px rgba(15,23,42,.58);
   --aether-orb-rim:rgba(255,255,255,.30);
+}
+
+ /* Shared tactile edge: Aether-UI native window border relief applied globally. */
+:host, .console, .aether-console, .aether-ball, .aether-island-morph-shell, .island-morph-shell {
+  --aether-relief-edge: inset 0 -2px 6px rgba(28,45,82,.08), inset 0 0 12px -4px rgba(28,45,82,.09);
+  --aether-subpanel-shadow: inset 0 2px 5px rgba(30,58,138,.06), 0 2px 8px -3px rgba(30,58,138,.08), var(--aether-relief-edge);
+}
+:host([data-theme="dark"]), .console[data-theme="dark"], .aether-console[data-theme="dark"], .aether-ball[data-theme="dark"], .aether-island-morph-shell[data-theme="dark"], .island-morph-shell[data-theme="dark"] {
+  --aether-relief-edge: inset 0 -2px 6px rgba(0,0,0,.44), inset 0 0 14px -4px rgba(0,0,0,.46);
+  --aether-subpanel-shadow: inset 0 2px 6px rgba(0,0,0,.38), 0 2px 8px -3px rgba(0,0,0,.42), var(--aether-relief-edge);
 }

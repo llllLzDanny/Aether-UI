@@ -1,5 +1,21 @@
 # Aether UI 更新日志
 
+## 1.5.2 · 复选框对称动效与交互细节同步 · 2026-12-09
+
+- 复选框新增与勾选态对称的取消勾选动画：`aether-checkbox-unpop`（`280ms`，`1 → 0.82 → 1.05 → 1` 向内收压回弹）与 `aether-check-erase`（`240ms` 对勾反向退笔擦除），并统一勾选动画 `aether-checkbox-pop` / `aether-check-draw`（`300ms`）。
+- 导出公共辅助 `triggerCheckboxUncheck(input)`，并在 `installSpringControls` 中自动监听非开关复选框 `change` 按需触发 `data-aether-checkbox-uncheck`，同时支持程序化批量清空/重置时主动触发对称回弹，完整尊重 `prefers-reduced-motion: reduce`。
+- 为折叠分组标题 `.aether-details > summary` 补充点击失焦去框与 `16px` 圆角 `:focus-visible` 焦点环，消除点击展开/收起时的直角焦点框。
+- 统一非危险普通按钮（`.aether-btn:not(.primary):not(.danger)`）悬停文字/图标色为主题强调色 `var(--aether-accent)`，仅 `.danger` 保留危险警示色。
+
+## 1.5.1 · Console 3.0 细节深度对齐 · 2026-12-09
+
+- 新增窗口内流光二次确认弹窗 `createConfirmDialog`（以及控制台实例 `ui.confirm(message, options)`），支持 Iris / Amber 双主题流光、`Escape` / 遮罩关闭与焦点管理。
+- 统一桌面侧栏浮层阴影为 `var(--aether-window-shadow)` 并修复悬停展开时的阴影裁切；解耦菜单折叠箭头 `140ms` 独立淡出，统一全图标与文字 `18px` 水平中线对齐。
+- 禁用态按钮（普通与主按钮）保留柔和 3D 拟物立体深度，不再扁平化半透明；新增 `--aether-btn-disabled-*`、`--aether-primary-disabled-*` 与凹陷统计槽 `--aether-recessed-*` 公共 Token。
+- 同步原生可定制下拉框（`appearance: base-select` / `::picker(select)`）渐进增强样式、3D 拟物单选框、凹陷统计槽（`.aether-stat.recessed`）、内嵌分区（`.aether-subpanel`）、拖拽上传区（`.aether-dropzone`）与原生 `details::details-content` 平滑展开动画。
+- 弹簧系统新增 `AETHER_SPRING_PRESETS` 三档反馈预设（标准 `0.94` / 轻柔 `0.975` / 微妙 `0.985`），并覆盖折叠标题、下拉框与上传区。
+- `.aether-content` 启用独立 GPU 滚动合成层（无 `contain: paint` 阴影裁切）；新增 `marketing` 与 `calendarCheck` 公共图标。
+
 ## 1.5.0 · Design Unification（开发中）
 
 - 窗口几何、拟物阴影、悬浮材质及外置进度环向 Console 对齐。
@@ -136,3 +152,5 @@ UI Design Author: Danny Liang. 保留 Iris / Amber、浅色 / 深色 / 系统外
 `npm run verify` 重建四个产物并运行 Node 单元测试。
 `npm run test:browser` 执行真实 Chrome 回归，需要可用的 playwright-core（可用 AETHER_PLAYWRIGHT 指向其 ESM 入口）及 Chrome（AETHER_CHROME 指向 executable）。
 当前环境 Chrome 启动被 SIGABRT/EPERM 阻断；真实浏览器视觉等价、连续形变逐帧检查和 CPU/GPU 实测仍待验，不做帧率保证。
+
+- 公共窗口、模块、菜单、灵动岛与分区材质增加静态拟物边缘 Token；响应式 FLIP 不再覆盖已有透明度。

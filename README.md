@@ -10,7 +10,7 @@
 
 *Neumorphic Materiality · Fluid Motion · Effortless Interaction*
 
-![Version](https://img.shields.io/badge/version-1.5.0-7c6cf6?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.5.2-7c6cf6?style=flat-square)
 [![MIT](https://img.shields.io/badge/license-MIT-c084fc?style=flat-square)](./LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-38bdf8?style=flat-square)
 [![CI](https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square)](https://github.com/llllLzDanny/Aether-UI/actions)
@@ -77,7 +77,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 - 关闭按钮或 Alt + Shift + L：窗口与可拖动的悬浮球切换。
 - 八向缩放：四边四角、居中对称、三档迟滞吸附。
 - 菜单：60 → 232px 毛玻璃浮层，移出折叠，重新点击恢复路径。
-- 按钮：0.94 按压比例，260 / 12 弹簧参数。
+- 按钮与复选框：三级弹簧按压反馈（标准按钮 `0.94` · `260/12`、选择器 `0.975` · `240/15`、上传区 `0.985` · `240/16`）；禁用按钮保留柔和立体深度；复选框支持勾选与取消勾选对称弹性回弹与对勾描边/退笔动画（含程序化批量清空辅助 `triggerCheckboxUncheck`）。
 - 默认窗口：1180 × 800、780 × 720、420 × 760，按视口约束。
 
 ---
@@ -86,7 +86,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 
 ### 方式一 / Userscript 直接引入
 
-> 1.5.0 尚未推送或发布，以下版本 URL 在发布后可用；本地测试请使用 dist 中的构建产物。
+> 1.5.2 尚未推送或发布，以下版本 URL 在发布后可用；本地测试请使用 dist 中的构建产物。
 
 ```js
 // ==UserScript==
@@ -94,7 +94,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.5.0/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.5.2/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -145,7 +145,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 })();
 ```
 
-> 上述 CDN 地址对应 `v1.5.0` 标签，需在该版本推送至 GitHub 并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
+> 上述 CDN 地址对应 `v1.5.2` 标签，需在该版本推送至 GitHub 并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
 
 ### 多级菜单配置
 
@@ -199,7 +199,8 @@ import 'aether-ui/tokens.css';
 | `setThinking(active, options)` | 兼容思考态接口 |
 | `setTaskState(state)` / `setPageState(label, tone)` | 任务状态、进度、页面提示 |
 | `setOpen(boolean)` / `setMinimized(boolean)` | 悬浮球与灵动岛 |
-| `toast(message, type)` / `destroy()` | 提示与生命周期释放 |
+| `toast(message, type)` / `confirm(message, options)` | 轻提示与带流光的窗口内二次确认弹窗 |
+| `destroy()` | 完整清理监听、浮层与生命周期释放 |
 
 ```js
 ui.setTaskState({
@@ -216,9 +217,9 @@ ui.setTaskState({
 ### 通用组件
 
 - 日期：`createDateRangePicker`、`createTimePicker`、`createDateTimePicker`、`createDateTimeRangePicker`
-- 选择与输入：`createSegmentedControl`、`createRadioCards`、`createStepper`、`createTagEditor`、`createSearchBox`
-- 展示：`createVirtualQueue`、`createIncrementalLog`、`createImageGrid`、`createSortableList`
-- 操作：`createTaskToolbar`、`createFloatingActions`、`createLogDock`、`createPageOverlays`
+- 选择与输入：`createSegmentedControl`、`createRadioCards`、`createStepper`、`createTagEditor`、`createSearchBox`（含 3D 拟物单选框与渐进增强原生 `base-select` 下拉面板）
+- 展示与容器：`createVirtualQueue`、`createIncrementalLog`、`createImageGrid`、`createSortableList`、凹陷统计槽（`.aether-stat.recessed`）、内嵌分区（`.aether-subpanel`）、上传拖拽区（`.aether-dropzone`）
+- 反馈与操作：`createConfirmDialog`（流光二次确认弹窗）、`createToastManager`、`createTaskToolbar`、`createFloatingActions`、`createLogDock`、`createPageOverlays`
 
 页面可选用自动日志坞与浮动操作区，无需自行维护浮层生命周期。
 

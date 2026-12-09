@@ -66,9 +66,9 @@ export function finishResponsiveMotion(consoleEl, items) {
         translate: before.visible
           ? `${Math.max(-100, Math.min(100, dx))}px ${Math.max(-90, Math.min(90, dy))}px`
           : '0 6px',
-        opacity: before.visible ? 1 : 0
+        ...(before.visible ? {} : {opacity: 0})
       },
-      { translate: '0 0', opacity: 1 }
+      { translate: '0 0', ...(before.visible ? {} : {opacity: Number(getComputedStyle(node).opacity)}) }
     ], { duration: 280, easing: 'cubic-bezier(.22, .8, .25, 1)' });
     responsiveAnimations.set(node, anim);
   }

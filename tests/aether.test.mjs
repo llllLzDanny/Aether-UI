@@ -167,7 +167,7 @@ test('1.3 public widgets are exposed by source and standalone bundle', async () 
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.5.0');
+  assert.equal(bundle.AETHER_VERSION,'1.5.2');
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {
@@ -287,4 +287,23 @@ test('rapid FLIP reorder cancels prior animations without stacking transforms',a
   animateReorder(list,()=>list.children.reverse());
   animateReorder(list,()=>list.children.reverse());
   assert.equal(animations.length,4);assert.ok(animations.slice(0,2).every(a=>a.cancelled));assert.ok(animations.slice(2).every(a=>!a.cancelled));
+});
+
+test('1.5.2 exports confirm dialog, tiered spring presets, checkbox uncheck helper, icons, and synced design tokens', async () => {
+  const esm = await import('../dist/aether-ui.esm.js');
+  assert.equal(esm.AETHER_VERSION, '1.5.2');
+  assert.equal(typeof esm.createConfirmDialog, 'function');
+  assert.equal(typeof esm.triggerCheckboxUncheck, 'function');
+  assert.equal(esm.AETHER_SPRING_PRESETS.button.from, 0.94);
+  assert.equal(esm.AETHER_SPRING_PRESETS.soft.from, 0.975);
+  assert.equal(esm.AETHER_SPRING_PRESETS.subtle.from, 0.985);
+  assert.ok(esm.AETHER_ICONS.marketing);
+  assert.ok(esm.AETHER_ICONS.calendarCheck);
+  assert.ok(esm.AETHER_CSS.includes('--aether-btn-disabled-bg'));
+  assert.ok(esm.AETHER_CSS.includes('--aether-recessed-bg'));
+  assert.ok(esm.AETHER_CSS.includes('.aether-confirm-backdrop'));
+  assert.ok(esm.AETHER_CSS.includes('appearance: base-select'));
+  assert.ok(esm.AETHER_CSS.includes('@keyframes aether-checkbox-unpop'));
+  assert.ok(esm.AETHER_CSS.includes('@keyframes aether-check-erase'));
+  assert.ok(esm.AETHER_CSS.includes('.aether-details > summary:focus-visible'));
 });
