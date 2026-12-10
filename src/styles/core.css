@@ -720,6 +720,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-nav-slider { transition-duration: 500ms,260ms,180ms; }
 .aether-nav-branch { width:100%; flex-shrink:0; }
 .aether-nav-branch summary { list-style:none; }
+.aether-nav-branch > summary:active { background: var(--aether-btn-bg); }
 .aether-nav-branch summary::-webkit-details-marker { display:none; }
 .aether-nav-branch[open] > summary { color:var(--aether-text); }
 
@@ -755,7 +756,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-brand { overflow: visible; }
 .aether-nav-item.active:hover { background: transparent; box-shadow: none; color: var(--aether-accent); }
-.aether-nav-item[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
+.aether-nav-item:not(summary)[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
   scale: .94;
   box-shadow: none;
 }

@@ -60,6 +60,37 @@ assert.equal(await run(()=>window.__aetherPlayground.shadow.querySelector('#mode
 await run(()=>window.__aetherPlayground.setMinimized(false));
 await page.waitForTimeout(1200);
 
+// Accordion reveal is independent of tactile button scale.
+await run(()=>window.__aetherPlayground.navigate('spring'));
+await page.waitForTimeout(600);
+const accordion=page.locator('.aether-details').filter({hasText:'瀑布式展开'});
+const heading=accordion.locator('summary');
+const body=accordion.locator('.aether-details-body');
+await heading.hover();
+await page.mouse.down();
+assert.equal(await heading.getAttribute('data-aether-pressed'),null);
+await page.mouse.up();
+const heights=[];
+for(let i=0;i<8;i++){
+  heights.push(await accordion.evaluate(el=>el.getBoundingClientRect().height));
+  assert.equal(await heading.evaluate(el=>getComputedStyle(el).scale),'none');
+  assert.equal(await body.evaluate(el=>getComputedStyle(el).scale),'none');
+  await page.waitForTimeout(50);
+}
+assert.ok(heights.at(-1)>heights[0]);
+assert.ok(heights.every((h,i)=>i===0||h>=heights[i-1]-1));
+await heading.click();
+await page.waitForTimeout(450);
+assert.equal(await accordion.getAttribute('open'),null);
+const tactile=page.getByRole('button',{name:'按压回弹 260/12'});
+await tactile.hover();
+await page.mouse.down();
+assert.notEqual(await tactile.getAttribute('data-aether-pressed'),null);
+await page.mouse.up();
+
+await run(()=>window.__aetherPlayground.navigate('studio'));
+await page.waitForTimeout(600);
+
 // Nested navigation retains the current page, not the expanded branch state.
 await run(async ()=>{
   const {createAetherConsole}=await import('../dist/aether-ui.esm.js');

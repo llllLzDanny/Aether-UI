@@ -1077,6 +1077,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-nav-slider { transition-duration: 500ms,260ms,180ms; }
 .aether-nav-branch { width:100%; flex-shrink:0; }
 .aether-nav-branch summary { list-style:none; }
+.aether-nav-branch > summary:active { background: var(--aether-btn-bg); }
 .aether-nav-branch summary::-webkit-details-marker { display:none; }
 .aether-nav-branch[open] > summary { color:var(--aether-text); }
 
@@ -1112,7 +1113,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-brand { overflow: visible; }
 .aether-nav-item.active:hover { background: transparent; box-shadow: none; color: var(--aether-accent); }
-.aether-nav-item[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
+.aether-nav-item:not(summary)[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
   scale: .94;
   box-shadow: none;
 }
@@ -1756,9 +1757,10 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--aether-text);
   cursor: pointer;
   user-select: none;
-  transform-origin: left center;
+  transition: background 120ms ease;
 }
 
+.aether-details > summary:active { background: var(--aether-surface-hover); }
 .aether-details > summary::-webkit-details-marker { display: none; }
 .aether-details > summary:focus:not(:focus-visible) { outline: none; }
 .aether-details > summary:focus-visible {
@@ -2048,15 +2050,13 @@ button { -webkit-tap-highlight-color: transparent; }
       display: flow-root;
       interpolate-size: allow-keywords;
       block-size: 0;
-      opacity: 0;
       overflow: clip;
-      contain: layout style paint;
-      transition: block-size 260ms cubic-bezier(.22, 1, .36, 1),
-        opacity 200ms ease, content-visibility 260ms allow-discrete;
+      contain: layout style;
+      transition: block-size 360ms cubic-bezier(.25, .65, .25, 1),
+        content-visibility 360ms allow-discrete;
     }
     .aether-details[open]::details-content {
       block-size: auto;
-      opacity: 1;
     }
   }
 }

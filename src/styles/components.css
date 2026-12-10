@@ -585,9 +585,10 @@
   color: var(--aether-text);
   cursor: pointer;
   user-select: none;
-  transform-origin: left center;
+  transition: background 120ms ease;
 }
 
+.aether-details > summary:active { background: var(--aether-surface-hover); }
 .aether-details > summary::-webkit-details-marker { display: none; }
 .aether-details > summary:focus:not(:focus-visible) { outline: none; }
 .aether-details > summary:focus-visible {
@@ -877,15 +878,13 @@
       display: flow-root;
       interpolate-size: allow-keywords;
       block-size: 0;
-      opacity: 0;
       overflow: clip;
-      contain: layout style paint;
-      transition: block-size 260ms cubic-bezier(.22, 1, .36, 1),
-        opacity 200ms ease, content-visibility 260ms allow-discrete;
+      contain: layout style;
+      transition: block-size 360ms cubic-bezier(.25, .65, .25, 1),
+        content-visibility 360ms allow-discrete;
     }
     .aether-details[open]::details-content {
       block-size: auto;
-      opacity: 1;
     }
   }
 }
