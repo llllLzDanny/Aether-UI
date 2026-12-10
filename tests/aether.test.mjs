@@ -167,7 +167,7 @@ test('1.3 public widgets are exposed by source and standalone bundle', async () 
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.5.6');
+  assert.equal(bundle.AETHER_VERSION,'1.5.8');
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {
@@ -206,7 +206,7 @@ test('segmented control uses one thumb and retargets unequal widths', async () =
   const {createSegmentedControl}=await import('../src/components/widgets.js');
   const old=globalThis.document;
   class SegmentNode{
-    constructor(){this.children=[];this.style={};this.attrs={};const set=new Set();this.classList={add:(...x)=>x.forEach(v=>set.add(v)),remove:(...x)=>x.forEach(v=>set.delete(v)),toggle:(x,v)=>v?set.add(x):set.delete(x)};}
+    constructor(){this.children=[];this.style={};this.attrs={};const set=new Set();this.classList={add:(...x)=>x.forEach(v=>set.add(v)),remove:(...x)=>x.forEach(v=>set.delete(v)),toggle:(x,v)=>v?set.add(x):set.delete(x),contains:x=>set.has(x)};}
     setAttribute(k,v){this.attrs[k]=v;} replaceChildren(...nodes){this.children=nodes;}
     append(node){node.offsetLeft=this.children.length*50;node.offsetTop=3;node.offsetWidth=this.children.length*40;node.offsetHeight=30;this.children.push(node);}
     addEventListener(){} getBoundingClientRect(){return {};}
@@ -214,10 +214,10 @@ test('segmented control uses one thumb and retargets unequal widths', async () =
   globalThis.document={createElement:()=>new SegmentNode()};
   try{
     const root=new SegmentNode();const control=createSegmentedControl(root,[{value:100,label:'100'},{value:10000,label:'10000'}]);
-    const thumb=root.children[0];assert.equal(thumb.style.width,'40px');control.select(10000);
-    assert.equal(root.children[0],thumb);assert.equal(thumb.style.width,'80px');
-    assert.equal(thumb.style.transform,'translate3d(100px,3px,0)');
-    assert.equal(root.children[2].attrs['aria-pressed'],'true');control.destroy();assert.equal(root.children.length,0);
+    const thumb=root.children[1];assert.equal(thumb.style.width,'80px');control.select(10000);
+    assert.equal(root.children[1],thumb);assert.equal(thumb.style.width,'120px');
+    assert.equal(thumb.style.transform,'translate3d(150px,3px,0)');
+    assert.equal(root.children[3].attrs['aria-pressed'],'true');control.destroy();assert.equal(root.children.length,0);
   }finally{globalThis.document=old;}
 });
 
@@ -289,9 +289,9 @@ test('rapid FLIP reorder cancels prior animations without stacking transforms',a
   assert.equal(animations.length,4);assert.ok(animations.slice(0,2).every(a=>a.cancelled));assert.ok(animations.slice(2).every(a=>!a.cancelled));
 });
 
-test('1.5.6 exports confirm dialog, tiered spring presets, checkbox uncheck helper, icons, and synced design tokens', async () => {
+test('1.5.8 exports confirm dialog, tiered spring presets, checkbox uncheck helper, icons, and synced design tokens', async () => {
   const esm = await import('../dist/aether-ui.esm.js');
-  assert.equal(esm.AETHER_VERSION, '1.5.6');
+  assert.equal(esm.AETHER_VERSION, '1.5.8');
   assert.equal(typeof esm.createConfirmDialog, 'function');
   assert.equal(typeof esm.triggerCheckboxUncheck, 'function');
   assert.equal(esm.AETHER_SPRING_PRESETS.button.from, 0.94);
@@ -306,4 +306,11 @@ test('1.5.6 exports confirm dialog, tiered spring presets, checkbox uncheck help
   assert.ok(esm.AETHER_CSS.includes('@keyframes aether-checkbox-unpop'));
   assert.ok(esm.AETHER_CSS.includes('@keyframes aether-check-erase'));
   assert.ok(esm.AETHER_CSS.includes('.aether-details > summary:focus-visible'));
+});
+
+test('Unicode limiter retains complete code points and public exports',async()=>{
+ const source=await import('../src/index.js'),bundle=await import('../dist/aether-ui.esm.js');
+ assert.equal(source.limitText('甲😀乙',2),'甲😀');
+ assert.equal(source.limitText('',12),'');
+ for(const name of ['limitText','createCountedInput','createKeywordFields'])assert.equal(typeof bundle[name],'function');
 });

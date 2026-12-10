@@ -1,3 +1,4 @@
+import { createAutoSaveManager } from '../storage/autosave.js';
 /**
  * Aether UI · Standalone Userscript Console Shell (Full Aether Interaction)
  *
@@ -37,7 +38,7 @@ export function createAetherConsole(options = {}) {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.6', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.8', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -96,9 +97,10 @@ export function createAetherConsole(options = {}) {
   if(Number.isFinite(saved.left))rect.left=saved.left;
   if(Number.isFinite(saved.top))rect.top=saved.top;
   if(Number.isFinite(saved.height))layoutHeights[layout]=saved.height;
-  let saveTimer;
-  const flushState=()=>{try{persistence?.save?.({theme:currentTheme,mode:modeController.getMode(),layout,left:rect.left,top:rect.top,width:rect.width,height:rect.height,layoutHeights:{...layoutHeights},activePage:currentPageId,open,minimized,ballPos:{...ballPos}});}catch{}};
-  const saveState=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(flushState,160);};
+  const autoSave=createAutoSaveManager({onError:error=>console.error('[Aether AutoSave]',error)});
+  const stateWriter=autoSave.create({interval:160,read:()=>({theme:currentTheme,mode:modeController.getMode(),layout,left:rect.left,top:rect.top,width:rect.width,height:rect.height,layoutHeights:{...layoutHeights},activePage:currentPageId,open,minimized,ballPos:{...ballPos}}),write:value=>persistence?.save?.(value),readBack:persistence?.load?()=>persistence.load():undefined});
+  const saveState=()=>stateWriter.save();
+  const unbindAutoSave=autoSave.bind(shadow);
 
   const ringGradId = `aetherRingGrad-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -124,7 +126,7 @@ export function createAetherConsole(options = {}) {
         </nav>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
-          <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.6'}</div>
+          <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.8'}</div>
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
@@ -538,6 +540,7 @@ export function createAetherConsole(options = {}) {
     setMenuOpen(false);
     requestAnimationFrame(syncNavSlider);
 
+    autoSave.flushPending();
     pageOverlays?.destroy(); pageOverlays=null;
     pageCleanup?.(); pageCleanup = null;
     const stage = document.createElement('div');
@@ -882,11 +885,13 @@ export function createAetherConsole(options = {}) {
     getDiagnostics: () => ({open,minimized,thinking,layout,hidden:document.hidden,domNodes:shadow.querySelectorAll('*').length,activeAnimations:shadow.getAnimations?.().filter(a=>a.playState==='running').length ?? Array.from(shadow.querySelectorAll('*')).reduce((n,e)=>n+(e.getAnimations?.().filter(a=>a.playState==='running').length||0),0)}),
     toast,
     confirm,
+    autoSave,
     destroy() {
       if (!aetherInstances.has(host)) return;
+      autoSave.flushPending();
       pageOverlays?.destroy();pageOverlays=null;
       pageCleanup?.(); pageCleanup=null;
-      clearTimeout(saveTimer); flushState(); hostObserver?.disconnect();
+      stateWriter.safeFlush(); unbindAutoSave(); autoSave.destroy(); hostObserver?.disconnect();
       window.visualViewport?.removeEventListener("resize",onWinResize);window.removeEventListener("pageshow",onWinResize);
       clearTimeout(layoutTimer); clearTimeout(scrollTimer); cancelAnimationFrame(auraFrame);
       clearDepthHandoff(contentEl); railRevealAnim?.cancel();

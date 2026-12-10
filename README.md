@@ -10,7 +10,7 @@
 
 *Neumorphic Materiality · Fluid Motion · Effortless Interaction*
 
-![Version](https://img.shields.io/badge/version-1.5.6-7c6cf6?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.5.8-7c6cf6?style=flat-square)
 [![MIT](https://img.shields.io/badge/license-MIT-c084fc?style=flat-square)](./LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-38bdf8?style=flat-square)
 [![CI](https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square)](https://github.com/llllLzDanny/Aether-UI/actions)
@@ -86,7 +86,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 
 ### 方式一 / Userscript 直接引入
 
-> 1.5.6 尚未推送或发布，以下版本 URL 在发布后可用；本地测试请使用 dist 中的构建产物。
+> 1.5.8 尚未推送或发布，以下版本 URL 在发布后可用；本地测试请使用 dist 中的构建产物。
 
 ```js
 // ==UserScript==
@@ -94,7 +94,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.5.6/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.5.8/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -145,7 +145,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 })();
 ```
 
-> 上述 CDN 地址对应 `v1.5.6` 标签，需在该版本推送至 GitHub 并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
+> 上述 CDN 地址对应 `v1.5.8` 标签，需在该版本推送至 GitHub 并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
 
 ### 多级菜单配置
 
@@ -217,7 +217,7 @@ ui.setTaskState({
 ### 通用组件
 
 - 日期：`createDateRangePicker`、`createTimePicker`、`createDateTimePicker`、`createDateTimeRangePicker`
-- 选择与输入：`createSegmentedControl`、`createRadioCards`、`createStepper`、`createTagEditor`、`createSearchBox`（含 3D 拟物单选框与渐进增强原生 `base-select` 下拉面板）
+- 选择与输入：`createSegmentedControl`、`createRadioCards`、`createStepper`、`createTagEditor`、`createSearchBox`、`createCountedInput`、`createKeywordFields`（含 3D 拟物单选框与渐进增强原生 `base-select` 下拉面板）
 - 展示与容器：`createVirtualQueue`、`createIncrementalLog`、`createImageGrid`、`createSortableList`、凹陷统计槽（`.aether-stat.recessed`）、内嵌分区（`.aether-subpanel`）、上传拖拽区（`.aether-dropzone`）
 - 反馈与操作：`createConfirmDialog`（流光二次确认弹窗）、`createToastManager`、`createTaskToolbar`、`createFloatingActions`、`createLogDock`、`createPageOverlays`
 
@@ -281,3 +281,22 @@ Designed with care by **Danny Liang** · [MIT License](./LICENSE)
 </div>
 
 浏览器渲染线程采样：`npm run test:profile`，方法及本地采样结果见 [性能记录](docs/PERFORMANCE-1.5.md)。
+
+### 输入组件补充
+
+`createCountedInput(container, {value, maxLength:12, label, onChange})` 按 Unicode 码点计数；`createKeywordFields(container, {values, label, onChange})` 始终保留一个输入框。两者提供 restore、value 和 destroy，业务自行保存。分段选择可通过 hoverPreview:false 关闭独立悬停预览。复杂表单可使用 .aether-layout-isolated 避免绘制隔离裁切阴影。
+
+### Aether AutoSave
+`createAutoSaveManager()` 提供预设快照的合并写入、离焦/离散事件刷新、页面隐藏刷新及显式回读校验。控制台实例通过 `ui.autoSave` 提供同一能力；业务可为各预设创建独立 writer。
+
+```js
+const writer = ui.autoSave.create({
+  read: () => preset,
+  write: value => GM_setValue('my-preset', value),
+  readBack: () => GM_getValue('my-preset'),
+  interval: 120
+});
+// 更新应用内存后调用 writer.save()
+await writer.verify(); // 执行任务之前等待写入与回读校验
+```
+异步写入适配器须返回真实提交 Promise；强制关闭浏览器不保证异步事务落盘。应用负责预设键、业务验证及素材事务。

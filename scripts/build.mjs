@@ -51,6 +51,7 @@ const moduleOrder = [
   'src/shell/scroll-ratio.js',
   'src/components/widgets.js',
   'src/components/primitives.js',
+  'src/storage/autosave.js',
   'src/shell/console.js'
 ];
 
@@ -123,7 +124,7 @@ const exportsList = [
   'createTaskToolbar',
   'AETHER_GEOMETRY',
   'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
-  'createAetherConsole'
+  'limitText', 'createCountedInput', 'createKeywordFields', 'createAetherConsole'
 ];
 
 const esmBundle = `${banner}${combinedBody}\n\nexport {\n  ${exportsList.join(',\n  ')}\n};\n`;

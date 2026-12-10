@@ -34,3 +34,5 @@
 - 1.5.4：修复 `.aether-details` 原生 `::details-content` CSS 过渡与 `installDetailsMotion` JS 高度动画冲突导致的抽搐与掉帧，并完成全量动效冲突排查。
 - 1.5.5：修复 `.aether-details > summary` 弹簧按压档位为 `soft`（按下 `0.975`、松手轻柔回弹），消除按下无压缩、松手拉扯回弹问题。
 - 1.5.6：为 `.aether-details > summary` 设置 `transform-origin: left center` 消除右移弹跳，补充 `.aether-sortable-list` 与卡片标题行间距。
+- 1.5.7：比对 Console beta57 当前工作树与 1.5.6。新增独立页签悬停预览、Unicode 计数输入、最少一行的关键词字段组、无绘制裁切的布局隔离工具类。原生折叠的 260ms 动画与复选框双向回弹已存在，未重复实现；持久化、重复关键词业务校验、图片读取与发布重试仍由应用负责。历史审计文档及存储兼容键原样保留。
+- 1.5.8：公共 AutoSave 管理器、窗口状态及体验台独立预设接入。同步/异步回读校验、失败保留 dirty、合并写入、生命周期刷新；真实应用负责其业务键和素材提交适配。

@@ -50,6 +50,8 @@ export { AETHER_GEOMETRY, createAetherConsole } from './shell/console.js';
 
 export { createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
 
-export { createRadioCards, createStepper, createTagEditor, createSearchBox, createSortableList, createImageGrid, createFloatingActions, createLogDock, createPageOverlays } from "./components/primitives.js";
+export { createRadioCards, createStepper, createTagEditor, createSearchBox, createSortableList, createImageGrid, createFloatingActions, createLogDock, createPageOverlays, limitText, createCountedInput, createKeywordFields } from "./components/primitives.js";
 
 export {setConditionalVisible,setConditionalGroup,resizeConditionalContent} from "./motion/conditional.js";
+
+export { createAutoSaveManager } from './storage/autosave.js';

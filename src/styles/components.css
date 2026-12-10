@@ -998,3 +998,18 @@
   .aether-confirm-aura-spinner, .aether-confirm-dot { animation: none !important; }
   .aether-confirm-backdrop, .aether-confirm-dialog { transition: none !important; }
 }
+
+/* Aether UI · independent hover preview and compact text fields. */
+.aether-segment-preview { position:absolute;z-index:0;left:0;top:0;border-radius:10px;background:var(--aether-card-elevated);box-shadow:var(--aether-relief-edge);pointer-events:none;opacity:0; }
+.aether-segment-preview.visible { opacity:.72; }
+.aether-segment-slider { box-shadow:var(--aether-btn-shadow),var(--aether-relief-edge); }
+@media (prefers-reduced-motion:no-preference) {
+  .aether-segment-preview { transition:transform 260ms cubic-bezier(.22,.75,.24,1),width 260ms cubic-bezier(.22,.75,.24,1),height 260ms cubic-bezier(.22,.75,.24,1),opacity 220ms ease; }
+}
+.aether-counted-input,.aether-keyword-row { display:flex;align-items:center;gap:8px;min-width:0; }
+.aether-counted-input > .aether-input,.aether-keyword-row > .aether-input { flex:1;min-width:0;width:auto; }
+.aether-input-count { flex:none;color:var(--aether-muted);font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap; }
+.aether-keyword-fields { display:flex;flex-direction:column;gap:8px;contain:layout style; }
+.aether-keyword-fields > .aether-btn { align-self:flex-start; }
+/* Opt-in layout isolation for shadow-bearing conditional forms. */
+.aether-layout-isolated { contain:layout style; }

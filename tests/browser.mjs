@@ -8,6 +8,23 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(new URL('../examples/playground.html',import.meta.url).href);
 await page.waitForFunction(()=>window.__aetherPlayground);
 const run=fn=>page.evaluate(fn);
+// Public inputs: IME commit and invariant of one remaining keyword.
+await run(async ()=>{
+  const {createCountedInput,createKeywordFields}=await import('../dist/aether-ui.esm.js');
+  const a=window.__aetherPlayground,box=document.createElement('div');a.shadow.append(box);
+  const c=document.createElement('div'),k=document.createElement('div');box.append(c,k);
+  const changes=[],counted=createCountedInput(c,{maxLength:2,onChange:v=>changes.push(v)});
+  const input=counted.input;input.dispatchEvent(new CompositionEvent('compositionstart'));input.value='甲😀乙';input.dispatchEvent(new InputEvent('input',{isComposing:true}));
+  if(changes.length||input.value!=='甲😀乙')throw Error('IME prematurely committed');
+  input.dispatchEvent(new CompositionEvent('compositionend'));input.dispatchEvent(new InputEvent('input'));
+  if(changes.length!==1||counted.value!=='甲😀'||c.querySelector('.aether-input-count').textContent!=='2/2')throw Error('Unicode commit');
+  const keywords=createKeywordFields(k,{values:['A','B']});
+  k.querySelector('.aether-keyword-row button').click();
+  if(keywords.value.join()!=='B')throw Error('first keyword not removed');
+  k.querySelector('.aether-keyword-row button').click();
+  if(keywords.value.length!==1||keywords.value[0]!=='')throw Error('last keyword invariant');
+  counted.destroy();keywords.destroy();box.remove();
+});
 // Theme branding and raised menu press material follow the palette.
 for (const theme of ['iris','amber','iris']) {
   for (const mode of ['light','dark']) {

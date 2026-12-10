@@ -256,20 +256,23 @@ export function createDateTimeRangePicker(container,{startDate='',endDate='',sta
   return {get value(){return {...committed};},open,close,restore(v){committed={...committed,...v};draft={...committed};close();},destroy(){close();abort.abort();calendar.destroy();clock.destroy();container.replaceChildren();}};
 }
 /** One continuous physical thumb, including unequal option widths and rapid retargeting. */
-export function createSegmentedControl(container,options,{value=options[0]?.value,onChange=()=>{}}={}){
+export function createSegmentedControl(container,options,{value=options[0]?.value,onChange=()=>{},hoverPreview=true}={}){
   container.classList.add('aether-segment','has-slider');const buttons=[];
   const slider=document.createElement('span');slider.className='aether-segment-slider';slider.setAttribute('aria-hidden','true');
-  let initialized=false,disposed=false;
+  const preview=document.createElement('span');preview.className='aether-segment-preview';preview.setAttribute('aria-hidden','true');
+  let initialized=false,disposed=false,hovered=null;
+  function position(el,b){el.style.width=b.offsetWidth+'px';el.style.height=b.offsetHeight+'px';el.style.transform='translate3d('+b.offsetLeft+'px,'+b.offsetTop+'px,0)';}
+  function syncPreview(){const b=hovered;preview.classList.toggle('visible',!!b&&!b.classList.contains('active'));if(b)position(preview,b);}
   function sync(){
     const b=buttons.find(([,o])=>o.value===value)?.[0];
     if(!b||!b.offsetWidth)return;
     slider.style.width=b.offsetWidth+'px';slider.style.height=b.offsetHeight+'px';
     slider.style.transform='translate3d('+b.offsetLeft+'px,'+b.offsetTop+'px,0)';
-    if(!initialized){initialized=true;slider.getBoundingClientRect();container.classList.add('slider-ready');}
+    if(!initialized){initialized=true;slider.getBoundingClientRect();container.classList.add('slider-ready');}syncPreview();
   }
   function select(next){if(disposed||!options.some(o=>o.value===next))return;value=next;buttons.forEach(([b,o])=>{b.classList.toggle('active',o.value===value);b.setAttribute('aria-pressed',String(o.value===value));});sync();}
-  container.replaceChildren(slider);
-  for(const option of options){const b=document.createElement('button');b.type='button';b.className='aether-segment-btn';b.textContent=option.label;b.addEventListener('click',()=>{select(option.value);onChange(value);});buttons.push([b,option]);container.append(b);}
+  container.replaceChildren(preview,slider);
+  for(const option of options){const b=document.createElement('button');b.type='button';b.className='aether-segment-btn';b.textContent=option.label;b.addEventListener('click',()=>{select(option.value);onChange(value);});if(hoverPreview){b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover: hover) and (pointer: fine)').matches){hovered=b;syncPreview();}});b.addEventListener('pointerleave',()=>{if(hovered===b){hovered=null;syncPreview();}});}buttons.push([b,option]);container.append(b);}
   const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(sync):null;
   observer?.observe(container);buttons.forEach(([b])=>observer?.observe(b));
   select(value);

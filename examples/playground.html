@@ -42,7 +42,7 @@
   </div>
 
   <script type="module">
-    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid } from '../dist/aether-ui.esm.js?v=1.5.6';
+    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid, createCountedInput, createKeywordFields } from '../dist/aether-ui.esm.js?v=1.5.8';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -55,7 +55,7 @@
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
         followTheme: true,
-        version: '1.5.6',
+        version: '1.5.8',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -286,7 +286,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v1.5.6 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.5.8 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 8-direction resize + FLIP + Overlay scrollbar ready</pre>
@@ -308,14 +308,23 @@
         },
         {
           id:'spring',label:'Spring · 弹簧',icon:'spark',
-          render(stage){
-            stage.innerHTML='<h1>Aether Spring · 以太弹簧</h1><div class="aether-card aether-stack"><div class="aether-row"><button class="aether-btn primary">按压回弹 260/12</button><label class="aether-check"><input id="expand" type="checkbox">展开配置</label></div><div id="condition" hidden class="aether-stack"><input class="aether-input" placeholder="条件配置"><div class="aether-row" id="segments"></div></div><details class="aether-details"><summary>折叠动画</summary><div class="aether-details-body">液态展开与收起</div></details></div><div class="aether-card aether-stack"><div class="aether-row"><button id="swap" class="aether-btn">换位</button></div><div id="tiles" class="aether-grid"><div class="aether-stat">A</div><div class="aether-stat">B</div><div class="aether-stat">C</div></div></div><div class="aether-card"><h3>拖动排序</h3><div id="sort-demo"></div><h3>图片网格排序</h3><div id="image-demo"></div></div>';
+          render(stage,api){
+            stage.innerHTML='<h1>Aether Spring · 以太弹簧</h1><div class="aether-card aether-stack"><div class="aether-row"><button class="aether-btn primary">按压回弹 260/12</button><label class="aether-check"><input id="expand" type="checkbox">展开配置</label></div><div id="condition" hidden class="aether-stack"><input class="aether-input" placeholder="条件配置"><div class="aether-row" id="segments"></div></div><details class="aether-details"><summary>折叠动画</summary><div class="aether-details-body">液态展开与收起</div></details></div><div class="aether-card aether-stack"><div class="aether-row"><button id="swap" class="aether-btn">换位</button></div><div id="tiles" class="aether-grid"><div class="aether-stat">A</div><div class="aether-stat">B</div><div class="aether-stat">C</div></div></div><div class="aether-card"><h3>字数限制与关键词</h3><div id="count-demo"></div><div id="keyword-demo"></div><p id="preset-status" aria-live="polite">预设已读取</p><h3>拖动排序</h3><div id="sort-demo"></div><h3>图片网格排序</h3><div id="image-demo"></div></div>';
             stage.querySelector('#expand').onchange=e=>setConditionalVisible(stage.querySelector('#condition'),e.target.checked);
             const springSeg=createSegmentedControl(stage.querySelector('#segments'),[{value:'single',label:'单项'},{value:'batch',label:'批量'}]);
             const tiles=stage.querySelector('#tiles');stage.querySelector('#swap').onclick=()=>animateReorder(tiles,()=>tiles.append(tiles.firstElementChild));
+            const presetKey='aether-playground-preset-v1';
+            const loadPreset=()=>JSON.parse(localStorage.getItem(presetKey)||'null');
+            let preset={name:'示例名称',keywords:['关键词 A','关键词 B']};
+            try{preset=loadPreset()||preset;}catch{}
+            const status=stage.querySelector('#preset-status');
+            const writer=api.autoSave.create({read:()=>preset,write:value=>{localStorage.setItem(presetKey,JSON.stringify(value));status.textContent='预设已保存';},readBack:loadPreset});
+            const changed=()=>{status.textContent='待保存';writer.save();};
+            const counted=createCountedInput(stage.querySelector('#count-demo'),{value:preset.name,maxLength:12,onChange:value=>{preset.name=value;changed();}});
+            const keywords=createKeywordFields(stage.querySelector('#keyword-demo'),{values:preset.keywords,onChange:value=>{preset.keywords=value;changed();}});
             const sortable=createSortableList(stage.querySelector('#sort-demo'),{items:['配置项 A','配置项 B','配置项 C']});
             const images=createImageGrid(stage.querySelector('#image-demo'),{draggable:true,items:['#a5b4fc','#f9a8d4','#fbbf77'].map((color,i)=>({alt:'示例 '+(i+1),src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="'+color+'"/><text x="60" y="70" text-anchor="middle" font-size="28" fill="#334155">'+(i+1)+'</text></svg>')}))});
-            return ()=>{springSeg.destroy();sortable.destroy();images.destroy();};
+            return ()=>{writer.safeFlush();writer.dispose();springSeg.destroy();counted.destroy();keywords.destroy();sortable.destroy();images.destroy();};
           }
         },
         {
