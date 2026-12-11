@@ -7,6 +7,7 @@
  *
  * dist/<theme>/aether-tokens.css   Pure color tokens (+ shared structural tokens)
  * dist/<theme>/aether-ui.css       Complete stylesheet for that theme
+ * dist/<theme>/aether-components.css  Component layer only (no shell/layout)
  * dist/<theme>/aether-ui.esm.js    ESM bundle with the theme stylesheet embedded
  * dist/<theme>/aether-ui.iife.js   Tampermonkey @require global bundle
  * dist/<theme>/aether-motion.js    Shared spring/FLIP/scroll-ratio bridge
@@ -183,6 +184,7 @@ for (const theme of THEMES) {
 
   fs.writeFileSync(path.join(dir, 'aether-tokens.css'), cssBanner(theme) + themeTokens[theme]);
   fs.writeFileSync(path.join(dir, 'aether-ui.css'), cssBanner(theme) + fullCSSFor(theme));
+  fs.writeFileSync(path.join(dir, 'aether-components.css'), cssBanner(theme) + read('src/styles/components.css'));
   fs.writeFileSync(path.join(dir, 'aether-ui.esm.js'), esm);
   fs.writeFileSync(path.join(dir, 'aether-ui.iife.js'), iife);
   fs.writeFileSync(path.join(dir, 'aether-motion.js'), bridges.motion);
@@ -190,7 +192,7 @@ for (const theme of THEMES) {
   fs.writeFileSync(path.join(dir, 'aether-autosave.js'), bridges.autosave);
 
   const artifactNames = [
-    'aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js',
+    'aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js',
     'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js'
   ];
   const manifest = {
@@ -217,7 +219,7 @@ for (const file of legacyArtifacts) fs.rmSync(path.join(distDir, file), { force:
 
 console.log(`Built Aether UI ${pkg.version} theme products:`);
 for (const theme of THEMES) {
-  for (const file of ['aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js']) {
+  for (const file of ['aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js']) {
     const stat = fs.statSync(path.join(distDir, theme, file));
     console.log(`  dist/${theme}/${file} (${(stat.size / 1024).toFixed(1)} KB)`);
   }

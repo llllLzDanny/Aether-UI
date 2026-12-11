@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha12 · 组件层独立产物 · 2026-12-12
+
+- 每个主题新增 `aether-components.css`（仅组件层，不含 shell/layout），供 Console 在迁移期渐进引入。
+- 产物清单与 manifest 增加该文件；Console 接入时与 tokens 一起注入，顺序为 tokens → components → Console 设计层。
+
 ## 2.0.0-alpha11 · 按钮变体全对齐 · 2026-12-12
 
 - `sm`（对应 Console `tiny`）、`big`、`ghost`、`accent` 与 Console 计算样式一致，覆盖 rest/hover/active/disabled。
