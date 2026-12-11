@@ -167,7 +167,7 @@ test('1.3 public widgets are exposed by source and standalone bundle', async () 
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.6.0-alpha.10');
+  assert.equal(bundle.AETHER_VERSION,'1.6.0-alpha.11');
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {
@@ -305,9 +305,9 @@ test('rapid FLIP reorder cancels prior animations without stacking transforms',a
   assert.equal(animations.length,4);assert.ok(animations.slice(0,2).every(a=>a.cancelled));assert.ok(animations.slice(2).every(a=>!a.cancelled));
 });
 
-test('1.6.0-alpha.10 exports confirm dialog, tiered spring presets, checkbox uncheck helper, icons, and synced design tokens', async () => {
+test('1.6.0-alpha.11 exports confirm dialog, tiered spring presets, checkbox uncheck helper, icons, and synced design tokens', async () => {
   const esm = await import('../dist/aether-ui.esm.js');
-  assert.equal(esm.AETHER_VERSION, '1.6.0-alpha.10');
+  assert.equal(esm.AETHER_VERSION, '1.6.0-alpha.11');
   assert.equal(typeof esm.createConfirmDialog, 'function');
   assert.equal(typeof esm.triggerCheckboxUncheck, 'function');
   assert.equal(esm.AETHER_SPRING_PRESETS.button.from, 0.94);

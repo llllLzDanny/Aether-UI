@@ -293,13 +293,20 @@ export function createAetherConsole(options = {}) {
     syncNavSlider();
     if (branchAnimations.size && !navFrame) navFrame = requestAnimationFrame(() => { navFrame = 0; trackNav(); });
   };
+  const nativeBranchTransition = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('interpolate-size', 'allow-keywords') && CSS.supports('selector(details::details-content)');
   const setBranch = (branch, target, animate = true) => {
     const old = branchAnimations.get(branch);
     if ((old?.target ?? branch.open) === target && (animate || !old)) return;
-    const body = branch.lastElementChild;
-    const from = body.getBoundingClientRect().height;
     old?.animation.cancel();
     branchAnimations.delete(branch);
+    if (nativeBranchTransition) {
+      branch.open = target;
+      syncNavSlider();
+      if (animate) trackNav();
+      return;
+    }
+    const body = branch.lastElementChild;
+    const from = body.getBoundingClientRect().height;
     branch.open = true;
     const to = target ? body.getBoundingClientRect().height : 0;
     if (!animate || !body.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(from-to)<1) {

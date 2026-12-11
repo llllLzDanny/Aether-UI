@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 1.6.0-alpha.11 · 解耦二级菜单 JS 与 CSS 展开动画冲突 · 2026-12-11
+
+- 修复 `console.js` 中 `setBranch` 的 JS `body.animate` 高度动画与 CSS `.aether-nav-branch::details-content` 同时运行导致的二级列表展开/收回双重弹跳；现代浏览器完全交由原生 CSS `::details-content`（`420ms` 瀑布流 + `300ms` 淡入淡出）独立执行，与标题按压回弹彻底解耦。
+
 ## 1.6.0-alpha.10 · 根治折叠弹跳与对齐日期时间点按触发 · 2026-12-11
 
 - 修复二级菜单 `.aether-nav-branch > summary` 按下无压缩态、松手突跳问题，并补齐 `::details-content` 瀑布流高度展开与 `@starting-style` 淡入。

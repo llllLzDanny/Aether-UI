@@ -1116,9 +1116,9 @@ button { -webkit-tap-highlight-color: transparent; }
       block-size: 0;
       opacity: 0;
       overflow: clip;
-      transition: block-size 260ms cubic-bezier(.22, 1, .36, 1),
-        opacity 220ms cubic-bezier(.22, 1, .36, 1),
-        content-visibility 260ms allow-discrete;
+      transition: block-size 420ms cubic-bezier(.25, .65, .25, 1),
+        opacity 300ms cubic-bezier(.25, .65, .25, 1),
+        content-visibility 420ms allow-discrete;
     }
     .aether-nav-branch[open]::details-content {
       block-size: auto;
