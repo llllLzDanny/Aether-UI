@@ -801,6 +801,7 @@
 .aether-radio-card { display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;background:var(--aether-card-bg);box-shadow:var(--aether-card-shadow);cursor:pointer; }
 .aether-radio-card:has(input:checked) { outline:2px solid var(--aether-accent);background:var(--aether-accent-soft); }
 .aether-stepper,.aether-tag-editor,.aether-search-box { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+.aether-tag-editor { align-items:flex-start;align-content:flex-start; }
 .aether-tag { display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:var(--aether-accent-soft);color:var(--aether-text); }
 .aether-image-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px; }
 .aether-image-grid img { width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px; }
