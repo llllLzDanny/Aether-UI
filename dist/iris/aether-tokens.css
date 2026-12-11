@@ -1,4 +1,4 @@
-/*! Aether UI v2.0.0-alpha9 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.0.0-alpha10 | theme: iris | MIT License | Author: Danny Liang */
 /* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */
 :host,
 :host([data-aether-theme="iris"][data-theme="light"]),
@@ -12,6 +12,7 @@
   --aether-island-bg: radial-gradient(ellipse 70% 120% at 15% 0%, rgba(147, 197, 253, .22), rgba(147, 197, 253, 0) 70%), radial-gradient(ellipse 70% 120% at 85% 100%, rgba(249, 168, 212, .18), rgba(249, 168, 212, 0) 70%), rgba(244, 247, 253, .95);
   --aether-stage-bg: #ffffff;
   --aether-card-bg: #f7f9fe;
+  --aether-card-surface: #ffffff;
   --aether-card-elevated: #ffffff;
   --aether-surface-hover: #eef3fc;
   --aether-input-bg: #ffffff;
@@ -64,6 +65,7 @@
   --aether-backdrop: rgba(12, 20, 36, .42);
   --aether-brand-mark-shadow: 0 3px 8px -2px rgba(79, 134, 247, .38), 0 1px 2px rgba(15, 23, 42, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(30, 58, 138, .22);
   --aether-control-primary-shadow: 0 8px 22px -5px rgba(79, 134, 247, .52), 0 2px 8px -2px rgba(124, 108, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(30, 58, 138, .22);
+  --aether-control-input-shadow: inset 0 2px 4px rgba(15, 23, 42, .05), 0 1px 2px rgba(255, 255, 255, .04);
   --aether-control-danger-grad: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
   --aether-control-danger-shadow: 0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22);
   --aether-log-bg: #151d30;
@@ -83,6 +85,7 @@
   --aether-island-bg: radial-gradient(ellipse 70% 120% at 15% 0%, rgba(59, 130, 246, .20), rgba(59, 130, 246, 0) 70%), radial-gradient(ellipse 70% 120% at 85% 100%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 70%), rgba(18, 25, 43, .95);
   --aether-stage-bg: #131a2c;
   --aether-card-bg: #182238;
+  --aether-card-surface: #182238;
   --aether-card-elevated: #1e2a45;
   --aether-surface-hover: #233150;
   --aether-input-bg: #101728;
@@ -135,6 +138,7 @@
   --aether-backdrop: rgba(6, 10, 22, .48);
   --aether-brand-mark-shadow: 0 3px 8px -2px rgba(79, 134, 247, .38), 0 1px 2px rgba(15, 23, 42, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(30, 58, 138, .22);
   --aether-control-primary-shadow: 0 8px 22px -5px rgba(79, 134, 247, .52), 0 2px 8px -2px rgba(124, 108, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(30, 58, 138, .22);
+  --aether-control-input-shadow: inset 0 2px 6px rgba(0, 0, 0, .44), 0 1px 0 rgba(255, 255, 255, .05);
   --aether-control-danger-grad: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
   --aether-control-danger-shadow: 0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22);
   --aether-log-bg: rgba(8, 13, 26, .90);

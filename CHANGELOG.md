@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha10 · 输入与卡片对齐 Console · 2026-12-12
+
+- `.aether-input` / `.aether-select` / `.aether-textarea` 与 Console 原生输入一致：`padding 0 11px`、`12px/19.2px`、`--aether-control-input-shadow`、显式 `border-color/box-shadow/background 180ms` 过渡。
+- `.aether-card` 对齐：`padding 21px`、字重 400、行高 1.6、`--aether-card-surface`（Iris 浅色纯白、深色 #182238）、`transition: all`。
+- 一致性报告改为**双页面隔离**，消除 Console 全局 `input[type]` 选择器对 Aether 探针的污染；当前 14 个状态 **0 差异**。
+- 视觉基线更新为 126 值 × 明暗。
+
 ## 2.0.0-alpha9 · 按钮族对齐 Console · 2026-12-12
 
 - `.aether-btn` / `.primary` / `.danger` 的 rest / hover / active / disabled 四种状态与 Console beta104 计算样式完全一致（padding、字号、字重、gap、阴影、transition）。

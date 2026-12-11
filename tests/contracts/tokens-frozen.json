@@ -63,7 +63,9 @@
         "--aether-brand-mark-shadow": "0 3px 8px -2px rgba(79, 134, 247, .38), 0 1px 2px rgba(15, 23, 42, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(30, 58, 138, .22)",
         "--aether-control-primary-shadow": "0 8px 22px -5px rgba(79, 134, 247, .52), 0 2px 8px -2px rgba(124, 108, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(30, 58, 138, .22)",
         "--aether-control-danger-grad": "linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)",
-        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22)"
+        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22)",
+        "--aether-card-surface": "#ffffff",
+        "--aether-control-input-shadow": "inset 0 2px 4px rgba(15, 23, 42, .05), 0 1px 2px rgba(255, 255, 255, .04)"
       },
       "dark": {
         "--aether-shell-bg": "radial-gradient(ellipse 62% 54% at 12% 6%, rgba(59, 130, 246, .18), rgba(59, 130, 246, 0) 66%), radial-gradient(ellipse 58% 50% at 88% 12%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 64%), radial-gradient(ellipse 52% 46% at 82% 92%, rgba(139, 92, 246, .15), rgba(139, 92, 246, 0) 68%), #0c1120",
@@ -126,7 +128,9 @@
         "--aether-brand-mark-shadow": "0 3px 8px -2px rgba(79, 134, 247, .38), 0 1px 2px rgba(15, 23, 42, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(30, 58, 138, .22)",
         "--aether-control-primary-shadow": "0 8px 22px -5px rgba(79, 134, 247, .52), 0 2px 8px -2px rgba(124, 108, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(30, 58, 138, .22)",
         "--aether-control-danger-grad": "linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)",
-        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22)"
+        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22)",
+        "--aether-card-surface": "#182238",
+        "--aether-control-input-shadow": "inset 0 2px 6px rgba(0, 0, 0, .44), 0 1px 0 rgba(255, 255, 255, .05)"
       }
     },
     "amber": {
@@ -191,7 +195,9 @@
         "--aether-brand-mark-shadow": "0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22)",
         "--aether-control-primary-shadow": "0 8px 22px -5px rgba(230, 165, 109, .44), 0 2px 8px -2px rgba(192, 120, 70, .30), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(120, 80, 45, .20)",
         "--aether-control-danger-grad": "linear-gradient(135deg, #e0836a 0%, #c0553f 100%)",
-        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(192, 85, 63, .40), 0 2px 6px -2px rgba(140, 50, 35, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(120, 40, 25, .22)"
+        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(192, 85, 63, .40), 0 2px 6px -2px rgba(140, 50, 35, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(120, 40, 25, .22)",
+        "--aether-card-surface": "#fffdf8",
+        "--aether-control-input-shadow": "inset 0 2px 4px rgba(90, 70, 45, .07), 0 1px 2px rgba(255, 255, 255, .05)"
       },
       "dark": {
         "--aether-shell-bg": "radial-gradient(ellipse 62% 54% at 12% 6%, rgba(243, 205, 152, .17), rgba(243, 205, 152, 0) 66%), radial-gradient(ellipse 58% 50% at 88% 12%, rgba(230, 165, 109, .13), rgba(230, 165, 109, 0) 64%), radial-gradient(ellipse 52% 46% at 82% 92%, rgba(230, 165, 109, .14), rgba(230, 165, 109, 0) 68%), #24211d",
@@ -254,7 +260,9 @@
         "--aether-brand-mark-shadow": "0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22)",
         "--aether-control-primary-shadow": "0 8px 22px -5px rgba(230, 165, 109, .44), 0 2px 8px -2px rgba(192, 120, 70, .30), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(120, 80, 45, .20)",
         "--aether-control-danger-grad": "linear-gradient(135deg, #e0836a 0%, #c0553f 100%)",
-        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(192, 85, 63, .40), 0 2px 6px -2px rgba(140, 50, 35, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(120, 40, 25, .22)"
+        "--aether-control-danger-shadow": "0 8px 20px -5px rgba(192, 85, 63, .40), 0 2px 6px -2px rgba(140, 50, 35, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(120, 40, 25, .22)",
+        "--aether-card-surface": "#2f2923",
+        "--aether-control-input-shadow": "inset 0 2px 6px rgba(0, 0, 0, .40), 0 1px 0 rgba(255, 240, 220, .05)"
       }
     }
   }

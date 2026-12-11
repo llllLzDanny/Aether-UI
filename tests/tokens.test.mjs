@@ -30,7 +30,7 @@ test('generated colour tokens match the frozen Iris/Amber contract', () => {
     const parsed = parseTokenBlocks(renderThemeTokens(theme));
     assert.deepEqual(parsed.light, frozen.themes[theme].light, `${theme} light`);
     assert.deepEqual(parsed.dark, frozen.themes[theme].dark, `${theme} dark`);
-    assert.equal(Object.keys(parsed.light).length, 61, `${theme} light token count`);
+    assert.equal(Object.keys(parsed.light).length, 63, `${theme} light token count`);
   }
 });
 
