@@ -25,7 +25,7 @@ import { installOverlayScrollbar } from './scrollbar.js';
 import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
 import { createConfirmDialog } from './confirm.js';
-import { createPageOverlays } from '../components/primitives.js';
+import { createPageOverlays, installDecoupledSelects } from '../components/primitives.js';
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
@@ -884,6 +884,7 @@ export function createAetherConsole(options = {}) {
 
   const cleanupSprings = installSpringControls(shadow);
   const cleanupDetails = installDetailsMotion(shadow);
+  const cleanupSelects = installDecoupledSelects(shadow);
 
   const api = {
     host,
@@ -928,6 +929,7 @@ export function createAetherConsole(options = {}) {
       scrollbar.destroy();
       cleanupSprings();
       cleanupDetails();
+      cleanupSelects();
       cancelAnimationFrame(navFrame);
       for (const {animation} of branchAnimations.values()) { animation.onfinish=null; animation.cancel(); }
       branchAnimations.clear();

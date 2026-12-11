@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 1.6.0-alpha.12 · 控制台自动接入解耦下拉选择框 · 2026-12-11
+
+- 在 `createAetherConsole` 中自动挂载并清理 `installDecoupledSelects(shadow)`，并将 `.aether-select-trigger` 接入 `spring.js` 轻柔按压档位（`soft`），彻底解耦下拉触发框的按压回弹与选项浮层的 `360ms` 纯纵向 `clip-path` 瀑布流展开/收回，消除原生 `::picker(select)` 随触发框一起弹跳的问题。
+
 ## 1.6.0-alpha.11 · 解耦二级菜单 JS 与 CSS 展开动画冲突 · 2026-12-11
 
 - 修复 `console.js` 中 `setBranch` 的 JS `body.animate` 高度动画与 CSS `.aether-nav-branch::details-content` 同时运行导致的二级列表展开/收回双重弹跳；现代浏览器完全交由原生 CSS `::details-content`（`420ms` 瀑布流 + `300ms` 淡入淡出）独立执行，与标题按压回弹彻底解耦。

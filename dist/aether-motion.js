@@ -1,4 +1,4 @@
-/*! Aether UI v1.6.0-alpha.11 | MIT License | Author: Danny Liang */
+/*! Aether UI v1.6.0-alpha.12 | MIT License | Author: Danny Liang */
 /**
  * Aether Spring · Damped Harmonic Motion Engine
  *
@@ -77,13 +77,13 @@ function installSpringControls(root) {
   const switchSpring = sampleSpringFrames(200, 14, 1.35, 1);
 
   const findButton = (event) => {
-    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-select:not(:disabled), .aether-calendar-trigger:not(:disabled), .aether-clock-trigger:not(:disabled), .aether-details > summary, .aether-dropzone');
+    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-select:not(:disabled), .aether-select-trigger:not(:disabled), .aether-calendar-trigger:not(:disabled), .aether-clock-trigger:not(:disabled), .aether-details > summary, .aether-dropzone');
     return btn && !btn.disabled ? btn : null;
   };
 
   const pressTier = (btn) => {
     if (btn.matches?.('.aether-dropzone')) return 'subtle';
-    if (btn.matches?.('.aether-select, .aether-calendar-trigger, .aether-clock-trigger, .aether-details > summary')) return 'soft';
+    if (btn.matches?.('.aether-select, .aether-select-trigger, .aether-calendar-trigger, .aether-clock-trigger, .aether-details > summary')) return 'soft';
     return 'button';
   };
 
