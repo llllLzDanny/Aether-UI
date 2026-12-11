@@ -1,4 +1,4 @@
-/*! Aether UI v1.6.0-alpha.14 | MIT License | Author: Danny Liang */
+/*! Aether UI v1.6.0-alpha.15 | MIT License | Author: Danny Liang */
 const AetherConditionalMotion = (() => {
 /** Aether Motion · coordinated conditional panels (UI only). */
 const conditionalMotion = new WeakMap();
@@ -245,13 +245,31 @@ function animateRowFold(row, expanding, onDone) {
     onDone?.();
     return null;
   }
+  const cs = getComputedStyle(row);
   const h = row.getBoundingClientRect().height || 36;
-  const mt = parseFloat(getComputedStyle(row).marginTop) || 0;
+  const mt = parseFloat(cs.marginTop) || 0;
+  const mb = parseFloat(cs.marginBottom) || 0;
+  const pt = parseFloat(cs.paddingTop) || 0;
+  const pb = parseFloat(cs.paddingBottom) || 0;
+  const bt = parseFloat(cs.borderTopWidth) || 0;
+  const bb = parseFloat(cs.borderBottomWidth) || 0;
   const overflowStyle = expanding
     ? { overflow: 'clip', overflowClipMargin: '18px' }
     : { overflow: 'hidden' };
-  const collapsed = { height: '0px', minHeight: '0px', marginTop: '0px', opacity: 0, ...overflowStyle };
-  const expanded = { height: h + 'px', minHeight: '0px', marginTop: mt + 'px', opacity: 1, ...overflowStyle };
+  const collapsed = {
+    height: '0px', minHeight: '0px',
+    marginTop: '0px', marginBottom: '0px',
+    paddingTop: '0px', paddingBottom: '0px',
+    borderTopWidth: '0px', borderBottomWidth: '0px',
+    opacity: 0, ...overflowStyle
+  };
+  const expanded = {
+    height: h + 'px', minHeight: '0px',
+    marginTop: mt + 'px', marginBottom: mb + 'px',
+    paddingTop: pt + 'px', paddingBottom: pb + 'px',
+    borderTopWidth: bt + 'px', borderBottomWidth: bb + 'px',
+    opacity: 1, ...overflowStyle
+  };
   const anim = row.animate(expanding ? [collapsed, expanded] : [expanded, collapsed], {
     duration: 240,
     easing: 'cubic-bezier(.25,.8,.25,1)',

@@ -1,4 +1,5 @@
 import { animateReorder } from '../motion/reorder.js';
+import { animateRowFold, resizeConditionalContent } from '../motion/conditional.js';
 import { syncScrollRatio } from '../shell/scroll-ratio.js';
 /** Aether UI primitives. Values and callbacks belong to the application. */
 export function createRadioCards(container, options, {value, onChange=()=>{}}={}) {
@@ -28,8 +29,8 @@ export function createTagEditor(container,{values=[],onChange=()=>{}}={}){
   let tags=[...values];const input=document.createElement('input');input.className='aether-input';input.placeholder='添加标签';
   const add=document.createElement('button');add.type='button';add.className='aether-btn';add.textContent='添加';
   const list=document.createElement('div');list.className='aether-tag-editor';
-  function render(){list.replaceChildren(...tags.map((tag,i)=>{const el=document.createElement('span');el.className='aether-tag';el.textContent=tag;const remove=document.createElement('button');remove.type='button';remove.className='aether-btn tiny';remove.textContent='×';remove.setAttribute('aria-label','移除 '+tag);remove.onclick=()=>{tags.splice(i,1);render();onChange([...tags]);};el.append(remove);return el;}));}
-  function append(){const tag=input.value.trim();if(!tag||tags.includes(tag))return;tags.push(tag);input.value='';render();onChange([...tags]);}
+  function render(){list.replaceChildren(...tags.map((tag,i)=>{const el=document.createElement('span');el.className='aether-tag';el.textContent=tag;const remove=document.createElement('button');remove.type='button';remove.className='aether-btn tiny';remove.textContent='×';remove.setAttribute('aria-label','移除 '+tag);remove.onclick=()=>{resizeConditionalContent(list,()=>{tags.splice(i,1);render();});onChange([...tags]);};el.append(remove);return el;}));}
+  function append(){const tag=input.value.trim();if(!tag||tags.includes(tag))return;input.value='';resizeConditionalContent(list,()=>{tags.push(tag);render();});onChange([...tags]);}
   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();append();}};add.onclick=append;container.replaceChildren(list,input,add);render();
   return {get value(){return [...tags];},restore(next){tags=[...next];render();},destroy(){container.replaceChildren();}};
 }
@@ -215,8 +216,20 @@ export function createKeywordFields(container,{values=[''],label='关键词',onC
     const item={row,input,value:input.value,clear};let composing=false;
     const commit=()=>{if(item.value!==input.value){item.value=input.value;emit();}};
     input.oncompositionstart=()=>{composing=true;};input.oncompositionend=()=>{composing=false;commit();};input.oninput=e=>{if(!composing&&!e.isComposing)commit();};
-    clear.onclick=()=>{if(rows.length===1){input.value='';commit();input.focus();}else{const i=rows.indexOf(item);rows.splice(i,1);row.remove();refresh();emit();rows[Math.min(i,rows.length-1)].input.focus();}};
-    row.append(input,clear);rows.push(item);container.insertBefore(row,addButton);refresh();if(notify)emit();
+    clear.onclick=()=>{
+      if(item.removing)return;
+      if(rows.length===1){input.value='';commit();input.focus();}
+      else{
+        item.removing=true;
+        const i=rows.indexOf(item);
+        rows.splice(i,1);
+        refresh();emit();
+        rows[Math.min(i,rows.length-1)].input.focus();
+        animateRowFold(row,false,()=>row.remove());
+      }
+    };
+    row.append(input,clear);rows.push(item);container.insertBefore(row,addButton);refresh();
+    if(notify){animateRowFold(row,true);emit();}
   }
   function refresh(){for(const item of rows)item.clear.setAttribute('aria-label',rows.length===1?'清空'+label:'删除'+label);}
   const addButton=document.createElement('button');addButton.type='button';addButton.className='aether-btn';addButton.textContent='＋ 添加'+label;addButton.onclick=()=>{add();rows.at(-1).input.focus();};
