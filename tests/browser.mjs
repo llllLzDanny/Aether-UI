@@ -22,7 +22,7 @@ await page.evaluate(()=>{
 });
 // Public inputs: IME commit and invariant of one remaining keyword.
 await run(async ()=>{
-  const {createCountedInput,createKeywordFields}=await import('../dist/aether-ui.esm.js');
+  const {createCountedInput,createKeywordFields}=await import('../dist/iris/aether-ui.esm.js');
   const a=window.__aetherPlayground,box=document.createElement('div');a.shadow.append(box);
   const c=document.createElement('div'),k=document.createElement('div');box.append(c,k);
   const changes=[],counted=createCountedInput(c,{maxLength:2,onChange:v=>changes.push(v)});
@@ -41,7 +41,7 @@ await run(async ()=>{
   counted.destroy();keywords.destroy();box.remove();
 });
 // Theme branding and raised menu press material follow the palette.
-for (const theme of ['iris','amber','iris']) {
+for (const theme of ['iris']) {
   for (const mode of ['light','dark']) {
     const result = await page.evaluate(async ([theme,mode])=>{
       const a=window.__aetherPlayground;
@@ -57,12 +57,36 @@ for (const theme of ['iris','amber','iris']) {
       btn.removeAttribute('data-aether-pressed');
       return result;
     },[theme,mode]);
-    assert.equal(result.name,theme==='amber'?'Aether Amber':'Aether Iris');
+    assert.equal(result.name,'Aether Iris');
     assert.match(result.background,/linear-gradient/);
     assert.notEqual(result.shadow,'none');
     assert.equal(result.windowShadow,result.tokenShadow);
   }
 }
+// The Amber product is a separate bundle; verify it is self-contained and clamps the other palette.
+{
+  const amberPage=await browser.newPage({viewport:{width:1280,height:900}});
+  const amberErrors=[];amberPage.on('pageerror',e=>amberErrors.push(e.message));
+  await amberPage.setContent('<div id="amber-host"></div>');
+  await amberPage.addScriptTag({path:new URL('../dist/amber/aether-ui.iife.js',import.meta.url).pathname});
+  const amberResult=await amberPage.evaluate(()=>{
+    const ui=AetherUI.createAetherConsole({id:'amber-probe',container:document.getElementById('amber-host'),pages:[{id:'home',label:'Home',html:'Home'}]});
+    const cs=getComputedStyle(ui.consoleEl);
+    return {built:AetherUI.AETHER_BUILT_THEMES,defaultTheme:AetherUI.DEFAULT_THEME,themes:AetherUI.listThemes().map(t=>t.id),
+      clamped:ui.setTheme('iris').id,accent:cs.getPropertyValue('--aether-accent').trim(),text:cs.getPropertyValue('--aether-text').trim(),
+      cssHasIris:AetherUI.AETHER_CSS.includes('Aether Iris')};
+  });
+  assert.deepEqual(amberResult.built,['amber']);
+  assert.equal(amberResult.defaultTheme,'amber');
+  assert.deepEqual(amberResult.themes,['amber']);
+  assert.equal(amberResult.clamped,'amber');
+  assert.equal(amberResult.accent,'#a66b35');
+  assert.equal(amberResult.text,'#594332');
+  assert.equal(amberResult.cssHasIris,false);
+  assert.deepEqual(amberErrors,[]);
+  await amberPage.close();
+}
+
 await run(()=>{const a=window.__aetherPlayground;a.navigate('studio');a.setMode('light');a.setMinimized(true);});
 await page.waitForTimeout(1200);
 await run(()=>window.__aetherPlayground.shadow.querySelector('#modeBtn svg').dispatchEvent(new MouseEvent('click',{bubbles:true,composed:true})));
@@ -114,7 +138,7 @@ await page.waitForTimeout(600);
 
 // Nested navigation retains the current page, not the expanded branch state.
 await run(async ()=>{
-  const {createAetherConsole}=await import('../dist/aether-ui.esm.js');
+  const {createAetherConsole}=await import('../dist/iris/aether-ui.esm.js');
   window.__navFixture=createAetherConsole({id:'nav-fixture',pages:[
     {id:'home',label:'Home',html:'Home'},
     {id:'root',label:'Root',children:[{id:'nested',label:'Nested',children:[{id:'leaf',label:'Leaf',html:'Leaf'}]}]},
@@ -181,7 +205,7 @@ await page.waitForTimeout(900);
 const stats=await run(()=>window.__aetherPlayground.shadow.querySelector('#stats').textContent);
 console.log(stats);assert.match(stats,/数据 1000/);
 assert.ok(await run(()=>window.__aetherPlayground.shadow.querySelectorAll('.aether-queue-row').length)<30);
-for(const theme of ['iris','amber'])for(const mode of ['light','dark','system'])for(const layout of ['small','medium','large'])await run(()=>{}).then(()=>page.evaluate(([theme,mode,layout])=>{const a=window.__aetherPlayground;a.setTheme(theme);a.setMode(mode);a.setLayout(layout);},[theme,mode,layout]));
+for(const mode of ['light','dark','system'])for(const layout of ['small','medium','large'])await page.evaluate(([mode,layout])=>{const a=window.__aetherPlayground;a.setMode(mode);a.setLayout(layout);},[mode,layout]);
 await page.waitForTimeout(500);
 assert.deepEqual(errors,[]);
 await run(()=>window.__aetherPlayground.navigate('adaptive'));
@@ -217,7 +241,7 @@ await run(()=>window.__aetherPlayground.shadow.querySelector('#counts button:las
 await page.waitForTimeout(450);
 assert.match(await run(()=>window.__aetherPlayground.shadow.querySelector('#stats').textContent),/数据 10000/);
 const primitiveResult=await run(async()=>{
-  const {createSortableList,createLogDock}=await import('../dist/aether-ui.esm.js');
+  const {createSortableList,createLogDock}=await import('../dist/iris/aether-ui.esm.js');
   const host=document.createElement('div');document.body.append(host);
   const rows=document.createElement('div');host.append(rows);
   const sortable=createSortableList(rows,{items:['A','B','C']});
@@ -235,7 +259,7 @@ assert.equal(primitiveResult.identity,true);
 assert.ok(Math.abs(primitiveResult.ratio-.5)<.04);
 // Real pointer drag, keyboard alternative, image selection and measured queue sizing.
 await run(async()=>{
-  const {createSortableList,createImageGrid,createVirtualQueue}=await import('../dist/aether-ui.esm.js');
+  const {createSortableList,createImageGrid,createVirtualQueue}=await import('../dist/iris/aether-ui.esm.js');
   const host=document.createElement('section');host.id='reorder-fixture';host.style.cssText='position:fixed;left:12px;top:12px;width:300px;background:white;z-index:2147483647;padding:8px';document.body.append(host);
   const list=document.createElement('div'),grid=document.createElement('div'),queueNode=document.createElement('div');
   list.id='drag-list';grid.id='drag-images';queueNode.id='auto-queue';grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:6px';queueNode.style.cssText='height:160px;overflow:auto;overflow-anchor:none';
@@ -272,7 +296,7 @@ await page.waitForFunction(()=>[...window.__reorderFixture.queueNode.children].s
 await run(()=>{const f=window.__reorderFixture;f.sortable.destroy();f.images.destroy();f.queue.destroy();f.host.remove();delete window.__reorderFixture;});
 // Page-scoped overlays: active out-of-view log, pause/resume actions and cleanup.
 await run(async()=>{
-  const {createAetherConsole,createDateRangePicker}=await import('../dist/aether-ui.esm.js');
+  const {createAetherConsole,createDateRangePicker}=await import('../dist/iris/aether-ui.esm.js');
   window.__overlayFixture=createAetherConsole({id:'overlay-fixture',mode:'light',pages:[
     {id:'task',label:'Task',html:'<div style="height:1200px"></div><pre id="taskLog" style="height:100px;overflow:auto">test log</pre>',logDock:{selector:'#taskLog'},floatingActions:[{id:'top',label:'Top'},{id:'pause',label:'Pause',when:'running'},{id:'resume',label:'Resume',when:'paused'}],onFloatingAction(id,api){api.setTaskState({status:id==='pause'?'paused':'running',moduleId:'task'});}},
     {id:'other',label:'Other',render(stage){stage.innerHTML='<div id="scrollDate"></div><div style="height:1800px"></div>';const date=createDateRangePicker(stage.querySelector('#scrollDate'),{popup:true});return ()=>date.destroy();}}

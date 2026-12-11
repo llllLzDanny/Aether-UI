@@ -92,10 +92,10 @@ test('spring physics sampler caches immutable frames and settles cleanly', () =>
 });
 
 test('dist build artifacts exist and export expected public API', async () => {
-  for (const file of ['aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js']) {
-    assert.ok(fs.existsSync(path.join(root, 'dist', file)), `missing dist/${file}`);
+  for (const theme of ['iris', 'amber']) for (const file of ['aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js', 'manifest.json']) {
+    assert.ok(fs.existsSync(path.join(root, 'dist', theme, file)), `missing dist/${theme}/${file}`);
   }
-  const esm = await import('../dist/aether-ui.esm.js');
+  const esm = await import('../dist/iris/aether-ui.esm.js');
   assert.equal(typeof esm.createAetherConsole, 'function');
   assert.equal(typeof esm.createWindowMorphController, 'function');
   assert.equal(typeof esm.captureResponsiveMotion, 'function');
@@ -106,6 +106,23 @@ test('dist build artifacts exist and export expected public API', async () => {
   assert.ok(esm.AETHER_CSS.includes('--aether-aura-spectrum'));
   assert.ok(esm.AETHER_CSS.includes('border-radius: 27px !important'));
   assert.ok(!esm.AETHER_CSS.includes('Gemini'));
+});
+
+test('theme builds are self-contained and clamp requests for the other palette', async () => {
+  const iris = await import('../dist/iris/aether-ui.esm.js');
+  const amber = await import('../dist/amber/aether-ui.esm.js');
+  assert.deepEqual(iris.AETHER_BUILT_THEMES, ['iris']);
+  assert.equal(iris.DEFAULT_THEME, 'iris');
+  assert.equal(amber.DEFAULT_THEME, 'amber');
+  assert.deepEqual(amber.AETHER_BUILT_THEMES, ['amber']);
+  assert.deepEqual(iris.listThemes().map((theme) => theme.id), ['iris']);
+  assert.deepEqual(amber.listThemes().map((theme) => theme.id), ['amber']);
+  assert.equal(iris.getTheme('amber').id, 'iris');
+  assert.equal(amber.getTheme('iris').id, 'amber');
+  assert.match(iris.AETHER_CSS, /Aether Iris/);
+  assert.doesNotMatch(iris.AETHER_CSS, /Aether Amber/);
+  assert.match(amber.AETHER_CSS, /Aether Amber/);
+  assert.doesNotMatch(amber.AETHER_CSS, /Aether Iris/);
 });
 
 test('animateDepthTransition never accumulates duplicate pages on rapid repeated navigation', async () => {
@@ -163,7 +180,7 @@ test('animateDepthTransition never accumulates duplicate pages on rapid repeated
 });
 
 test('1.3 public widgets are exposed by source and standalone bundle', async () => {
-  const source=await import('../src/index.js'), bundle=await import('../dist/aether-ui.esm.js');
+  const source=await import('../src/index.js'), bundle=await import('../dist/iris/aether-ui.esm.js');
   for(const name of ['createVirtualQueue','createIncrementalLog','setConditionalVisible','setConditionalGroup','createDateRangePicker','createDateTimePicker','createDateTimeRangePicker','createTimePicker','createSegmentedControl','createTaskToolbar']){
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
@@ -224,7 +241,7 @@ test('segmented control uses one thumb and retargets unequal widths', async () =
 
 test('1.5 geometry and primitive exports are consistent with the bundle', async () => {
   const source = await import('../src/index.js');
-  const bundle = await import('../dist/aether-ui.esm.js');
+  const bundle = await import('../dist/iris/aether-ui.esm.js');
   assert.deepEqual(source.AETHER_GEOMETRY.widths,{large:1180,medium:780,small:420});
   assert.deepEqual(bundle.AETHER_GEOMETRY,source.AETHER_GEOMETRY);
   for(const name of ['createRadioCards','createStepper','createTagEditor','createSearchBox','createSortableList','createImageGrid','createFloatingActions','createLogDock','createPageOverlays']){
@@ -233,8 +250,8 @@ test('1.5 geometry and primitive exports are consistent with the bundle', async 
 });
 test('single-theme token artifacts exclude the other palette', async()=>{
   const {readFile}=await import('node:fs/promises');
-  const iris=await readFile(new URL('../dist/aether-tokens-iris.css',import.meta.url),'utf8');
-  const amber=await readFile(new URL('../dist/aether-tokens-amber.css',import.meta.url),'utf8');
+  const iris=await readFile(new URL('../dist/iris/aether-tokens.css',import.meta.url),'utf8');
+  const amber=await readFile(new URL('../dist/amber/aether-tokens.css',import.meta.url),'utf8');
   assert.doesNotMatch(iris,/data-aether-theme="amber"/);
   assert.doesNotMatch(amber,/data-aether-theme="iris"/);
   for(const css of [iris,amber]){assert.match(css,/--aether-window-shadow/);assert.match(css,/--aether-island-shadow/);}
@@ -307,7 +324,7 @@ test('rapid FLIP reorder cancels prior animations without stacking transforms',a
 });
 
 test('current release exports confirm dialog, tiered spring presets, dual-axis depth, responsive exit styles, and synced design tokens', async () => {
-  const esm = await import('../dist/aether-ui.esm.js');
+  const esm = await import('../dist/iris/aether-ui.esm.js');
   assert.equal(esm.AETHER_VERSION, pkgVersion);
   assert.equal(typeof esm.createConfirmDialog, 'function');
   assert.equal(typeof esm.triggerCheckboxUncheck, 'function');
@@ -334,24 +351,24 @@ test('current release exports confirm dialog, tiered spring presets, dual-axis d
 });
 
 test('Unicode limiter retains complete code points and public exports',async()=>{
- const source=await import('../src/index.js'),bundle=await import('../dist/aether-ui.esm.js');
+ const source=await import('../src/index.js'),bundle=await import('../dist/iris/aether-ui.esm.js');
  assert.equal(source.limitText('甲😀乙',2),'甲😀');
  assert.equal(source.limitText('',12),'');
  for(const name of ['limitText','createCountedInput','createKeywordFields'])assert.equal(typeof bundle[name],'function');
 });
 
 test('native picker uses beta60 vertical reveal and no popup scaling or fade',async()=>{
- const {AETHER_CSS}=await import('../dist/aether-ui.esm.js');
+ const {AETHER_CSS}=await import('../dist/iris/aether-ui.esm.js');
  assert.match(AETHER_CSS,/clip-path 360ms cubic-bezier/);
  assert.ok(AETHER_CSS.includes('.aether-select:open::picker(select) { clip-path: inset(-24px round 14px); }'));
  assert.ok(!AETHER_CSS.includes('aether-picker-in'));
 });
 test('AutoSave is available in both distribution formats',async()=>{
- const esm=await import('../dist/aether-ui.esm.js');
+ const esm=await import('../dist/iris/aether-ui.esm.js');
  assert.equal(typeof esm.createAutoSaveManager,'function');
  const {readFileSync}=await import('node:fs');
  const {runInNewContext}=await import('node:vm');
  const context={};
- runInNewContext(readFileSync(new URL('../dist/aether-ui.iife.js',import.meta.url),'utf8'),context);
+ runInNewContext(readFileSync(new URL('../dist/iris/aether-ui.iife.js',import.meta.url),'utf8'),context);
  assert.equal(typeof context.AetherUI.createAutoSaveManager,'function');
 });

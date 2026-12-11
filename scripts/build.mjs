@@ -1,11 +1,18 @@
 /**
  * Aether UI · Zero-Dependency Bundler
  *
- * Emits:
- * - dist/aether-tokens.css  (Pure theme color tokens: iris / amber × light / dark)
- * - dist/aether-ui.css      (Complete stylesheet)
- * - dist/aether-ui.esm.js   (Self-contained ESM bundle with embedded CSS)
- * - dist/aether-ui.iife.js  (Tampermonkey @require global bundle: window.AetherUI)
+ * Emits one self-contained product per theme (Iris / Amber). Both products share
+ * the exact same structure, geometry and motion code; only the color tokens and
+ * the embedded stylesheet differ.
+ *
+ * dist/<theme>/aether-tokens.css   Pure color tokens (+ shared structural tokens)
+ * dist/<theme>/aether-ui.css       Complete stylesheet for that theme
+ * dist/<theme>/aether-ui.esm.js    ESM bundle with the theme stylesheet embedded
+ * dist/<theme>/aether-ui.iife.js   Tampermonkey @require global bundle
+ * dist/<theme>/aether-motion.js    Shared spring/FLIP/scroll-ratio bridge
+ * dist/<theme>/aether-conditional.js
+ * dist/<theme>/aether-autosave.js
+ * dist/<theme>/manifest.json       Version + SHA-256 of every artifact above
  */
 
 import fs from 'node:fs';
@@ -25,21 +32,21 @@ if (!read('src/shell/console.js').includes(`version: '${pkg.version}'`)) {
   throw new Error(`src/shell/console.js default brand version does not match package.json (${pkg.version})`);
 }
 
-const styleOrder = [
-  'src/styles/themes.css',
-  'src/styles/core.css',
-  'src/styles/components.css',
-  'src/styles/aura.css'
-];
+const THEMES = ['iris', 'amber'];
 
 const tokensCSS = read('src/styles/themes.css');
 // Theme sections are authored separately; shared elevation remains in every build.
 const amberStart = tokensCSS.indexOf('/* ---------- Aether Amber');
 const sharedStart = tokensCSS.indexOf('/* ---------- Shared Structural');
 if (amberStart < 0 || sharedStart < amberStart) throw new Error('Theme section boundaries missing');
-const irisCSS = tokensCSS.slice(0,amberStart) + tokensCSS.slice(sharedStart);
-const amberCSS = tokensCSS.slice(amberStart,sharedStart) + tokensCSS.slice(sharedStart);
-const fullCSS = styleOrder.map(read).join('\n\n');
+const themeTokens = {
+  iris: tokensCSS.slice(0, amberStart) + tokensCSS.slice(sharedStart),
+  amber: tokensCSS.slice(amberStart, sharedStart) + tokensCSS.slice(sharedStart)
+};
+const sharedStyles = ['src/styles/core.css', 'src/styles/components.css', 'src/styles/aura.css']
+  .map(read)
+  .join('\n\n');
+const fullCSSFor = (theme) => themeTokens[theme] + '\n\n' + sharedStyles;
 
 const moduleOrder = [
   'src/tokens/themes.js',
@@ -65,32 +72,21 @@ const moduleOrder = [
 function stripModuleSyntax(source) {
   return source
     .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
-    .replace(/^\s*export\s*\{[^}]*\}\s*from\s*['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^\s*export\s*\{[^}]*\}\s*from\s+['"][^'"]+['"];?\s*$/gm, '')
     .replace(/\bexport\s+(?=(?:const|let|var|function|class)\b)/g, '')
     .trim();
 }
 
-const banner = `/*! Aether UI v${pkg.version} | MIT License | Author: ${pkg.author} */\n`;
-const cssBanner = `/*! Aether UI v${pkg.version} | MIT License | Author: ${pkg.author} */\n`;
-
-const combinedBody = [
-  `const AETHER_VERSION = ${JSON.stringify(pkg.version)};`,
-  `const AETHER_CSS = ${JSON.stringify(fullCSS)};`,
-  `const AETHER_TOKENS_CSS = ${JSON.stringify(tokensCSS)};`,
-  ...moduleOrder.map((file) => {
-    let code = stripModuleSyntax(read(file));
-    if (file === 'src/shell/console.js') {
-      code = code.replace("css = '',", 'css = AETHER_CSS,');
-    }
-    return `// --- ${file} ---\n${code}`;
-  })
-].join('\n\n');
+const banner = `/*! Aether UI v${pkg.version} | theme: __THEME__ | MIT License | Author: ${pkg.author} */\n`;
+const cssBanner = (theme) => banner.replace('__THEME__', theme);
 
 const exportsList = [
   'AETHER_VERSION',
+  'AETHER_BUILT_THEMES',
   'AETHER_CSS',
   'AETHER_TOKENS_CSS',
   'BUILTIN_THEMES',
+  'DEFAULT_THEME',
   'registerTheme',
   'getTheme',
   'listThemes',
@@ -143,49 +139,87 @@ const exportsList = [
   'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createAutoSaveManager', 'createAetherConsole'
 ];
 
-const esmBundle = `${banner}${combinedBody}\n\nexport {\n  ${exportsList.join(',\n  ')}\n};\n`;
+const moduleCode = moduleOrder.map((file) => {
+  let code = stripModuleSyntax(read(file));
+  if (file === 'src/shell/console.js') code = code.replace("css = '',", 'css = AETHER_CSS,');
+  return { file, code };
+});
 
-const iifeBundle = `${banner}(function (globalScope) {\n  "use strict";\n\n${combinedBody}\n\n  const api = {\n    ${exportsList.join(',\n    ')}\n  };\n  globalScope.AetherUI = api;\n})(typeof unsafeWindow !== 'undefined' ? unsafeWindow : globalThis);\n`;
+function combinedBodyFor(theme) {
+  return [
+    `const AETHER_VERSION = ${JSON.stringify(pkg.version)};`,
+    `const AETHER_BUILT_THEMES = ${JSON.stringify([theme])};`,
+    `const AETHER_CSS = ${JSON.stringify(fullCSSFor(theme))};`,
+    `const AETHER_TOKENS_CSS = ${JSON.stringify(themeTokens[theme])};`,
+    ...moduleCode.map(({ file, code }) => `// --- ${file} ---\n${code}`)
+  ].join('\n\n');
+}
 
-// Syntax-validate IIFE bundle with Node's VM parser
-new Script(iifeBundle);
+function bundlesFor(theme) {
+  const body = combinedBodyFor(theme);
+  const esm = `${banner.replace('__THEME__', theme)}${body}\n\nexport {\n  ${exportsList.join(',\n  ')}\n};\n`;
+  const iife = `${banner.replace('__THEME__', theme)}(function (globalScope) {\n  "use strict";\n\n${body}\n\n  const api = {\n    ${exportsList.join(',\n    ')}\n  };\n  globalScope.AetherUI = api;\n})(typeof unsafeWindow !== 'undefined' ? unsafeWindow : globalThis);\n`;
+  new Script(iife);
+  return { esm, iife };
+}
+
+function bridgesFor(theme) {
+  const head = banner.replace('__THEME__', theme);
+  const motion = head + ['src/motion/spring.js', 'src/motion/reorder.js', 'src/shell/scroll-ratio.js'].map((file) => stripModuleSyntax(read(file))).join('\n') + '\n';
+  const conditional = head + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();\n';
+  const autosave = head + 'const AetherAutoSave = (() => {\n' + stripModuleSyntax(read('src/storage/autosave.js')) + '\nreturn {createAutoSaveManager};\n})();\n';
+  new Script(motion);
+  new Script(conditional);
+  new Script(autosave);
+  return { motion, conditional, autosave };
+}
 
 fs.mkdirSync(distDir, { recursive: true });
-const motionBridge = banner + ['src/motion/spring.js', 'src/motion/reorder.js', 'src/shell/scroll-ratio.js'].map(file => stripModuleSyntax(read(file))).join('\n') + '\n';
-new Script(motionBridge);
-fs.writeFileSync(path.join(distDir, 'aether-motion.js'), motionBridge);
-const conditionalBridge = banner + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();\n';
-new Script(conditionalBridge);
-fs.writeFileSync(path.join(distDir, 'aether-conditional.js'), conditionalBridge);
-const autoSaveBridge = banner + 'const AetherAutoSave = (() => {\n' + stripModuleSyntax(read('src/storage/autosave.js')) + '\nreturn {createAutoSaveManager};\n})();\n';
-new Script(autoSaveBridge);
-fs.writeFileSync(path.join(distDir, 'aether-autosave.js'), autoSaveBridge);
 
-fs.writeFileSync(path.join(distDir, 'aether-tokens.css'), cssBanner + tokensCSS);
-fs.writeFileSync(path.join(distDir, 'aether-tokens-iris.css'), cssBanner + irisCSS);
-fs.writeFileSync(path.join(distDir, 'aether-tokens-amber.css'), cssBanner + amberCSS);
-fs.writeFileSync(path.join(distDir, 'aether-ui.css'), cssBanner + fullCSS);
-fs.writeFileSync(path.join(distDir, 'aether-ui.esm.js'), esmBundle);
-fs.writeFileSync(path.join(distDir, 'aether-ui.iife.js'), iifeBundle);
+for (const theme of THEMES) {
+  const dir = path.join(distDir, theme);
+  fs.mkdirSync(dir, { recursive: true });
+  const { esm, iife } = bundlesFor(theme);
+  const bridges = bridgesFor(theme);
 
-const artifactNames = [
+  fs.writeFileSync(path.join(dir, 'aether-tokens.css'), cssBanner(theme) + themeTokens[theme]);
+  fs.writeFileSync(path.join(dir, 'aether-ui.css'), cssBanner(theme) + fullCSSFor(theme));
+  fs.writeFileSync(path.join(dir, 'aether-ui.esm.js'), esm);
+  fs.writeFileSync(path.join(dir, 'aether-ui.iife.js'), iife);
+  fs.writeFileSync(path.join(dir, 'aether-motion.js'), bridges.motion);
+  fs.writeFileSync(path.join(dir, 'aether-conditional.js'), bridges.conditional);
+  fs.writeFileSync(path.join(dir, 'aether-autosave.js'), bridges.autosave);
+
+  const artifactNames = [
+    'aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js',
+    'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js'
+  ];
+  const manifest = {
+    name: pkg.name,
+    version: pkg.version,
+    theme,
+    themes: [theme],
+    auras: ['default', 'off'],
+    files: Object.fromEntries(artifactNames.map((file) => {
+      const body = fs.readFileSync(path.join(dir, file));
+      return [file, 'sha256:' + createHash('sha256').update(body).digest('hex')];
+    }))
+  };
+  fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+}
+
+// Remove the pre-2.0 dual-theme artifacts so the working tree has one unambiguous layout.
+const legacyArtifacts = [
   'aether-tokens.css', 'aether-tokens-iris.css', 'aether-tokens-amber.css', 'aether-ui.css',
-  'aether-ui.esm.js', 'aether-ui.iife.js', 'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js'
+  'aether-ui.esm.js', 'aether-ui.iife.js', 'aether-motion.js', 'aether-conditional.js',
+  'aether-autosave.js', 'manifest.json'
 ];
-const manifest = {
-  name: pkg.name,
-  version: pkg.version,
-  themes: ['iris', 'amber'],
-  auras: ['default', 'off'],
-  files: Object.fromEntries(artifactNames.map((file) => {
-    const body = fs.readFileSync(path.join(distDir, file));
-    return [file, 'sha256:' + createHash('sha256').update(body).digest('hex')];
-  }))
-};
-fs.writeFileSync(path.join(distDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+for (const file of legacyArtifacts) fs.rmSync(path.join(distDir, file), { force: true });
 
-console.log('Built Aether UI artifacts:');
-for (const file of ['aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js']) {
-  const stat = fs.statSync(path.join(distDir, file));
-  console.log(`  dist/${file} (${(stat.size / 1024).toFixed(1)} KB)`);
+console.log(`Built Aether UI ${pkg.version} theme products:`);
+for (const theme of THEMES) {
+  for (const file of ['aether-tokens.css', 'aether-ui.css', 'aether-ui.esm.js', 'aether-ui.iife.js']) {
+    const stat = fs.statSync(path.join(distDir, theme, file));
+    console.log(`  dist/${theme}/${file} (${(stat.size / 1024).toFixed(1)} KB)`);
+  }
 }

@@ -1,4 +1,4 @@
-/*! Aether UI v2.0.0-alpha1 | MIT License | Author: Danny Liang */
+/*! Aether UI v2.0.0-alpha2 | theme: iris | MIT License | Author: Danny Liang */
 const AetherAutoSave = (() => {
 /** Aether AutoSave: app-owned snapshots, coalesced writes and explicit verification.
  * write/readBack may return promises; synchronous adapters flush immediately.

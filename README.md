@@ -10,7 +10,7 @@
 
 *Neumorphic Materiality · Fluid Motion · Effortless Interaction*
 
-![Version](https://img.shields.io/badge/version-2.0.0--alpha1-7c6cf6?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.0--alpha2-7c6cf6?style=flat-square)
 [![MIT](https://img.shields.io/badge/license-MIT-c084fc?style=flat-square)](./LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-38bdf8?style=flat-square)
 [![CI](https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square)](https://github.com/llllLzDanny/Aether-UI/actions)
@@ -87,7 +87,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 
 ### 方式一 / Userscript 直接引入
 
-> `2.0.0-alpha1` 是 2.0 开发线起点（1.6.0-beta1 为冻结 Iris 基线），尚未推送或发布；以下 CDN 地址在打标签并推送后可用，本地测试请直接使用 `dist/` 构建产物。
+> `2.0.0-alpha2` 起每个主题单独构建：`dist/iris/` 供 Console，`dist/amber/` 供打印类脚本；两套产物结构、动效与组件完全一致，只有颜色不同。`1.6.0-beta1` 为冻结 Iris 基线。尚未推送或发布；以下 CDN 地址在打标签并推送后可用，本地测试请直接使用 `dist/` 构建产物。
 
 ```js
 // ==UserScript==
@@ -95,7 +95,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.0.0-alpha1/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.0.0-alpha2/dist/iris/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -146,7 +146,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 })();
 ```
 
-> 上述 CDN 地址对应 `v2.0.0-alpha1` 标签，需推送并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
+> 上述 CDN 地址对应 `v2.0.0-alpha2` 标签，需推送并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
 
 ### 多级菜单配置
 

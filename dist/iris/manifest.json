@@ -1,0 +1,21 @@
+{
+  "name": "aether-ui",
+  "version": "2.0.0-alpha2",
+  "theme": "iris",
+  "themes": [
+    "iris"
+  ],
+  "auras": [
+    "default",
+    "off"
+  ],
+  "files": {
+    "aether-tokens.css": "sha256:fd8c08fcf26743ebefd80fdc543824009fae02e2f4c4a58eece756c9fb16a7b8",
+    "aether-ui.css": "sha256:51223e5f608901ff79ac58368f6f747e046028d4957b51ab86f9bd871f4ce994",
+    "aether-ui.esm.js": "sha256:37a96548fb863e43741141a148633dd9063791c158289b9849bacf1722bfaa57",
+    "aether-ui.iife.js": "sha256:674d7a7c0d20d507a135d053143c32d33ddbd3e44a8bc47b2a62e5d08fa0d70f",
+    "aether-motion.js": "sha256:8f5ec980b4575c1bef6d8b7547f9db61b2ecb137daff53a71eba7bc42c051023",
+    "aether-conditional.js": "sha256:435f9432df1f5f8cbe2ac8ee498a65878b74d8782128d56827d8f5f12f434251",
+    "aether-autosave.js": "sha256:df0953cbb2416488bc60dd2ee8f2db5dd7cfd119feede7700189c8a5888d6a9d"
+  }
+}

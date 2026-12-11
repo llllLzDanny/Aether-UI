@@ -199,6 +199,13 @@ export const BUILTIN_THEMES = {
 
 const customThemes = new Map();
 
+// Theme-restricted builds inject AETHER_BUILT_THEMES before this module. In source
+// (both themes available) the identifier is absent and every built-in theme is valid.
+const BUILT_THEME_IDS = typeof AETHER_BUILT_THEMES === 'undefined' ? null : AETHER_BUILT_THEMES;
+const builtinAllowed = (id) => !BUILT_THEME_IDS || BUILT_THEME_IDS.includes(id);
+
+export const DEFAULT_THEME = (BUILT_THEME_IDS && BUILT_THEME_IDS[0]) || 'iris';
+
 export function registerTheme(id, definition) {
   if (!id || typeof id !== 'string') throw new TypeError('Aether UI: theme id must be a non-empty string');
   if (!definition?.light || !definition?.dark) {
@@ -216,12 +223,14 @@ export function registerTheme(id, definition) {
   return normalized;
 }
 
-export function getTheme(id = 'iris') {
-  return customThemes.get(id) || BUILTIN_THEMES[id] || BUILTIN_THEMES.iris;
+export function getTheme(id = DEFAULT_THEME) {
+  if (customThemes.has(id)) return customThemes.get(id);
+  if (!builtinAllowed(id)) id = DEFAULT_THEME;
+  return BUILTIN_THEMES[id] || BUILTIN_THEMES[DEFAULT_THEME];
 }
 
 export function listThemes() {
-  return [...Object.values(BUILTIN_THEMES), ...customThemes.values()];
+  return [...Object.values(BUILTIN_THEMES).filter((theme) => builtinAllowed(theme.id)), ...customThemes.values()];
 }
 
 export function renderThemeCSS(themeDef) {

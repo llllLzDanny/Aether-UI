@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha2 · 单主题产物 · 2026-12-11
+
+- 构建改为按主题产出两套自包含产物：`dist/iris/` 与 `dist/amber/`，各含 tokens、完整样式、ESM/IIFE、三个桥接文件与 `manifest.json`。
+- 单主题产物内注册表受限：`AETHER_BUILT_THEMES`、`DEFAULT_THEME`、`listThemes()` 只暴露构建主题，`getTheme()` 与 `setTheme()` 对另一内置主题回退到构建主题；自定义主题不受影响。
+- 移除顶层双主题产物，避免混用；`package.json` 的 `main`/`exports` 指向 `dist/iris/`，并新增 `./iris`、`./amber` 子路径。
+- 校验：两套 token CSS 的正文与 1.6.0-beta1 冻结产物逐字节一致；Aether 25/25 单测与浏览器场景（含 Amber 独立产物）通过。
+
 ## 2.0.0-alpha1 · Iris / Amber 产品线起点 · 2026-12-11
 
 - 从冻结的 `1.6.0-beta1` 开启 2.0 开发线。本版不改变任何视觉、动效或公共 API，仅版本号与文档。

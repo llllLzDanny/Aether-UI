@@ -14,7 +14,7 @@ import { createAutoSaveManager } from '../storage/autosave.js';
  * - Custom draggable overlay scrollbar + floating Back-to-Top pill + smooth <details> accordions
  */
 
-import { getTheme, renderThemeCSS } from '../tokens/themes.js';
+import { DEFAULT_THEME, getTheme, renderThemeCSS } from '../tokens/themes.js';
 import { getAura, renderAuraCSS } from '../tokens/aura.js';
 import { createModeController } from '../tokens/mode.js';
 import { installSpringControls } from '../motion/spring.js';
@@ -37,10 +37,10 @@ export const AETHER_GEOMETRY = Object.freeze({ widths: Object.freeze({ large: 11
 export function createAetherConsole(options = {}) {
   const {
     id = 'aether-ui-host',
-    theme: initialTheme = 'iris',
+    theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha1', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha2', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',

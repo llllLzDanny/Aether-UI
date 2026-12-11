@@ -30,8 +30,9 @@ dist/amber/  aether-ui.css / aether-ui.iife.js / tokens.css / manifest.json
 
 ### P1 · 单主题构建与主题纯度
 
-- [ ] 构建参数 `--theme=iris|amber`，产出 `dist/<theme>/` 与对应 manifest。
+- [x] 每次构建产出 `dist/iris/` 与 `dist/amber/` 两套自包含产物与 manifest（2.0.0-alpha2）。
 - [ ] 颜色 token 单源（JS 生成 CSS），删除主题条件规则与硬编码颜色。
+- [x] 单主题产物内主题注册表受限：请求另一内置主题会回退到构建主题。
 - [ ] 语义色 token：success / warn / danger / info。
 - [ ] Amber 层次修正（stage / card / elevated 拉开色阶）与对比度达标。
 - [ ] 门禁：`check:tokens`、`check:theme-purity`、`check:amber-leak`、`check:contrast`。
