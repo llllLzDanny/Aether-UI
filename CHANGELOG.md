@@ -1,5 +1,16 @@
 # Aether UI 更新日志
 
+## 2.0.0 · 单主题产品线与主题硬化 · 2026-12-12
+
+2.0 的第一个稳定版本。自 `1.6.0-beta1` 冻结基线起，本版本只做「结构收敛 + 质量门禁」，不改变 Aether 自身的视觉语言。
+
+- **单主题产物**：`dist/iris/` 与 `dist/amber/` 各自自包含（tokens、完整样式、组件层、ESM/IIFE、桥接、manifest），请求另一主题会回退到构建主题。
+- **Token 单源**：颜色块由 `themes.js` 生成，结构 token 独立为 `structure.css`；新增 token 契约测试，生成结果与冻结值逐项一致。
+- **主题纯度**：新增语义/材质 token（success/warn/danger、日志级别、滚动条、内凹、遮罩、按钮专用阴影）；移除 Amber 条件规则；纯度棘轮锁定。
+- **可访问性**：Iris 对比度比例冻结；Amber 文字/强调对 ≥ 4.5。
+- **基线**：Aether 明暗 126 值 × 2 计算样式基线；`aether-components.css` 供 Console 渐进接入；`brand.mark` / `railFooter` 外壳插槽。
+- **与 Console 对齐**：按钮 10 变体 × 4 态、输入、卡片、文本域均以 Console 计算值为准（供 Console 迁移消费）。
+
 ## 2.0.0-alpha13 · 文本域对齐 Console · 2026-12-12
 
 - `.aether-textarea` 对齐 Console：`min-height 108px`、`padding 9px 11px`、`line-height 1.7`，便于 Console 迁移文本域。

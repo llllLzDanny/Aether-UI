@@ -1,5 +1,7 @@
 # Aether UI 2.0 · Iris / Amber 双产品线路线
 
+> 状态：`2.0.0` 已发布（本地标签，未推送）；P2/P3 为 Console 侧迁移，进度见 Console 仓库。
+
 > 基线：`1.6.0-beta1`（冻结，Iris）+ Console `3.0.0-beta104`（冻结）。
 > 原则：**Console 是底，Aether 是从 Console 提取并做负载优化的公共层。** 提取过程中 Console 的视觉与动效不允许偏移。
 
