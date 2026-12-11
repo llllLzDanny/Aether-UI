@@ -743,6 +743,30 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow: visible;
 }
 .aether-nav-branch-body { overflow: hidden; padding-left: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .aether-nav-branch::details-content {
+      display: flow-root;
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size 260ms cubic-bezier(.22, 1, .36, 1),
+        opacity 220ms cubic-bezier(.22, 1, .36, 1),
+        content-visibility 260ms allow-discrete;
+    }
+    .aether-nav-branch[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+    @starting-style {
+      .aether-nav-branch[open]::details-content {
+        block-size: 0;
+        opacity: 0;
+      }
+    }
+  }
+}
 .aether-nav-branch-body > .aether-nav-item, .aether-nav-branch-body > .aether-nav-branch { margin-top: 5px; }
 .aether-console:not(.portrait):not(.minimized) .aether-rail :is(.aether-brand-text,.aether-nav-label,.aether-rail-foot) {
   white-space: nowrap;
@@ -756,7 +780,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console:not(.portrait):not(.minimized) .aether-rail:not(:hover) .aether-brand { overflow: visible; }
 .aether-nav-item.active:hover { background: transparent; box-shadow: none; color: var(--aether-accent); }
-.aether-nav-item:not(summary)[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
+.aether-nav-item[data-aether-pressed], .aether-win-btn[data-aether-pressed], .aether-brand[data-aether-pressed] {
   scale: .94;
   box-shadow: none;
 }

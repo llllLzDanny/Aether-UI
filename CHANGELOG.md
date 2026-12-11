@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 1.6.0-alpha.10 · 根治折叠弹跳与对齐日期时间点按触发 · 2026-12-11
+
+- 修复二级菜单 `.aether-nav-branch > summary` 按下无压缩态、松手突跳问题，并补齐 `::details-content` 瀑布流高度展开与 `@starting-style` 淡入。
+- 修复大模块 `.aether-details > summary` 错落默认按钮档位且缺少 `transform-origin: left center` 导致的“向右弹”问题，归入 `soft`（`0.975`）按压档位。
+- 将日期/时间触发框右侧 Unicode 占位符（`▦`/`◷`）替换为清晰 SVG 图标，接入 `soft` 按压回弹，并将日期选择器改为纯点按 toggle 触发（移除悬停自动展开），与 Console 保持一致。
+
 ## 1.6.0-alpha.9 · 示例版本同步 · 2026-12-11
 
 - 同步 `examples/basic-userscript.user.js` 与 `examples/playground.html` 中的版本引用至 `1.6.0-alpha.9`。

@@ -590,6 +590,7 @@
   color: var(--aether-text);
   cursor: pointer;
   user-select: none;
+  transform-origin: left center;
   transition: background 120ms ease;
 }
 
@@ -679,8 +680,30 @@
 .aether-console.portrait { --aether-card-padding:14px 16px; }
 .aether-clock,.aether-datetime { min-width:0; width:100%; max-width:530px; }
 .aether-clock-trigger,.aether-calendar-trigger { display:flex; align-items:center; justify-content:space-between; font-variant-numeric:tabular-nums; }
-.aether-clock-trigger::after { content:'◷'; color:var(--aether-muted); font-size:16px; }
-.aether-calendar-trigger::after { content:'▦'; color:var(--aether-muted); margin-inline-start:8px; }
+.aether-clock-trigger::after,
+.aether-calendar-trigger::after {
+  content: '';
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-inline-start: 8px;
+  background-color: var(--aether-muted);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+.aether-clock-trigger::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+.aether-calendar-trigger::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='3'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='3'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+}
 .aether-clock-panel { position:fixed; z-index:100; margin:0; inset:auto; max-height:calc(100dvh - 16px); overflow:auto; }
 .aether-clock-columns { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:6px; margin-bottom:12px; }
 .aether-clock-columns > div { min-width:0; text-align:center; }

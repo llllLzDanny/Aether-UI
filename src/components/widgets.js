@@ -167,9 +167,7 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
   function open(){if(!popup||!panel.hidden)return;cursor=monthAt(start||min||today);panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');draw();}
   function scheduleClose(){clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!first&&!panel.matches(':hover')&&!trigger.matches(':hover')&&!panel.contains(container.getRootNode().activeElement))close();},320);}
   if(popup){
-    trigger.onclick=()=>{open();panel.querySelector('button:not(:disabled)')?.focus();};
-    trigger.onpointerenter=()=>{clearTimeout(closeTimer);open();};trigger.onpointerleave=scheduleClose;
-    panel.onpointerenter=()=>clearTimeout(closeTimer);panel.onpointerleave=scheduleClose;
+    trigger.onclick=()=>{if(panel.hidden){open();panel.querySelector('button:not(:disabled)')?.focus();}else close();};
     document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
     container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
     trackAnchoredPopup(container,trigger,panel,position,close,signal);
