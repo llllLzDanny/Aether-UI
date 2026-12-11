@@ -13,6 +13,7 @@
  * dist/<theme>/aether-motion.js    Shared spring/FLIP/scroll-ratio bridge
  * dist/<theme>/aether-geometry.js  Pure window resize/placement math
  * dist/<theme>/aether-icons.js     Shared icon path set
+ * dist/<theme>/aether-scrollbar.js Overlay scrollbar installer
  * dist/<theme>/aether-conditional.js
  * dist/<theme>/aether-autosave.js
  * dist/<theme>/manifest.json       Version + SHA-256 of every artifact above
@@ -176,12 +177,14 @@ function bridgesFor(theme) {
   const autosave = head + 'const AetherAutoSave = (() => {\n' + stripModuleSyntax(read('src/storage/autosave.js')) + '\nreturn {createAutoSaveManager};\n})();\n';
   const geometry = head + 'const AetherGeometry = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\nreturn {computeResizeGeometry, computeDragPosition, AETHER_WINDOW_SIZES};\n})();\n';
   const icons = head + 'const AetherIcons = (() => {\n' + stripModuleSyntax(read('src/shell/icons.js')) + '\nreturn {AETHER_ICONS, icon};\n})();\n';
+  const scrollbar = head + 'const AetherScrollbar = (() => {\n' + stripModuleSyntax(read('src/shell/scrollbar.js')) + '\nreturn {installOverlayScrollbar};\n})();\n';
   new Script(motion);
   new Script(conditional);
   new Script(autosave);
   new Script(geometry);
   new Script(icons);
-  return { motion, conditional, autosave, geometry, icons };
+  new Script(scrollbar);
+  return { motion, conditional, autosave, geometry, icons, scrollbar };
 }
 
 fs.mkdirSync(distDir, { recursive: true });
@@ -202,10 +205,11 @@ for (const theme of THEMES) {
   fs.writeFileSync(path.join(dir, 'aether-autosave.js'), bridges.autosave);
   fs.writeFileSync(path.join(dir, 'aether-geometry.js'), bridges.geometry);
   fs.writeFileSync(path.join(dir, 'aether-icons.js'), bridges.icons);
+  fs.writeFileSync(path.join(dir, 'aether-scrollbar.js'), bridges.scrollbar);
 
   const artifactNames = [
     'aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js',
-    'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js', 'aether-geometry.js', 'aether-icons.js'
+    'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js', 'aether-geometry.js', 'aether-icons.js', 'aether-scrollbar.js'
   ];
   const manifest = {
     name: pkg.name,

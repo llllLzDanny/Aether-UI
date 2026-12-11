@@ -1,8 +1,8 @@
-/*! Aether UI v2.1.0-alpha3 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha4 | theme: iris | MIT License | Author: Danny Liang */
 (function (globalScope) {
   "use strict";
 
-const AETHER_VERSION = "2.1.0-alpha3";
+const AETHER_VERSION = "2.1.0-alpha4";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -1883,7 +1883,7 @@ function createConfirmDialog(mount) {
  * Floating draggable scrollbar thumb with track-click jump and wheel passthrough.
  */
 
-function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVisible = () => true }) {
+function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVisible = () => true, thumbSelector = '.aether-scrollbar-thumb', dragClass = 'is-dragging' }) {
   if (!consoleEl || !contentEl || !trackEl || !thumbEl) {
     return { sync() {}, destroy() {} };
   }
@@ -1945,7 +1945,7 @@ function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVis
     sync();
     if (!metrics || metrics.maxScroll <= 0) return;
     const { thumbHeight: th, maxThumbTop, maxScroll } = metrics;
-    const onThumb = e.target === thumbEl || Boolean(e.target.closest?.('.aether-scrollbar-thumb'));
+    const onThumb = e.target === thumbEl || Boolean(e.target.closest?.(thumbSelector));
     let startThumbTop = thumbTop >= 0 ? thumbTop : 0;
     if (!onThumb && maxThumbTop > 0) {
       const rect = trackEl.getBoundingClientRect();
@@ -1955,7 +1955,7 @@ function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVis
     }
     drag = { id: e.pointerId, startY: e.clientY, startThumbTop, maxThumbTop };
     trackEl.classList.add('dragging');
-    consoleEl.classList.add('is-dragging');
+    consoleEl.classList.add(dragClass);
     trackEl.setPointerCapture?.(e.pointerId);
     e.preventDefault();
     e.stopPropagation();
@@ -1976,7 +1976,7 @@ function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVis
     const pid = drag.id;
     drag = null;
     trackEl.classList.remove('dragging');
-    consoleEl.classList.remove('is-dragging');
+    consoleEl.classList.remove(dragClass);
     if (trackEl.hasPointerCapture?.(pid)) trackEl.releasePointerCapture(pid);
   };
 
@@ -2003,6 +2003,8 @@ function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVis
 
   return {
     sync,
+    render: (scrollTop) => renderThumb(scrollTop),
+    hide,
     destroy() {
       ro?.disconnect();
       contentEl.removeEventListener('scroll', onScroll);
@@ -2878,7 +2880,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha3', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha4', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',

@@ -4,7 +4,7 @@
  * Floating draggable scrollbar thumb with track-click jump and wheel passthrough.
  */
 
-export function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVisible = () => true }) {
+export function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl, isVisible = () => true, thumbSelector = '.aether-scrollbar-thumb', dragClass = 'is-dragging' }) {
   if (!consoleEl || !contentEl || !trackEl || !thumbEl) {
     return { sync() {}, destroy() {} };
   }
@@ -66,7 +66,7 @@ export function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl
     sync();
     if (!metrics || metrics.maxScroll <= 0) return;
     const { thumbHeight: th, maxThumbTop, maxScroll } = metrics;
-    const onThumb = e.target === thumbEl || Boolean(e.target.closest?.('.aether-scrollbar-thumb'));
+    const onThumb = e.target === thumbEl || Boolean(e.target.closest?.(thumbSelector));
     let startThumbTop = thumbTop >= 0 ? thumbTop : 0;
     if (!onThumb && maxThumbTop > 0) {
       const rect = trackEl.getBoundingClientRect();
@@ -76,7 +76,7 @@ export function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl
     }
     drag = { id: e.pointerId, startY: e.clientY, startThumbTop, maxThumbTop };
     trackEl.classList.add('dragging');
-    consoleEl.classList.add('is-dragging');
+    consoleEl.classList.add(dragClass);
     trackEl.setPointerCapture?.(e.pointerId);
     e.preventDefault();
     e.stopPropagation();
@@ -97,7 +97,7 @@ export function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl
     const pid = drag.id;
     drag = null;
     trackEl.classList.remove('dragging');
-    consoleEl.classList.remove('is-dragging');
+    consoleEl.classList.remove(dragClass);
     if (trackEl.hasPointerCapture?.(pid)) trackEl.releasePointerCapture(pid);
   };
 
@@ -124,6 +124,8 @@ export function installOverlayScrollbar({ consoleEl, contentEl, trackEl, thumbEl
 
   return {
     sync,
+    render: (scrollTop) => renderThumb(scrollTop),
+    hide,
     destroy() {
       ro?.disconnect();
       contentEl.removeEventListener('scroll', onScroll);

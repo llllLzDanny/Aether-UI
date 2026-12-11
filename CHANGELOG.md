@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha4 · 滚动条安装器公共化 · 2026-12-12
+
+- `installOverlayScrollbar` 支持 `thumbSelector` / `dragClass` 参数，并新增 `render(scrollTop)` 与 `hide()` 返回值，便于宿主保留自己的类名与滚动同步。
+- 新增 `dist/<theme>/aether-scrollbar.js` 桥接；Console 的滚动条改为调用公共安装器，行为不变。
+
 ## 2.1.0-alpha3 · 图标集公共化 · 2026-12-12
 
 - `AETHER_ICONS` 扩到 48 个，其中 Console 的 40 个图标路径**逐字对齐**（同名覆盖、缺失补齐），Aether 独有图标保留。
