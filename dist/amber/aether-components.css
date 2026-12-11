@@ -1,4 +1,4 @@
-/*! Aether UI v2.0.0 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.0.1 | theme: amber | MIT License | Author: Danny Liang */
 /* ==========================================================================
    Aether UI · Neumorphic Components (Aether Surface)
    Sculpted cards, tactile buttons, inset inputs, 3D checkboxes, elastic
@@ -599,11 +599,12 @@
   left: 50%;
   transform:translateX(-50%);
   align-items:center;
-  z-index: 2147483647;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+  max-width: min(460px, calc(100vw - 40px));
   pointer-events: none;
+  z-index: 5;
 }
 
 .aether-toast {

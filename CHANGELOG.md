@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.0.1 · Toast 容器对齐 Console · 2026-12-12
+
+- `.aether-toasts` 对齐 Console：`gap 7px`、`z-index 5`、`max-width min(460px, 100vw-40px)`，便于 Console 迁移 Toast。
+- 其余不变。
+
 ## 2.0.0 · 单主题产品线与主题硬化 · 2026-12-12
 
 2.0 的第一个稳定版本。自 `1.6.0-beta1` 冻结基线起，本版本只做「结构收敛 + 质量门禁」，不改变 Aether 自身的视觉语言。
