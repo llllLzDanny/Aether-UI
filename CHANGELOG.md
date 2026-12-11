@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.0.2 · Amber 示例脚本 · 2026-12-12
+
+- 新增 `examples/amber-userscript.user.js`：直接加载 `dist/amber` 的打印类脚本示例，演示单主题产物的 `createAetherConsole`、组件与 Toast。
+- 示例中显式 `theme:'amber'`；单主题产物会把另一主题请求回退到 amber。
+- 无运行时变更。
+
 ## 2.0.1 · Toast 容器对齐 Console · 2026-12-12
 
 - `.aether-toasts` 对齐 Console：`gap 7px`、`z-index 5`、`max-width min(460px, 100vw-40px)`，便于 Console 迁移 Toast。
