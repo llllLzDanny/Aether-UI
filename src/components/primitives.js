@@ -41,12 +41,18 @@ export function createSearchBox(container,{value='',placeholder='搜索',onChang
   container.classList.add('aether-search-box');container.replaceChildren(input,clear);return {get value(){return input.value;},restore(next){input.value=next;},destroy(){container.replaceChildren();}};
 }
 
-/** Shared pointer and keyboard reorder behavior; only commits on release. */
+/** Shared pointer and keyboard reorder behavior; drag anywhere except interactive controls, commit on release. */
+const REORDER_INTERACTIVE_SELECTOR = 'input, textarea, select, button:not(:disabled):not([data-aether-drag-handle]), a[href], [contenteditable="true"], [contenteditable=""]';
 function installReorderHandles(container,move){
   const abort=new AbortController(),signal=abort.signal;
   let drag=null;
   const children=()=>[...container.children];
-  const clear=()=>{if(!drag)return;drag.row.classList.remove('aether-sort-dragging');drag.target?.classList.remove('aether-sort-target');drag=null;};
+  const isHorizontal=()=>container.classList.contains('aether-image-grid');
+  const clearIndicator=()=>{
+    if(!drag?.target)return;
+    drag.target.classList.remove('aether-sort-target','aether-sort-before','aether-sort-after');
+  };
+  const clear=()=>{if(!drag)return;drag.row.classList.remove('aether-sort-dragging');clearIndicator();drag=null;};
   const targetAt=(x,y)=>{
     let nearest=null,distance=Infinity;
     for(const row of children()){
@@ -58,23 +64,37 @@ function installReorderHandles(container,move){
     return nearest;
   };
   container.addEventListener('pointerdown',e=>{
-    const handle=e.target.closest?.('[data-aether-drag-handle]');
-    if(!handle||e.button!==0||drag)return;
-    const row=children().find(node=>node.contains(handle));if(!row)return;
-    drag={row,handle,id:e.pointerId,x:e.clientX,y:e.clientY,target:null,moved:false};
-    handle.setPointerCapture?.(e.pointerId);
+    if(e.button!==0||drag)return;
+    const row=children().find(node=>node.contains(e.target));if(!row)return;
+    const interactive=e.target.closest?.(REORDER_INTERACTIVE_SELECTOR);
+    if(interactive&&row.contains(interactive))return;
+    const captureTarget=e.target.closest?.('[data-aether-drag-handle]')||row;
+    drag={row,captureTarget,id:e.pointerId,x:e.clientX,y:e.clientY,target:null,before:true,moved:false};
+    captureTarget.setPointerCapture?.(e.pointerId);
   },{signal});
   container.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId)return;
     if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
     drag.moved=true;drag.row.classList.add('aether-sort-dragging');
     const target=targetAt(e.clientX,e.clientY);
-    if(target!==drag.target){drag.target?.classList.remove('aether-sort-target');drag.target=target;if(target&&target!==drag.row)target.classList.add('aether-sort-target');}
+    if(!target||target===drag.row){clearIndicator();drag.target=null;return;}
+    const r=target.getBoundingClientRect();
+    const before=isHorizontal()?(e.clientX<r.left+r.width/2):(e.clientY<r.top+r.height/2);
+    if(target!==drag.target||before!==drag.before){
+      clearIndicator();
+      drag.target=target;drag.before=before;
+      target.classList.add('aether-sort-target',before?'aether-sort-before':'aether-sort-after');
+    }
   },{signal});
   container.addEventListener('pointerup',e=>{
     if(!drag||drag.id!==e.pointerId)return;
-    const rows=children(),from=rows.indexOf(drag.row),to=rows.indexOf(drag.target),moved=drag.moved;
-    clear();if(moved&&from>=0&&to>=0&&from!==to)move(from,to);
+    const rows=children(),from=rows.indexOf(drag.row),targetIdx=rows.indexOf(drag.target),before=drag.before,moved=drag.moved;
+    clear();
+    if(moved&&from>=0&&targetIdx>=0&&from!==targetIdx){
+      let to=before?targetIdx:targetIdx+1;
+      if(from<to)to--;
+      if(from!==to)move(from,to);
+    }
   },{signal});
   for(const type of ['pointercancel','lostpointercapture'])container.addEventListener(type,clear,{signal});
   container.addEventListener('keydown',e=>{

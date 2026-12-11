@@ -40,7 +40,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = 'iris',
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.6.0-alpha.15', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.6.0-alpha.17', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -158,7 +158,7 @@ export function createAetherConsole(options = {}) {
           <div class="aether-top-controls">
             <button class="aether-win-btn" id="modeBtn" type="button" title="切换外观模式 (light / dark / system)">${icon('sun')}</button>
             <button class="aether-win-btn" id="minBtn" type="button" title="收起至灵动岛">${icon('minus')}</button>
-            <button class="aether-win-btn" id="layoutBtn" type="button" title="切换大/小布局">${icon('layers')}</button>
+            <button class="aether-win-btn" id="layoutBtn" type="button" title="切换大/小布局">${icon(layout === 'small' ? 'maximize' : 'restore')}</button>
             <button class="aether-win-btn close" id="closeBtn" type="button" title="收起至 3D 悬浮球 (Alt+Shift+L)">${icon('close')}</button>
           </div>
         </div>
@@ -376,6 +376,7 @@ export function createAetherConsole(options = {}) {
       }
       layoutBtn.title = layout === 'small' ? '切换大布局' : '切换小布局';
       layoutBtn.setAttribute('aria-label', layoutBtn.title);
+      layoutBtn.innerHTML = icon(layout === 'small' ? 'maximize' : 'restore');
       if (layoutChanged) host.dispatchEvent(new CustomEvent('aether-layout-change', { detail: { layout } }));
       syncNavSlider();
     }
@@ -517,6 +518,7 @@ export function createAetherConsole(options = {}) {
   const applyMinimizedState = (next) => {
     minimized = Boolean(next);
     consoleEl.classList.toggle('minimized', minimized);
+    minBtn.innerHTML = icon(minimized ? 'chevron' : 'minus');
     minBtn.title = minimized ? '展开操作台' : '收起至灵动岛';
     setMenuOpen(false);
     saveState();
