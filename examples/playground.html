@@ -42,7 +42,7 @@
   </div>
 
   <script type="module">
-    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid, createCountedInput, createKeywordFields } from '../dist/aether-ui.esm.js?v=1.6.0-alpha.13';
+    import { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid, createCountedInput, createKeywordFields } from '../dist/aether-ui.esm.js?v=1.6.0-alpha.14';
 
     let thinkingTimer = null;
     let progress = 0;
@@ -55,7 +55,7 @@
         eyebrow: 'Aether Design System',
         name: 'Aether Iris',
         followTheme: true,
-        version: '1.6.0-alpha.13',
+        version: '1.6.0-alpha.14',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -120,6 +120,7 @@
                   <button class="aether-btn primary" id="toggleThinking" type="button">启动 AI 思考任务</button>
                   <button class="aether-btn" id="toIsland" type="button">两段式收起灵动岛</button>
                   <button class="aether-btn" id="toBall" type="button">双轨飞入 3D 悬浮球</button>
+                  <button class="aether-btn" id="depthYBtn" type="button">纵向景深切页</button>
                   <button class="aether-btn ghost" id="toastBtn" type="button">触发 Toast</button>
                 </div>
                 <div>
@@ -210,9 +211,11 @@
 
             stage.querySelector('#toIsland').addEventListener('click', () => api.setMinimized(true));
             stage.querySelector('#toBall').addEventListener('click', () => api.setOpen(false));
+            stage.querySelector('#depthYBtn').addEventListener('click', () => api.navigate('components', { axis: 'y' }));
             stage.querySelector('#toastBtn').addEventListener('click', () => {
               api.toast('Aether Spring 阻尼弹簧反馈已触发', 'success');
             });
+            api.setPageState('控制台已同步 · FLIP 就绪', 'ok');
             stage.querySelector('#shuffleBtn').addEventListener('click', () => {
               const grid = stage.querySelector('#reorderGrid');
               animateReorder(grid, () => {
@@ -286,7 +289,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v1.6.0-alpha.13 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v1.6.0-alpha.14 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 8-direction resize + FLIP + Overlay scrollbar ready</pre>
