@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha2 · 拖拽边界纯函数 · 2026-12-12
+
+- 新增 `computeDragPosition`：窗口拖拽的水平 160px 可见与标题栏不出屏约束，随 `aether-geometry.js` 桥接导出。
+- Console 拖拽改为调用公共函数；新增 2 项拖拽边界测试。
+
 ## 2.1.0-alpha1 · 窗口几何纯函数 · 2026-12-12
 
 - 新增 `src/shell/geometry.js`：`AETHER_WINDOW_SIZES` 与纯函数 `computeResizeGeometry`，把三档尺寸、八向缩放、居中对称与边界钳制从 Console 抽到公共层。

@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha1 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha2 | theme: amber | MIT License | Author: Danny Liang */
 const AetherGeometry = (() => {
 /**
  * Aether UI · Window geometry
@@ -69,5 +69,18 @@ function computeResizeGeometry({
 
   return { width: nextWidth, height: nextHeight, left: nextLeft, top: nextTop };
 }
-return {computeResizeGeometry, AETHER_WINDOW_SIZES};
+
+/**
+ * Clamp a dragged window position so at least 160px of the window stays visible
+ * horizontally and the titlebar never leaves the viewport.
+ */
+function computeDragPosition({ left, top, width, viewport }) {
+  const vw = viewport.width;
+  const vh = viewport.height;
+  return {
+    left: Math.min(Math.max(-width + 160, left), vw - 120),
+    top: Math.min(Math.max(0, top), vh - 64)
+  };
+}
+return {computeResizeGeometry, computeDragPosition, AETHER_WINDOW_SIZES};
 })();

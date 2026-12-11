@@ -1,5 +1,5 @@
-/*! Aether UI v2.1.0-alpha1 | theme: amber | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.1.0-alpha1";
+/*! Aether UI v2.1.0-alpha2 | theme: amber | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.1.0-alpha2";
 
 const AETHER_BUILT_THEMES = ["amber"];
 
@@ -2080,6 +2080,19 @@ function computeResizeGeometry({
   return { width: nextWidth, height: nextHeight, left: nextLeft, top: nextTop };
 }
 
+/**
+ * Clamp a dragged window position so at least 160px of the window stays visible
+ * horizontally and the titlebar never leaves the viewport.
+ */
+function computeDragPosition({ left, top, width, viewport }) {
+  const vw = viewport.width;
+  const vh = viewport.height;
+  return {
+    left: Math.min(Math.max(-width + 160, left), vw - 120),
+    top: Math.min(Math.max(0, top), vh - 64)
+  };
+}
+
 // --- src/components/widgets.js ---
 /** Generic Aether widgets; no merchant or storage dependencies. */
 /** Prefix height index: logarithmic offset lookup and row resize. */
@@ -2847,7 +2860,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha1', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha2', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -3838,6 +3851,7 @@ export {
   AETHER_GEOMETRY,
   AETHER_WINDOW_SIZES,
   computeResizeGeometry,
+  computeDragPosition,
   createRadioCards,
   createStepper,
   createTagEditor,

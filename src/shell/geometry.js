@@ -67,3 +67,16 @@ export function computeResizeGeometry({
 
   return { width: nextWidth, height: nextHeight, left: nextLeft, top: nextTop };
 }
+
+/**
+ * Clamp a dragged window position so at least 160px of the window stays visible
+ * horizontally and the titlebar never leaves the viewport.
+ */
+export function computeDragPosition({ left, top, width, viewport }) {
+  const vw = viewport.width;
+  const vh = viewport.height;
+  return {
+    left: Math.min(Math.max(-width + 160, left), vw - 120),
+    top: Math.min(Math.max(0, top), vh - 64)
+  };
+}
