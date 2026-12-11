@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 1.6.0-alpha.13 · 对齐日期/时间浮层移出自动收回逻辑 · 2026-12-11
+
+- 为 `createDateRangePicker` 与 `createTimePicker` 补齐与 Console 一致的“点按打开 + 鼠标移出触发框与浮层区域后自动收回”逻辑（保留纯点按触发，不悬停自动展开）。
+
 ## 1.6.0-alpha.12 · 控制台自动接入解耦下拉选择框 · 2026-12-11
 
 - 在 `createAetherConsole` 中自动挂载并清理 `installDecoupledSelects(shadow)`，并将 `.aether-select-trigger` 接入 `spring.js` 轻柔按压档位（`soft`），彻底解耦下拉触发框的按压回弹与选项浮层的 `360ms` 纯纵向 `clip-path` 瀑布流展开/收回，消除原生 `::picker(select)` 随触发框一起弹跳的问题。

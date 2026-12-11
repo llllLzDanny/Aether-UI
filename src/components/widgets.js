@@ -168,6 +168,10 @@ export function createDateRangePicker(container,{start='',end='',single=false,po
   function scheduleClose(){clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!first&&!panel.matches(':hover')&&!trigger.matches(':hover')&&!panel.contains(container.getRootNode().activeElement))close();},320);}
   if(popup){
     trigger.onclick=()=>{if(panel.hidden){open();panel.querySelector('button:not(:disabled)')?.focus();}else close();};
+    trigger.onpointerenter=()=>clearTimeout(closeTimer);
+    trigger.onpointerleave=scheduleClose;
+    panel.onpointerenter=()=>clearTimeout(closeTimer);
+    panel.onpointerleave=scheduleClose;
     document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
     container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
     trackAnchoredPopup(container,trigger,panel,position,close,signal);
@@ -199,9 +203,17 @@ export function createTimePicker(container,{value='00:00',seconds=value.split(':
   if(inline){panel.classList.add("is-inline");container.replaceChildren(panel);panel.hidden=false;done.hidden=true;}
   function paint(){trigger.textContent=value;lists.forEach((list,i)=>Array.from(list.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===value.split(':')[i]))));}
   function position(){if(!inline)positionAnchoredPopup(trigger,panel,seconds?288:230);}
-  function open(){if(!panel.hidden)return;panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');position();lists.forEach(list=>{const active=list.querySelector('[aria-pressed="true"]');list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;});}
-  function close(){if(inline)return;if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
+  let closeTimer;
+  function open(){clearTimeout(closeTimer);if(!panel.hidden)return;panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');position();lists.forEach(list=>{const active=list.querySelector('[aria-pressed="true"]');list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;});}
+  function close(){clearTimeout(closeTimer);if(inline)return;if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
+  function scheduleClose(){clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!panel.hidden&&!panel.matches(':hover')&&!trigger.matches(':hover'))close();},260);}
   trigger.onclick=()=>panel.hidden?open():close();
+  if(!inline){
+    trigger.onpointerenter=()=>clearTimeout(closeTimer);
+    trigger.onpointerleave=scheduleClose;
+    panel.onpointerenter=()=>clearTimeout(closeTimer);
+    panel.onpointerleave=scheduleClose;
+  }
   document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(container))close();},{capture:true,signal});
   container.getRootNode().addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();}},{signal});
   if(!inline)trackAnchoredPopup(container,trigger,panel,position,close,signal);
