@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha11 · 按钮变体全对齐 · 2026-12-12
+
+- `sm`（对应 Console `tiny`）、`big`、`ghost`、`accent` 与 Console 计算样式一致，覆盖 rest/hover/active/disabled。
+- `ghost` 改为 Console 的「同底色 + muted 文字、hover 转 accent」；`accent` 复用 primary 的渐变/阴影/禁用态。
+- 一致性报告扩展到 10 个变体、34 个状态，当前 **0 差异**；hover 读取前等待 300ms 以排除过渡中间值。
+- 移除 primary/accent 文字色的冗余 `#ffffff` 回退，纯度基线 hex 11→10。
+
 ## 2.0.0-alpha10 · 输入与卡片对齐 Console · 2026-12-12
 
 - `.aether-input` / `.aether-select` / `.aether-textarea` 与 Console 原生输入一致：`padding 0 11px`、`12px/19.2px`、`--aether-control-input-shadow`、显式 `border-color/box-shadow/background 180ms` 过渡。
