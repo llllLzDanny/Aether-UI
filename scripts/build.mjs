@@ -11,6 +11,7 @@
  * dist/<theme>/aether-ui.esm.js    ESM bundle with the theme stylesheet embedded
  * dist/<theme>/aether-ui.iife.js   Tampermonkey @require global bundle
  * dist/<theme>/aether-motion.js    Shared spring/FLIP/scroll-ratio bridge
+ * dist/<theme>/aether-geometry.js  Pure window resize/placement math
  * dist/<theme>/aether-conditional.js
  * dist/<theme>/aether-autosave.js
  * dist/<theme>/manifest.json       Version + SHA-256 of every artifact above
@@ -63,6 +64,7 @@ const moduleOrder = [
   'src/shell/confirm.js',
   'src/shell/scrollbar.js',
   'src/shell/scroll-ratio.js',
+  'src/shell/geometry.js',
   'src/components/widgets.js',
   'src/components/primitives.js',
   'src/storage/autosave.js',
@@ -135,6 +137,8 @@ const exportsList = [
   'createSegmentedControl',
   'createTaskToolbar',
   'AETHER_GEOMETRY',
+  'AETHER_WINDOW_SIZES',
+  'computeResizeGeometry',
   'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
   'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createAutoSaveManager', 'createAetherConsole'
 ];
@@ -168,10 +172,12 @@ function bridgesFor(theme) {
   const motion = head + ['src/motion/spring.js', 'src/motion/reorder.js', 'src/shell/scroll-ratio.js'].map((file) => stripModuleSyntax(read(file))).join('\n') + '\n';
   const conditional = head + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();\n';
   const autosave = head + 'const AetherAutoSave = (() => {\n' + stripModuleSyntax(read('src/storage/autosave.js')) + '\nreturn {createAutoSaveManager};\n})();\n';
+  const geometry = head + 'const AetherGeometry = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\nreturn {computeResizeGeometry, AETHER_WINDOW_SIZES};\n})();\n';
   new Script(motion);
   new Script(conditional);
   new Script(autosave);
-  return { motion, conditional, autosave };
+  new Script(geometry);
+  return { motion, conditional, autosave, geometry };
 }
 
 fs.mkdirSync(distDir, { recursive: true });
@@ -190,10 +196,11 @@ for (const theme of THEMES) {
   fs.writeFileSync(path.join(dir, 'aether-motion.js'), bridges.motion);
   fs.writeFileSync(path.join(dir, 'aether-conditional.js'), bridges.conditional);
   fs.writeFileSync(path.join(dir, 'aether-autosave.js'), bridges.autosave);
+  fs.writeFileSync(path.join(dir, 'aether-geometry.js'), bridges.geometry);
 
   const artifactNames = [
     'aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js',
-    'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js'
+    'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js', 'aether-geometry.js'
   ];
   const manifest = {
     name: pkg.name,

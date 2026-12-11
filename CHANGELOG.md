@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha1 · 窗口几何纯函数 · 2026-12-12
+
+- 新增 `src/shell/geometry.js`：`AETHER_WINDOW_SIZES` 与纯函数 `computeResizeGeometry`，把三档尺寸、八向缩放、居中对称与边界钳制从 Console 抽到公共层。
+- 新增 `dist/<theme>/aether-geometry.js` 桥接产物，Console 的 `ensureGeometry` 改为调用该函数；原 8 向 + 居中测试改为直接测试公共函数。
+- 行为与 Console beta104 完全一致（测试断言未改）。
+
 ## 2.0.2 · Amber 示例脚本 · 2026-12-12
 
 - 新增 `examples/amber-userscript.user.js`：直接加载 `dist/amber` 的打印类脚本示例，演示单主题产物的 `createAetherConsole`、组件与 Toast。

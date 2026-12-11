@@ -1,0 +1,73 @@
+/*! Aether UI v2.1.0-alpha1 | theme: iris | MIT License | Author: Danny Liang */
+const AetherGeometry = (() => {
+/**
+ * Aether UI · Window geometry
+ *
+ * Pure resize/placement math shared by the shell and by applications that keep
+ * their own window chrome (e.g. Console during its migration). Keeping this
+ * function pure makes the resize contract testable without a DOM.
+ */
+
+const AETHER_WINDOW_SIZES = Object.freeze({
+  large: [1180, 800],
+  medium: [780, 720],
+  small: [460, 760]
+});
+
+/**
+ * Compute the next window box.
+ *
+ * @param {object} input
+ * @param {'large'|'medium'|'small'} [input.layout]
+ * @param {Record<string, number>} [input.layoutHeights]
+ * @param {number|null} [input.left]
+ * @param {number|null} [input.top]
+ * @param {number|null} [input.previewWidth] live resize preview width
+ * @param {number|null} [input.settledWidth] last committed resize width
+ * @param {object|null} [input.resize] active drag state: edge/axis/left/right/top/bottom/centered/centerX
+ * @param {{width:number,height:number}} input.viewport
+ */
+function computeResizeGeometry({
+  layout = 'large',
+  layoutHeights = {},
+  left = null,
+  top = null,
+  previewWidth = null,
+  settledWidth = null,
+  resize = null,
+  viewport
+} = {}) {
+  const vw = viewport.width;
+  const vh = viewport.height;
+  const [width, defaultHeight] = AETHER_WINDOW_SIZES[layout] || AETHER_WINDOW_SIZES.large;
+  const height = Number(layoutHeights?.[layout]) || defaultHeight;
+
+  let nextWidth = Math.min(previewWidth ?? settledWidth ?? width, Math.max(280, vw - 16));
+  let nextHeight = Math.min(height, Math.max(160, vh - 16));
+  let nextLeft = left;
+  let nextTop = top;
+
+  if (resize) {
+    const maxHeight = Math.max(1, resize.edge.includes('top') ? resize.bottom - 8 : vh - resize.top - 8);
+    if (resize.centered && resize.axis !== 'height') {
+      const maxWidth = Math.max(1, Math.min(resize.centerX - 8, vw - resize.centerX - 8) * 2);
+      nextWidth = Math.min(nextWidth, maxWidth);
+      nextLeft = Math.round(resize.centerX - nextWidth / 2);
+    } else {
+      const maxWidth = Math.max(1, resize.edge.includes('left') ? resize.right - 8 : vw - resize.left - 8);
+      nextWidth = Math.min(nextWidth, maxWidth);
+      nextLeft = resize.edge.includes('left') ? resize.right - nextWidth : resize.left;
+    }
+    nextHeight = Math.min(nextHeight, maxHeight);
+    nextTop = resize.edge.includes('top') ? resize.bottom - nextHeight : resize.top;
+  }
+
+  if (nextLeft == null) nextLeft = Math.round(Math.max(16, (vw - nextWidth) / 2));
+  if (nextTop == null) nextTop = Math.round(Math.max(16, (vh - nextHeight) / 2 - 8));
+  nextLeft = Math.min(Math.max(-nextWidth + 160, nextLeft), vw - 160);
+  nextTop = Math.min(Math.max(0, nextTop), Math.max(8, vh - nextHeight - 8));
+
+  return { width: nextWidth, height: nextHeight, left: nextLeft, top: nextTop };
+}
+return {computeResizeGeometry, AETHER_WINDOW_SIZES};
+})();
