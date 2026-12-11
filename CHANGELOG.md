@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha7 · 视觉/动效基线 · 2026-12-11
+
+- 新增 `tests/visual.mjs` 与 `iris-visual-baseline.json`：Iris 明暗两套共 240 个计算值（全部 token + 8 组组件样式 + 过渡参数）基线，`npm run test:visual` 对照。
+- Console 新增 `tests/parity.mjs`：当前渠道产物与冻结 beta104 的 109 个计算值逐项对照，作为 P2 组件替换的门禁。
+- P1 完成：token 单源、主题纯度、Amber 层次与对比度、对比度/纯度门禁、视觉基线全部落地。
+
 ## 2.0.0-alpha6 · Amber 表面与层次 · 2026-12-11
 
 - Amber 建立真实表面层级：浅色 stage `#f7f0e5` / card `#fffdf8` / elevated `#ffffff`；深色 stage `#241f1a` / card `#2f2923` / elevated `#3a332c`。

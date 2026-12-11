@@ -33,14 +33,15 @@ dist/amber/  aether-ui.css / aether-ui.iife.js / tokens.css / manifest.json
 - [x] 每次构建产出 `dist/iris/` 与 `dist/amber/` 两套自包含产物与 manifest（2.0.0-alpha2）。
 - [x] 颜色 token 单源（JS 生成 CSS，2.0.0-alpha4），结构 token 独立为 `structure.css`。
 - [x] 单主题产物内主题注册表受限：请求另一内置主题会回退到构建主题。
-- [ ] 语义色 token：success / warn / danger / info。
-- [ ] Amber 层次修正（stage / card / elevated 拉开色阶）与对比度达标。
-- [ ] 门禁：`check:tokens`、`check:theme-purity`、`check:amber-leak`、`check:contrast`。
+- [x] 语义色 token：success / warn / danger（含 ink/soft/grad/shadow）与日志级别色。
+- [x] Amber 层次修正（stage / card / elevated 拉开色阶）与对比度达标。
+- [x] 门禁：`check:tokens`（token 契约测试）、`check:purity`、`check:contrast`；Amber 泄漏由单主题产物测试覆盖。
 
 ### P2 · 组件层收敛（Console 逐步套用）
 
 - [ ] 先补 Console 需要的公共 API：`brand.mark`、顶栏操作区、侧栏底部插槽。
 - [ ] 按「按钮/输入/卡片 → 表单/日期 → 日志/队列/滚动条」分批替换 Console 本地实现。
+- [x] Iris 计算样式基线（Aether 120 值 × 明暗）与 Console 对齐门禁（109 计算值 vs beta104）。
 - [ ] 每批以冻结基线为参照做计算样式对照；业务逻辑与存储不改。
 - [ ] 棘轮门禁：Console 的 `!important`、桥接变量、`.aether-*` 覆写只减不增。
 
