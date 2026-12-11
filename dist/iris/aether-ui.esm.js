@@ -1,5 +1,5 @@
-/*! Aether UI v2.0.0-alpha7 | theme: iris | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.0.0-alpha7";
+/*! Aether UI v2.0.0-alpha8 | theme: iris | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.0.0-alpha8";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -2756,8 +2756,9 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha7', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha8', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
+    railFooter = '',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
     height,
@@ -2822,6 +2823,9 @@ function createAetherConsole(options = {}) {
   const unbindAutoSave=autoSave.bind(shadow);
 
   const ringGradId = `aetherRingGrad-${Math.random().toString(36).slice(2, 8)}`;
+  // Accept a consumer-owned logo (SVG/HTML) while keeping the built-in icon fallback.
+  const brandMark = typeof brand.mark === 'string' && brand.mark.trim() ? brand.mark : icon(brand.icon || 'console');
+  const railExtra = typeof railFooter === 'string' && railFooter.trim() ? `<div class="aether-rail-extra">${railFooter}</div>` : '';
 
   shadow.innerHTML = `
     <style id="aetherBaseStyle">${css}</style>
@@ -2834,7 +2838,7 @@ function createAetherConsole(options = {}) {
       <button class="aether-menu-backdrop" id="menuBackdrop" type="button" aria-label="Close navigation"></button>
       <aside class="aether-rail" id="rail" aria-label="Navigation">
         <button class="aether-brand" id="brandBtn" type="button">
-          <span class="aether-brand-mark">${icon(brand.icon || 'console')}</span>
+          <span class="aether-brand-mark">${brandMark}</span>
           <span class="aether-brand-text">
             <span class="aether-brand-eyebrow">${brand.eyebrow || 'Aether UI'}</span>
             <span class="aether-brand-name">${brand.name || 'Aether Console'}</span>
@@ -2846,6 +2850,7 @@ function createAetherConsole(options = {}) {
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
           <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.8'}</div>
+          ${railExtra}
         </div>
       </aside>
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">

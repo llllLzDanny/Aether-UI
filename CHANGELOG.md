@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha8 · 外壳插槽 · 2026-12-11
+
+- `createAetherConsole` 新增 `brand.mark`（消费方自有 SVG/HTML Logo）与 `railFooter`（侧栏底部自定义内容），未提供时保持原图标与留白。
+- 顶栏业务入口继续通过现有 `api.shortcutsEl` 注入，不新增并行 API。
+- 浏览器新增插槽断言；P1 视觉基线不受影响。
+
 ## 2.0.0-alpha7 · 视觉/动效基线 · 2026-12-11
 
 - 新增 `tests/visual.mjs` 与 `iris-visual-baseline.json`：Iris 明暗两套共 240 个计算值（全部 token + 8 组组件样式 + 过渡参数）基线，`npm run test:visual` 对照。

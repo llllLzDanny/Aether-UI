@@ -1,6 +1,6 @@
 {
   "name": "aether-ui",
-  "version": "2.0.0-alpha7",
+  "version": "2.0.0-alpha8",
   "description": "Neumorphic materiality meets AI thinking aura — a standalone Shadow DOM UI system for Tampermonkey & userscripts.",
   "type": "module",
   "main": "./dist/iris/aether-ui.esm.js",

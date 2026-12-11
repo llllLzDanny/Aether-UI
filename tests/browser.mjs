@@ -162,6 +162,16 @@ assert.equal(await fixture.locator('details[open]').count(),2);
 assert.equal(await fixture.locator('[data-page=leaf]').getAttribute('aria-current'),'page');
 await run(()=>window.__navFixture.destroy());
 
+// Consumer-owned logo and rail footer slots.
+await run(async ()=>{
+  const {createAetherConsole}=await import('../dist/iris/aether-ui.esm.js');
+  const ui=createAetherConsole({id:'slot-fixture',pages:[{id:'home',label:'Home',html:'Home'}],
+    brand:{name:'Slot',mark:'<svg data-slot="logo" width="16" height="16"></svg>'},railFooter:'<span id="slot-footer">footer</span>'});
+  if(!ui.shadow.querySelector('.aether-brand-mark [data-slot="logo"]'))throw Error('brand.mark missing');
+  if(ui.shadow.querySelector('#slot-footer')?.textContent!=='footer')throw Error('railFooter missing');
+  ui.destroy();
+});
+
 // Layout selector follows external changes and live edge dragging.
 await run(()=>window.__aetherPlayground.setLayout('large'));
 await page.waitForTimeout(500);

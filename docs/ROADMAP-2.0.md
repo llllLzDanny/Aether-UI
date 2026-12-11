@@ -39,7 +39,7 @@ dist/amber/  aether-ui.css / aether-ui.iife.js / tokens.css / manifest.json
 
 ### P2 · 组件层收敛（Console 逐步套用）
 
-- [ ] 先补 Console 需要的公共 API：`brand.mark`、顶栏操作区、侧栏底部插槽。
+- [x] 先补 Console 需要的公共 API：`brand.mark`、`railFooter`；顶栏沿用 `api.shortcutsEl`。
 - [ ] 按「按钮/输入/卡片 → 表单/日期 → 日志/队列/滚动条」分批替换 Console 本地实现。
 - [x] Iris 计算样式基线（Aether 120 值 × 明暗）与 Console 对齐门禁（109 计算值 vs beta104）。
 - [ ] 每批以冻结基线为参照做计算样式对照；业务逻辑与存储不改。
