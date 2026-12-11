@@ -11,16 +11,27 @@ const responsiveAnimations = new WeakMap();
 
 const DEFAULT_PARTICIPANTS = [
   '.aether-topbar .aether-menu-toggle',
+  '.aether-topbar .aether-pill',
   '.aether-topbar .aether-crumb',
+  '.aether-topbar .aether-page-state',
+  '.aether-topbar .aether-subtitle',
+  '.aether-topbar .aether-shortcuts',
   '.aether-topbar .aether-top-controls',
   '.aether-page-head > *',
   '.aether-grid > *',
   '.aether-row > *',
-  '.aether-card'
+  '.aether-field-grid > *',
+  '.aether-form-row > *',
+  '.aether-stat-chips > *',
+  '.aether-actions > *',
+  '.aether-card',
+  '[data-aether-flip]'
 ].join(',');
 
-export function captureResponsiveMotion(consoleEl, currentLayout, nextLayout, { open = true, minimized = false } = {}) {
-  if (!consoleEl || !currentLayout || currentLayout === nextLayout || minimized || !open) return null;
+const EXIT_TEXT_SELECTOR = '.aether-page-state,.aether-subtitle,[data-aether-exit-text]';
+
+export function captureResponsiveMotion(consoleEl, currentLayout, nextLayout, { open = true, minimized = false, allowSameLayout = false } = {}) {
+  if (!consoleEl || !currentLayout || (!allowSameLayout && currentLayout === nextLayout) || minimized || !open) return null;
   if (typeof consoleEl.animate !== 'function') return null;
   if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return null;
 
@@ -35,7 +46,8 @@ export function captureResponsiveMotion(consoleEl, currentLayout, nextLayout, { 
       y: rect.top - frame.top,
       visible: Boolean(rect.width && rect.height),
       width: rect.width,
-      height: rect.height
+      height: rect.height,
+      exitText: node.matches?.(EXIT_TEXT_SELECTOR) ? node.textContent : null
     });
   }
   return items;
@@ -51,7 +63,29 @@ export function finishResponsiveMotion(consoleEl, items) {
   for (const [node, before] of items) {
     if (!node.isConnected) continue;
     const rect = node.getBoundingClientRect();
-    if (!rect.width || !rect.height) continue;
+    if (!rect.width || !rect.height) {
+      // Only decorative text gets an exit layer; never duplicate live controls.
+      if (before.visible && before.exitText?.trim() && typeof document !== 'undefined') {
+        const ghost = document.createElement('span');
+        ghost.className = 'aether-responsive-exit-text';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.textContent = before.exitText;
+        Object.assign(ghost.style, {
+          left: `${before.x}px`,
+          top: `${before.y}px`,
+          width: `${before.width}px`,
+          height: `${before.height}px`
+        });
+        consoleEl.append(ghost);
+        const fade = ghost.animate?.(
+          [{ opacity: 0.8, translate: '0 0' }, { opacity: 0, translate: '0 -4px' }],
+          { duration: 160, easing: 'ease-out' }
+        );
+        if (fade) fade.onfinish = fade.oncancel = () => ghost.remove();
+        setTimeout(() => ghost.remove(), 200);
+      }
+      continue;
+    }
     if (rect.bottom < frame.top || rect.top > frame.bottom) continue;
     const dx = before.x - (rect.left - frame.left);
     const dy = before.y - (rect.top - frame.top);

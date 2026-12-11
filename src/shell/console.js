@@ -40,7 +40,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = 'iris',
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.6.0-alpha.6', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.6.0-alpha.14', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -326,12 +326,17 @@ export function createAetherConsole(options = {}) {
     navEl.scrollTo({top:0,behavior:animate?'smooth':'instant'});
     syncNavSlider();
   };
-  const setMenuOpen = (nextOpen) => {
-    const expanded = Boolean(nextOpen) && consoleEl.classList.contains('portrait') && !minimized;
+  const setMenuOpen = (nextOpen, restoreFocus = false) => {
+    const expanded = Boolean(nextOpen) && consoleEl.classList.contains('portrait') && !minimized &&
+      !consoleEl.classList.contains('is-resizing') && !consoleEl.classList.contains('layout-transition');
     if (!expanded && (consoleEl.classList.contains('menu-open') || minimized || consoleEl.classList.contains('is-resizing') || consoleEl.classList.contains('layout-transition'))) collapseBranches();
     consoleEl.classList.toggle('menu-open', expanded);
     menuToggle.setAttribute('aria-expanded', String(expanded));
+    menuToggle.setAttribute('aria-label', expanded ? '关闭任务菜单' : '打开任务菜单');
+    railEl.inert = consoleEl.classList.contains('portrait') && !expanded;
+    contentEl.inert = expanded;
     if (expanded) syncNavSlider();
+    if (restoreFocus) menuToggle.focus();
     pageOverlays?.refresh();
   };
 
@@ -370,6 +375,7 @@ export function createAetherConsole(options = {}) {
         }
       }
       layoutBtn.title = layout === 'small' ? '切换大布局' : '切换小布局';
+      layoutBtn.setAttribute('aria-label', layoutBtn.title);
       if (layoutChanged) host.dispatchEvent(new CustomEvent('aether-layout-change', { detail: { layout } }));
       syncNavSlider();
     }
@@ -511,6 +517,7 @@ export function createAetherConsole(options = {}) {
   const applyMinimizedState = (next) => {
     minimized = Boolean(next);
     consoleEl.classList.toggle('minimized', minimized);
+    minBtn.title = minimized ? '展开操作台' : '收起至灵动岛';
     setMenuOpen(false);
     saveState();
   };
@@ -543,7 +550,7 @@ export function createAetherConsole(options = {}) {
 
   let currentDepthDuration = depthDuration;
   let pageCleanup = null;
-  const navigate = (pageId, { force = false } = {}) => {
+  const navigate = (pageId, { force = false, axis = 'x' } = {}) => {
     const targetIndex = pages.findIndex((p) => p.id === pageId);
     if (targetIndex < 0) return;
     const hasActiveStage = Boolean(contentEl.querySelector(':scope > :not([data-aether-exiting])'));
@@ -580,7 +587,7 @@ export function createAetherConsole(options = {}) {
     }
 
     const direction = prevIndex < 0 || targetIndex >= prevIndex ? 1 : -1;
-    animateDepthTransition(contentEl, stage, { direction, duration: currentDepthDuration });
+    animateDepthTransition(contentEl, stage, { direction, duration: currentDepthDuration, axis });
     contentEl.scrollTop = 0;
     if(page.logDock || page.floatingActions?.length){
       const source=page.logDock?.selector?stage.querySelector(page.logDock.selector):null;
@@ -682,6 +689,9 @@ export function createAetherConsole(options = {}) {
     }
     if (resizeState && (!e || e.pointerId === resizeState.pointerId)) {
       const s = resizeState;
+      const snapMotion = s.axis !== 'height'
+        ? captureResponsiveMotion(consoleEl, layout, layout, { open, minimized, allowSameLayout: true })
+        : null;
       resizeState = null;
       resizePreviewWidth = null;
       consoleEl.classList.remove('is-resizing');
@@ -694,6 +704,7 @@ export function createAetherConsole(options = {}) {
       consoleEl.dataset.resizeAxis = s.axis;
       consoleEl.classList.add('layout-transition');
       applyGeometry();
+      if (snapMotion) finishResponsiveMotion(consoleEl, snapMotion);
       clearTimeout(layoutTimer);
       layoutTimer = setTimeout(() => {
         consoleEl.classList.remove('layout-transition');
@@ -761,6 +772,7 @@ export function createAetherConsole(options = {}) {
         if (edge.includes('left') && !isHorizontallyCentered(before.left,before.width)) rect.left = clamp(before.right-targetWidthFor(layout),8,Math.max(8,window.innerWidth-targetWidthFor(layout)-8));
       }
       if (axis !== 'width') {
+        const heightSnap = captureResponsiveMotion(consoleEl, layout, layout, { open, minimized, allowSameLayout: true });
         const maxH = Math.min(820, Math.max(minWidth, window.innerHeight - 24));
         const minH = Math.min(540, maxH);
         layoutHeights[layout] = before.height >= maxH - 16 ? minH : maxH;
@@ -768,6 +780,7 @@ export function createAetherConsole(options = {}) {
         consoleEl.dataset.resizeAxis = axis;
         consoleEl.classList.add('layout-transition');
         applyGeometry();
+        if (heightSnap) finishResponsiveMotion(consoleEl, heightSnap);
         clearTimeout(layoutTimer);
         layoutTimer = setTimeout(() => {consoleEl.classList.remove('layout-transition');delete consoleEl.dataset.resizeAxis;syncAuraPosition();}, 360);
       }
@@ -825,7 +838,7 @@ export function createAetherConsole(options = {}) {
   menuToggle.addEventListener('mouseenter', () => {
     if (consoleEl.classList.contains('portrait') && !minimized) setMenuOpen(true);
   });
-  menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+  menuBackdrop.addEventListener('click', () => setMenuOpen(false, true));
   railEl.addEventListener('mouseenter', () => syncNavSlider());
   railEl.addEventListener('mouseleave', () => {
     collapseBranches();
@@ -834,7 +847,7 @@ export function createAetherConsole(options = {}) {
   consoleEl.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && consoleEl.classList.contains('menu-open')) {
       e.preventDefault();
-      setMenuOpen(false);
+      setMenuOpen(false, true);
     }
   });
   consoleEl.addEventListener('click', (e) => {

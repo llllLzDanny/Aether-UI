@@ -37,7 +37,10 @@ export {
 } from './motion/spring.js';
 
 export {
+  DEPTH_TURN_SPEEDS,
   computeDepthTravel,
+  computeDepthTravelY,
+  clearDepthHandoff,
   animateDepthTransition
 } from './motion/depth.js';
 

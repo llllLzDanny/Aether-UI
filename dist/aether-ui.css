@@ -380,6 +380,7 @@
   font-family: var(--aether-font-ui);
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
+  text-rendering: auto;
   font-synthesis: none;
 }
 
@@ -409,8 +410,8 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--aether-text);
   background: var(--aether-shell-bg);
   font-size: 13px;
-  font-weight: 400;
-  line-height: 1.6;
+  font-weight: 500;
+  line-height: 1.5;
   box-shadow: var(--aether-window-shadow);
   transition: box-shadow .28s ease, border-radius .28s ease;
 }
@@ -424,6 +425,11 @@ button { -webkit-tap-highlight-color: transparent; }
   cursor: var(--aether-resize-cursor, grabbing);
   --aether-rail-blur: 8px;
   user-select: none;
+}
+
+.aether-console.content-scrolling,
+.aether-console.module-exchanging {
+  --aether-rail-blur: 8px;
 }
 
 .aether-console.layout-transition {
@@ -488,8 +494,8 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console:not(.minimized):not(.portrait):not(.is-resizing,.layout-transition) .aether-rail:hover::before {
   opacity: 1;
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
   transition: opacity 360ms ease, backdrop-filter 0s, -webkit-backdrop-filter 0s;
 }
 .aether-console:is(.is-resizing,.layout-transition) .aether-rail::before {
@@ -703,8 +709,8 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-console.portrait.menu-open:not(.is-resizing,.layout-transition) .aether-rail {
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--aether-rail-blur, 20px)) saturate(150%);
   transform: translateX(0);
   opacity: 1;
   visibility: visible;
@@ -819,9 +825,9 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-crumb {
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: -.015em;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.02em;
   color: var(--aether-text);
   white-space: nowrap;
   overflow: hidden;
@@ -1017,16 +1023,39 @@ button { -webkit-tap-highlight-color: transparent; }
   will-change: auto;
 }
 
+.aether-content.module-depth-motion {
+  overflow: hidden !important;
+  border-radius: var(--aether-radius-stage, 26px);
+  will-change: transform, opacity;
+}
+
 .aether-handoff-clip {
   position: absolute;
   overflow: hidden;
+  border-radius: var(--aether-radius-stage, 26px);
   pointer-events: none;
-  z-index: 1;
-  will-change: auto;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.aether-console:is(.is-hidden, .minimized, .menu-open, .is-resizing) .aether-handoff-clip {
+  display: none;
 }
 
 .aether-handoff-body {
   position: absolute;
+}
+
+/* Decorative exit layers cannot affect layout, focus, or pointer hit testing. */
+.aether-responsive-exit-text {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--aether-muted);
+  font-size: 11px;
+  z-index: 2;
 }
 
 /* ---------- 5-Edge Resize Handles (Left / Right / Top / Bottom / SE) ---------- */
