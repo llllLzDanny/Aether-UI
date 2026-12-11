@@ -79,6 +79,9 @@ export const BUILTIN_THEMES = {
       '--aether-inset-bg': 'rgba(226, 232, 240, .52)',
       '--aether-backdrop': 'rgba(12, 20, 36, .42)',
       '--aether-brand-mark-shadow': '0 3px 8px -2px rgba(79, 134, 247, .38), 0 1px 2px rgba(15, 23, 42, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(30, 58, 138, .22)',
+      '--aether-control-primary-shadow': '0 8px 22px -5px rgba(79, 134, 247, .52), 0 2px 8px -2px rgba(124, 108, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(30, 58, 138, .22)',
+      '--aether-control-danger-grad': 'linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)',
+      '--aether-control-danger-shadow': '0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22)',
       '--aether-log-bg': '#151d30',
       '--aether-log-text': '#e2eafc'
     },
@@ -146,6 +149,9 @@ export const BUILTIN_THEMES = {
       '--aether-inset-bg': 'rgba(9, 14, 28, .58)',
       '--aether-backdrop': 'rgba(6, 10, 22, .48)',
       '--aether-brand-mark-shadow': '0 3px 8px -2px rgba(79, 134, 247, .38), 0 1px 2px rgba(15, 23, 42, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(30, 58, 138, .22)',
+      '--aether-control-primary-shadow': '0 8px 22px -5px rgba(79, 134, 247, .52), 0 2px 8px -2px rgba(124, 108, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(30, 58, 138, .22)',
+      '--aether-control-danger-grad': 'linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)',
+      '--aether-control-danger-shadow': '0 8px 20px -5px rgba(244, 63, 94, .44), 0 2px 6px -2px rgba(190, 18, 60, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(136, 19, 55, .22)',
       '--aether-log-bg': 'rgba(8, 13, 26, .90)',
       '--aether-log-text': '#dce7fc'
     }
@@ -220,6 +226,9 @@ export const BUILTIN_THEMES = {
       '--aether-inset-bg': 'rgba(238, 226, 208, .52)',
       '--aether-backdrop': 'rgba(36, 26, 18, .42)',
       '--aether-brand-mark-shadow': '0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22)',
+      '--aether-control-primary-shadow': '0 8px 22px -5px rgba(230, 165, 109, .44), 0 2px 8px -2px rgba(192, 120, 70, .30), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(120, 80, 45, .20)',
+      '--aether-control-danger-grad': 'linear-gradient(135deg, #e0836a 0%, #c0553f 100%)',
+      '--aether-control-danger-shadow': '0 8px 20px -5px rgba(192, 85, 63, .40), 0 2px 6px -2px rgba(140, 50, 35, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(120, 40, 25, .22)',
       '--aether-log-bg': '#302a24',
       '--aether-log-text': '#f2e6d5'
     },
@@ -287,6 +296,9 @@ export const BUILTIN_THEMES = {
       '--aether-inset-bg': 'rgba(28, 23, 18, .58)',
       '--aether-backdrop': 'rgba(16, 12, 9, .48)',
       '--aether-brand-mark-shadow': '0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22)',
+      '--aether-control-primary-shadow': '0 8px 22px -5px rgba(230, 165, 109, .44), 0 2px 8px -2px rgba(192, 120, 70, .30), inset 0 1px 1px rgba(255, 255, 255, .44), inset 0 -2px 4px rgba(120, 80, 45, .20)',
+      '--aether-control-danger-grad': 'linear-gradient(135deg, #e0836a 0%, #c0553f 100%)',
+      '--aether-control-danger-shadow': '0 8px 20px -5px rgba(192, 85, 63, .40), 0 2px 6px -2px rgba(140, 50, 35, .24), inset 0 1px 1px rgba(255, 255, 255, .38), inset 0 -2px 4px rgba(120, 40, 25, .22)',
       '--aether-log-bg': 'rgba(36, 33, 29, .92)',
       '--aether-log-text': '#f2e6d5'
     }

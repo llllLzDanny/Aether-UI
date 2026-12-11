@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha9 · 按钮族对齐 Console · 2026-12-12
+
+- `.aether-btn` / `.primary` / `.danger` 的 rest / hover / active / disabled 四种状态与 Console beta104 计算样式完全一致（padding、字号、字重、gap、阴影、transition）。
+- 新增 `--aether-control-shadow`、`--aether-control-primary-shadow`、`--aether-control-danger-grad/shadow`，仅作用于按钮，避免影响品牌标、日历等既有消费者。
+- 按钮禁用态改为 Console 的 `opacity .35` + 对应阴影；基础按钮 hover 不再抬升阴影。
+- 视觉基线按有意变更更新（124 值 × 明暗）；conformance 降至 11 处（input 5 / card 6，结构差异待决）。
+
 ## 2.0.0-alpha8 · 外壳插槽 · 2026-12-11
 
 - `createAetherConsole` 新增 `brand.mark`（消费方自有 SVG/HTML Logo）与 `railFooter`（侧栏底部自定义内容），未提供时保持原图标与留白。

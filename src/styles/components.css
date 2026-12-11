@@ -95,23 +95,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 37px;
-  padding: 0 15px;
+  padding: 9px 13px;
   border: 0;
   border-radius: 14px;
   background: var(--aether-btn-bg);
   color: var(--aether-text);
-  font-size: 12.5px;
-  font-weight: 600;
-  box-shadow: var(--aether-btn-shadow);
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: var(--aether-control-shadow);
   cursor: pointer;
   user-select: none;
-  transition: background 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  transition: transform 150ms ease, box-shadow 180ms ease, filter 160ms ease;
 }
 
 .aether-btn:hover:not(:disabled) {
-  box-shadow: var(--aether-card-shadow-hover);
+  box-shadow: var(--aether-control-shadow);
 }
 
 .aether-btn:not(.primary):not(.danger):hover:not(:disabled) {
@@ -131,11 +131,13 @@
 .aether-btn.primary {
   background: var(--aether-primary-grad);
   color: var(--aether-primary-ink, #ffffff);
-  box-shadow: var(--aether-primary-shadow);
+  box-shadow: var(--aether-control-primary-shadow);
 }
 
-.aether-btn.primary:hover:not(:disabled) {
+.aether-btn.primary:hover:not(:disabled),
+.aether-btn.primary:active:not(:disabled) {
   background: var(--aether-primary-grad-hover);
+  box-shadow: var(--aether-control-primary-shadow);
 }
 
 .aether-btn.ghost {
@@ -145,9 +147,14 @@
 }
 
 .aether-btn.danger {
-  background: var(--aether-danger-grad);
+  background: var(--aether-control-danger-grad);
   color: #ffffff;
-  box-shadow: var(--aether-danger-shadow);
+  box-shadow: var(--aether-control-danger-shadow);
+}
+
+.aether-btn.danger:hover:not(:disabled),
+.aether-btn.danger:active:not(:disabled) {
+  box-shadow: var(--aether-control-danger-shadow);
 }
 
 .aether-btn.sm {
@@ -158,18 +165,22 @@
 }
 
 .aether-btn:disabled {
-  opacity: 1;
+  opacity: .35;
   background: var(--aether-btn-disabled-bg);
   color: var(--aether-btn-disabled-color);
-  box-shadow: var(--aether-btn-disabled-shadow);
+  box-shadow: var(--aether-control-shadow);
   cursor: not-allowed;
+}
+
+.aether-btn.danger:disabled {
+  box-shadow: var(--aether-btn-disabled-shadow);
 }
 
 .aether-btn.primary:disabled {
   opacity: 1;
   background: var(--aether-primary-disabled-bg);
   color: var(--aether-primary-disabled-color);
-  box-shadow: var(--aether-primary-disabled-shadow);
+  box-shadow: var(--aether-control-primary-shadow);
 }
 
 /* ---------- Recessed Tactile Inputs ---------- */
