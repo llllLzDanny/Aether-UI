@@ -1,4 +1,4 @@
-/*! Aether UI v2.0.0-alpha4 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.0.0-alpha5 | theme: amber | MIT License | Author: Danny Liang */
 /* ---------- Aether Amber (琥珀暖金) — Light ---------- */
 :host([data-aether-theme="amber"][data-theme="light"]),
 .aether-console[data-aether-theme="amber"][data-theme="light"],
@@ -36,6 +36,30 @@
   --aether-ring-stop-1: #f4ac78;
   --aether-ring-stop-2: #fff4cf;
   --aether-ring-stop-3: #ffdc9d;
+  --aether-success: #4f8f62;
+  --aether-success-ink: #2f6b45;
+  --aether-success-soft: rgba(79, 143, 98, .14);
+  --aether-success-strong: #5aa06e;
+  --aether-success-grad: linear-gradient(135deg, #5aa06e, #4f8f62);
+  --aether-warn: #c07a12;
+  --aether-warn-ink: #8a5510;
+  --aether-warn-strong: #d59a3f;
+  --aether-warn-soft: rgba(192, 122, 18, .16);
+  --aether-danger: #c0553f;
+  --aether-danger-soft: rgba(192, 85, 63, .15);
+  --aether-danger-grad: linear-gradient(135deg, #d96a4f 0%, #c0553f 100%);
+  --aether-danger-shadow: 0 8px 18px -6px rgba(192, 85, 63, .40), inset 0 1px 1px rgba(255, 255, 255, .36);
+  --aether-log-error: #b4462f;
+  --aether-log-success: #3f7d55;
+  --aether-log-warning: #9a6a1f;
+  --aether-scroll-thumb: rgba(120, 100, 78, .34);
+  --aether-scroll-thumb-hover: rgba(100, 80, 58, .56);
+  --aether-scroll-thumb-active: rgba(80, 62, 42, .76);
+  --aether-scroll-track-hover: rgba(150, 125, 95, .10);
+  --aether-select-option-bg: linear-gradient(135deg, #5b4a38, #3f342a);
+  --aether-inset-bg: rgba(238, 226, 208, .52);
+  --aether-backdrop: rgba(36, 26, 18, .42);
+  --aether-brand-mark-shadow: 0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22);
   --aether-log-bg: #302a24;
   --aether-log-text: #f2e6d5;
   color-scheme: light;
@@ -78,6 +102,30 @@
   --aether-ring-stop-1: #c58a56;
   --aether-ring-stop-2: #f3cd98;
   --aether-ring-stop-3: #e6a56d;
+  --aether-success: #4f8f62;
+  --aether-success-ink: #8cc7a0;
+  --aether-success-soft: rgba(79, 143, 98, .14);
+  --aether-success-strong: #5aa06e;
+  --aether-success-grad: linear-gradient(135deg, #5aa06e, #4f8f62);
+  --aether-warn: #c07a12;
+  --aether-warn-ink: #e0a24a;
+  --aether-warn-strong: #d59a3f;
+  --aether-warn-soft: rgba(192, 122, 18, .16);
+  --aether-danger: #c0553f;
+  --aether-danger-soft: rgba(192, 85, 63, .15);
+  --aether-danger-grad: linear-gradient(135deg, #d96a4f 0%, #c0553f 100%);
+  --aether-danger-shadow: 0 8px 18px -6px rgba(192, 85, 63, .34), inset 0 1px 1px rgba(255, 255, 255, .36);
+  --aether-log-error: #d97a63;
+  --aether-log-success: #6fb98a;
+  --aether-log-warning: #d0a35a;
+  --aether-scroll-thumb: rgba(215, 195, 165, .28);
+  --aether-scroll-thumb-hover: rgba(230, 215, 190, .50);
+  --aether-scroll-thumb-active: rgba(240, 230, 210, .72);
+  --aether-scroll-track-hover: rgba(200, 180, 150, .09);
+  --aether-select-option-bg: linear-gradient(135deg, #5b4a38, #3f342a);
+  --aether-inset-bg: rgba(28, 23, 18, .58);
+  --aether-backdrop: rgba(16, 12, 9, .48);
+  --aether-brand-mark-shadow: 0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22);
   --aether-log-bg: rgba(36, 33, 29, .92);
   --aether-log-text: #f2e6d5;
   color-scheme: dark;

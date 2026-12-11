@@ -1,8 +1,20 @@
 {
   "note": "Ratchet baseline. Counts may only go down; raising a number needs an explicit exception.",
   "files": {
-    "src/styles/core.css": { "hex": 8, "rgba": 32, "themeConditional": 1 },
-    "src/styles/components.css": { "hex": 35, "rgba": 37, "themeConditional": 0 },
-    "src/styles/aura.css": { "hex": 3, "rgba": 2, "themeConditional": 0 }
+    "src/styles/core.css": {
+      "hex": 2,
+      "rgba": 16,
+      "themeConditional": 0
+    },
+    "src/styles/components.css": {
+      "hex": 11,
+      "rgba": 29,
+      "themeConditional": 0
+    },
+    "src/styles/aura.css": {
+      "hex": 3,
+      "rgba": 2,
+      "themeConditional": 0
+    }
   }
 }

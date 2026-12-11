@@ -1,4 +1,4 @@
-/*! Aether UI v2.0.0-alpha4 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.0.0-alpha5 | theme: amber | MIT License | Author: Danny Liang */
 /* ---------- Aether Amber (琥珀暖金) — Light ---------- */
 :host([data-aether-theme="amber"][data-theme="light"]),
 .aether-console[data-aether-theme="amber"][data-theme="light"],
@@ -36,6 +36,30 @@
   --aether-ring-stop-1: #f4ac78;
   --aether-ring-stop-2: #fff4cf;
   --aether-ring-stop-3: #ffdc9d;
+  --aether-success: #4f8f62;
+  --aether-success-ink: #2f6b45;
+  --aether-success-soft: rgba(79, 143, 98, .14);
+  --aether-success-strong: #5aa06e;
+  --aether-success-grad: linear-gradient(135deg, #5aa06e, #4f8f62);
+  --aether-warn: #c07a12;
+  --aether-warn-ink: #8a5510;
+  --aether-warn-strong: #d59a3f;
+  --aether-warn-soft: rgba(192, 122, 18, .16);
+  --aether-danger: #c0553f;
+  --aether-danger-soft: rgba(192, 85, 63, .15);
+  --aether-danger-grad: linear-gradient(135deg, #d96a4f 0%, #c0553f 100%);
+  --aether-danger-shadow: 0 8px 18px -6px rgba(192, 85, 63, .40), inset 0 1px 1px rgba(255, 255, 255, .36);
+  --aether-log-error: #b4462f;
+  --aether-log-success: #3f7d55;
+  --aether-log-warning: #9a6a1f;
+  --aether-scroll-thumb: rgba(120, 100, 78, .34);
+  --aether-scroll-thumb-hover: rgba(100, 80, 58, .56);
+  --aether-scroll-thumb-active: rgba(80, 62, 42, .76);
+  --aether-scroll-track-hover: rgba(150, 125, 95, .10);
+  --aether-select-option-bg: linear-gradient(135deg, #5b4a38, #3f342a);
+  --aether-inset-bg: rgba(238, 226, 208, .52);
+  --aether-backdrop: rgba(36, 26, 18, .42);
+  --aether-brand-mark-shadow: 0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22);
   --aether-log-bg: #302a24;
   --aether-log-text: #f2e6d5;
   color-scheme: light;
@@ -78,6 +102,30 @@
   --aether-ring-stop-1: #c58a56;
   --aether-ring-stop-2: #f3cd98;
   --aether-ring-stop-3: #e6a56d;
+  --aether-success: #4f8f62;
+  --aether-success-ink: #8cc7a0;
+  --aether-success-soft: rgba(79, 143, 98, .14);
+  --aether-success-strong: #5aa06e;
+  --aether-success-grad: linear-gradient(135deg, #5aa06e, #4f8f62);
+  --aether-warn: #c07a12;
+  --aether-warn-ink: #e0a24a;
+  --aether-warn-strong: #d59a3f;
+  --aether-warn-soft: rgba(192, 122, 18, .16);
+  --aether-danger: #c0553f;
+  --aether-danger-soft: rgba(192, 85, 63, .15);
+  --aether-danger-grad: linear-gradient(135deg, #d96a4f 0%, #c0553f 100%);
+  --aether-danger-shadow: 0 8px 18px -6px rgba(192, 85, 63, .34), inset 0 1px 1px rgba(255, 255, 255, .36);
+  --aether-log-error: #d97a63;
+  --aether-log-success: #6fb98a;
+  --aether-log-warning: #d0a35a;
+  --aether-scroll-thumb: rgba(215, 195, 165, .28);
+  --aether-scroll-thumb-hover: rgba(230, 215, 190, .50);
+  --aether-scroll-thumb-active: rgba(240, 230, 210, .72);
+  --aether-scroll-track-hover: rgba(200, 180, 150, .09);
+  --aether-select-option-bg: linear-gradient(135deg, #5b4a38, #3f342a);
+  --aether-inset-bg: rgba(28, 23, 18, .58);
+  --aether-backdrop: rgba(16, 12, 9, .48);
+  --aether-brand-mark-shadow: 0 3px 8px -2px rgba(230, 165, 109, .38), 0 1px 2px rgba(89, 67, 50, .14), inset 0 1px 1px rgba(255, 255, 255, .52), inset 0 -2px 3px rgba(89, 67, 50, .22);
   --aether-log-bg: rgba(36, 33, 29, .92);
   --aether-log-text: #f2e6d5;
   color-scheme: dark;
@@ -394,11 +442,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border-radius: 13px;
   background: var(--aether-primary-grad);
   color: var(--aether-primary-ink, #ffffff);
-  box-shadow:
-    0 3px 8px -2px rgba(79, 134, 247, .38),
-    0 1px 2px rgba(15, 23, 42, .14),
-    inset 0 1px 1px rgba(255, 255, 255, .52),
-    inset 0 -2px 3px rgba(30, 58, 138, .22);
+  box-shadow: var(--aether-brand-mark-shadow);
 }
 
 .aether-brand-text {
@@ -544,7 +588,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--aether-success-strong);
   box-shadow: 0 0 8px rgba(34, 197, 94, .65);
 }
 
@@ -792,11 +836,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console .aether-scrollbar:hover,
 .aether-console .aether-scrollbar.dragging {
-  background: rgba(112, 134, 170, .10);
+  background: var(--aether-scroll-track-hover);
 }
 .aether-console[data-theme="dark"] .aether-scrollbar:hover,
 .aether-console[data-theme="dark"] .aether-scrollbar.dragging {
-  background: rgba(186, 206, 242, .09);
+  background: var(--aether-scroll-track-hover);
 }
 .aether-console .aether-scrollbar-thumb {
   position: absolute;
@@ -819,7 +863,7 @@ button { -webkit-tap-highlight-color: transparent; }
   left: 3px;
   right: 3px;
   border-radius: 99px;
-  background: rgba(78, 100, 138, .34);
+  background: var(--aether-scroll-thumb);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .42);
   transition: left .16s ease, right .16s ease, background-color .16s ease, box-shadow .16s ease;
 }
@@ -827,26 +871,26 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console .aether-scrollbar:hover .aether-scrollbar-thumb::before {
   left: 2px;
   right: 2px;
-  background: rgba(58, 80, 120, .56);
+  background: var(--aether-scroll-thumb-hover);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .55), 0 2px 6px rgba(26, 40, 71, .16);
 }
 .aether-console .aether-scrollbar.dragging .aether-scrollbar-thumb::before {
   left: 1.5px;
   right: 1.5px;
-  background: rgba(42, 62, 100, .76);
+  background: var(--aether-scroll-thumb-active);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .62), 0 2px 8px rgba(26, 40, 71, .24);
 }
 .aether-console[data-theme="dark"] .aether-scrollbar-thumb::before {
-  background: rgba(190, 210, 245, .28);
+  background: var(--aether-scroll-thumb);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .14);
 }
 .aether-console[data-theme="dark"].content-scrolling .aether-scrollbar-thumb::before,
 .aether-console[data-theme="dark"] .aether-scrollbar:hover .aether-scrollbar-thumb::before {
-  background: rgba(210, 226, 255, .50);
+  background: var(--aether-scroll-thumb-hover);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .24), 0 2px 6px rgba(0, 0, 0, .32);
 }
 .aether-console[data-theme="dark"] .aether-scrollbar.dragging .aether-scrollbar-thumb::before {
-  background: rgba(228, 239, 255, .72);
+  background: var(--aether-scroll-thumb-active);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .34), 0 2px 8px rgba(0, 0, 0, .42);
 }
 .aether-to-top {
@@ -1047,15 +1091,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-nav-item.active[data-aether-pressed] { background: transparent; }
 
-/* Retain LaiKe's four-layer brand relief with warm shadows for Amber. */
-.aether-console[data-aether-theme="amber"] .aether-brand-mark {
-  box-shadow:
-    0 3px 8px -2px rgba(230, 165, 109, .38),
-    0 1px 2px rgba(89, 67, 50, .14),
-    inset 0 1px 1px rgba(255, 255, 255, .52),
-    inset 0 -2px 3px rgba(89, 67, 50, .22);
-}
-
 .aether-console {
   --aether-menu-shadow: var(--aether-window-shadow);
 }
@@ -1080,16 +1115,16 @@ button { -webkit-tap-highlight-color: transparent; }
 /* Aether Geometry / Depth / Pulse */
 .aether-console.portrait:not(.minimized) { border-radius:26px; }
 .aether-page-state { color:var(--aether-muted); font-size:11px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.aether-page-state[data-tone="ok"] { color:#10b981; }
-.aether-page-state[data-tone="warn"] { color:#d97706; }
+.aether-page-state[data-tone="ok"] { color:var(--aether-success); }
+.aether-page-state[data-tone="warn"] { color:var(--aether-warn-strong); }
 .aether-shortcuts { display:flex; gap:6px; }
 .aether-shortcuts:empty,.aether-console.portrait .aether-shortcuts,.aether-console.portrait .aether-page-state { display:none; }
-.aether-nav-item.task-running::after { content:""; width:6px;height:6px;border-radius:50%;background:#10b981;flex:none; }
+.aether-nav-item.task-running::after { content:""; width:6px;height:6px;border-radius:50%;background:var(--aether-success);flex:none; }
 .aether-rail-foot { font-size:11px; }
-.aether-dot-live { background:#10b981; }
+.aether-dot-live { background:var(--aether-success); }
 .aether-to-top { border-radius:14px; background:var(--aether-float-bg); box-shadow:var(--aether-float-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; }
 .aether-console.minimized .aether-page-state,.aether-console.minimized .aether-shortcuts { display:none; }
-.aether-console[data-task-state="paused"] .aether-pill-dot { background:#d97706; }
+.aether-console[data-task-state="paused"] .aether-pill-dot { background:var(--aether-warn-strong); }
 .aether-page-stage { min-width:0; }
 
 
@@ -1240,9 +1275,9 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-btn.danger {
-  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  background: var(--aether-danger-grad);
   color: #ffffff;
-  box-shadow: 0 8px 18px -6px rgba(225, 29, 72, .45), inset 0 1px 1px rgba(255, 255, 255, .36);
+  box-shadow: var(--aether-danger-shadow);
 }
 
 .aether-btn.sm {
@@ -1564,25 +1599,23 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-pill.done {
-  background: rgba(16, 185, 129, .14);
-  color: #047857;
+  background: var(--aether-success-soft);
+  color: var(--aether-success-ink);
 }
 
 .aether-pill.done .aether-pill-dot {
-  background: #10b981;
+  background: var(--aether-success);
 }
 
 .aether-pill.warn {
-  background: rgba(245, 158, 11, .16);
-  color: #b45309;
+  background: var(--aether-warn-soft);
+  color: var(--aether-warn-ink);
 }
 
 .aether-pill.warn .aether-pill-dot {
-  background: #f59e0b;
+  background: var(--aether-warn);
 }
 
-.aether-console[data-theme="dark"] .aether-pill.done { color: #34d399; }
-.aether-console[data-theme="dark"] .aether-pill.warn { color: #fbbf24; }
 
 .aether-pill[hidden],
 .aether-island-progress[hidden] {
@@ -1704,12 +1737,12 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .aether-toast.success .aether-toast-glyph {
   color: #ffffff;
-  background: linear-gradient(135deg, #22c55e, #10b981);
+  background: var(--aether-success-grad);
 }
 
 .aether-toast.error .aether-toast-glyph {
   color: #ffffff;
-  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  background: var(--aether-danger-grad);
 }
 
 /* ---------- Smooth Accordion Details ---------- */
@@ -1763,9 +1796,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-virtual-queue,.aether-incremental-log { max-height: 240px; overflow:auto; border-radius:12px; background:var(--aether-input-bg); }
 .aether-queue-row { box-sizing:border-box; display:flex; align-items:center; padding:0 12px; overflow:hidden; border-bottom:1px solid var(--aether-line); }
 .aether-log-row { padding:4px 10px; font-family:monospace; overflow-wrap:anywhere; }
-.aether-log-row[data-level="error"] {color:#dc2626}
-.aether-log-row[data-level="success"] {color:#15945a}
-.aether-log-row[data-level="warning"] {color:#b7791f}
+.aether-log-row[data-level="error"] {color:var(--aether-log-error)}
+.aether-log-row[data-level="success"] {color:var(--aether-log-success)}
+.aether-log-row[data-level="warning"] {color:var(--aether-log-warning)}
 .aether-calendar { display:grid; gap:8px; width:100%; max-width:340px; }
 .aether-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; gap:2px 0; }
 .aether-calendar-day { border:0; background:transparent; color:var(--aether-text); min-height:32px; cursor:pointer; }
@@ -1872,7 +1905,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-fused-side + .aether-fused-side { border-inline-start:1px solid var(--aether-line); }
 .aether-fused-part { border:0; background:transparent; color:var(--aether-text); font-variant-numeric:tabular-nums; cursor:pointer; padding:5px; border-radius:8px; }
 .aether-fused-part[aria-pressed="true"] { color:var(--aether-accent); background:var(--aether-accent-soft); }
-.aether-fused-error { color:#dc2626; font-size:12px; }
+.aether-fused-error { color:var(--aether-log-error); font-size:12px; }
 .aether-fused-error:empty { display:none; }
 .aether-fused-panel > .aether-btn { justify-self:end; }
 .aether-datetime-range .aether-calendar-trigger { white-space:normal; overflow-wrap:anywhere; }
@@ -1889,7 +1922,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console.portrait .aether-field.horizontal { grid-template-columns:1fr; }
 .aether-textarea { min-height:108px; resize:vertical; }
 :is(.aether-input,.aether-select,.aether-textarea):disabled { opacity:.5;cursor:not-allowed; }
-:is(.aether-input,.aether-select,.aether-textarea)[aria-invalid="true"] { border-color:#e11d48;box-shadow:0 0 0 3px #e11d4826,var(--aether-input-shadow); }
+:is(.aether-input,.aether-select,.aether-textarea)[aria-invalid="true"] { border-color:var(--aether-danger);box-shadow:0 0 0 3px var(--aether-danger-soft),var(--aether-input-shadow); }
 .aether-select { appearance:none; padding-right:32px; background-image:linear-gradient(45deg,transparent 50%,var(--aether-muted) 50%),linear-gradient(135deg,var(--aether-muted) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat; }
 .aether-btn.tiny { min-height:26px;padding:0 8px;font-size:11px; }
 .aether-btn.big { min-height:44px; }
@@ -1990,7 +2023,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .aether-select option::checkmark {
     order: 1;
     margin-inline-start: auto;
-    color: #10b981;
+    color: var(--aether-success);
   }
   .aether-select option:not(:disabled):not(:checked):hover,
   .aether-select option:not(:disabled):not(:checked):focus-visible {
@@ -2006,7 +2039,7 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .aether-console[data-theme="dark"] .aether-select option:checked,
   .aether-console[data-theme="dark"] .aether-select option:not(:disabled):not(:checked):is(:hover, :focus-visible) {
-    background: linear-gradient(135deg, #404b61, #303b50);
+    background: var(--aether-select-option-bg);
     box-shadow: 0 7px 14px -10px rgba(0, 0, 0, .58), var(--aether-relief-edge, inset 0 1px 0 rgba(255, 255, 255, .14));
   }
   .aether-select option:focus-visible {
@@ -2034,7 +2067,7 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 5px 12px;
   border-radius: 10px;
   border: 0;
-  background: rgba(226, 232, 240, .52);
+  background: var(--aether-inset-bg);
   color: var(--aether-muted);
   font-weight: 600;
   box-shadow:
@@ -2043,7 +2076,7 @@ button { -webkit-tap-highlight-color: transparent; }
     0 1px 0 rgba(255, 255, 255, .85);
 }
 .aether-console[data-theme="dark"] .aether-inset-pill {
-  background: rgba(9, 14, 28, .58);
+  background: var(--aether-inset-bg);
   box-shadow:
     inset 0 2px 6px rgba(0, 0, 0, .52),
     inset 0 1px 2px rgba(0, 0, 0, .38),
@@ -2065,7 +2098,7 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 .aether-console dialog::backdrop {
-  background: rgba(12, 20, 36, .42);
+  background: var(--aether-backdrop);
   opacity: 0;
   transition: opacity 220ms ease, display 220ms allow-discrete, overlay 220ms allow-discrete;
 }
@@ -2136,11 +2169,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console[data-theme="dark"] .aether-select-option[aria-selected="true"],
 .aether-console[data-theme="dark"] .aether-select-option:not(:disabled):is(:hover, :focus-visible) {
-  background: linear-gradient(135deg, #404b61, #303b50);
+  background: var(--aether-select-option-bg);
   box-shadow: 0 7px 14px -10px rgba(0, 0, 0, .58), var(--aether-relief-edge, inset 0 1px 0 rgba(255, 255, 255, .14));
 }
 .aether-console .aether-select-option:disabled { opacity: .4; cursor: not-allowed; }
-.aether-console .aether-select-check { color: #10b981; font-weight: 700; font-size: 13px; }
+.aether-console .aether-select-check { color: var(--aether-success); font-weight: 700; font-size: 13px; }
 .aether-console input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
@@ -2264,7 +2297,7 @@ button { -webkit-tap-highlight-color: transparent; }
   opacity: 0;
   transition: opacity 200ms ease;
 }
-.aether-console[data-theme="dark"] .aether-confirm-backdrop { background: rgba(6, 10, 22, .48); }
+.aether-console[data-theme="dark"] .aether-confirm-backdrop { background: var(--aether-backdrop); }
 .aether-confirm-backdrop.in { opacity: 1; }
 .aether-confirm-dialog {
   position: relative;

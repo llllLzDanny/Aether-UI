@@ -167,11 +167,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border-radius: 13px;
   background: var(--aether-primary-grad);
   color: var(--aether-primary-ink, #ffffff);
-  box-shadow:
-    0 3px 8px -2px rgba(79, 134, 247, .38),
-    0 1px 2px rgba(15, 23, 42, .14),
-    inset 0 1px 1px rgba(255, 255, 255, .52),
-    inset 0 -2px 3px rgba(30, 58, 138, .22);
+  box-shadow: var(--aether-brand-mark-shadow);
 }
 
 .aether-brand-text {
@@ -317,7 +313,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--aether-success-strong);
   box-shadow: 0 0 8px rgba(34, 197, 94, .65);
 }
 
@@ -565,11 +561,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console .aether-scrollbar:hover,
 .aether-console .aether-scrollbar.dragging {
-  background: rgba(112, 134, 170, .10);
+  background: var(--aether-scroll-track-hover);
 }
 .aether-console[data-theme="dark"] .aether-scrollbar:hover,
 .aether-console[data-theme="dark"] .aether-scrollbar.dragging {
-  background: rgba(186, 206, 242, .09);
+  background: var(--aether-scroll-track-hover);
 }
 .aether-console .aether-scrollbar-thumb {
   position: absolute;
@@ -592,7 +588,7 @@ button { -webkit-tap-highlight-color: transparent; }
   left: 3px;
   right: 3px;
   border-radius: 99px;
-  background: rgba(78, 100, 138, .34);
+  background: var(--aether-scroll-thumb);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .42);
   transition: left .16s ease, right .16s ease, background-color .16s ease, box-shadow .16s ease;
 }
@@ -600,26 +596,26 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-console .aether-scrollbar:hover .aether-scrollbar-thumb::before {
   left: 2px;
   right: 2px;
-  background: rgba(58, 80, 120, .56);
+  background: var(--aether-scroll-thumb-hover);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .55), 0 2px 6px rgba(26, 40, 71, .16);
 }
 .aether-console .aether-scrollbar.dragging .aether-scrollbar-thumb::before {
   left: 1.5px;
   right: 1.5px;
-  background: rgba(42, 62, 100, .76);
+  background: var(--aether-scroll-thumb-active);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .62), 0 2px 8px rgba(26, 40, 71, .24);
 }
 .aether-console[data-theme="dark"] .aether-scrollbar-thumb::before {
-  background: rgba(190, 210, 245, .28);
+  background: var(--aether-scroll-thumb);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .14);
 }
 .aether-console[data-theme="dark"].content-scrolling .aether-scrollbar-thumb::before,
 .aether-console[data-theme="dark"] .aether-scrollbar:hover .aether-scrollbar-thumb::before {
-  background: rgba(210, 226, 255, .50);
+  background: var(--aether-scroll-thumb-hover);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .24), 0 2px 6px rgba(0, 0, 0, .32);
 }
 .aether-console[data-theme="dark"] .aether-scrollbar.dragging .aether-scrollbar-thumb::before {
-  background: rgba(228, 239, 255, .72);
+  background: var(--aether-scroll-thumb-active);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .34), 0 2px 8px rgba(0, 0, 0, .42);
 }
 .aether-to-top {
@@ -820,15 +816,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-nav-item.active[data-aether-pressed] { background: transparent; }
 
-/* Retain LaiKe's four-layer brand relief with warm shadows for Amber. */
-.aether-console[data-aether-theme="amber"] .aether-brand-mark {
-  box-shadow:
-    0 3px 8px -2px rgba(230, 165, 109, .38),
-    0 1px 2px rgba(89, 67, 50, .14),
-    inset 0 1px 1px rgba(255, 255, 255, .52),
-    inset 0 -2px 3px rgba(89, 67, 50, .22);
-}
-
 .aether-console {
   --aether-menu-shadow: var(--aether-window-shadow);
 }
@@ -853,14 +840,14 @@ button { -webkit-tap-highlight-color: transparent; }
 /* Aether Geometry / Depth / Pulse */
 .aether-console.portrait:not(.minimized) { border-radius:26px; }
 .aether-page-state { color:var(--aether-muted); font-size:11px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.aether-page-state[data-tone="ok"] { color:#10b981; }
-.aether-page-state[data-tone="warn"] { color:#d97706; }
+.aether-page-state[data-tone="ok"] { color:var(--aether-success); }
+.aether-page-state[data-tone="warn"] { color:var(--aether-warn-strong); }
 .aether-shortcuts { display:flex; gap:6px; }
 .aether-shortcuts:empty,.aether-console.portrait .aether-shortcuts,.aether-console.portrait .aether-page-state { display:none; }
-.aether-nav-item.task-running::after { content:""; width:6px;height:6px;border-radius:50%;background:#10b981;flex:none; }
+.aether-nav-item.task-running::after { content:""; width:6px;height:6px;border-radius:50%;background:var(--aether-success);flex:none; }
 .aether-rail-foot { font-size:11px; }
-.aether-dot-live { background:#10b981; }
+.aether-dot-live { background:var(--aether-success); }
 .aether-to-top { border-radius:14px; background:var(--aether-float-bg); box-shadow:var(--aether-float-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; }
 .aether-console.minimized .aether-page-state,.aether-console.minimized .aether-shortcuts { display:none; }
-.aether-console[data-task-state="paused"] .aether-pill-dot { background:#d97706; }
+.aether-console[data-task-state="paused"] .aether-pill-dot { background:var(--aether-warn-strong); }
 .aether-page-stage { min-width:0; }

@@ -1,5 +1,13 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha5 · 主题纯度 · 2026-12-11
+
+- 新增 24 个语义/材质 token：success / warn / danger（含 ink、soft、grad、shadow）、日志级别色、滚动条、深色下拉材质、内凹槽、遮罩与品牌标阴影。
+- 组件 CSS 改用 token：状态胶囊、进度条、日志、校验错误、下拉对勾、滚动条、内凹胶囊、弹窗遮罩、品牌标阴影；删除 Amber 专用阴影条件规则。
+- 纯度棘轮收紧：core.css hex 8→2、rgba 32→16、主题条件 1→0；components.css hex 35→11、rgba 37→29。
+- Iris 80 个计算 token 与 8 组组件计算样式与 beta104 基线一致（仅序列化空白差异）；Amber 语义色改暖。
+- 验证：27 项单测、对比度/纯度门禁、浏览器场景通过。
+
 ## 2.0.0-alpha4 · Token 单源 · 2026-12-11
 
 - 颜色块改由 `src/tokens/themes.js` 生成（`scripts/render-theme.mjs`），删除手写的 `src/styles/themes.css`；共享结构 token 移入 `src/styles/structure.css`。
