@@ -9,13 +9,16 @@
 import fs from 'node:fs';
 
 const { chromium } = await import(process.env.AETHER_PLAYWRIGHT || 'playwright-core');
-const baselineFile = new URL('./contracts/iris-visual-baseline.json', import.meta.url);
+const themeArg = process.argv.find((arg) => arg.startsWith('--theme='))?.split('=')[1];
+const theme = themeArg === 'amber' ? 'amber' : 'iris';
+const baselineFile = new URL(`./contracts/${theme}-visual-baseline.json`, import.meta.url);
 const update = process.argv.includes('--update');
 
 const browser = await chromium.launch({ executablePath: process.env.AETHER_CHROME || undefined, headless: true, args: ['--allow-file-access-from-files'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto(new URL('../examples/playground.html', import.meta.url).href);
+await page.goto(new URL(`../examples/playground.html?theme=${theme}`, import.meta.url).href);
 await page.waitForFunction(() => window.__aetherPlayground);
+await page.waitForTimeout(300);
 
 async function capture(mode) {
   await page.evaluate((mode) => {
@@ -73,7 +76,7 @@ const normalized = { light: flatten(current.light), dark: flatten(current.dark) 
 
 if (update || !fs.existsSync(baselineFile)) {
   fs.writeFileSync(baselineFile, JSON.stringify(normalized, null, 2) + '\n');
-  console.log(`visual baseline written (${Object.keys(normalized.light).length} values per mode)`);
+  console.log(`[${theme}] visual baseline written (${Object.keys(normalized.light).length} values per mode)`);
   process.exit(0);
 }
 
@@ -90,4 +93,4 @@ if (diffs.length) {
   console.error('visual baseline failed (' + diffs.length + ' differences)\n- ' + diffs.join('\n- '));
   process.exit(1);
 }
-console.log(`visual baseline ok (${Object.keys(baseline.light).length} values x 2 modes)`);
+console.log(`[${theme}] visual baseline ok (${Object.keys(baseline.light).length} values x 2 modes)`);

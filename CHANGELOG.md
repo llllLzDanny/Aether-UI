@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha7 · Amber 视觉基线与双主题 Playground · 2026-12-12
+
+- `examples/playground.html` 支持 `?theme=amber`：按查询参数动态加载 `dist/amber`，用于 Amber 截图与 QA。
+- 新增 `tests/contracts/amber-visual-baseline.json`：Amber 明暗各 126 个计算值（token + 组件 + 过渡），与 Iris 同等覆盖。
+- `npm run test:visual` 默认 Iris，`npm run test:visual:amber` 对照 Amber；两条基线均通过。
+- 说明：Amber 的 stage/card/elevated 层次、语义色与对比度现在都有逐值锁定的回归证据。
+
 ## 2.1.0-alpha6 · 公共 API 索引 · 2026-12-12
 
 - 新增 `docs/API.md`：产物布局、引入方式、主题/模式、外壳选项与返回 API、组件工厂、动效、几何、桥接产物、版本契约、Console 当前消费清单。

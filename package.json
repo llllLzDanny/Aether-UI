@@ -1,6 +1,6 @@
 {
   "name": "aether-ui",
-  "version": "2.1.0-alpha6",
+  "version": "2.1.0-alpha7",
   "description": "Neumorphic materiality meets AI thinking aura — a standalone Shadow DOM UI system for Tampermonkey & userscripts.",
   "type": "module",
   "main": "./dist/iris/aether-ui.esm.js",
@@ -38,7 +38,8 @@
     "check:docs": "node scripts/check-docs.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:purity": "node scripts/check-purity.mjs",
-    "test:visual": "node tests/visual.mjs"
+    "test:visual": "node tests/visual.mjs",
+    "test:visual:amber": "node tests/visual.mjs --theme=amber"
   },
   "keywords": [
     "userscript",
