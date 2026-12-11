@@ -1,0 +1,8 @@
+{
+  "note": "Iris is the frozen Console visual baseline. These ratios must not change without an explicit, approved design change.",
+  "pairs": ["text", "muted", "muted2", "accent", "primaryText"],
+  "ratios": {
+    "light": { "text": 17.85, "muted": 6.20, "muted2": 3.46, "accent": 3.45, "primaryText": 3.45 },
+    "dark": { "text": 15.70, "muted": 7.30, "muted2": 4.34, "accent": 6.82, "primaryText": 3.45 }
+  }
+}

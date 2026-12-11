@@ -1,5 +1,5 @@
-/*! Aether UI v2.0.0-alpha2 | theme: iris | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.0.0-alpha2";
+/*! Aether UI v2.0.0-alpha3 | theme: iris | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.0.0-alpha3";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -142,10 +142,10 @@ const BUILTIN_THEMES = {
       '--aether-btn-bg': 'linear-gradient(180deg, #fffdf8 0%, #faf6ef 100%)',
       '--aether-text': '#594332',
       '--aether-muted': '#635342',
-      '--aether-muted-2': '#8c7a66',
+      '--aether-muted-2': '#806d57',
       '--aether-hairline': '#ecdcc6',
       '--aether-line': '#ecdcc6',
-      '--aether-accent': '#a66b35',
+      '--aether-accent': '#a0662f',
       '--aether-accent-2': '#dfad70',
       '--aether-accent-3': '#d48a55',
       '--aether-accent-soft': 'rgba(166, 107, 53, .12)',
@@ -185,7 +185,7 @@ const BUILTIN_THEMES = {
       '--aether-btn-bg': 'linear-gradient(180deg, #393129 0%, #302a24 100%)',
       '--aether-text': '#f2e6d5',
       '--aether-muted': '#bfb09c',
-      '--aether-muted-2': '#8f7f6b',
+      '--aether-muted-2': '#a08f78',
       '--aether-hairline': 'rgba(217, 197, 169, .11)',
       '--aether-line': 'rgba(217, 197, 169, .18)',
       '--aether-accent': '#f3cd98',
@@ -2660,7 +2660,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha2', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha3', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',

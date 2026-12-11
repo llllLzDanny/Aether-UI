@@ -159,10 +159,10 @@
   --aether-btn-bg: linear-gradient(180deg, #fffdf8 0%, #faf6ef 100%);
   --aether-text: #594332;
   --aether-muted: #635342;
-  --aether-muted-2: #8c7a66;
+  --aether-muted-2: #806d57;
   --aether-hairline: #ecdcc6;
   --aether-line: #ecdcc6;
-  --aether-accent: #a66b35;
+  --aether-accent: #a0662f;
   --aether-accent-2: #dfad70;
   --aether-accent-3: #d48a55;
   --aether-accent-soft: rgba(166, 107, 53, .12);
@@ -201,7 +201,7 @@
   --aether-btn-bg: linear-gradient(180deg, #393129 0%, #302a24 100%);
   --aether-text: #f2e6d5;
   --aether-muted: #bfb09c;
-  --aether-muted-2: #8f7f6b;
+  --aether-muted-2: #a08f78;
   --aether-hairline: rgba(217, 197, 169, .11);
   --aether-line: rgba(217, 197, 169, .18);
   --aether-accent: #f3cd98;

@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha3 · 主题门禁与 Amber 对比度 · 2026-12-11
+
+- 新增 `check:contrast`：Iris 的对比度比例锁定冻结基线（任何变化直接失败），Amber 的文字与强调色对全部 ≥ 4.5:1。
+- 新增 `check:purity` 棘轮：组件 CSS 的 hex/rgba 字面量与主题条件规则只允许下降，防止提取过程再次引入硬编码。
+- Amber 对比度修正：light `--aether-muted-2` → `#806d57`、`--aether-accent` → `#a0662f`；dark `--aether-muted-2` → `#a08f78`。Iris token 未改动。
+- `verify` 串联 build → check:docs → check:contrast → check:purity → test。
+
 ## 2.0.0-alpha2 · 单主题产物 · 2026-12-11
 
 - 构建改为按主题产出两套自包含产物：`dist/iris/` 与 `dist/amber/`，各含 tokens、完整样式、ESM/IIFE、三个桥接文件与 `manifest.json`。
