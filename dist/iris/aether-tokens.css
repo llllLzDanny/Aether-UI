@@ -1,10 +1,4 @@
-/*! Aether UI v2.0.0-alpha3 | theme: iris | MIT License | Author: Danny Liang */
-/* ==========================================================================
-   Aether UI · Theme Color Tokens (Pure Color Layer)
-   Themes ONLY alter color tokens. Geometry, elevation, shadows, and motion
-   remain 100% identical across all themes.
-   ========================================================================== */
-
+/*! Aether UI v2.0.0-alpha4 | theme: iris | MIT License | Author: Danny Liang */
 /* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */
 :host,
 :host([data-aether-theme="iris"][data-theme="light"]),
@@ -14,15 +8,8 @@
 .console[data-aether-theme="iris"][data-theme="light"],
 .console[data-theme="light"],
 .aether-ball[data-aether-theme="iris"][data-theme="light"] {
-  --aether-shell-bg:
-    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(147, 197, 253, .24), rgba(147, 197, 253, 0) 68%),
-    radial-gradient(ellipse 58% 50% at 88% 10%, rgba(249, 168, 212, .20), rgba(249, 168, 212, 0) 66%),
-    radial-gradient(ellipse 54% 46% at 84% 92%, rgba(196, 181, 253, .16), rgba(196, 181, 253, 0) 70%),
-    #f3f6fc;
-  --aether-island-bg:
-    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(147, 197, 253, .22), rgba(147, 197, 253, 0) 70%),
-    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(249, 168, 212, .18), rgba(249, 168, 212, 0) 70%),
-    rgba(244, 247, 253, .95);
+  --aether-shell-bg: radial-gradient(ellipse 62% 54% at 12% 6%, rgba(147, 197, 253, .24), rgba(147, 197, 253, 0) 68%), radial-gradient(ellipse 58% 50% at 88% 10%, rgba(249, 168, 212, .20), rgba(249, 168, 212, 0) 66%), radial-gradient(ellipse 54% 46% at 84% 92%, rgba(196, 181, 253, .16), rgba(196, 181, 253, 0) 70%), #f3f6fc;
+  --aether-island-bg: radial-gradient(ellipse 70% 120% at 15% 0%, rgba(147, 197, 253, .22), rgba(147, 197, 253, 0) 70%), radial-gradient(ellipse 70% 120% at 85% 100%, rgba(249, 168, 212, .18), rgba(249, 168, 212, 0) 70%), rgba(244, 247, 253, .95);
   --aether-stage-bg: #ffffff;
   --aether-card-bg: #f7f9fe;
   --aether-card-elevated: #ffffff;
@@ -48,22 +35,7 @@
   --aether-shadow-tint: rgba(30, 58, 138, .12);
   --aether-float-bg: linear-gradient(180deg, #eef4ff 0%, #e4edff 100%);
   --aether-float-tint: rgba(30, 58, 138, .22);
-  --aether-primary-shadow:
-    0 8px 20px -6px rgba(79, 134, 247, .48),
-    0 3px 8px -2px rgba(124, 108, 246, .28),
-    inset 0 1px 1px rgba(255, 255, 255, .42);
-  --aether-aura-spectrum: conic-gradient(
-    from 0deg,
-    #f472b6 0deg,
-    #c084fc 72deg,
-    #4f86f7 156deg,
-    #38bdf8 228deg,
-    #818cf8 300deg,
-    #f472b6 360deg
-  );
-  --aether-aura-glow:
-    radial-gradient(ellipse at 30% 50%, rgba(79, 134, 247, .42), transparent 65%),
-    radial-gradient(ellipse at 72% 50%, rgba(244, 114, 182, .34), transparent 65%);
+  --aether-primary-shadow: 0 8px 20px -6px rgba(79, 134, 247, .48), 0 3px 8px -2px rgba(124, 108, 246, .28), inset 0 1px 1px rgba(255, 255, 255, .42);
   --aether-ring-stop-1: #f472b6;
   --aether-ring-stop-2: #38bdf8;
   --aether-ring-stop-3: #a855f7;
@@ -80,15 +52,8 @@
 .console[data-aether-theme="iris"][data-theme="dark"],
 .console[data-theme="dark"],
 .aether-ball[data-aether-theme="iris"][data-theme="dark"] {
-  --aether-shell-bg:
-    radial-gradient(ellipse 62% 54% at 12% 6%, rgba(59, 130, 246, .18), rgba(59, 130, 246, 0) 66%),
-    radial-gradient(ellipse 58% 50% at 88% 12%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 64%),
-    radial-gradient(ellipse 52% 46% at 82% 92%, rgba(139, 92, 246, .15), rgba(139, 92, 246, 0) 68%),
-    #0c1120;
-  --aether-island-bg:
-    radial-gradient(ellipse 70% 120% at 15% 0%, rgba(59, 130, 246, .20), rgba(59, 130, 246, 0) 70%),
-    radial-gradient(ellipse 70% 120% at 85% 100%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 70%),
-    rgba(18, 25, 43, .95);
+  --aether-shell-bg: radial-gradient(ellipse 62% 54% at 12% 6%, rgba(59, 130, 246, .18), rgba(59, 130, 246, 0) 66%), radial-gradient(ellipse 58% 50% at 88% 12%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 64%), radial-gradient(ellipse 52% 46% at 82% 92%, rgba(139, 92, 246, .15), rgba(139, 92, 246, 0) 68%), #0c1120;
+  --aether-island-bg: radial-gradient(ellipse 70% 120% at 15% 0%, rgba(59, 130, 246, .20), rgba(59, 130, 246, 0) 70%), radial-gradient(ellipse 70% 120% at 85% 100%, rgba(236, 72, 153, .14), rgba(236, 72, 153, 0) 70%), rgba(18, 25, 43, .95);
   --aether-stage-bg: #131a2c;
   --aether-card-bg: #182238;
   --aether-card-elevated: #1e2a45;
@@ -114,22 +79,7 @@
   --aether-shadow-tint: rgba(0, 0, 0, .56);
   --aether-float-bg: linear-gradient(180deg, #1d2842 0%, #162036 100%);
   --aether-float-tint: rgba(0,0,0,.72);
-  --aether-primary-shadow:
-    0 10px 24px -6px rgba(79, 134, 247, .46),
-    0 3px 10px -2px rgba(129, 107, 246, .34),
-    inset 0 1px 1px rgba(255, 255, 255, .28);
-  --aether-aura-spectrum: conic-gradient(
-    from 0deg,
-    #f472b6 0deg,
-    #c084fc 72deg,
-    #60a5fa 156deg,
-    #38bdf8 228deg,
-    #818cf8 300deg,
-    #f472b6 360deg
-  );
-  --aether-aura-glow:
-    radial-gradient(ellipse at 30% 50%, rgba(96, 165, 250, .44), transparent 65%),
-    radial-gradient(ellipse at 72% 50%, rgba(236, 72, 153, .36), transparent 65%);
+  --aether-primary-shadow: 0 10px 24px -6px rgba(79, 134, 247, .46), 0 3px 10px -2px rgba(129, 107, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .28);
   --aether-ring-stop-1: #f472b6;
   --aether-ring-stop-2: #38bdf8;
   --aether-ring-stop-3: #b48bf8;

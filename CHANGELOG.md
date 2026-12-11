@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha4 · Token 单源 · 2026-12-11
+
+- 颜色块改由 `src/tokens/themes.js` 生成（`scripts/render-theme.mjs`），删除手写的 `src/styles/themes.css`；共享结构 token 移入 `src/styles/structure.css`。
+- 新增 `tests/tokens.test.mjs`：生成结果必须与冻结的 33 个颜色 token（含 `color-scheme`）逐项一致；结构层不得出现颜色 token。
+- Iris 的有效 token 值不变（Console 基线不变）；移除 Iris 主题块内与共享结构重复的 aura 声明。
+- 验证：27 项单测与浏览器场景通过。
+
 ## 2.0.0-alpha3 · 主题门禁与 Amber 对比度 · 2026-12-11
 
 - 新增 `check:contrast`：Iris 的对比度比例锁定冻结基线（任何变化直接失败），Amber 的文字与强调色对全部 ≥ 4.5:1。

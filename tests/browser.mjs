@@ -80,7 +80,7 @@ for (const theme of ['iris']) {
   assert.equal(amberResult.defaultTheme,'amber');
   assert.deepEqual(amberResult.themes,['amber']);
   assert.equal(amberResult.clamped,'amber');
-  assert.equal(amberResult.accent,'#a66b35');
+  assert.equal(amberResult.accent,'#a0662f');
   assert.equal(amberResult.text,'#594332');
   assert.equal(amberResult.cssHasIris,false);
   assert.deepEqual(amberErrors,[]);

@@ -20,6 +20,7 @@ import path from 'node:path';
 import { Script } from 'node:vm';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { renderThemeTokens } from './render-theme.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const distDir = path.join(root, 'dist');
@@ -34,14 +35,12 @@ if (!read('src/shell/console.js').includes(`version: '${pkg.version}'`)) {
 
 const THEMES = ['iris', 'amber'];
 
-const tokensCSS = read('src/styles/themes.css');
-// Theme sections are authored separately; shared elevation remains in every build.
-const amberStart = tokensCSS.indexOf('/* ---------- Aether Amber');
-const sharedStart = tokensCSS.indexOf('/* ---------- Shared Structural');
-if (amberStart < 0 || sharedStart < amberStart) throw new Error('Theme section boundaries missing');
+// Colour tokens are generated from themes.js; structure.css owns mode-aware
+// structural tokens (shadows, glass, aura fallbacks) shared by both palettes.
+const structureCSS = read('src/styles/structure.css');
 const themeTokens = {
-  iris: tokensCSS.slice(0, amberStart) + tokensCSS.slice(sharedStart),
-  amber: tokensCSS.slice(amberStart, sharedStart) + tokensCSS.slice(sharedStart)
+  iris: renderThemeTokens('iris') + '\n\n' + structureCSS,
+  amber: renderThemeTokens('amber') + '\n\n' + structureCSS
 };
 const sharedStyles = ['src/styles/core.css', 'src/styles/components.css', 'src/styles/aura.css']
   .map(read)
