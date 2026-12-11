@@ -1,4 +1,4 @@
-/*! Aether UI v2.0.0-alpha5 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.0.0-alpha6 | theme: amber | MIT License | Author: Danny Liang */
 /* ---------- Aether Amber (琥珀暖金) — Light ---------- */
 :host([data-aether-theme="amber"][data-theme="light"]),
 .aether-console[data-aether-theme="amber"][data-theme="light"],
@@ -7,10 +7,10 @@
 .aether-ball[data-aether-theme="amber"][data-theme="light"] {
   --aether-shell-bg: radial-gradient(ellipse 62% 54% at 12% 6%, rgba(255, 244, 207, .26), rgba(255, 244, 207, 0) 68%), radial-gradient(ellipse 58% 50% at 88% 10%, rgba(255, 220, 157, .22), rgba(255, 220, 157, 0) 66%), radial-gradient(ellipse 54% 46% at 84% 92%, rgba(244, 172, 120, .16), rgba(244, 172, 120, 0) 70%), #faf6ef;
   --aether-island-bg: radial-gradient(ellipse 70% 120% at 15% 0%, rgba(255, 244, 207, .24), rgba(255, 244, 207, 0) 70%), radial-gradient(ellipse 70% 120% at 85% 100%, rgba(244, 172, 120, .18), rgba(244, 172, 120, 0) 70%), rgba(250, 246, 239, .95);
-  --aether-stage-bg: #fffdf8;
+  --aether-stage-bg: #f7f0e5;
   --aether-card-bg: #fffdf8;
-  --aether-card-elevated: #fffdf8;
-  --aether-surface-hover: #f5ecdf;
+  --aether-card-elevated: #ffffff;
+  --aether-surface-hover: #f1e5d2;
   --aether-input-bg: #fffdf8;
   --aether-glass-btn: rgba(255, 253, 248, .62);
   --aether-glass-btn-hover: rgba(255, 253, 248, .90);
@@ -21,10 +21,10 @@
   --aether-btn-bg: linear-gradient(180deg, #fffdf8 0%, #faf6ef 100%);
   --aether-text: #594332;
   --aether-muted: #635342;
-  --aether-muted-2: #806d57;
-  --aether-hairline: #ecdcc6;
-  --aether-line: #ecdcc6;
-  --aether-accent: #a0662f;
+  --aether-muted-2: #7a6650;
+  --aether-hairline: rgba(120, 95, 65, .18);
+  --aether-line: rgba(120, 95, 65, .24);
+  --aether-accent: #9a6029;
   --aether-accent-2: #dfad70;
   --aether-accent-3: #d48a55;
   --aether-accent-soft: rgba(166, 107, 53, .12);
@@ -73,10 +73,10 @@
 .aether-ball[data-aether-theme="amber"][data-theme="dark"] {
   --aether-shell-bg: radial-gradient(ellipse 62% 54% at 12% 6%, rgba(243, 205, 152, .17), rgba(243, 205, 152, 0) 66%), radial-gradient(ellipse 58% 50% at 88% 12%, rgba(230, 165, 109, .13), rgba(230, 165, 109, 0) 64%), radial-gradient(ellipse 52% 46% at 82% 92%, rgba(230, 165, 109, .14), rgba(230, 165, 109, 0) 68%), #24211d;
   --aether-island-bg: radial-gradient(ellipse 70% 120% at 15% 0%, rgba(243, 205, 152, .20), rgba(243, 205, 152, 0) 70%), radial-gradient(ellipse 70% 120% at 85% 100%, rgba(230, 165, 109, .14), rgba(230, 165, 109, 0) 70%), rgba(36, 33, 29, .95);
-  --aether-stage-bg: #302a24;
-  --aether-card-bg: #302a24;
-  --aether-card-elevated: #393129;
-  --aether-surface-hover: #443a30;
+  --aether-stage-bg: #241f1a;
+  --aether-card-bg: #2f2923;
+  --aether-card-elevated: #3a332c;
+  --aether-surface-hover: #3f372e;
   --aether-input-bg: #393129;
   --aether-glass-btn: rgba(242, 230, 213, .07);
   --aether-glass-btn-hover: rgba(242, 230, 213, .14);
@@ -88,8 +88,8 @@
   --aether-text: #f2e6d5;
   --aether-muted: #bfb09c;
   --aether-muted-2: #a08f78;
-  --aether-hairline: rgba(217, 197, 169, .11);
-  --aether-line: rgba(217, 197, 169, .18);
+  --aether-hairline: rgba(230, 205, 170, .14);
+  --aether-line: rgba(230, 205, 170, .20);
   --aether-accent: #f3cd98;
   --aether-accent-2: #e6a56d;
   --aether-accent-3: #c58a56;

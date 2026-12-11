@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha6 · Amber 表面与层次 · 2026-12-11
+
+- Amber 建立真实表面层级：浅色 stage `#f7f0e5` / card `#fffdf8` / elevated `#ffffff`；深色 stage `#241f1a` / card `#2f2923` / elevated `#3a332c`。
+- Amber hairline/line 改为半透明暖色（`rgba(120,95,65,.18/.24)`、深色 `rgba(230,205,170,.14/.20)`），消除叠在渐变上的硬边。
+- 浅色 muted-2 / accent 同步下调到 `#7a6650` / `#9a6029`，在更深的 stage 上仍保持 ≥ 4.5。
+- 浏览器新增 Amber 断言：stage/card/elevated 三档必须互不相同，hairline 必须为 rgba。Iris 未改动。
+
 ## 2.0.0-alpha5 · 主题纯度 · 2026-12-11
 
 - 新增 24 个语义/材质 token：success / warn / danger（含 ink、soft、grad、shadow）、日志级别色、滚动条、深色下拉材质、内凹槽、遮罩与品牌标阴影。

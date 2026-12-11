@@ -73,16 +73,19 @@ for (const theme of ['iris']) {
     const ui=AetherUI.createAetherConsole({id:'amber-probe',container:document.getElementById('amber-host'),pages:[{id:'home',label:'Home',html:'Home'}]});
     const cs=getComputedStyle(ui.consoleEl);
     return {built:AetherUI.AETHER_BUILT_THEMES,defaultTheme:AetherUI.DEFAULT_THEME,themes:AetherUI.listThemes().map(t=>t.id),
-      clamped:ui.setTheme('iris').id,accent:cs.getPropertyValue('--aether-accent').trim(),text:cs.getPropertyValue('--aether-text').trim(),
+      clamped:ui.setTheme('iris').id,accent:cs.getPropertyValue('--aether-accent').trim(),text:cs.getPropertyValue('--aether-text').trim(),stage:cs.getPropertyValue('--aether-stage-bg').trim(),card:cs.getPropertyValue('--aether-card-bg').trim(),elevated:cs.getPropertyValue('--aether-card-elevated').trim(),hairline:cs.getPropertyValue('--aether-hairline').trim(),
       cssHasIris:AetherUI.AETHER_CSS.includes('Aether Iris')};
   });
   assert.deepEqual(amberResult.built,['amber']);
   assert.equal(amberResult.defaultTheme,'amber');
   assert.deepEqual(amberResult.themes,['amber']);
   assert.equal(amberResult.clamped,'amber');
-  assert.equal(amberResult.accent,'#a0662f');
+  assert.equal(amberResult.accent,'#9a6029');
   assert.equal(amberResult.text,'#594332');
   assert.equal(amberResult.cssHasIris,false);
+  assert.notEqual(amberResult.stage,amberResult.card,'amber stage and card must differ');
+  assert.notEqual(amberResult.card,amberResult.elevated,'amber card and elevated must differ');
+  assert.match(amberResult.hairline,/rgba\(/,'amber hairline should be translucent');
   assert.deepEqual(amberErrors,[]);
   await amberPage.close();
 }

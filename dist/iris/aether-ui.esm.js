@@ -1,5 +1,5 @@
-/*! Aether UI v2.0.0-alpha5 | theme: iris | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.0.0-alpha5";
+/*! Aether UI v2.0.0-alpha6 | theme: iris | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.0.0-alpha6";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -176,10 +176,10 @@ const BUILTIN_THEMES = {
         'radial-gradient(ellipse 70% 120% at 15% 0%, rgba(255, 244, 207, .24), rgba(255, 244, 207, 0) 70%), ' +
         'radial-gradient(ellipse 70% 120% at 85% 100%, rgba(244, 172, 120, .18), rgba(244, 172, 120, 0) 70%), ' +
         'rgba(250, 246, 239, .95)',
-      '--aether-stage-bg': '#fffdf8',
+      '--aether-stage-bg': '#f7f0e5',
       '--aether-card-bg': '#fffdf8',
-      '--aether-card-elevated': '#fffdf8',
-      '--aether-surface-hover': '#f5ecdf',
+      '--aether-card-elevated': '#ffffff',
+      '--aether-surface-hover': '#f1e5d2',
       '--aether-input-bg': '#fffdf8',
       '--aether-glass-btn': 'rgba(255, 253, 248, .62)',
       '--aether-glass-btn-hover': 'rgba(255, 253, 248, .90)',
@@ -190,10 +190,10 @@ const BUILTIN_THEMES = {
       '--aether-btn-bg': 'linear-gradient(180deg, #fffdf8 0%, #faf6ef 100%)',
       '--aether-text': '#594332',
       '--aether-muted': '#635342',
-      '--aether-muted-2': '#806d57',
-      '--aether-hairline': '#ecdcc6',
-      '--aether-line': '#ecdcc6',
-      '--aether-accent': '#a0662f',
+      '--aether-muted-2': '#7a6650',
+      '--aether-hairline': 'rgba(120, 95, 65, .18)',
+      '--aether-line': 'rgba(120, 95, 65, .24)',
+      '--aether-accent': '#9a6029',
       '--aether-accent-2': '#dfad70',
       '--aether-accent-3': '#d48a55',
       '--aether-accent-soft': 'rgba(166, 107, 53, .12)',
@@ -243,10 +243,10 @@ const BUILTIN_THEMES = {
         'radial-gradient(ellipse 70% 120% at 15% 0%, rgba(243, 205, 152, .20), rgba(243, 205, 152, 0) 70%), ' +
         'radial-gradient(ellipse 70% 120% at 85% 100%, rgba(230, 165, 109, .14), rgba(230, 165, 109, 0) 70%), ' +
         'rgba(36, 33, 29, .95)',
-      '--aether-stage-bg': '#302a24',
-      '--aether-card-bg': '#302a24',
-      '--aether-card-elevated': '#393129',
-      '--aether-surface-hover': '#443a30',
+      '--aether-stage-bg': '#241f1a',
+      '--aether-card-bg': '#2f2923',
+      '--aether-card-elevated': '#3a332c',
+      '--aether-surface-hover': '#3f372e',
       '--aether-input-bg': '#393129',
       '--aether-glass-btn': 'rgba(242, 230, 213, .07)',
       '--aether-glass-btn-hover': 'rgba(242, 230, 213, .14)',
@@ -258,8 +258,8 @@ const BUILTIN_THEMES = {
       '--aether-text': '#f2e6d5',
       '--aether-muted': '#bfb09c',
       '--aether-muted-2': '#a08f78',
-      '--aether-hairline': 'rgba(217, 197, 169, .11)',
-      '--aether-line': 'rgba(217, 197, 169, .18)',
+      '--aether-hairline': 'rgba(230, 205, 170, .14)',
+      '--aether-line': 'rgba(230, 205, 170, .20)',
       '--aether-accent': '#f3cd98',
       '--aether-accent-2': '#e6a56d',
       '--aether-accent-3': '#c58a56',
@@ -2756,7 +2756,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha5', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.0.0-alpha6', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
