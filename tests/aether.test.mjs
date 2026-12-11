@@ -20,6 +20,7 @@ import {
 } from '../src/index.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const pkgVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
 
 test('built-in themes expose iris (Aether Iris) and amber (Aether Amber) with matching token keys', () => {
   assert.ok(BUILTIN_THEMES.iris);
@@ -167,7 +168,7 @@ test('1.3 public widgets are exposed by source and standalone bundle', async () 
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.6.0-alpha.19');
+  assert.equal(bundle.AETHER_VERSION,pkgVersion);
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {
@@ -305,9 +306,9 @@ test('rapid FLIP reorder cancels prior animations without stacking transforms',a
   assert.equal(animations.length,4);assert.ok(animations.slice(0,2).every(a=>a.cancelled));assert.ok(animations.slice(2).every(a=>!a.cancelled));
 });
 
-test('1.6.0-alpha.19 exports confirm dialog, tiered spring presets, dual-axis depth, responsive exit styles, and synced design tokens', async () => {
+test('current release exports confirm dialog, tiered spring presets, dual-axis depth, responsive exit styles, and synced design tokens', async () => {
   const esm = await import('../dist/aether-ui.esm.js');
-  assert.equal(esm.AETHER_VERSION, '1.6.0-alpha.19');
+  assert.equal(esm.AETHER_VERSION, pkgVersion);
   assert.equal(typeof esm.createConfirmDialog, 'function');
   assert.equal(typeof esm.triggerCheckboxUncheck, 'function');
   assert.equal(typeof esm.computeDepthTravelY, 'function');

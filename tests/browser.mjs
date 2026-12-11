@@ -8,6 +8,18 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(new URL('../examples/playground.html',import.meta.url).href);
 await page.waitForFunction(()=>window.__aetherPlayground);
 const run=fn=>page.evaluate(fn);
+// Headless Chrome can defer the start of a CSS transition by several frames; wait for the
+// console window-shadow transition to finish instead of assuming a fixed delay.
+await page.evaluate(()=>{
+  window.__settleWindowShadow = async (el = window.__aetherPlayground.consoleEl) => {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    for (let i = 0; i < 100; i++) {
+      const running = el.getAnimations().filter(a => a.transitionProperty === 'box-shadow' && a.playState === 'running');
+      if (!running.length) return;
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+  };
+});
 // Public inputs: IME commit and invariant of one remaining keyword.
 await run(async ()=>{
   const {createCountedInput,createKeywordFields}=await import('../dist/aether-ui.esm.js');
@@ -21,7 +33,10 @@ await run(async ()=>{
   const keywords=createKeywordFields(k,{values:['A','B']});
   k.querySelector('.aether-keyword-row button').click();
   if(keywords.value.join()!=='B')throw Error('first keyword not removed');
-  k.querySelector('.aether-keyword-row button').click();
+  // Row removal is animated (fold), so target the surviving row by value instead of DOM order.
+  const remaining=[...k.querySelectorAll('.aether-keyword-row')].find(row=>row.querySelector('input').value==='B');
+  if(!remaining)throw Error('surviving keyword row missing');
+  remaining.querySelector('button').click();
   if(keywords.value.length!==1||keywords.value[0]!=='')throw Error('last keyword invariant');
   counted.destroy();keywords.destroy();box.remove();
 });
@@ -35,6 +50,7 @@ for (const theme of ['iris','amber','iris']) {
       const btn=root.querySelector('.aether-nav-item:not(.active)');
       btn.setAttribute('data-aether-pressed','');
       await new Promise(resolve=>setTimeout(resolve,350));
+      await window.__settleWindowShadow();
       const style=getComputedStyle(btn);
       const probe=document.createElement('span');probe.style.cssText='position:absolute;pointer-events:none;box-shadow:var(--aether-window-shadow)';a.consoleEl.append(probe);
       const result={name:root.querySelector('.aether-brand-name').textContent, background:style.backgroundImage,shadow:style.boxShadow,windowShadow:getComputedStyle(a.consoleEl).boxShadow,tokenShadow:getComputedStyle(probe).boxShadow};probe.remove();
@@ -53,6 +69,7 @@ await run(()=>window.__aetherPlayground.shadow.querySelector('#modeBtn svg').dis
 assert.equal(await run(()=>window.__aetherPlayground.getDiagnostics().minimized),true);
 assert.equal(await run(()=>window.__aetherPlayground.getMode()),'dark');
 await page.waitForTimeout(350);
+await run(()=>window.__settleWindowShadow());
 const islandShadow=await run(()=>{const a=window.__aetherPlayground,p=document.createElement('span');p.style.cssText='position:absolute;box-shadow:var(--aether-island-shadow)';a.consoleEl.append(p);const result=[getComputedStyle(a.consoleEl).boxShadow,getComputedStyle(p).boxShadow];p.remove();return result;});
 assert.equal(islandShadow[0],islandShadow[1]);
 
@@ -68,12 +85,16 @@ const heading=accordion.locator('summary');
 const body=accordion.locator('.aether-details-body');
 await heading.hover();
 await page.mouse.down();
-assert.equal(await heading.getAttribute('data-aether-pressed'),null);
+// 1.5.5 moved the accordion summary to the soft press tier; the reveal itself must stay unscaled.
+assert.equal(await heading.getAttribute('data-aether-pressed'),'soft');
 await page.mouse.up();
 const heights=[];
 for(let i=0;i<8;i++){
   heights.push(await accordion.evaluate(el=>el.getBoundingClientRect().height));
-  assert.equal(await heading.evaluate(el=>getComputedStyle(el).scale),'none');
+  // The pressed summary may carry its soft-tier scale; the expanding body never scales.
+  const headingScale = await heading.evaluate(el=>getComputedStyle(el).scale);
+  // Soft-tier press may overshoot slightly while its spring settles; the reveal must not scale.
+  assert.ok(headingScale === 'none' || (Number(headingScale) >= 0.9 && Number(headingScale) <= 1.05), `unexpected summary scale ${headingScale}`);
   assert.equal(await body.evaluate(el=>getComputedStyle(el).scale),'none');
   await page.waitForTimeout(50);
 }

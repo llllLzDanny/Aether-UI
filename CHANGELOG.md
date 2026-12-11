@@ -1,5 +1,14 @@
 # Aether UI 更新日志
 
+## 1.6.0-beta1 · Iris 基线冻结 · 2026-12-11
+
+- 内容与 `1.6.0-alpha.19` 完全一致，仅版本号、产物标识与文档版本变更；冻结为 Console `3.0.0-beta104` 的 UI 基线。
+- 构建新增 `dist/manifest.json`（版本 + 全部产物 SHA-256），CSS 产物写入版本注释；构建会校验 `src/shell/console.js` 默认品牌版本与 `package.json` 一致，避免版本漂移。
+- 测试不再硬编码版本号，改为读取 `package.json`。
+- 修复 `createAetherConsole().destroy()` 调用 `installDecoupledSelects` 返回值时把对象当函数执行导致的崩溃（`.destroy?.()`）。
+- 浏览器回归修复三处过期断言：关键词删除改为按值定位存活行（折叠动画期间旧行仍在 DOM）、主题窗口阴影等待过渡结束（headless 首帧延迟）、折叠标题按 1.5.5 的 soft 按压档位断言且允许弹簧轻微过冲。
+- 冻结后新开 `2.0.0-alpha1` 产品线：同一源码仅按颜色区分 Iris / Amber 两条线，Console 只消费 Iris，不引入运行时主题切换。
+
 ## 1.6.0-alpha.13 · 对齐日期/时间浮层移出自动收回逻辑 · 2026-12-11
 
 - 为 `createDateRangePicker` 与 `createTimePicker` 补齐与 Console 一致的“点按打开 + 鼠标移出触发框与浮层区域后自动收回”逻辑（保留纯点按触发，不悬停自动展开）。

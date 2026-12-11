@@ -40,7 +40,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = 'iris',
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.6.0-alpha.19', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.6.0-beta1', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -944,7 +944,7 @@ export function createAetherConsole(options = {}) {
       scrollbar.destroy();
       cleanupSprings();
       cleanupDetails();
-      cleanupSelects();
+      cleanupSelects.destroy?.();
       cancelAnimationFrame(navFrame);
       for (const {animation} of branchAnimations.values()) { animation.onfinish=null; animation.cancel(); }
       branchAnimations.clear();
