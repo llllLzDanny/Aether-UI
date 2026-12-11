@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha3 · 图标集公共化 · 2026-12-12
+
+- `AETHER_ICONS` 扩到 48 个，其中 Console 的 40 个图标路径**逐字对齐**（同名覆盖、缺失补齐），Aether 独有图标保留。
+- 新增 `dist/<theme>/aether-icons.js` 桥接；Console 的 `ICONS` 改为只读公共路径表，`icon()` 的 Markup 与类名不变。
+- Console 新增图标契约测试：40 个路径与冻结值逐字节比较。
+
 ## 2.1.0-alpha2 · 拖拽边界纯函数 · 2026-12-12
 
 - 新增 `computeDragPosition`：窗口拖拽的水平 160px 可见与标题栏不出屏约束，随 `aether-geometry.js` 桥接导出。

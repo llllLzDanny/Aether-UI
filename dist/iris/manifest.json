@@ -1,6 +1,6 @@
 {
   "name": "aether-ui",
-  "version": "2.1.0-alpha2",
+  "version": "2.1.0-alpha3",
   "theme": "iris",
   "themes": [
     "iris"
@@ -10,14 +10,15 @@
     "off"
   ],
   "files": {
-    "aether-tokens.css": "sha256:adf17e2229c276f1f6516deba66fe6afe3eeab1ca488d2e30e3cbd88d5e12468",
-    "aether-ui.css": "sha256:5a2df3bc2e280dad84e559b7b261d2db9b627a9c68e7368e6eb3244d9c0f9f76",
-    "aether-components.css": "sha256:fedd15f23966fc98b1675bcdb055496d79f8b175351d0e6822de8ceaec3949a1",
-    "aether-ui.esm.js": "sha256:0a492a26e7b66b608f138392ae5663a5d0bdf724b417b91937dfdc57b23bb752",
-    "aether-ui.iife.js": "sha256:fb62280f4d98fb68de57b64e0b8cd76e7eae8c4a42ac7cfab27df0ba3bde8e30",
-    "aether-motion.js": "sha256:d4387426644f0b2e53ebc014c6605e2016a6484eff6f3f9721ee4f23390cdbea",
-    "aether-conditional.js": "sha256:8be0960fe3928e051d8888c5eb423e166c3d57055c1c8a375aa85543a1259771",
-    "aether-autosave.js": "sha256:7a7f85de6260d6b1fc6857002b9e6401afa5212ae29e5fa35d157989a4f4f9e8",
-    "aether-geometry.js": "sha256:1579ab36a69b558f6195b6438381eaee38204134d1affcef9df2e74acf2823a8"
+    "aether-tokens.css": "sha256:f3c4ee5a2a4127b1c1b298f7a2c52731828048499e9b8c956e7343087c5a2cd7",
+    "aether-ui.css": "sha256:d3abf09f78a7c8d6d76f385a3df52e512c35f4efe8b7368b46ff99d3750b0f7b",
+    "aether-components.css": "sha256:5b44e56a337ed740575e634451dfe9d74bf1f0dc113383c93f77ad885d49c2ad",
+    "aether-ui.esm.js": "sha256:30b999eb2615a1378b14265f78d8ea9c36bc9bc18ef4133c4936eef7ae6e83be",
+    "aether-ui.iife.js": "sha256:e92afefa0729bf19ece982797e1355d5466e4a1c050de911bd04b63b16702fe8",
+    "aether-motion.js": "sha256:54b102f16fb8842551c6bc48eefb8b2abf28985fa9db55ae18db17b38a1c560a",
+    "aether-conditional.js": "sha256:d6861d84fd61e344f044394b25dde2a51447c88c9398618e0f4bfc91681e7a59",
+    "aether-autosave.js": "sha256:c6c2d168c8d69bb41f028fb34fa0103ea3743e9b3c96b5c828b03fc41dd7ea86",
+    "aether-geometry.js": "sha256:740f71822fcd6f6eee55426fcbb76f2f5ee10b4c460fc21770b5a1fba2d5f6ba",
+    "aether-icons.js": "sha256:3da0c9fc242ed000124bdabe6e4c298c0319b6d81d185ba954eda195c76d924b"
   }
 }
