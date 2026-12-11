@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 1.6.0-alpha.7 · Console Beta 通用 UI 同步 · 2026-12-11
+
+- 统一状态槽与进度圈互斥显示契约（`.aether-pill[hidden]` / `.aether-island-progress[hidden]`）：任务运行中（及已暂停且进度已知时）仅显示进度圈，空闲恢复状态标签，展开窗与灵动岛保持一致。
+- 新增内凹底座折叠卡片组合样式（`.aether-recessed-panel` 与 `.aether-recessed-panel > .aether-details`），复用内凹底座材质并移除内部 `paint` 裁切以保留按钮外阴影空间。
+
 ### 1.5.8 · 折叠动效调整
 
 - 折叠标题与分级菜单取消弹簧缩放，保留点击底色反馈；内容以 360ms 非过冲高度过渡自上而下逐步显示，普通按钮回弹不变。
@@ -187,3 +192,7 @@ UI Design Author: Danny Liang. 保留 Iris / Amber、浅色 / 深色 / 系统外
 当前环境 Chrome 启动被 SIGABRT/EPERM 阻断；真实浏览器视觉等价、连续形变逐帧检查和 CPU/GPU 实测仍待验，不做帧率保证。
 
 - 公共窗口、模块、菜单、灵动岛与分区材质增加静态拟物边缘 Token；响应式 FLIP 不再覆盖已有透明度。
+
+### 1.5.8 · Console beta60 对照修正
+- 原生自定义下拉浮层采用 360ms 纵向裁切揭示及收回，保留触发框回弹；不修改普通折叠或菜单。
+- 修正 createAutoSaveManager 在 ESM / IIFE 构建出口遗漏，增加双格式测试。

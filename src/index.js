@@ -14,6 +14,14 @@ export {
 } from './tokens/themes.js';
 
 export {
+  BUILTIN_AURAS,
+  registerAura,
+  getAura,
+  listAuras,
+  renderAuraCSS
+} from './tokens/aura.js';
+
+export {
   VALID_MODES,
   normalizeMode,
   resolveMode,
@@ -50,8 +58,8 @@ export { AETHER_GEOMETRY, createAetherConsole } from './shell/console.js';
 
 export { createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
 
-export { createRadioCards, createStepper, createTagEditor, createSearchBox, createSortableList, createImageGrid, createFloatingActions, createLogDock, createPageOverlays, limitText, createCountedInput, createKeywordFields } from "./components/primitives.js";
+export { createRadioCards, createStepper, createTagEditor, createSearchBox, createSortableList, createImageGrid, createFloatingActions, createLogDock, createPageOverlays, limitText, createCountedInput, createKeywordFields, installDecoupledSelects } from "./components/primitives.js";
 
-export {setConditionalVisible,setConditionalGroup,resizeConditionalContent} from "./motion/conditional.js";
+export {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold} from "./motion/conditional.js";
 
 export { createAutoSaveManager } from './storage/autosave.js';

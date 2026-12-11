@@ -167,7 +167,7 @@ test('1.3 public widgets are exposed by source and standalone bundle', async () 
     assert.equal(typeof source[name],'function',name);
     assert.equal(typeof bundle[name],'function',name);
   }
-  assert.equal(bundle.AETHER_VERSION,'1.5.8');
+  assert.equal(bundle.AETHER_VERSION,'1.6.0-alpha.7');
 });
 
 test('virtual queue preserves keyed row identity and limits mounted nodes', async () => {
@@ -239,6 +239,22 @@ test('single-theme token artifacts exclude the other palette', async()=>{
   for(const css of [iris,amber]){assert.match(css,/--aether-window-shadow/);assert.match(css,/--aether-island-shadow/);}
 });
 
+test('aura presets are decoupled from themes and extensible via registerAura', async () => {
+  const { BUILTIN_THEMES, BUILTIN_AURAS, registerAura, getAura, listAuras, renderAuraCSS } = await import('../src/index.js');
+  assert.equal(BUILTIN_THEMES.amber.light['--aether-aura-spectrum'], undefined);
+  assert.equal(BUILTIN_THEMES.amber.dark['--aether-aura-glow'], undefined);
+  assert.equal(getAura().id, 'default');
+  assert.equal(getAura('off').light['--aether-aura-spectrum'], 'none');
+  const prism = registerAura('prism', {
+    name: 'Prism Aura',
+    light: { '--aether-aura-spectrum': 'conic-gradient(from 0deg, #0ea5e9, #a855f7, #0ea5e9)' },
+    dark: { '--aether-aura-spectrum': 'conic-gradient(from 0deg, #38bdf8, #c084fc, #38bdf8)' }
+  });
+  assert.equal(getAura('prism').id, prism.id);
+  assert.ok(listAuras().some((a) => a.id === 'prism'));
+  assert.match(renderAuraCSS('prism'), /\[data-aura="prism"\]\[data-theme="dark"\]/);
+});
+
 test('shared reorder supports replaced cards and preserves index-based swap geometry', async () => {
   const { animateReorder } = await import('../src/motion/reorder.js');
   const frames = [];
@@ -289,9 +305,9 @@ test('rapid FLIP reorder cancels prior animations without stacking transforms',a
   assert.equal(animations.length,4);assert.ok(animations.slice(0,2).every(a=>a.cancelled));assert.ok(animations.slice(2).every(a=>!a.cancelled));
 });
 
-test('1.5.8 exports confirm dialog, tiered spring presets, checkbox uncheck helper, icons, and synced design tokens', async () => {
+test('1.6.0-alpha.7 exports confirm dialog, tiered spring presets, checkbox uncheck helper, icons, and synced design tokens', async () => {
   const esm = await import('../dist/aether-ui.esm.js');
-  assert.equal(esm.AETHER_VERSION, '1.5.8');
+  assert.equal(esm.AETHER_VERSION, '1.6.0-alpha.7');
   assert.equal(typeof esm.createConfirmDialog, 'function');
   assert.equal(typeof esm.triggerCheckboxUncheck, 'function');
   assert.equal(esm.AETHER_SPRING_PRESETS.button.from, 0.94);
@@ -302,6 +318,8 @@ test('1.5.8 exports confirm dialog, tiered spring presets, checkbox uncheck help
   assert.ok(esm.AETHER_CSS.includes('--aether-btn-disabled-bg'));
   assert.ok(esm.AETHER_CSS.includes('--aether-recessed-bg'));
   assert.ok(esm.AETHER_CSS.includes('.aether-confirm-backdrop'));
+  assert.ok(esm.AETHER_CSS.includes('.aether-pill[hidden]'));
+  assert.ok(esm.AETHER_CSS.includes('.aether-recessed-panel'));
   assert.ok(esm.AETHER_CSS.includes('appearance: base-select'));
   assert.ok(esm.AETHER_CSS.includes('@keyframes aether-checkbox-unpop'));
   assert.ok(esm.AETHER_CSS.includes('@keyframes aether-check-erase'));
@@ -313,4 +331,20 @@ test('Unicode limiter retains complete code points and public exports',async()=>
  assert.equal(source.limitText('甲😀乙',2),'甲😀');
  assert.equal(source.limitText('',12),'');
  for(const name of ['limitText','createCountedInput','createKeywordFields'])assert.equal(typeof bundle[name],'function');
+});
+
+test('native picker uses beta60 vertical reveal and no popup scaling or fade',async()=>{
+ const {AETHER_CSS}=await import('../dist/aether-ui.esm.js');
+ assert.match(AETHER_CSS,/clip-path 360ms cubic-bezier/);
+ assert.ok(AETHER_CSS.includes('.aether-select:open::picker(select) { clip-path: inset(-24px round 14px); }'));
+ assert.ok(!AETHER_CSS.includes('aether-picker-in'));
+});
+test('AutoSave is available in both distribution formats',async()=>{
+ const esm=await import('../dist/aether-ui.esm.js');
+ assert.equal(typeof esm.createAutoSaveManager,'function');
+ const {readFileSync}=await import('node:fs');
+ const {runInNewContext}=await import('node:vm');
+ const context={};
+ runInNewContext(readFileSync(new URL('../dist/aether-ui.iife.js',import.meta.url),'utf8'),context);
+ assert.equal(typeof context.AetherUI.createAutoSaveManager,'function');
 });

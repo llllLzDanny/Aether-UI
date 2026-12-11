@@ -52,10 +52,6 @@ export const BUILTIN_THEMES = {
       '--aether-float-tint': 'rgba(30, 58, 138, .22)',
       '--aether-primary-shadow':
         '0 8px 20px -6px rgba(79, 134, 247, .48), 0 3px 8px -2px rgba(124, 108, 246, .28), inset 0 1px 1px rgba(255, 255, 255, .42)',
-      '--aether-aura-spectrum':
-        'conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #4f86f7 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg)',
-      '--aether-aura-glow':
-        'radial-gradient(ellipse at 30% 50%, rgba(79, 134, 247, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(244, 114, 182, .34), transparent 65%)',
       '--aether-ring-stop-1': '#f472b6',
       '--aether-ring-stop-2': '#38bdf8',
       '--aether-ring-stop-3': '#a855f7',
@@ -99,10 +95,6 @@ export const BUILTIN_THEMES = {
       '--aether-float-tint': 'rgba(0,0,0,.72)',
       '--aether-primary-shadow':
         '0 10px 24px -6px rgba(79, 134, 247, .46), 0 3px 10px -2px rgba(129, 107, 246, .34), inset 0 1px 1px rgba(255, 255, 255, .28)',
-      '--aether-aura-spectrum':
-        'conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #60a5fa 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg)',
-      '--aether-aura-glow':
-        'radial-gradient(ellipse at 30% 50%, rgba(96, 165, 250, .44), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(236, 72, 153, .36), transparent 65%)',
       '--aether-ring-stop-1': '#f472b6',
       '--aether-ring-stop-2': '#38bdf8',
       '--aether-ring-stop-3': '#b48bf8',
@@ -153,10 +145,6 @@ export const BUILTIN_THEMES = {
       '--aether-float-tint': 'rgba(217,197,169,.22)',
       '--aether-primary-shadow':
         '0 8px 20px -6px rgba(255, 220, 157, .46), 0 3px 8px -2px rgba(244, 172, 120, .30), inset 0 1px 1px rgba(255, 255, 255, .44)',
-      '--aether-aura-spectrum':
-        'conic-gradient(from 0deg, #f4ac78 0deg, #ffdc9d 78deg, #fff4cf 156deg, #fff4cf 228deg, #ffdc9d 300deg, #f4ac78 360deg)',
-      '--aether-aura-glow':
-        'radial-gradient(ellipse at 30% 50%, rgba(255, 220, 157, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(244, 172, 120, .32), transparent 65%)',
       '--aether-ring-stop-1': '#f4ac78',
       '--aether-ring-stop-2': '#fff4cf',
       '--aether-ring-stop-3': '#ffdc9d',
@@ -200,10 +188,6 @@ export const BUILTIN_THEMES = {
       '--aether-float-tint': 'rgba(0,0,0,.72)',
       '--aether-primary-shadow':
         '0 10px 24px -6px rgba(243, 205, 152, .44), 0 3px 10px -2px rgba(230, 165, 109, .34), inset 0 1px 1px rgba(255, 255, 255, .26)',
-      '--aether-aura-spectrum':
-        'conic-gradient(from 0deg, #c58a56 0deg, #e6a56d 78deg, #f3cd98 156deg, #f3cd98 228deg, #e6a56d 300deg, #c58a56 360deg)',
-      '--aether-aura-glow':
-        'radial-gradient(ellipse at 30% 50%, rgba(243, 205, 152, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(230, 165, 109, .34), transparent 65%)',
       '--aether-ring-stop-1': '#c58a56',
       '--aether-ring-stop-2': '#f3cd98',
       '--aether-ring-stop-3': '#e6a56d',

@@ -231,3 +231,31 @@ export function setConditionalGroup(nodes, flags, {immediate=false, initialImmed
   for(const node of nodes) if(!conditionalMotion.has(node)) conditionalMotion.set(node,{show:!node.hidden,animation:null});
   applyConditionalGroup(nodes,new Map(nodes.map((node,i)=>[node,!!flags[i]])));
 }
+
+/**
+ * Smooth 0px-jump row expand/collapse primitive for flex-column lists.
+ * Uses overflow:clip + 18px clip margin when expanding so 3D shadows never pop,
+ * and overflow:hidden + fill:forwards when collapsing so removal has 0px jump.
+ */
+export function animateRowFold(row, expanding, onDone) {
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof row?.animate !== 'function' || !row.isConnected) {
+    onDone?.();
+    return null;
+  }
+  const h = row.getBoundingClientRect().height || 36;
+  const mt = parseFloat(getComputedStyle(row).marginTop) || 0;
+  const overflowStyle = expanding
+    ? { overflow: 'clip', overflowClipMargin: '18px' }
+    : { overflow: 'hidden' };
+  const collapsed = { height: '0px', minHeight: '0px', marginTop: '0px', opacity: 0, ...overflowStyle };
+  const expanded = { height: h + 'px', minHeight: '0px', marginTop: mt + 'px', opacity: 1, ...overflowStyle };
+  const anim = row.animate(expanding ? [collapsed, expanded] : [expanded, collapsed], {
+    duration: 240,
+    easing: 'cubic-bezier(.25,.8,.25,1)',
+    fill: expanding ? 'none' : 'forwards'
+  });
+  anim.onfinish = () => onDone?.();
+  anim.oncancel = () => onDone?.();
+  return anim;
+}

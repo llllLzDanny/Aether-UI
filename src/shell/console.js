@@ -15,6 +15,7 @@ import { createAutoSaveManager } from '../storage/autosave.js';
  */
 
 import { getTheme, renderThemeCSS } from '../tokens/themes.js';
+import { getAura, renderAuraCSS } from '../tokens/aura.js';
 import { createModeController } from '../tokens/mode.js';
 import { installSpringControls } from '../motion/spring.js';
 import { animateDepthTransition, clearDepthHandoff } from '../motion/depth.js';
@@ -37,8 +38,9 @@ export function createAetherConsole(options = {}) {
   const {
     id = 'aether-ui-host',
     theme: initialTheme = 'iris',
+    aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.5.8', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '1.6.0-alpha.6', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     ballLabel = 'Aether',
     layout: initialLayout = 'large',
@@ -69,6 +71,7 @@ export function createAetherConsole(options = {}) {
   const shadow = host.attachShadow({ mode: 'open' });
 
   let currentTheme = getTheme(saved.theme || initialTheme).id;
+  let currentAura = getAura(saved.aura || initialAura).id;
   let currentPageId = (pages.some(p => p.id === saved.activePage) ? saved.activePage : initialPage) || pages[0]?.id || null;
   let pageOverlays = null;
   let minimized = false;
@@ -415,16 +418,23 @@ export function createAetherConsole(options = {}) {
   const applyResolvedAttributes = (themeId, resolvedMode) => {
     host.setAttribute('data-aether-theme', themeId);
     host.setAttribute('data-theme', resolvedMode);
+    host.setAttribute('data-aura', currentAura);
     consoleEl.setAttribute('data-aether-theme', themeId);
     consoleEl.setAttribute('data-theme', resolvedMode);
+    consoleEl.setAttribute('data-aura', currentAura);
     ballEl.setAttribute('data-aether-theme', themeId);
     ballEl.setAttribute('data-theme', resolvedMode);
+    ballEl.setAttribute('data-aura', currentAura);
     islandAuraEl.setAttribute('data-theme', resolvedMode);
     islandAuraEl.setAttribute('data-aether-theme', themeId);
+    islandAuraEl.setAttribute('data-aura', currentAura);
     const themeObj = getTheme(themeId);
+    const auraObj = getAura(currentAura);
     shadow.getElementById("themeCredit").textContent = themeObj.name.replace("Aether ", "Aether / ");
     if (brand.followTheme) shadow.querySelector(".aether-brand-name").textContent = themeObj.name;
-    customThemeStyle.textContent = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
+    const customThemeCSS = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
+    const customAuraCSS = (currentAura !== 'default' && currentAura !== 'off') ? renderAuraCSS(auraObj) : '';
+    customThemeStyle.textContent = [customThemeCSS, customAuraCSS].filter(Boolean).join('\n');
   };
 
   const modeController = createModeController(saved.mode || initialMode, ({ mode, resolved }) => {
@@ -445,6 +455,14 @@ export function createAetherConsole(options = {}) {
     return resolvedTheme;
   };
 
+  const setAura = (auraId = 'default') => {
+    const resolvedAura = getAura(auraId);
+    currentAura = resolvedAura.id;
+    applyResolvedAttributes(currentTheme, modeController.getResolved());
+    saveState();
+    return resolvedAura;
+  };
+
   const setMode = (nextMode) => {const result=modeController.setMode(nextMode);saveState();return result;};
 
   const setThinking = (active, { progress = null, label = null } = {}) => {
@@ -455,7 +473,7 @@ export function createAetherConsole(options = {}) {
     ballEl.classList.toggle('indeterminate', indeterminate);
     ballArcEl.style.strokeDashoffset = String(2 * Math.PI * 28 * (1 - ballPct / 100));
     ballEl.setAttribute('aria-label', thinking ? (indeterminate ? '打开控制台 · 任务运行中' : `打开控制台 · 任务进度 ${Math.round(ballPct)}%`) : '打开控制台');
-    statusPillEl.hidden = false;
+    statusPillEl.hidden = thinking;
     islandProgressEl.hidden = !thinking;
     statusPillTextEl.textContent = label || (thinking ? 'AI Thinking…' : 'Idle');
 
@@ -477,7 +495,7 @@ export function createAetherConsole(options = {}) {
     const label = [next.name || (paused ? "已暂停" : running ? "运行中" : "空闲"), known ? next.completed+"/"+next.total : running ? "…" : ""].filter(Boolean).join(" ");
     setThinking(running,{progress:pct,label});
     consoleEl.dataset.taskState = next.status || "idle";
-    if(paused && known){ ballArcEl.style.strokeDashoffset=String(2*Math.PI*28*(1-pct/100)); islandProgressEl.hidden=false; islandPctEl.textContent=Math.round(pct)+"%"; islandArcEl.style.strokeDashoffset=String(69.115*(1-pct/100)); }
+    if(paused && known){ ballArcEl.style.strokeDashoffset=String(2*Math.PI*28*(1-pct/100)); statusPillEl.hidden=true; islandProgressEl.hidden=false; islandPctEl.textContent=Math.round(pct)+"%"; islandArcEl.style.strokeDashoffset=String(69.115*(1-pct/100)); }
     for(const item of navEl.querySelectorAll("[data-page]")) item.classList.toggle("task-running",running && item.dataset.page===next.moduleId);
     pageOverlays?.refresh();
   };
@@ -866,6 +884,7 @@ export function createAetherConsole(options = {}) {
     consoleEl,
     contentEl,
     setTheme,
+    setAura,
     getTheme: () => getTheme(currentTheme),
     setMode,
     getMode: () => modeController.getMode(),

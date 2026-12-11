@@ -43,8 +43,8 @@ export function createAutoSaveManager({onError=()=>{},windowTarget=globalThis.wi
   function flushPending(){for(const writer of [...pending])writer.safeFlush();}
   async function verifyPending(){for(const writer of [...pending])await writer.verify();}
   const hidden=()=>{if(documentTarget?.hidden)flushPending();};
-  windowTarget?.addEventListener('pagehide',flushPending);
-  documentTarget?.addEventListener('visibilitychange',hidden);
-  function bind(root){const handler=()=>queueMicrotask(flushPending);for(const event of ['change','focusout'])root.addEventListener(event,handler);return ()=>{for(const event of ['change','focusout'])root.removeEventListener(event,handler);};}
-  return {create,flushPending,verifyPending,bind,destroy(){destroyed=true;windowTarget?.removeEventListener('pagehide',flushPending);documentTarget?.removeEventListener('visibilitychange',hidden);for(const writer of [...writers])writer.dispose();}};
+  windowTarget?.addEventListener?.('pagehide',flushPending);
+  documentTarget?.addEventListener?.('visibilitychange',hidden);
+  function bind(root){const handler=()=>queueMicrotask(flushPending);for(const event of ['change','focusout'])root.addEventListener?.(event,handler);return ()=>{for(const event of ['change','focusout'])root.removeEventListener?.(event,handler);};}
+  return {create,flushPending,verifyPending,bind,destroy(){destroyed=true;windowTarget?.removeEventListener?.('pagehide',flushPending);documentTarget?.removeEventListener?.('visibilitychange',hidden);for(const writer of [...writers])writer.dispose();}};
 }

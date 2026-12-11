@@ -1,4 +1,4 @@
-/*! Aether UI v1.5.8 | MIT License | Author: Danny Liang */
+/*! Aether UI v1.6.0-alpha.7 | MIT License | Author: Danny Liang */
 /**
  * Aether Spring · Damped Harmonic Motion Engine
  *

@@ -138,6 +138,18 @@
 }
 
 /* ---------- Shared Structural Elevation Tokens (Mode-Aware, Theme-Neutral) ---------- */
+:host([data-theme="light"]), .console[data-theme="light"], .aether-console[data-theme="light"], .aether-island-morph-shell[data-theme="light"], .aether-ball[data-theme="light"] {
+  --aether-aura-spectrum: conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #4f86f7 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg);
+  --aether-aura-glow: radial-gradient(ellipse at 30% 50%, rgba(79, 134, 247, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(244, 114, 182, .34), transparent 65%);
+}
+:host([data-theme="dark"]), .console[data-theme="dark"], .aether-console[data-theme="dark"], .aether-island-morph-shell[data-theme="dark"], .aether-ball[data-theme="dark"] {
+  --aether-aura-spectrum: conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #60a5fa 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg);
+  --aether-aura-glow: radial-gradient(ellipse at 30% 50%, rgba(96, 165, 250, .44), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(236, 72, 153, .36), transparent 65%);
+}
+:host([data-aura="off"]), .console[data-aura="off"], .aether-console[data-aura="off"], .aether-island-morph-shell[data-aura="off"], .aether-ball[data-aura="off"] {
+  --aether-aura-spectrum: none;
+  --aether-aura-glow: none;
+}
 :host([data-theme="light"]), .console[data-theme="light"], .aether-console[data-theme="light"] {
   --aether-glass-shadow: 0 4px 12px -4px var(--aether-shadow-tint),
     inset 0 1px 1px rgba(255, 255, 255, .92);

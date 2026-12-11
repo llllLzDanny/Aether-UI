@@ -37,6 +37,7 @@ const fullCSS = styleOrder.map(read).join('\n\n');
 
 const moduleOrder = [
   'src/tokens/themes.js',
+  'src/tokens/aura.js',
   'src/tokens/mode.js',
   'src/motion/spring.js',
   'src/motion/depth.js',
@@ -87,6 +88,11 @@ const exportsList = [
   'getTheme',
   'listThemes',
   'renderThemeCSS',
+  'BUILTIN_AURAS',
+  'registerAura',
+  'getAura',
+  'listAuras',
+  'renderAuraCSS',
   'VALID_MODES',
   'normalizeMode',
   'resolveMode',
@@ -115,6 +121,7 @@ const exportsList = [
   'setConditionalVisible',
   'setConditionalGroup',
   'resizeConditionalContent',
+  'animateRowFold',
   'computePopupPosition',
   'createDateRangePicker',
   'createTimePicker',
@@ -124,7 +131,7 @@ const exportsList = [
   'createTaskToolbar',
   'AETHER_GEOMETRY',
   'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
-  'limitText', 'createCountedInput', 'createKeywordFields', 'createAetherConsole'
+  'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createAutoSaveManager', 'createAetherConsole'
 ];
 
 const esmBundle = `${banner}${combinedBody}\n\nexport {\n  ${exportsList.join(',\n  ')}\n};\n`;
@@ -138,9 +145,12 @@ fs.mkdirSync(distDir, { recursive: true });
 const motionBridge = banner + ['src/motion/spring.js', 'src/motion/reorder.js', 'src/shell/scroll-ratio.js'].map(file => stripModuleSyntax(read(file))).join('\n') + '\n';
 new Script(motionBridge);
 fs.writeFileSync(path.join(distDir, 'aether-motion.js'), motionBridge);
-const conditionalBridge = banner + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent};\n})();\n';
+const conditionalBridge = banner + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();\n';
 new Script(conditionalBridge);
 fs.writeFileSync(path.join(distDir, 'aether-conditional.js'), conditionalBridge);
+const autoSaveBridge = banner + 'const AetherAutoSave = (() => {\n' + stripModuleSyntax(read('src/storage/autosave.js')) + '\nreturn {createAutoSaveManager};\n})();\n';
+new Script(autoSaveBridge);
+fs.writeFileSync(path.join(distDir, 'aether-autosave.js'), autoSaveBridge);
 
 fs.writeFileSync(path.join(distDir, 'aether-tokens.css'), tokensCSS);
 fs.writeFileSync(path.join(distDir, 'aether-tokens-iris.css'), irisCSS);
