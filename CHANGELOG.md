@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha6 · 公共 API 索引 · 2026-12-12
+
+- 新增 `docs/API.md`：产物布局、引入方式、主题/模式、外壳选项与返回 API、组件工厂、动效、几何、桥接产物、版本契约、Console 当前消费清单。
+- README 增加 API 索引入口；无运行时变更。
+
 ## 2.1.0-alpha5 · 反馈组件工厂桥接 · 2026-12-12
 
 - 新增 `dist/<theme>/aether-feedback.js`，导出 `createToastManager` 与 `createConfirmDialog`。

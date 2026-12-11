@@ -10,12 +10,12 @@
 
 *Neumorphic Materiality · Fluid Motion · Effortless Interaction*
 
-![Version](https://img.shields.io/badge/version-2.1.0--alpha5-7c6cf6?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.1.0--alpha6-7c6cf6?style=flat-square)
 [![MIT](https://img.shields.io/badge/license-MIT-c084fc?style=flat-square)](./LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-38bdf8?style=flat-square)
 [![CI](https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square)](https://github.com/llllLzDanny/Aether-UI/actions)
 
-[在线体验](https://llllLzDanny.github.io/Aether-UI/examples/playground.html) · [快速上手](#04--30-秒上手) · [设计规范](./docs/DESIGN-LANGUAGE.md) · [更新日志](./CHANGELOG.md)
+[在线体验](https://llllLzDanny.github.io/Aether-UI/examples/playground.html) · [快速上手](#04--30-秒上手) · [设计规范](./docs/DESIGN-LANGUAGE.md) · [API 索引](./docs/API.md) · [更新日志](./CHANGELOG.md)
 
 </div>
 
@@ -95,7 +95,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.1.0-alpha5/dist/iris/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.1.0-alpha6/dist/iris/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -146,7 +146,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 })();
 ```
 
-> 上述 CDN 地址对应 `v2.1.0-alpha5` 标签，需推送并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
+> 上述 CDN 地址对应 `v2.1.0-alpha6` 标签，需推送并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
 
 ### 多级菜单配置
 
