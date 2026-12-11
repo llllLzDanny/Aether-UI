@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 1.6.0-alpha.8 · 对齐 Console 折叠与解耦下拉最终手感 · 2026-12-11
+
+- 折叠面板 `.aether-details::details-content` 对齐 Console 最终参数（`260ms cubic-bezier(.22, 1, .36, 1)`），并恢复折叠标题与分级菜单的轻柔弹簧回弹。
+- 解耦下拉浮层 `.aether-select-popover` 移除额外 `opacity` 淡入淡出，与原生 `::picker(select)` 及 Console 统一为纯 `360ms` 纵向 `clip-path` 裁切揭示/收回。
+
 ## 1.6.0-alpha.7 · Console Beta 通用 UI 同步 · 2026-12-11
 
 - 统一状态槽与进度圈互斥显示契约（`.aether-pill[hidden]` / `.aether-island-progress[hidden]`）：任务运行中（及已暂停且进度已知时）仅显示进度圈，空闲恢复状态标签，展开窗与灵动岛保持一致。

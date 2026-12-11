@@ -1,4 +1,4 @@
-/*! Aether UI v1.6.0-alpha.7 | MIT License | Author: Danny Liang */
+/*! Aether UI v1.6.0-alpha.8 | MIT License | Author: Danny Liang */
 /**
  * Aether Spring · Damped Harmonic Motion Engine
  *
@@ -77,7 +77,7 @@ function installSpringControls(root) {
   const switchSpring = sampleSpringFrames(200, 14, 1.35, 1);
 
   const findButton = (event) => {
-    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(summary):not(:disabled), .aether-brand:not(:disabled), .aether-select:not(:disabled), .aether-dropzone');
+    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-select:not(:disabled), .aether-details > summary, .aether-dropzone');
     return btn && !btn.disabled ? btn : null;
   };
 
