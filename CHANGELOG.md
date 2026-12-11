@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.0.0-alpha13 · 文本域对齐 Console · 2026-12-12
+
+- `.aether-textarea` 对齐 Console：`min-height 108px`、`padding 9px 11px`、`line-height 1.7`，便于 Console 迁移文本域。
+- 其余组件与 token 不变。
+
 ## 2.0.0-alpha12 · 组件层独立产物 · 2026-12-12
 
 - 每个主题新增 `aether-components.css`（仅组件层，不含 shell/layout），供 Console 在迁移期渐进引入。

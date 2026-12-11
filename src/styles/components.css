@@ -240,9 +240,9 @@
 
 .aether-textarea {
   height: auto;
-  min-height: 76px;
-  padding: 9px 13px;
-  line-height: 1.5;
+  min-height: 108px;
+  padding: 9px 11px;
+  line-height: 1.7;
 }
 
 .aether-input:focus,
