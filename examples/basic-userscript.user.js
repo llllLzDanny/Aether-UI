@@ -5,7 +5,7 @@
 // @description  Minimal Tampermonkey userscript built with Aether UI (Neumorphic Materiality × AI Thinking Aura)
 // @author       Danny Liang
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.5.8/dist/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v1.6.0-alpha.9/dist/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 

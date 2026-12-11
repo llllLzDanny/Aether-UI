@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 1.6.0-alpha.9 · 示例版本同步 · 2026-12-11
+
+- 同步 `examples/basic-userscript.user.js` 与 `examples/playground.html` 中的版本引用至 `1.6.0-alpha.9`。
+
 ## 1.6.0-alpha.8 · 对齐 Console 折叠与解耦下拉最终手感 · 2026-12-11
 
 - 折叠面板 `.aether-details::details-content` 对齐 Console 最终参数（`260ms cubic-bezier(.22, 1, .36, 1)`），并恢复折叠标题与分级菜单的轻柔弹簧回弹。
