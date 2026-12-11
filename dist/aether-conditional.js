@@ -1,4 +1,4 @@
-/*! Aether UI v1.6.0-beta1 | MIT License | Author: Danny Liang */
+/*! Aether UI v2.0.0-alpha1 | MIT License | Author: Danny Liang */
 const AetherConditionalMotion = (() => {
 /** Aether Motion · coordinated conditional panels (UI only). */
 const conditionalMotion = new WeakMap();
