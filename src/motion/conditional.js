@@ -244,7 +244,9 @@ export function animateRowFold(row, expanding, onDone) {
     return null;
   }
   const cs = getComputedStyle(row);
-  const h = row.getBoundingClientRect().height || 36;
+  const rect = row.getBoundingClientRect();
+  const h = rect.height || 36;
+  const gap = collapsedRowGap(row, rect);
   const mt = parseFloat(cs.marginTop) || 0;
   const mb = parseFloat(cs.marginBottom) || 0;
   const pt = parseFloat(cs.paddingTop) || 0;
@@ -256,7 +258,7 @@ export function animateRowFold(row, expanding, onDone) {
     : { overflow: 'hidden' };
   const collapsed = {
     height: '0px', minHeight: '0px',
-    marginTop: '0px', marginBottom: '0px',
+    marginTop: '0px', marginBottom: gap ? (-gap + 'px') : '0px',
     paddingTop: '0px', paddingBottom: '0px',
     borderTopWidth: '0px', borderBottomWidth: '0px',
     opacity: 0, ...overflowStyle

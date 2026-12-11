@@ -1,4 +1,4 @@
-/*! Aether UI v1.6.0-alpha.17 | MIT License | Author: Danny Liang */
+/*! Aether UI v1.6.0-alpha.18 | MIT License | Author: Danny Liang */
 const AetherConditionalMotion = (() => {
 /** Aether Motion · coordinated conditional panels (UI only). */
 const conditionalMotion = new WeakMap();
@@ -246,7 +246,9 @@ function animateRowFold(row, expanding, onDone) {
     return null;
   }
   const cs = getComputedStyle(row);
-  const h = row.getBoundingClientRect().height || 36;
+  const rect = row.getBoundingClientRect();
+  const h = rect.height || 36;
+  const gap = collapsedRowGap(row, rect);
   const mt = parseFloat(cs.marginTop) || 0;
   const mb = parseFloat(cs.marginBottom) || 0;
   const pt = parseFloat(cs.paddingTop) || 0;
@@ -258,7 +260,7 @@ function animateRowFold(row, expanding, onDone) {
     : { overflow: 'hidden' };
   const collapsed = {
     height: '0px', minHeight: '0px',
-    marginTop: '0px', marginBottom: '0px',
+    marginTop: '0px', marginBottom: gap ? (-gap + 'px') : '0px',
     paddingTop: '0px', paddingBottom: '0px',
     borderTopWidth: '0px', borderBottomWidth: '0px',
     opacity: 0, ...overflowStyle
