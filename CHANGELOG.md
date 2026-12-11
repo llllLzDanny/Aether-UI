@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha5 · 反馈组件工厂桥接 · 2026-12-12
+
+- 新增 `dist/<theme>/aether-feedback.js`，导出 `createToastManager` 与 `createConfirmDialog`。
+- Console 的 toast/confirm 逻辑改为调用公共工厂，宿主 Markup/类名不变；`host.js` 从 87 行降到 14 行。
+
 ## 2.1.0-alpha4 · 滚动条安装器公共化 · 2026-12-12
 
 - `installOverlayScrollbar` 支持 `thumbSelector` / `dragClass` 参数，并新增 `render(scrollTop)` 与 `hide()` 返回值，便于宿主保留自己的类名与滚动同步。
