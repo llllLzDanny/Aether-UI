@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha15 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha16 | theme: amber | MIT License | Author: Danny Liang */
 const AetherGeometry = (() => {
 /**
  * Aether UI · Window geometry
@@ -127,5 +127,25 @@ function computeResizeMaxWidth({ centered, edgeLeft, bounds }) {
 function computeResizeMaxHeight({ edgeTop, top, bottom, viewportHeight }) {
   return Math.max(1, edgeTop ? bottom - 8 : viewportHeight - top - 8);
 }
-return {computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight, RESIZE_LAYOUT_THRESHOLDS, AETHER_WINDOW_SIZES};
+
+/** Aura rectangle/radius/size for the window (or minimized island). */
+function computeWindowAuraGeometry(rect, { minimized = false, portrait = false } = {}) {
+  return {
+    left: rect.left,
+    top: rect.top,
+    width: rect.width,
+    height: rect.height,
+    borderRadius: minimized ? 27 : portrait ? 24 : 32,
+    size: Math.ceil(Math.hypot(rect.width + 16, rect.height + 16))
+  };
+}
+
+/** Whether the running aura should be visible for the given host state. */
+function isWindowAuraVisible(state = {}) {
+  return Boolean(
+    !state.documentHidden && state.open && !state.closing &&
+    state.working && !state.morphing && !state.hidden
+  );
+}
+return {computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight, computeWindowAuraGeometry, isWindowAuraVisible, RESIZE_LAYOUT_THRESHOLDS, AETHER_WINDOW_SIZES};
 })();

@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha16 · 光晕几何与可见性公共化 · 2026-12-12
+
+- 新增 `computeWindowAuraGeometry(rect,{minimized,portrait})` 与 `isWindowAuraVisible(state)`，随 `aether-geometry.js` 导出。
+- Console 的光晕同步改用公共判定与几何；新增 `test:aura` 强制运行态对照 beta104 的光晕矩形/圆角/主题/尺寸（0 差异）。
+
 ## 2.1.0-alpha15 · 缩放数学公共化 · 2026-12-12
 
 - 新增 `resolveResizeLayout`（三档滞回阈值）、`computeResizeMaxWidth`（居中/锚边）、`computeResizeMaxHeight`，随 `aether-geometry.js` 导出。

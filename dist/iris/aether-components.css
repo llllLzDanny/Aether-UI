@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha15 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha16 | theme: iris | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }

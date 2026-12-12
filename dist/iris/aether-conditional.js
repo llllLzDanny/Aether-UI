@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha15 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha16 | theme: iris | MIT License | Author: Danny Liang */
 const AetherConditionalMotion = (() => {
 /** Aether Motion · coordinated conditional panels (UI only). */
 const conditionalMotion = new WeakMap();
