@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha23 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha24 | theme: iris | MIT License | Author: Danny Liang */
 const AetherMorph = (() => {
 /**
  * Aether Spring · Damped Harmonic Motion Engine
@@ -63,26 +63,39 @@ function triggerCheckboxUncheck(input) {
   checkboxUncheckTimers.set(mark, setTimeout(() => mark.removeAttribute('data-aether-checkbox-uncheck'), 300));
 }
 
-function installSpringControls(root) {
+function installSpringControls(root, {
+  attribute = 'data-aether-pressed',
+  selector = '.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-select:not(:disabled), .aether-select-trigger:not(:disabled), .aether-calendar-trigger:not(:disabled), .aether-clock-trigger:not(:disabled), .aether-details > summary, .aether-dropzone',
+  radioSelector = '',
+  pressTarget = (el) => el,
+  tierFor = null,
+  attributeValue = null,
+  scaleFrame = (scale) => String(scale)
+} = {}) {
   if (!root || typeof window === 'undefined') return () => {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pressed = new Map();
   const animations = new WeakMap();
 
   const btnSpring = sampleSpringFrames(260, 12, 0.94, 1);
-  const btnKeyframes = btnSpring.frames.map((scale) => ({ scale: String(scale) }));
+  const btnKeyframes = btnSpring.frames.map((scale) => ({ scale: scaleFrame(scale) }));
   const softSpring = sampleSpringFrames(240, 15, 0.975, 1);
-  const softKeyframes = softSpring.frames.map((scale) => ({ scale: String(scale) }));
+  const softKeyframes = softSpring.frames.map((scale) => ({ scale: scaleFrame(scale) }));
   const subtleSpring = sampleSpringFrames(240, 16, 0.985, 1);
-  const subtleKeyframes = subtleSpring.frames.map((scale) => ({ scale: String(scale) }));
+  const subtleKeyframes = subtleSpring.frames.map((scale) => ({ scale: scaleFrame(scale) }));
   const switchSpring = sampleSpringFrames(200, 14, 1.35, 1);
 
   const findButton = (event) => {
-    const btn = event.target?.closest?.('.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-select:not(:disabled), .aether-select-trigger:not(:disabled), .aether-calendar-trigger:not(:disabled), .aether-clock-trigger:not(:disabled), .aether-details > summary, .aether-dropzone');
+    if (radioSelector) {
+      const radio = event.target?.closest?.(radioSelector);
+      if (radio && !radio.querySelector('input:disabled')) return radio;
+    }
+    const btn = event.target?.closest?.(selector);
     return btn && !btn.disabled ? btn : null;
   };
 
   const pressTier = (btn) => {
+    if (tierFor) return tierFor(btn);
     if (btn.matches?.('.aether-dropzone')) return 'subtle';
     if (btn.matches?.('.aether-select, .aether-select-trigger, .aether-calendar-trigger, .aether-clock-trigger, .aether-details > summary')) return 'soft';
     return 'button';
@@ -91,10 +104,10 @@ function installSpringControls(root) {
   const beginPress = (event, id) => {
     const btn = findButton(event);
     if (!btn || reducedMotion.matches || pressed.has(id)) return;
-    animations.get(btn)?.cancel();
+    animations.get(pressTarget(btn) || btn)?.cancel();
     pressed.set(id, btn);
     const tier = pressTier(btn);
-    btn.setAttribute('data-aether-pressed', tier === 'button' ? '' : tier);
+    btn.setAttribute(attribute, attributeValue ? attributeValue(tier, btn) : (tier === 'button' ? '' : tier));
   };
 
   const endPress = (id) => {
@@ -102,12 +115,13 @@ function installSpringControls(root) {
     if (!btn) return;
     pressed.delete(id);
     if ([...pressed.values()].includes(btn)) return;
-    btn.removeAttribute('data-aether-pressed');
-    if (!btn.isConnected || btn.disabled || reducedMotion.matches || typeof btn.animate !== 'function') return;
+    btn.removeAttribute(attribute);
     const tier = pressTier(btn);
+    const target = pressTarget(btn) || btn;
+    if (!btn.isConnected || btn.disabled || reducedMotion.matches || typeof target.animate !== 'function') return;
     const spring = tier === 'subtle' ? subtleSpring : tier === 'soft' ? softSpring : btnSpring;
     const keyframes = tier === 'subtle' ? subtleKeyframes : tier === 'soft' ? softKeyframes : btnKeyframes;
-    animations.set(btn, btn.animate(keyframes, spring.duration));
+    animations.set(target, target.animate(keyframes, spring.duration));
   };
 
   const onPointerDown = (e) => { if (e.button === 0) beginPress(e, e.pointerId); };

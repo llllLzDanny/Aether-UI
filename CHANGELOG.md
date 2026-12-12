@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha24 · 按压安装器可配置 · 2026-12-12
+
+- `installSpringControls(root, options)` 新增 `attribute`（按压属性名）、`selector`（按压目标选择器）、`radioSelector`、`pressTarget`、`tierFor`、`attributeValue`、`scaleFrame`。
+- 默认行为不变；宿主可保留自己的属性名与业务选择器。Console 的按压逻辑改为调用该安装器。
+
 ## 2.1.0-alpha23 · Home 条手势与标题切档公共化 · 2026-12-12
 
 - 新增 `installHomeBarGesture`：点按收起、上滑跟手、限制在内容区底边、到边立即收起。
