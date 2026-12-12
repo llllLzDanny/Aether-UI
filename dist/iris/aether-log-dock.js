@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha28 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0 | theme: iris | MIT License | Author: Danny Liang */
 const AetherLogDock = (() => {
 /** Synchronize relative scroll position without feedback writes below one pixel. */
 function syncScrollRatio(from,to){

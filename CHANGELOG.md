@@ -1,5 +1,15 @@
 # Aether UI 更新日志
 
+## 2.1.0 · 稳定版 · 2026-12-12
+
+2.1 系列收敛完成：
+
+- 外壳：Markup/挂载、拖拽、八向缩放、光晕几何、灵动岛形变、球飞行全部公共化；新增 Home 条手势、标题往返切档、切档保留高度。
+- 交互：`installSpringControls` 支持属性名/选择器/按压目标/档位/开关/复选；新增 `installDecoupledSelects` 独立产物。
+- 导航：新增 `createNavSlider` 滑轨控制器。
+- 日志坞：采用 Console 的紧凑设计（标题/提示、时间戳裁剪、滚动同步、动态日志源），替换旧的通用样式。
+- 产物：Iris/Amber 双主题、ESM/IIFE、14 个桥接、`manifest.json`；purity/contrast/parity/视觉基线全部通过。
+
 ## 2.1.0-alpha28 · 日志坞改为 Console 设计 · 2026-12-12
 
 - `createLogDock` 重写为 Console 的紧凑日志坞：标题/提示头、时间戳裁剪、相对滚动同步、`setSource` 动态绑定；支持 `classes`/`id`/`linesId` 宿主覆盖。
