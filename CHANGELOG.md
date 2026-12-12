@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha17 · 八向缩放控制器 · 2026-12-12
+
+- 新增 `installWindowResize({consoleEl, shadow, handles, state, width, ...callbacks})`：八个手柄的按下/拖动/释放、宽度预览、布局滞回、高度调整、双击边缘切档与过渡收尾全部由公共控制器实现。
+- 新增 `dist/<theme>/aether-resize.js` 桥接；Console 只保留 `uiState`、宽度状态对象与副作用回调。
+- Console `test:resize` 覆盖八个手柄终态（0px 差异）；snapshot/parity/E2E/aura/drag/perf 全绿。
+
 ## 2.1.0-alpha16 · 光晕几何与可见性公共化 · 2026-12-12
 
 - 新增 `computeWindowAuraGeometry(rect,{minimized,portrait})` 与 `isWindowAuraVisible(state)`，随 `aether-geometry.js` 导出。

@@ -61,6 +61,7 @@ export { AETHER_GEOMETRY, createAetherConsole } from './shell/console.js';
 export { AETHER_WINDOW_SIZES, RESIZE_LAYOUT_THRESHOLDS, computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight, computeWindowAuraGeometry, isWindowAuraVisible } from './shell/geometry.js';
 export { renderDockedShell } from './shell/docked.js';
 export { installWindowDrag } from './shell/window-drag.js';
+export { installWindowResize } from './shell/window-resize.js';
 
 export { createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
 
