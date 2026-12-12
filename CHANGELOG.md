@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha18 · Docked 灵动岛形变控制器 · 2026-12-12
+
+- 新增 `createDockedIslandMorph`：窗口 ↔ 灵动岛的两段式 tuck/bloom、按压反馈、取消与收尾，全部由公共控制器实现。
+- 新增 `dist/<theme>/aether-morph.js` 桥接；Console 的 `animateMinimized` 改为 12 行适配层，`shell/island.js` 删除 morph 状态与取消函数。
+- 行为验证：WAAPI keyframes 逐字节一致 + 暂停实例逐帧（0/80/160/240/320/400ms）一致。
+
 ## 2.1.0-alpha17 · 八向缩放控制器 · 2026-12-12
 
 - 新增 `installWindowResize({consoleEl, shadow, handles, state, width, ...callbacks})`：八个手柄的按下/拖动/释放、宽度预览、布局滞回、高度调整、双击边缘切档与过渡收尾全部由公共控制器实现。

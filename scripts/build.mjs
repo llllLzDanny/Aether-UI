@@ -18,6 +18,7 @@
  * dist/<theme>/aether-docked.js    Docked shell markup for hosts with own CSS
  * dist/<theme>/aether-drag.js      Titlebar drag controller
  * dist/<theme>/aether-resize.js    Eight-handle resize controller
+ * dist/<theme>/aether-morph.js     Docked island morph controller
  * dist/<theme>/aether-conditional.js
  * dist/<theme>/aether-autosave.js
  * dist/<theme>/manifest.json       Version + SHA-256 of every artifact above
@@ -192,6 +193,7 @@ function bridgesFor(theme) {
   const feedback = head + 'const AetherFeedback = (() => {\n' + stripModuleSyntax(read('src/shell/toast.js')) + '\n' + stripModuleSyntax(read('src/shell/confirm.js')) + '\nreturn {createToastManager, createConfirmDialog};\n})();\n';
   const docked = head + 'const AetherDocked = (() => {\n' + stripModuleSyntax(read('src/shell/docked.js')) + '\nreturn {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS};\n})();\n';
   const drag = head + 'const AetherDrag = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/window-drag.js')) + '\nreturn {installWindowDrag, computeDragPosition};\n})();\n';
+  const morph = head + 'const AetherMorph = (() => {\n' + stripModuleSyntax(read('src/motion/spring.js')) + '\n' + stripModuleSyntax(read('src/shell/docked-island.js')) + '\nreturn {createDockedIslandMorph};\n})();\n';
   const resize = head + 'const AetherResize = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/window-resize.js')) + '\nreturn {installWindowResize, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight};\n})();\n';
   new Script(motion);
   new Script(conditional);
@@ -203,7 +205,8 @@ function bridgesFor(theme) {
   new Script(docked);
   new Script(drag);
   new Script(resize);
-  return { motion, conditional, autosave, geometry, icons, scrollbar, feedback, docked, drag, resize };
+  new Script(morph);
+  return { motion, conditional, autosave, geometry, icons, scrollbar, feedback, docked, drag, resize, morph };
 }
 
 fs.mkdirSync(distDir, { recursive: true });
@@ -229,6 +232,7 @@ for (const theme of THEMES) {
   fs.writeFileSync(path.join(dir, 'aether-docked.js'), bridges.docked);
   fs.writeFileSync(path.join(dir, 'aether-drag.js'), bridges.drag);
   fs.writeFileSync(path.join(dir, 'aether-resize.js'), bridges.resize);
+  fs.writeFileSync(path.join(dir, 'aether-morph.js'), bridges.morph);
 
   const artifactNames = [
     'aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js',

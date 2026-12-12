@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha17 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha18 | theme: amber | MIT License | Author: Danny Liang */
 const AetherIcons = (() => {
 /**
  * Aether UI · Crisp 24×24 Stroke SVG Icon Set
