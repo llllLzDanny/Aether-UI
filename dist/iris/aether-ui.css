@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha8 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha9 | theme: iris | MIT License | Author: Danny Liang */
 /* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */
 :host,
 :host([data-aether-theme="iris"][data-theme="light"]),
@@ -775,36 +775,6 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .aether-console.portrait .aether-subtitle {
   display: none !important;
-}
-
-.aether-win-btn {
-  flex: 0 0 auto;
-  width: 31px;
-  height: 31px;
-  min-width: 31px;
-  min-height: 31px;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--aether-glass-btn);
-  color: var(--aether-muted);
-  box-shadow: var(--aether-glass-shadow);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
-}
-
-.aether-win-btn:hover {
-  background: var(--aether-glass-btn-hover);
-  color: var(--aether-text);
-}
-
-.aether-win-btn.close:hover {
-  background: rgba(239, 68, 68, .15);
-  color: #ef4444;
 }
 
 /* ---------- Elevated Content Stage ---------- */
@@ -2461,6 +2431,37 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-keyword-fields > .aether-btn { align-self:flex-start; }
 /* Opt-in layout isolation for shadow-bearing conditional forms. */
 .aether-layout-isolated { contain:layout style; }
+
+/* ---------- Window Control Buttons ---------- */
+.aether-win-btn {
+  flex: 0 0 auto;
+  width: 31px;
+  height: 31px;
+  min-width: 31px;
+  min-height: 31px;
+  aspect-ratio: 1;
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--aether-glass-btn);
+  color: var(--aether-text);
+  box-shadow: var(--aether-glass-shadow);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.aether-win-btn:hover {
+  background: var(--aether-glass-btn-hover);
+  color: var(--aether-text);
+}
+
+.aether-win-btn.close:hover {
+  background: var(--aether-danger-soft);
+  color: var(--aether-danger);
+}
+
 
 
 /* ==========================================================================

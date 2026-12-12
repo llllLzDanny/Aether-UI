@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha9 · 窗口控制按钮组件化 · 2026-12-12
+
+- `.aether-win-btn` 从 `core.css` 迁到 `components.css`（组件层），并按 Console 计算值对齐：文字色、`display:grid`、`padding 1px 6px`、`background/transform/box-shadow 160ms`。
+- Console 可直接用 `aether-components.css` 获得窗口按钮样式，无需 shell 布局 CSS；Console 已切换类名并删除本地基类，快照 1,886 条目 0 差异。
+
 ## 2.1.0-alpha8 · 悬浮球飞行帧纯函数 · 2026-12-12
 
 - 新增 `computeBallTransitionFrames({frame, ball, minimized, borderRadius})`：窗口 ↔ 悬浮球飞行的起止关键帧，随 `aether-geometry.js` 导出。

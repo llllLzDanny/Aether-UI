@@ -477,36 +477,6 @@ button { -webkit-tap-highlight-color: transparent; }
   display: none !important;
 }
 
-.aether-win-btn {
-  flex: 0 0 auto;
-  width: 31px;
-  height: 31px;
-  min-width: 31px;
-  min-height: 31px;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--aether-glass-btn);
-  color: var(--aether-muted);
-  box-shadow: var(--aether-glass-shadow);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
-}
-
-.aether-win-btn:hover {
-  background: var(--aether-glass-btn-hover);
-  color: var(--aether-text);
-}
-
-.aether-win-btn.close:hover {
-  background: rgba(239, 68, 68, .15);
-  color: #ef4444;
-}
-
 /* ---------- Elevated Content Stage ---------- */
 .aether-stage-wrap {
   grid-column: 2;
