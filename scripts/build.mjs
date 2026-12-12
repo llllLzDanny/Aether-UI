@@ -146,6 +146,10 @@ const exportsList = [
   'computeResizeGeometry',
   'computeDragPosition',
   'computeBallTransitionFrames',
+  'resolveResizeLayout',
+  'computeResizeMaxWidth',
+  'computeResizeMaxHeight',
+  'RESIZE_LAYOUT_THRESHOLDS',
   'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
   'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createAutoSaveManager', 'createAetherConsole'
 ];
@@ -179,7 +183,7 @@ function bridgesFor(theme) {
   const motion = head + ['src/motion/spring.js', 'src/motion/reorder.js', 'src/shell/scroll-ratio.js'].map((file) => stripModuleSyntax(read(file))).join('\n') + '\n';
   const conditional = head + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();\n';
   const autosave = head + 'const AetherAutoSave = (() => {\n' + stripModuleSyntax(read('src/storage/autosave.js')) + '\nreturn {createAutoSaveManager};\n})();\n';
-  const geometry = head + 'const AetherGeometry = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\nreturn {computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, AETHER_WINDOW_SIZES};\n})();\n';
+  const geometry = head + 'const AetherGeometry = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\nreturn {computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight, RESIZE_LAYOUT_THRESHOLDS, AETHER_WINDOW_SIZES};\n})();\n';
   const icons = head + 'const AetherIcons = (() => {\n' + stripModuleSyntax(read('src/shell/icons.js')) + '\nreturn {AETHER_ICONS, icon};\n})();\n';
   const scrollbar = head + 'const AetherScrollbar = (() => {\n' + stripModuleSyntax(read('src/shell/scrollbar.js')) + '\nreturn {installOverlayScrollbar};\n})();\n';
   const feedback = head + 'const AetherFeedback = (() => {\n' + stripModuleSyntax(read('src/shell/toast.js')) + '\n' + stripModuleSyntax(read('src/shell/confirm.js')) + '\nreturn {createToastManager, createConfirmDialog};\n})();\n';

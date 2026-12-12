@@ -58,7 +58,7 @@ export { AETHER_ICONS, icon } from './shell/icons.js';
 export { createToastManager } from './shell/toast.js';
 export { createConfirmDialog } from './shell/confirm.js';
 export { AETHER_GEOMETRY, createAetherConsole } from './shell/console.js';
-export { AETHER_WINDOW_SIZES, computeResizeGeometry, computeDragPosition, computeBallTransitionFrames } from './shell/geometry.js';
+export { AETHER_WINDOW_SIZES, RESIZE_LAYOUT_THRESHOLDS, computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight } from './shell/geometry.js';
 export { renderDockedShell } from './shell/docked.js';
 export { installWindowDrag } from './shell/window-drag.js';
 

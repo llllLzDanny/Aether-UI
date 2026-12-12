@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha14 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha15 | theme: amber | MIT License | Author: Danny Liang */
 const AetherDrag = (() => {
 /**
  * Aether UI · Window geometry
@@ -96,6 +96,36 @@ function computeBallTransitionFrames({ frame, ball, minimized = false, borderRad
     { transformOrigin: 'center', transform: `${base}translate(0, 0) scale(1)`, borderRadius, opacity: 1 },
     { transformOrigin: 'center', transform: `${base}translate(${x}px, ${y}px) scale(${scale})`, borderRadius: '50%', opacity: 0 }
   ];
+}
+
+const RESIZE_LAYOUT_THRESHOLDS = Object.freeze({
+  largeToMedium: 930,
+  mediumToSmall: 550,
+  smallToMedium: 650,
+  mediumToLarge: 1030
+});
+
+/** Hysteresis-based layout tier for a live resize width. */
+function resolveResizeLayout(layout, width, thresholds = RESIZE_LAYOUT_THRESHOLDS) {
+  let next = layout;
+  if (next === 'large' && width < thresholds.largeToMedium) next = 'medium';
+  if (next === 'medium' && width < thresholds.mediumToSmall) next = 'small';
+  if (next === 'small' && width > thresholds.smallToMedium) next = 'medium';
+  if (next === 'medium' && width > thresholds.mediumToLarge) next = 'large';
+  return next;
+}
+
+/** Maximum width a resize may reach without losing the anchored edge. */
+function computeResizeMaxWidth({ centered, edgeLeft, bounds }) {
+  const { left, right, centerX, viewportWidth } = bounds;
+  return centered
+    ? Math.max(1, Math.min(centerX - 8, viewportWidth - centerX - 8) * 2)
+    : Math.max(1, edgeLeft ? right - 8 : viewportWidth - left - 8);
+}
+
+/** Maximum height a resize may reach without losing the anchored edge. */
+function computeResizeMaxHeight({ edgeTop, top, bottom, viewportHeight }) {
+  return Math.max(1, edgeTop ? bottom - 8 : viewportHeight - top - 8);
 }
 /**
  * Aether UI · Window drag controller

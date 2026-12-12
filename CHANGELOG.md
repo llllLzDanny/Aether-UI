@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha15 · 缩放数学公共化 · 2026-12-12
+
+- 新增 `resolveResizeLayout`（三档滞回阈值）、`computeResizeMaxWidth`（居中/锚边）、`computeResizeMaxHeight`，随 `aether-geometry.js` 导出。
+- Console 八向缩放改为调用这些纯函数；新增 `test:resize` 对照 beta104 的八个缩放终态（0px 差异）。
+
 ## 2.1.0-alpha14 · 窗口拖拽控制器 · 2026-12-12
 
 - 新增 `installWindowDrag({consoleEl, handleEl, getState, onMove, onEnd})`：标题栏拖拽、按钮排除、最小化保护与边界钳制，宿主通过回调保留状态副作用。
