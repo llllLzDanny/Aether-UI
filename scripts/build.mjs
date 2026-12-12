@@ -15,6 +15,7 @@
  * dist/<theme>/aether-icons.js     Shared icon path set
  * dist/<theme>/aether-scrollbar.js Overlay scrollbar installer
  * dist/<theme>/aether-feedback.js  Toast + confirm factories
+ * dist/<theme>/aether-docked.js    Docked shell markup for hosts with own CSS
  * dist/<theme>/aether-conditional.js
  * dist/<theme>/aether-autosave.js
  * dist/<theme>/manifest.json       Version + SHA-256 of every artifact above
@@ -181,6 +182,7 @@ function bridgesFor(theme) {
   const icons = head + 'const AetherIcons = (() => {\n' + stripModuleSyntax(read('src/shell/icons.js')) + '\nreturn {AETHER_ICONS, icon};\n})();\n';
   const scrollbar = head + 'const AetherScrollbar = (() => {\n' + stripModuleSyntax(read('src/shell/scrollbar.js')) + '\nreturn {installOverlayScrollbar};\n})();\n';
   const feedback = head + 'const AetherFeedback = (() => {\n' + stripModuleSyntax(read('src/shell/toast.js')) + '\n' + stripModuleSyntax(read('src/shell/confirm.js')) + '\nreturn {createToastManager, createConfirmDialog};\n})();\n';
+  const docked = head + 'const AetherDocked = (() => {\n' + stripModuleSyntax(read('src/shell/docked.js')) + '\nreturn {renderDockedShell};\n})();\n';
   new Script(motion);
   new Script(conditional);
   new Script(autosave);
@@ -188,7 +190,8 @@ function bridgesFor(theme) {
   new Script(icons);
   new Script(scrollbar);
   new Script(feedback);
-  return { motion, conditional, autosave, geometry, icons, scrollbar, feedback };
+  new Script(docked);
+  return { motion, conditional, autosave, geometry, icons, scrollbar, feedback, docked };
 }
 
 fs.mkdirSync(distDir, { recursive: true });
@@ -211,6 +214,7 @@ for (const theme of THEMES) {
   fs.writeFileSync(path.join(dir, 'aether-icons.js'), bridges.icons);
   fs.writeFileSync(path.join(dir, 'aether-scrollbar.js'), bridges.scrollbar);
   fs.writeFileSync(path.join(dir, 'aether-feedback.js'), bridges.feedback);
+  fs.writeFileSync(path.join(dir, 'aether-docked.js'), bridges.docked);
 
   const artifactNames = [
     'aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js',

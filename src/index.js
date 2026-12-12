@@ -59,6 +59,7 @@ export { createToastManager } from './shell/toast.js';
 export { createConfirmDialog } from './shell/confirm.js';
 export { AETHER_GEOMETRY, createAetherConsole } from './shell/console.js';
 export { AETHER_WINDOW_SIZES, computeResizeGeometry, computeDragPosition, computeBallTransitionFrames } from './shell/geometry.js';
+export { renderDockedShell } from './shell/docked.js';
 
 export { createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
 

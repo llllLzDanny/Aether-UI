@@ -1,0 +1,126 @@
+/**
+ * Aether UI · Docked Console Shell (static rail)
+ *
+ * A second shell variant for hosts that already own their layout CSS (Console).
+ * It renders the same DOM/ids/classes the host uses, so styles and behaviour do
+ * not drift when the markup moves into Aether.
+ */
+
+export function renderDockedShell({
+  version = 'dev',
+  author = '',
+  icon = () => '',
+  layout = 'large',
+  open = true,
+  themeId = 'iris',
+  brand = { eyebrow: '', name: '', title: '' },
+  shortcuts = [],
+  islandGradient = ['#ff3b7f', '#38bdf8', '#a855f7'],
+  ballGradient = ['#ff3b7f', '#38bdf8', '#a855f7', '#4ae3a8'],
+  logDock = { label: '运行日志', hint: '实时同步' },
+  floating = { toTop: '回到顶部', resume: '继续当前步骤', pause: '暂停任务' },
+  ball = { label: '', title: '' }
+} = {}) {
+  const layoutClass = layout === 'small' ? ' portrait' : '';
+  const compactClass = layout !== 'large' ? ' compact-layout' : '';
+  const hidden = open ? '' : ' hidden';
+  const stops = (colors, offsets) => colors.map((color, index) =>
+    `          <stop offset="${offsets[index]}%" stop-color="${color}"></stop>`).join('\n');
+  const islandStops = stops(islandGradient, [0, 50, 100]);
+  const ballStops = stops(ballGradient, [0, 38, 72, 100]);
+  const shortcutsHtml = shortcuts.map(({ id, label, title, ariaLabel }) =>
+    `          <button class="aether-win-btn merchant-shortcut" id="${id}" type="button" title="${title}"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}>${label}</button>`).join('\n');
+  return `
+  <div class="island-aura" id="islandAura" hidden aria-hidden="true">
+    <div class="island-aura-halo"><div class="island-aura-spinner"></div></div>
+    <div class="island-aura-glow"></div>
+  </div>
+  <div class="console${layoutClass}${compactClass}" id="console" data-layout="${layout}" data-aether-theme="${themeId}" data-theme="light" data-aura="default"${hidden}>
+    <button class="menu-backdrop" id="menuBackdrop" type="button" tabindex="-1" aria-label="关闭菜单"></button>
+    <aside class="rail" id="toolMenu" aria-label="任务菜单">
+      <button class="brand" id="homeBtn" type="button" title="${brand.title}" aria-label="${brand.title}">
+        <span class="brand-mark">${icon('logo')}</span>
+        <span class="brand-text">
+          <span class="brand-eyebrow">${brand.eyebrow}</span>
+          <span class="brand-name">${brand.name}</span>
+        </span>
+      </button>
+      <nav class="nav" id="nav"></nav>
+      <div class="rail-foot">
+        <div class="rail-status"><span class="dot-live"></span><span>life.douyin.com 已连接</span></div>
+        <div class="rail-credit">Built by <b>${author}</b><br>Aether / Iris · v${version}</div>
+      </div>
+    </aside>
+    <header class="topbar" id="topbar">
+      <div class="top-left">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开任务菜单" aria-expanded="false" aria-controls="toolMenu"><span></span><span></span><span></span></button>
+        <div class="island-status-slot">
+          <span class="run-pill" id="runPill" role="status" aria-live="polite"><span class="pill-dot"></span><span id="runPillText">空闲</span></span>
+          <div class="island-progress" id="islandProgress" hidden title="当前任务进度">
+            <svg class="island-ring" viewBox="0 0 28 28" aria-hidden="true">
+              <defs>
+                <linearGradient id="lkIslandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+${islandStops}
+                </linearGradient>
+              </defs>
+              <circle class="island-track" cx="14" cy="14" r="11"></circle>
+              <circle class="island-fill" id="islandProgArc" cx="14" cy="14" r="11"></circle>
+            </svg>
+            <span class="island-pct" id="islandProgText">0%</span>
+          </div>
+        </div>
+        <span class="crumb" id="crumb">总览</span>
+        <span class="dot-sep"></span>
+        <span class="page-state" id="pageState">正在识别页面</span>
+      </div>
+      <div class="top-right">
+        <div class="top-shortcuts">${shortcutsHtml}</div>
+        <div class="top-controls">
+          <button class="aether-win-btn" id="themeBtn" title="切换主题">${icon('moon')}</button>
+          <button class="aether-win-btn" id="minBtn" title="最小化">${icon('minus')}</button>
+          <button class="aether-win-btn" id="layoutBtn" title="切换小布局" aria-label="切换小布局">${icon('layers')}</button>
+          <button class="aether-win-btn close" id="closeBtn" title="关闭到悬浮球">${icon('close')}</button>
+        </div>
+      </div>
+    </header>
+    <div class="content-stage" aria-hidden="true"></div>
+    <main class="content" id="content"></main>
+    <div class="content-scrollbar" id="contentScrollbar" hidden aria-hidden="true"><div class="content-scrollbar-thumb" id="contentScrollbarThumb"></div></div>
+    <div class="module-float" id="moduleFloat">
+    <section class="log-dock" id="logDock" hidden aria-label="实时运行日志">
+      <div class="log-dock-head"><span>${logDock.label}</span><span>${logDock.hint}</span></div>
+      <pre class="log-dock-lines" id="logDockLines" tabindex="0" aria-label="运行日志内容"></pre>
+    </section>
+    <div class="floating-actions" id="floatingActions" title="拖动移动操作区" hidden>
+      <button class="to-top" id="toTop" type="button" title="回到顶部">${icon('chevron', 'up')}<span>${floating.toTop}</span></button>
+      <button class="aether-btn" id="floatingResume" type="button" hidden>${icon('rotate')} ${floating.resume}</button>
+      <button class="aether-btn danger stop-task" id="floatingPause" type="button" hidden>${icon('pause')} ${floating.pause}</button>
+    </div>
+    </div>
+    <div class="resize-side" id="resizeSide" title="左右拖动切换大、中、小布局"></div>
+    <div class="resize-left" id="resizeLeft" title="左右拖动切换大、中、小布局"></div>
+    <div class="resize-top" id="resizeTop" title="上下拖动调整窗口高度"></div>
+    <div class="resize-bottom" id="resizeBottom" title="上下拖动调整窗口高度"></div>
+    <div class="resize" id="resize" title="左右切换布局，上下调整高度"></div>
+    <div class="resize resize-top-left" id="resizeTopLeft" title="左上角拖动调整窗口大小"></div>
+    <div class="resize resize-top-right" id="resizeTopRight" title="右上角拖动调整窗口大小"></div>
+    <div class="resize resize-bottom-left" id="resizeBottomLeft" title="左下角拖动调整窗口大小"></div>
+  </div>
+  <button class="ball" id="ball" hidden title="${ball.title}" aria-label="${ball.title}">
+    <span class="ball-aura" aria-hidden="true"><span class="ball-aura-spinner"></span></span>
+    <svg class="ball-ring" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lkBallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+${ballStops}
+        </linearGradient>
+      </defs>
+      <circle class="track" cx="32" cy="32" r="28"></circle>
+      <circle class="prog" id="ballProg" cx="32" cy="32" r="28"></circle>
+    </svg>
+    <span class="ball-spark">${icon('logo')}</span>
+    <span class="ball-label">${ball.label}</span>
+    <span class="ball-dot"></span>
+  </button>
+  <div class="aether-toasts" id="toasts"></div>
+`;
+}

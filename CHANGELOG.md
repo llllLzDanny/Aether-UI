@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha10 · Docked 外壳模板 · 2026-12-12
+
+- 新增 `src/shell/docked.js` 的 `renderDockedShell`：为「已有自己布局 CSS」的宿主提供静态侧栏外壳模板，输出与 Console 完全一致的 DOM/id/类名。
+- 新增 `dist/<theme>/aether-docked.js` 桥接；Console 的 `window.js` 改为调用该模板，外壳 Markup 由 Aether 统一维护。
+- 模板参数：品牌、快捷入口、双渐变、日志坞/浮动操作文案、悬浮球文案、布局与开合状态。
+- 新增 3 项模板契约测试（DOM 契约、状态映射、渐变与文案）。
+
 ## 2.1.0-alpha9 · 窗口控制按钮组件化 · 2026-12-12
 
 - `.aether-win-btn` 从 `core.css` 迁到 `components.css`（组件层），并按 Console 计算值对齐：文字色、`display:grid`、`padding 1px 6px`、`background/transform/box-shadow 160ms`。
