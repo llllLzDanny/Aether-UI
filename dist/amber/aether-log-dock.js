@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.1 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.2 | theme: amber | MIT License | Author: Danny Liang */
 const AetherLogDock = (() => {
 /** Synchronize relative scroll position without feedback writes below one pixel. */
 function syncScrollRatio(from,to){

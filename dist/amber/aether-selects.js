@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.1 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.2 | theme: amber | MIT License | Author: Danny Liang */
 const AetherSelects = (() => {
 /**
  * Aether UI · Decoupled select enhancement

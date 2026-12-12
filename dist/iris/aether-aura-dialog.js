@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.1 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.2 | theme: iris | MIT License | Author: Danny Liang */
 const AetherAuraDialog = (() => {
 /**
  * Aether UI · Aura dialog
@@ -32,7 +32,10 @@ function installAuraDialogs(root, {
     aura.className = 'aether-aura-dialog-aura';
     aura.setAttribute('aria-hidden', 'true');
     aura.innerHTML = '<div class="aether-aura-dialog-halo"><div class="aether-aura-dialog-spinner"></div></div><div class="aether-aura-dialog-glow"></div>';
-    dialog.prepend(aura);
+    const surface = document.createElement('div');
+    surface.className = 'aether-aura-dialog-surface';
+    surface.setAttribute('aria-hidden', 'true');
+    dialog.prepend(aura, surface);
     centre(dialog);
   };
 

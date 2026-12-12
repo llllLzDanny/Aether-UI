@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.1 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.2 | theme: iris | MIT License | Author: Danny Liang */
 const AetherFeedback = (() => {
 /**
  * Aether UI · Floating Toast Manager
