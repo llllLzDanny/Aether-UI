@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.4 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.5 | theme: iris | MIT License | Author: Danny Liang */
 const AetherDocked = (() => {
 /**
  * Aether UI · Docked Console Shell (static rail)
