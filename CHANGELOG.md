@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha8 · 悬浮球飞行帧纯函数 · 2026-12-12
+
+- 新增 `computeBallTransitionFrames({frame, ball, minimized, borderRadius})`：窗口 ↔ 悬浮球飞行的起止关键帧，随 `aether-geometry.js` 导出。
+- Console 的 `ballTransitionFrames` 改为调用公共函数；新增 2 项飞行帧测试。
+
 ## 2.1.0-alpha7 · Amber 视觉基线与双主题 Playground · 2026-12-12
 
 - `examples/playground.html` 支持 `?theme=amber`：按查询参数动态加载 `dist/amber`，用于 Amber 截图与 QA。

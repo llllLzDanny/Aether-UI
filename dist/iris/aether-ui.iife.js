@@ -1,8 +1,8 @@
-/*! Aether UI v2.1.0-alpha7 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha8 | theme: iris | MIT License | Author: Danny Liang */
 (function (globalScope) {
   "use strict";
 
-const AETHER_VERSION = "2.1.0-alpha7";
+const AETHER_VERSION = "2.1.0-alpha8";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -2113,6 +2113,21 @@ function computeDragPosition({ left, top, width, viewport }) {
   };
 }
 
+/**
+ * Keyframes for the window <-> floating-ball flight.
+ * Pure math from the two rects, so hosts can reuse the exact Console motion.
+ */
+function computeBallTransitionFrames({ frame, ball, minimized = false, borderRadius = '24px' }) {
+  const x = ball.left + ball.width / 2 - (frame.left + frame.width / 2);
+  const y = ball.top + ball.height / 2 - (frame.top + frame.height / 2);
+  const scale = ball.width / Math.max(frame.width, frame.height);
+  const base = minimized ? 'translateX(-50%) ' : '';
+  return [
+    { transformOrigin: 'center', transform: `${base}translate(0, 0) scale(1)`, borderRadius, opacity: 1 },
+    { transformOrigin: 'center', transform: `${base}translate(${x}px, ${y}px) scale(${scale})`, borderRadius: '50%', opacity: 0 }
+  ];
+}
+
 // --- src/components/widgets.js ---
 /** Generic Aether widgets; no merchant or storage dependencies. */
 /** Prefix height index: logarithmic offset lookup and row resize. */
@@ -2880,7 +2895,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha7', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha8', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -3872,6 +3887,7 @@ function createAetherConsole(options = {}) {
     AETHER_WINDOW_SIZES,
     computeResizeGeometry,
     computeDragPosition,
+    computeBallTransitionFrames,
     createRadioCards,
     createStepper,
     createTagEditor,

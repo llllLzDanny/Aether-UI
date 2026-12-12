@@ -80,3 +80,18 @@ export function computeDragPosition({ left, top, width, viewport }) {
     top: Math.min(Math.max(0, top), vh - 64)
   };
 }
+
+/**
+ * Keyframes for the window <-> floating-ball flight.
+ * Pure math from the two rects, so hosts can reuse the exact Console motion.
+ */
+export function computeBallTransitionFrames({ frame, ball, minimized = false, borderRadius = '24px' }) {
+  const x = ball.left + ball.width / 2 - (frame.left + frame.width / 2);
+  const y = ball.top + ball.height / 2 - (frame.top + frame.height / 2);
+  const scale = ball.width / Math.max(frame.width, frame.height);
+  const base = minimized ? 'translateX(-50%) ' : '';
+  return [
+    { transformOrigin: 'center', transform: `${base}translate(0, 0) scale(1)`, borderRadius, opacity: 1 },
+    { transformOrigin: 'center', transform: `${base}translate(${x}px, ${y}px) scale(${scale})`, borderRadius: '50%', opacity: 0 }
+  ];
+}
