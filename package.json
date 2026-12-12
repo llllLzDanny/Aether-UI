@@ -1,6 +1,6 @@
 {
   "name": "aether-ui",
-  "version": "2.1.9",
+  "version": "2.1.10",
   "description": "Neumorphic materiality meets AI thinking aura — a standalone Shadow DOM UI system for Tampermonkey & userscripts.",
   "type": "module",
   "main": "./dist/iris/aether-ui.esm.js",
@@ -62,5 +62,8 @@
     "url": "https://github.com/llllLzDanny/Aether-UI/issues"
   },
   "author": "Danny Liang",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "playwright-core": "^1.60.0"
+  }
 }

@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.10 · 浏览器门禁依赖锁定 · 2026-12-13
+
+- 新增开发依赖 `playwright-core@1.60.0`（与 Console 同版本）并提交 `package-lock.json`，`test:visual` / `test:visual:amber` / `test:browser` 可直接运行。
+- 验证：Iris / Amber 各 126 值 × 明暗视觉基线通过，浏览器场景全部通过。
+
 ## 2.1.9 · 合并去重 Bridge 产物、日志坞/弹窗背景 Token 化与完整脚本模板 · 2026-12-12
 
 - 将 16 个分散的 `aether-*.js` 桥接产物合并为单份去重的 `dist/<theme>/aether-docked-runtime.js` 并纳入 `manifest.json` 哈希校验，彻底消除 `geometry.js`（4 份）、`spring.js`（2 份）、`scroll-ratio.js`（2 份）重复打包。
