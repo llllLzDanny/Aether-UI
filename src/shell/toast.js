@@ -18,7 +18,7 @@ export function createToastManager(container) {
     const item = document.createElement('div');
     item.className = `aether-toast ${type}`;
     const glyph = type === 'error' ? '!' : type === 'success' ? '✓' : 'i';
-    item.innerHTML = `<span class="aether-toast-glyph">${glyph}</span><span>${escapeHTML(message)}</span>`;
+    item.innerHTML = `<span class="aether-toast-glyph">${glyph}</span><span class="aether-toast-msg">${escapeHTML(message)}</span>`;
     container.append(item);
     const frame=requestAnimationFrame(()=>{frames.delete(frame);item.classList.add('in');});frames.add(frame);
     later(() => {

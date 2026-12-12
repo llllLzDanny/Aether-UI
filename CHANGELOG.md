@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha11 · Toast 行高与消息类修复 · 2026-12-12
+
+- Toast 恢复 1.5 行高，并补回 `aether-toast-msg` 类，文字排版与 Console 基线一致。
+- Aether 默认 aura 仍保持蓝紫；Console 在宿主侧覆盖 `--aether-aura-*` 为自己的暖色光谱，确认弹窗/灵动岛/悬浮球共用。
+- Console 侧同步修复样式快照只比较四个页面、遗漏 confirm/toast/winButtons/minimized 区块的问题。
+
 ## 2.1.0-alpha10 · Docked 外壳模板 · 2026-12-12
 
 - 新增 `src/shell/docked.js` 的 `renderDockedShell`：为「已有自己布局 CSS」的宿主提供静态侧栏外壳模板，输出与 Console 完全一致的 DOM/id/类名。
