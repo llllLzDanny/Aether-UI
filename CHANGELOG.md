@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha27 · 导航滑轨控制器 · 2026-12-12
+
+- 新增 `createNavSlider({navEl,getAnchor,isPaused})` 与 `dist/<theme>/aether-nav.js` 桥接：单滑块定位、布局坐标、details 折叠锚点、剩余时长补间与取消。
+- Console 删除本地滑轨实现（约 100 行），`motion/navigation.js` 252 → 167 行；滑轨 keyframes 门禁保持一致。
+
 ## 2.1.0-alpha26 · 下拉增强独立产物 · 2026-12-12
 
 - `installDecoupledSelects` 从 `primitives.js` 抽到 `src/shell/decoupled-selects.js`，新增 `dist/<theme>/aether-selects.js` 桥接。
