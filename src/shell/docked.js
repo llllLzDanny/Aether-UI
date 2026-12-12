@@ -13,10 +13,13 @@ export function renderDockedShell({
   layout = 'large',
   open = true,
   themeId = 'iris',
+  statusText = 'Ready',
   brand = { eyebrow: '', name: '', title: '' },
   shortcuts = [],
   islandGradient = ['#ff3b7f', '#38bdf8', '#a855f7'],
+  islandGradientId = 'aetherIslandGrad',
   ballGradient = ['#ff3b7f', '#38bdf8', '#a855f7', '#4ae3a8'],
+  ballGradientId = 'aetherBallGrad',
   floating = { toTop: '回到顶部', resume: '继续当前步骤', pause: '暂停任务' },
   ball = { label: '', title: '' }
 } = {}) {
@@ -46,7 +49,7 @@ export function renderDockedShell({
       </button>
       <nav class="nav" id="nav"></nav>
       <div class="rail-foot">
-        <div class="rail-status"><span class="dot-live"></span><span>life.douyin.com 已连接</span></div>
+        <div class="rail-status"><span class="dot-live"></span><span>${statusText}</span></div>
         <div class="rail-credit">Built by <b>${author}</b><br>Aether / Iris · v${version}</div>
       </div>
     </aside>
@@ -58,7 +61,7 @@ export function renderDockedShell({
           <div class="island-progress" id="islandProgress" hidden title="当前任务进度">
             <svg class="island-ring" viewBox="0 0 28 28" aria-hidden="true">
               <defs>
-                <linearGradient id="lkIslandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="${islandGradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
 ${islandStops}
                 </linearGradient>
               </defs>
@@ -106,7 +109,7 @@ ${islandStops}
     <span class="ball-aura" aria-hidden="true"><span class="ball-aura-spinner"></span></span>
     <svg class="ball-ring" viewBox="0 0 64 64" aria-hidden="true">
       <defs>
-        <linearGradient id="lkBallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="${ballGradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
 ${ballStops}
         </linearGradient>
       </defs>

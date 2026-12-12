@@ -10,18 +10,7 @@
  * dist/<theme>/aether-components.css  Component layer only (no shell/layout)
  * dist/<theme>/aether-ui.esm.js    ESM bundle with the theme stylesheet embedded
  * dist/<theme>/aether-ui.iife.js   Tampermonkey @require global bundle
- * dist/<theme>/aether-motion.js    Shared spring/FLIP/scroll-ratio bridge
- * dist/<theme>/aether-geometry.js  Pure window resize/placement math
- * dist/<theme>/aether-icons.js     Shared icon path set
- * dist/<theme>/aether-scrollbar.js Overlay scrollbar installer
- * dist/<theme>/aether-feedback.js  Toast + confirm factories
- * dist/<theme>/aether-docked.js    Docked shell markup for hosts with own CSS
- * dist/<theme>/aether-drag.js      Titlebar drag controller
- * dist/<theme>/aether-resize.js    Eight-handle resize controller
- * dist/<theme>/aether-morph.js     Docked island morph controller
- * dist/<theme>/aether-ball.js      Docked window ↔ ball flight
- * dist/<theme>/aether-conditional.js
- * dist/<theme>/aether-autosave.js
+ * dist/<theme>/aether-docked-runtime.js  Deduplicated bridge bundle for docked hosts
  * dist/<theme>/manifest.json       Version + SHA-256 of every artifact above
  */
 
@@ -161,7 +150,7 @@ const exportsList = [
   'computeWindowAuraGeometry',
   'isWindowAuraVisible',
   'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
-  'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createAutoSaveManager', 'createAetherConsole'
+  'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createNavSlider', 'installAuraDialogs', 'installHomeBarGesture', 'createLayoutCycler', 'installTitleLayoutCycle', 'createAutoSaveManager', 'createAetherConsole'
 ];
 
 const moduleCode = moduleOrder.map((file) => {
@@ -188,42 +177,42 @@ function bundlesFor(theme) {
   return { esm, iife };
 }
 
-function bridgesFor(theme) {
+function dockedRuntimeFor(theme) {
   const head = banner.replace('__THEME__', theme);
-  const motion = head + ['src/motion/spring.js', 'src/motion/reorder.js', 'src/shell/scroll-ratio.js'].map((file) => stripModuleSyntax(read(file))).join('\n') + '\n';
-  const conditional = head + 'const AetherConditionalMotion = (() => {\n' + stripModuleSyntax(read('src/motion/conditional.js')) + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();\n';
-  const autosave = head + 'const AetherAutoSave = (() => {\n' + stripModuleSyntax(read('src/storage/autosave.js')) + '\nreturn {createAutoSaveManager};\n})();\n';
-  const geometry = head + 'const AetherGeometry = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\nreturn {computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight, computeWindowAuraGeometry, isWindowAuraVisible, RESIZE_LAYOUT_THRESHOLDS, AETHER_WINDOW_SIZES};\n})();\n';
-  const icons = head + 'const AetherIcons = (() => {\n' + stripModuleSyntax(read('src/shell/icons.js')) + '\nreturn {AETHER_ICONS, icon};\n})();\n';
-  const scrollbar = head + 'const AetherScrollbar = (() => {\n' + stripModuleSyntax(read('src/shell/scrollbar.js')) + '\nreturn {installOverlayScrollbar};\n})();\n';
-  const feedback = head + 'const AetherFeedback = (() => {\n' + stripModuleSyntax(read('src/shell/toast.js')) + '\n' + stripModuleSyntax(read('src/shell/confirm.js')) + '\nreturn {createToastManager, createConfirmDialog};\n})();\n';
-  const docked = head + 'const AetherDocked = (() => {\n' + stripModuleSyntax(read('src/shell/docked.js')) + '\n' + stripModuleSyntax(read('src/shell/home-bar.js')) + '\nreturn {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS, installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle};\n})();\n';
-  const drag = head + 'const AetherDrag = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/window-drag.js')) + '\nreturn {installWindowDrag, computeDragPosition};\n})();\n';
-  const morph = head + 'const AetherMorph = (() => {\n' + stripModuleSyntax(read('src/motion/spring.js')) + '\n' + stripModuleSyntax(read('src/shell/docked-island.js')) + '\nreturn {createDockedIslandMorph};\n})();\n';
-  const logDock = head + 'const AetherLogDock = (() => {\n' + stripModuleSyntax(read('src/shell/scroll-ratio.js')) + '\n' + stripModuleSyntax(read('src/shell/log-dock.js')) + '\nreturn {createLogDock};\n})();\n';
-  const auraDialog = head + 'const AetherAuraDialog = (() => {\n' + stripModuleSyntax(read('src/shell/aura-dialog.js')) + '\nreturn {installAuraDialogs};\n})();\n';
-  const nav = head + 'const AetherNav = (() => {\n' + stripModuleSyntax(read('src/shell/nav-slider.js')) + '\nreturn {createNavSlider};\n})();\n';
-  const selects = head + 'const AetherSelects = (() => {\n' + stripModuleSyntax(read('src/shell/decoupled-selects.js')) + '\nreturn {installDecoupledSelects};\n})();\n';
-  const ball = head + 'const AetherBall = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/docked-ball.js')) + '\nreturn {createDockedBallFlight};\n})();\n';
-  const resize = head + 'const AetherResize = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/window-resize.js')) + '\nreturn {installWindowResize, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight};\n})();\n';
-  new Script(motion);
-  new Script(conditional);
-  new Script(autosave);
-  new Script(geometry);
-  new Script(icons);
-  new Script(scrollbar);
-  new Script(feedback);
-  new Script(docked);
-  new Script(drag);
-  new Script(resize);
-  new Script(morph);
-  new Script(ball);
-  new Script(selects);
-  new Script(nav);
-  new Script(logDock);
-  new Script(auraDialog);
-  return { motion, conditional, autosave, geometry, icons, scrollbar, feedback, docked, drag, resize, morph, ball, selects, nav, logDock, auraDialog };
+  const src = (file) => `// --- ${file} ---\n${stripModuleSyntax(read(file))}`;
+  const code = [
+    head,
+    // Top-level motion helpers (included once, shared by AetherMorph and host motion)
+    src('src/motion/spring.js'),
+    src('src/motion/reorder.js'),
+    src('src/shell/scroll-ratio.js'),
+    // Deduplicated shared geometry module (used by AetherGeometry/Drag/Resize/Ball)
+    'const AetherGeometry = (() => {\n' + src('src/shell/geometry.js') + '\nreturn {computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight, computeWindowAuraGeometry, isWindowAuraVisible, RESIZE_LAYOUT_THRESHOLDS, AETHER_WINDOW_SIZES};\n})();',
+    'const AetherConditionalMotion = (() => {\n' + src('src/motion/conditional.js') + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();',
+    'const AetherAutoSave = (() => {\n' + src('src/storage/autosave.js') + '\nreturn {createAutoSaveManager};\n})();',
+    'const AetherIcons = (() => {\n' + src('src/shell/icons.js') + '\nreturn {AETHER_ICONS, icon};\n})();',
+    'const AetherScrollbar = (() => {\n' + src('src/shell/scrollbar.js') + '\nreturn {installOverlayScrollbar};\n})();',
+    'const AetherFeedback = (() => {\n' + src('src/shell/toast.js') + '\n' + src('src/shell/confirm.js') + '\nreturn {createToastManager, createConfirmDialog};\n})();',
+    'const AetherDocked = (() => {\n' + src('src/shell/docked.js') + '\n' + src('src/shell/home-bar.js') + '\nreturn {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS, installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle};\n})();',
+    'const AetherDrag = (() => {\nconst {computeDragPosition} = AetherGeometry;\n' + src('src/shell/window-drag.js') + '\nreturn {installWindowDrag, computeDragPosition};\n})();',
+    'const AetherResize = (() => {\nconst {computeResizeGeometry, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight} = AetherGeometry;\n' + src('src/shell/window-resize.js') + '\nreturn {installWindowResize, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight};\n})();',
+    'const AetherMorph = (() => {\n' + src('src/shell/docked-island.js') + '\nreturn {createDockedIslandMorph};\n})();',
+    'const AetherBall = (() => {\nconst {computeBallTransitionFrames} = AetherGeometry;\n' + src('src/shell/docked-ball.js') + '\nreturn {createDockedBallFlight};\n})();',
+    'const AetherSelects = (() => {\n' + src('src/shell/decoupled-selects.js') + '\nreturn {installDecoupledSelects};\n})();',
+    'const AetherNav = (() => {\n' + src('src/shell/nav-slider.js') + '\nreturn {createNavSlider};\n})();',
+    'const AetherLogDock = (() => {\n' + src('src/shell/log-dock.js') + '\nreturn {createLogDock};\n})();',
+    'const AetherAuraDialog = (() => {\n' + src('src/shell/aura-dialog.js') + '\nreturn {installAuraDialogs};\n})();'
+  ].join('\n\n') + '\n';
+  new Script(code);
+  return code;
 }
+
+const legacyBridgeFiles = [
+  'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js', 'aether-geometry.js',
+  'aether-icons.js', 'aether-scrollbar.js', 'aether-feedback.js', 'aether-docked.js',
+  'aether-drag.js', 'aether-resize.js', 'aether-morph.js', 'aether-ball.js',
+  'aether-selects.js', 'aether-nav.js', 'aether-log-dock.js', 'aether-aura-dialog.js'
+];
 
 fs.mkdirSync(distDir, { recursive: true });
 
@@ -231,33 +220,19 @@ for (const theme of THEMES) {
   const dir = path.join(distDir, theme);
   fs.mkdirSync(dir, { recursive: true });
   const { esm, iife } = bundlesFor(theme);
-  const bridges = bridgesFor(theme);
+  const dockedRuntime = dockedRuntimeFor(theme);
 
   fs.writeFileSync(path.join(dir, 'aether-tokens.css'), cssBanner(theme) + themeTokens[theme]);
   fs.writeFileSync(path.join(dir, 'aether-ui.css'), cssBanner(theme) + fullCSSFor(theme));
   fs.writeFileSync(path.join(dir, 'aether-components.css'), cssBanner(theme) + read('src/styles/components.css'));
   fs.writeFileSync(path.join(dir, 'aether-ui.esm.js'), esm);
   fs.writeFileSync(path.join(dir, 'aether-ui.iife.js'), iife);
-  fs.writeFileSync(path.join(dir, 'aether-motion.js'), bridges.motion);
-  fs.writeFileSync(path.join(dir, 'aether-conditional.js'), bridges.conditional);
-  fs.writeFileSync(path.join(dir, 'aether-autosave.js'), bridges.autosave);
-  fs.writeFileSync(path.join(dir, 'aether-geometry.js'), bridges.geometry);
-  fs.writeFileSync(path.join(dir, 'aether-icons.js'), bridges.icons);
-  fs.writeFileSync(path.join(dir, 'aether-scrollbar.js'), bridges.scrollbar);
-  fs.writeFileSync(path.join(dir, 'aether-feedback.js'), bridges.feedback);
-  fs.writeFileSync(path.join(dir, 'aether-docked.js'), bridges.docked);
-  fs.writeFileSync(path.join(dir, 'aether-drag.js'), bridges.drag);
-  fs.writeFileSync(path.join(dir, 'aether-resize.js'), bridges.resize);
-  fs.writeFileSync(path.join(dir, 'aether-morph.js'), bridges.morph);
-  fs.writeFileSync(path.join(dir, 'aether-ball.js'), bridges.ball);
-  fs.writeFileSync(path.join(dir, 'aether-selects.js'), bridges.selects);
-  fs.writeFileSync(path.join(dir, 'aether-nav.js'), bridges.nav);
-  fs.writeFileSync(path.join(dir, 'aether-log-dock.js'), bridges.logDock);
-  fs.writeFileSync(path.join(dir, 'aether-aura-dialog.js'), bridges.auraDialog);
+  fs.writeFileSync(path.join(dir, 'aether-docked-runtime.js'), dockedRuntime);
+  for (const oldFile of legacyBridgeFiles) fs.rmSync(path.join(dir, oldFile), { force: true });
 
   const artifactNames = [
-    'aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js',
-    'aether-motion.js', 'aether-conditional.js', 'aether-autosave.js', 'aether-geometry.js', 'aether-icons.js', 'aether-scrollbar.js', 'aether-feedback.js'
+    'aether-tokens.css', 'aether-ui.css', 'aether-components.css',
+    'aether-ui.esm.js', 'aether-ui.iife.js', 'aether-docked-runtime.js'
   ];
   const manifest = {
     name: pkg.name,

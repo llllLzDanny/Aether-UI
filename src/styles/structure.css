@@ -59,6 +59,11 @@
     0 1px 4px -1px rgba(15, 23, 42, .10),
     inset 0 1px 1px rgba(255, 255, 255, .40),
     inset 0 -1px 3px rgba(51, 65, 85, .15);
+  --aether-log-dock-bg: linear-gradient(180deg, #d8e0eb 0%, #cbd5e3 100%);
+  --aether-log-dock-shadow: 0 14px 34px -12px rgba(15, 23, 42, .22), 0 4px 12px -4px rgba(15, 23, 42, .10), inset 0 1px 1px rgba(255, 255, 255, .72);
+  --aether-log-dock-text: #0f172a;
+  --aether-log-dock-head: #334155;
+  --aether-dialog-backdrop: rgba(15, 23, 42, .22);
 }
 
 :host([data-theme="dark"]), .console[data-theme="dark"], .aether-console[data-theme="dark"] {
@@ -109,6 +114,11 @@
     0 1px 4px -1px rgba(0, 0, 0, .26),
     inset 0 1px 0 rgba(255, 255, 255, .13),
     inset 0 -1px 3px rgba(0, 0, 0, .31);
+  --aether-log-dock-bg: linear-gradient(180deg, #1b2436 0%, #151d2e 100%);
+  --aether-log-dock-shadow: 0 16px 38px -12px rgba(0, 0, 0, .62), 0 4px 14px -4px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .09);
+  --aether-log-dock-text: #d9e4f5;
+  --aether-log-dock-head: #94a4bd;
+  --aether-dialog-backdrop: var(--aether-backdrop);
 }
 
 /* Aether Depth · shared geometry and material */

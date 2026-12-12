@@ -30,6 +30,26 @@ test('docked shell maps layout, open state, brand and shortcuts', () => {
   assert.match(html, /data-icon="logo"/);
   assert.match(html, /id="liveBtn"[^>]*>Live</);
   assert.match(html, /data-icon="moon"/);
+  assert.doesNotMatch(html, /life\.douyin\.com|lkIslandGrad|lkBallGrad/);
+});
+
+test('docked shell accepts custom statusText and gradient ids', () => {
+  const html = renderDockedShell({
+    ...base,
+    statusText: 'example.com 已连接',
+    islandGradientId: 'customIslandGrad',
+    ballGradientId: 'customBallGrad'
+  });
+  assert.match(html, /example\.com 已连接/);
+  assert.match(html, /id="customIslandGrad"/);
+  assert.match(html, /id="customBallGrad"/);
+});
+
+test('dist ESM bundle exports shared shell controllers', async () => {
+  const bundle = await import('../dist/iris/aether-ui.esm.js');
+  for (const name of ['installAuraDialogs', 'createNavSlider', 'installHomeBarGesture', 'createLayoutCycler', 'installTitleLayoutCycle']) {
+    assert.equal(typeof bundle[name], 'function', `missing dist export ${name}`);
+  }
 });
 
 test('docked shell uses the provided gradients and copy', () => {

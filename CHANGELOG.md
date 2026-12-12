@@ -1,5 +1,27 @@
 # Aether UI 更新日志
 
+## 2.1.9 · 合并去重 Bridge 产物、日志坞/弹窗背景 Token 化与完整脚本模板 · 2026-12-12
+
+- 将 16 个分散的 `aether-*.js` 桥接产物合并为单份去重的 `dist/<theme>/aether-docked-runtime.js` 并纳入 `manifest.json` 哈希校验，彻底消除 `geometry.js`（4 份）、`spring.js`（2 份）、`scroll-ratio.js`（2 份）重复打包。
+- 将 `.aether-log-dock` 与 `dialog.aether-aura-dialog::backdrop` 的硬编码色值收敛至 `structure.css` 的语义 token（`--aether-log-dock-*`、`--aether-dialog-backdrop`），收紧 `components.css` 纯度棘轮（hex 35→26、rgba 41→34）。
+- 新增 `examples/full-app-userscript.user.js` 完整脚本接入模板（零手写外壳 CSS，涵盖多页导航、原生 `<dialog>` 炫光弹窗、Toast/Confirm、LogDock 与状态持久化）。
+
+## 2.1.8 · 公共导出补齐、主壳默认炫光弹窗与 docked 净化 · 2026-12-12
+
+- `dist/*/aether-ui.esm.js` 与 `aether-ui.iife.js` 补齐 `installAuraDialogs`、`createNavSlider`、`installHomeBarGesture`、`createLayoutCycler`、`installTitleLayoutCycle` 导出，与 `src/index.js` 保持一致。
+- `createAetherConsole()` 默认挂载 `installAuraDialogs(shadow, { getAnchor: () => consoleEl })` 并在 `destroy()` 清理，新脚本接入开箱即享宿主边界自适应与流动炫光二级弹窗。
+- 净化 `renderDockedShell`：将硬编码的 `life.douyin.com 已连接` 改为 `statusText` 入参，渐变 ID 改为 `islandGradientId` / `ballGradientId`（默认 `aetherIslandGrad` / `aetherBallGrad`）。
+
+## 2.1.7 · 二级弹窗自适应宿主窗口边界 · 2026-12-12
+
+- `installAuraDialogs` 新增宿主窗口可用宽高计算（默认 `inset: 16`）并写入 `--aether-aura-max-width` / `--aether-aura-max-height`，同时通过 `ResizeObserver` 监听宿主窗口尺寸变化实时同步。
+- `.aether-aura-dialog` 增加基于宿主窗口边界的 `max-width` / `max-height` 约束：大/中窗口保持原尺寸，小窗口或窄窗口下自动缩小到宿主边界内，不再左右/上下溢出。
+
+## 2.1.6 · 二级弹窗流动炫光与完整过渡动画 · 2026-12-12
+
+- `installAuraDialogs` 与 `.aether-aura-dialog*` 样式与确认弹窗（`createConfirmDialog`）完全对齐：脚本窗模糊（`blur(8px) saturate(125%)` + 宿主窗口 `clip-path`）、四边旋转流动炫光（`.aether-aura-dialog-aura` + `aether-aura-rotate` + 底部辉光）、宿主居中定位、以及 `opacity` + `translateY(8px) scale(.96)` 进出场过渡动画（含 `@starting-style` 与 `prefers-reduced-motion`）。
+- 补充 `MutationObserver` 监听 `open` 属性，确保在各类宿主环境下稳定触发增强。
+
 ## 2.1.5 · 弹窗整圈炫光 · 2026-12-12
 
 - 二级弹窗改用多层光谱阴影：整圈边框同时发光（粉/紫/蓝按确认弹窗的光谱色），不再只有一角。

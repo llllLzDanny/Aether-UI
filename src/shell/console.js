@@ -26,6 +26,7 @@ import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
 import { createConfirmDialog } from './confirm.js';
 import { createPageOverlays, installDecoupledSelects } from '../components/primitives.js';
+import { installAuraDialogs } from './aura-dialog.js';
 import { installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle } from './home-bar.js';
 
 function clamp(val, min, max) {
@@ -41,7 +42,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.5', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.9', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -917,6 +918,7 @@ export function createAetherConsole(options = {}) {
   const cleanupSprings = installSpringControls(shadow);
   const cleanupDetails = installDetailsMotion(shadow);
   const cleanupSelects = installDecoupledSelects(shadow);
+  const cleanupAuraDialogs = installAuraDialogs(shadow, { getAnchor: () => consoleEl });
 
   const api = {
     host,
@@ -962,6 +964,7 @@ export function createAetherConsole(options = {}) {
       cleanupSprings();
       cleanupDetails();
       cleanupSelects.destroy?.();
+      cleanupAuraDialogs();
       cancelAnimationFrame(navFrame);
       for (const {animation} of branchAnimations.values()) { animation.onfinish=null; animation.cancel(); }
       branchAnimations.clear();

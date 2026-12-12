@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.5 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.9 | theme: amber | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -853,19 +853,13 @@
 .aether-log-dock {
   position:absolute;bottom:14px;z-index:4;box-sizing:border-box;pointer-events:auto;
   padding:9px 13px;border:0;border-radius:20px;
-  background:linear-gradient(180deg,#d8e0eb 0%,#cbd5e3 100%);
-  color:#0f172a;
-  box-shadow:0 14px 34px -12px rgba(15,23,42,.22),0 4px 12px -4px rgba(15,23,42,.10),inset 0 1px 1px rgba(255,255,255,.72);
+  background:var(--aether-log-dock-bg);
+  color:var(--aether-log-dock-text);
+  box-shadow:var(--aether-log-dock-shadow);
 }
 .aether-log-dock[hidden] { display:none; }
-.aether-log-dock-head { display:flex;justify-content:space-between;color:#334155;font-size:10px;font-weight:600;margin-bottom:4px; }
-.aether-log-dock-lines { height:57px;margin:0;padding:0;overflow:auto;color:#0f172a;font:11px/19px ui-monospace,SFMono-Regular,Menlo,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin; }
-.aether-console[data-theme="dark"] .aether-log-dock {
-  background:linear-gradient(180deg,#1b2436 0%,#151d2e 100%);color:#d9e4f5;
-  box-shadow:0 16px 38px -12px rgba(0,0,0,.62),0 4px 14px -4px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);
-}
-.aether-console[data-theme="dark"] .aether-log-dock-head { color:#94a4bd; }
-.aether-console[data-theme="dark"] .aether-log-dock-lines { color:#d9e4f5; }
+.aether-log-dock-head { display:flex;justify-content:space-between;color:var(--aether-log-dock-head);font-size:10px;font-weight:600;margin-bottom:4px; }
+.aether-log-dock-lines { height:57px;margin:0;padding:0;overflow:auto;color:var(--aether-log-dock-text);font:11px/19px ui-monospace,SFMono-Regular,Menlo,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin; }
 .aether-console.minimized .aether-log-dock { display:none; }
 @media(prefers-reduced-motion:reduce){ .aether-toast,.aether-floating-actions {transition:none;} }
 
@@ -1371,35 +1365,118 @@ dialog.aether-aura-dialog,
   top: 50%;
   margin: 0;
   translate: -50% -50%;
-  overflow: visible;
+  max-width: min(calc(100vw - 24px), var(--aether-aura-max-width, calc(100vw - 24px)));
+  max-height: min(calc(100dvh - 24px), var(--aether-aura-max-height, calc(100dvh - 24px)));
+  box-sizing: border-box;
+  overflow: visible !important;
+  border: 0;
   border-radius: 24px;
   background: transparent !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+dialog.aether-aura-dialog {
+  opacity: 0;
+  transform: translateY(8px) scale(.96);
+  transition:
+    transform 240ms cubic-bezier(.22, .8, .2, 1),
+    opacity 200ms ease,
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+dialog.aether-aura-dialog[open],
+.aether-console dialog.aether-aura-dialog[open],
+.console dialog.aether-aura-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@starting-style {
+  dialog.aether-aura-dialog[open],
+  .aether-console dialog.aether-aura-dialog[open],
+  .console dialog.aether-aura-dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(.96);
+  }
 }
 dialog.aether-aura-dialog::backdrop {
-  background: rgba(12, 20, 36, .24);
-  backdrop-filter: blur(16px) saturate(.94);
-  -webkit-backdrop-filter: blur(16px) saturate(.94);
+  background: var(--aether-dialog-backdrop);
+  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(8px) saturate(125%);
   clip-path: var(--aether-aura-mask, none);
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+}
+dialog.aether-aura-dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  dialog.aether-aura-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+.aether-aura-dialog-aura {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -2;
+}
+.aether-aura-dialog-halo {
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  overflow: hidden;
+  filter: blur(22px);
+  opacity: .52;
+}
+.aether-console[data-theme="dark"] .aether-aura-dialog-halo,
+.console[data-theme="dark"] .aether-aura-dialog-halo {
+  opacity: .66;
+  filter: blur(24px);
+}
+.aether-aura-dialog-glow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -22px;
+  height: 36px;
+  background: var(--aether-aura-glow);
+  border-radius: 999px;
+  overflow: hidden;
+  filter: blur(18px);
+  opacity: .48;
+}
+.aether-console[data-theme="dark"] .aether-aura-dialog-glow,
+.console[data-theme="dark"] .aether-aura-dialog-glow {
+  opacity: .64;
+  filter: blur(20px);
+}
+.aether-aura-dialog-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 680px;
+  height: 680px;
+  will-change: transform;
+  background: var(--aether-aura-spectrum);
+  animation: aether-aura-rotate 6.4s linear infinite;
 }
 .aether-aura-dialog-surface {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--aether-card-surface);
+  background: var(--aether-card-elevated);
   box-shadow: var(--aether-card-shadow);
+  pointer-events: none;
   z-index: -1;
 }
 .aether-console[data-theme="dark"] .aether-aura-dialog-surface { background: var(--aether-card-bg); }
-dialog.aether-aura-dialog[open],
-.aether-console dialog.aether-aura-dialog[open],
-.console dialog.aether-aura-dialog[open] {
-  box-shadow:
-    0 0 20px 2px rgba(244, 114, 182, .52),
-    0 0 34px 6px rgba(192, 132, 252, .42),
-    0 0 48px 10px rgba(96, 165, 250, .38),
-    0 0 64px 16px rgba(129, 140, 248, .3);
-}
+.aether-paused .aether-aura-dialog-spinner { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
-  .aether-aura-dialog-spinner,
-  .aether-aura-dialog-ring-spin { animation: none; }
+  .aether-aura-dialog-spinner { animation: none !important; }
+  dialog.aether-aura-dialog,
+  dialog.aether-aura-dialog::backdrop { transition: none !important; }
 }
