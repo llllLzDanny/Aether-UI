@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha20 · 光晕几何可扩展 · 2026-12-12
+
+- `computeWindowAuraGeometry` 新增 `spread` 与 `scale` 参数：宿主可放大光晕范围而不影响默认调用。
+- Console 使用 `spread:48, scale:1.06` 让暖色光晕覆盖更宽；配合无滤镜的径向层，持续 60fps。
+
 ## 2.1.0-alpha19 · Docked 悬浮球飞行控制器 · 2026-12-12
 
 - 新增 `createDockedBallFlight`：窗口 ↔ 悬浮球双轨飞行、球的 reveal 关键帧、光晕匹配动画、焦点与 inert 收尾全部公共化。

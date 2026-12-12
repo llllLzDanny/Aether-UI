@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha19 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha20 | theme: iris | MIT License | Author: Danny Liang */
 const AetherResize = (() => {
 /**
  * Aether UI · Window geometry
@@ -129,14 +129,14 @@ function computeResizeMaxHeight({ edgeTop, top, bottom, viewportHeight }) {
 }
 
 /** Aura rectangle/radius/size for the window (or minimized island). */
-function computeWindowAuraGeometry(rect, { minimized = false, portrait = false } = {}) {
+function computeWindowAuraGeometry(rect, { minimized = false, portrait = false, spread = 16, scale = 1 } = {}) {
   return {
     left: rect.left,
     top: rect.top,
     width: rect.width,
     height: rect.height,
     borderRadius: minimized ? 27 : portrait ? 24 : 32,
-    size: Math.ceil(Math.hypot(rect.width + 16, rect.height + 16))
+    size: Math.ceil(Math.hypot(rect.width + spread, rect.height + spread) * scale)
   };
 }
 

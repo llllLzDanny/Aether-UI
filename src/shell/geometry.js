@@ -127,14 +127,14 @@ export function computeResizeMaxHeight({ edgeTop, top, bottom, viewportHeight })
 }
 
 /** Aura rectangle/radius/size for the window (or minimized island). */
-export function computeWindowAuraGeometry(rect, { minimized = false, portrait = false } = {}) {
+export function computeWindowAuraGeometry(rect, { minimized = false, portrait = false, spread = 16, scale = 1 } = {}) {
   return {
     left: rect.left,
     top: rect.top,
     width: rect.width,
     height: rect.height,
     borderRadius: minimized ? 27 : portrait ? 24 : 32,
-    size: Math.ceil(Math.hypot(rect.width + 16, rect.height + 16))
+    size: Math.ceil(Math.hypot(rect.width + spread, rect.height + spread) * scale)
   };
 }
 
