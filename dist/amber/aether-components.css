@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha27 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha28 | theme: amber | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -850,8 +850,23 @@
 .aether-empty { padding:24px;text-align:center;color:var(--aether-muted); }
 .aether-floating-actions { display:flex;align-items:center;flex-wrap:wrap;gap:8px;position:absolute;right:16px;bottom:16px;z-index:25;padding:10px;border-radius:22px;background:var(--aether-float-bg);box-shadow:var(--aether-float-shadow);max-width:calc(100% - 32px); }
 .aether-float-handle { cursor:grab;touch-action:none; }
-.aether-log-dock { padding:12px;border-radius:22px;background:var(--aether-float-bg);box-shadow:var(--aether-float-shadow); }
-.aether-log-dock pre { max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:var(--aether-text);font:12px var(--aether-font-mono,monospace); }
+.aether-log-dock {
+  position:absolute;bottom:14px;z-index:4;box-sizing:border-box;pointer-events:auto;
+  padding:9px 13px;border:0;border-radius:20px;
+  background:linear-gradient(180deg,#d8e0eb 0%,#cbd5e3 100%);
+  color:#0f172a;
+  box-shadow:0 14px 34px -12px rgba(15,23,42,.22),0 4px 12px -4px rgba(15,23,42,.10),inset 0 1px 1px rgba(255,255,255,.72);
+}
+.aether-log-dock[hidden] { display:none; }
+.aether-log-dock-head { display:flex;justify-content:space-between;color:#334155;font-size:10px;font-weight:600;margin-bottom:4px; }
+.aether-log-dock-lines { height:57px;margin:0;padding:0;overflow:auto;color:#0f172a;font:11px/19px ui-monospace,SFMono-Regular,Menlo,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin; }
+.aether-console[data-theme="dark"] .aether-log-dock {
+  background:linear-gradient(180deg,#1b2436 0%,#151d2e 100%);color:#d9e4f5;
+  box-shadow:0 16px 38px -12px rgba(0,0,0,.62),0 4px 14px -4px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.aether-console[data-theme="dark"] .aether-log-dock-head { color:#94a4bd; }
+.aether-console[data-theme="dark"] .aether-log-dock-lines { color:#d9e4f5; }
+.aether-console.minimized .aether-log-dock { display:none; }
 @media(prefers-reduced-motion:reduce){ .aether-toast,.aether-floating-actions {transition:none;} }
 
 .aether-stepper .aether-input,.aether-search-box .aether-input {flex:1;min-width:60px;width:auto;}

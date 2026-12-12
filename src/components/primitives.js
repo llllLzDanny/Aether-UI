@@ -156,19 +156,7 @@ export function createFloatingActions(container,{actions=[],onAction=()=>{}}={})
   return {element:panel,setState(id,{hidden=false,disabled=false}={}){const b=buttons.get(id);if(b){if(b.hidden!==hidden)b.hidden=hidden;if(b.disabled!==disabled)b.disabled=disabled;}},setVisible(visible){if(panel.hidden===!visible)return;panel.hidden=!visible;if(visible&&panel.style.left)position(panel.offsetLeft,panel.offsetTop);},destroy(){abort.abort();observer?.disconnect();panel.remove();}};
 }
 
-export function createLogDock(container,source,{title='运行日志',initialVisible=true}={}){
-  const panel=document.createElement('section');panel.className='aether-log-dock';const header=document.createElement('strong');header.textContent=title;const log=document.createElement('pre');log.tabIndex=0;log.setAttribute('aria-label',title);panel.append(header,log);panel.hidden=!initialVisible;container.append(panel);
-  let frame=0,disposed=false,lastText=null;
-  const sync=()=>{frame=0;if(disposed||panel.hidden)return;const next=Array.from(source.children).map(el=>el.textContent).join('\n')||source.textContent;if(next!==lastText){log.textContent=next;lastText=next;}syncScrollRatio(source,log);};
-  const schedule=()=>{if(!frame&&!panel.hidden)frame=requestAnimationFrame(sync);};
-  const observer=new MutationObserver(schedule);observer.observe(source,{childList:true,subtree:true,characterData:true});
-  const fromSource=()=>{if(!panel.hidden)syncScrollRatio(source,log);};
-  const fromDock=()=>{if(!panel.hidden)syncScrollRatio(log,source);};
-  source.addEventListener('scroll',fromSource);log.addEventListener('scroll',fromDock);sync();
-  return {element:panel,setVisible(visible){if(panel.hidden===!visible)return;panel.hidden=!visible;if(visible)schedule();else{cancelAnimationFrame(frame);frame=0;}},destroy(){disposed=true;cancelAnimationFrame(frame);observer.disconnect();source.removeEventListener('scroll',fromSource);log.removeEventListener('scroll',fromDock);panel.remove();}};
-}
-
-/** Page-scoped overlay lifecycle. No observers or animation frames survive disposal. */
+export { createLogDock } from '../shell/log-dock.js';
 export function createPageOverlays(container,viewport,{source=null,actions=[],onAction=()=>{},getState=()=>({}),title}={}){
   const dock=source?createLogDock(container,source,{title,initialVisible:false}):null;
   const controls=actions.length?createFloatingActions(container,{actions,onAction}):null;

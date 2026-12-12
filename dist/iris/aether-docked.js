@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha27 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha28 | theme: iris | MIT License | Author: Danny Liang */
 const AetherDocked = (() => {
 /**
  * Aether UI · Docked Console Shell (static rail)
@@ -19,7 +19,6 @@ function renderDockedShell({
   shortcuts = [],
   islandGradient = ['#ff3b7f', '#38bdf8', '#a855f7'],
   ballGradient = ['#ff3b7f', '#38bdf8', '#a855f7', '#4ae3a8'],
-  logDock = { label: '运行日志', hint: '实时同步' },
   floating = { toTop: '回到顶部', resume: '继续当前步骤', pause: '暂停任务' },
   ball = { label: '', title: '' }
 } = {}) {
@@ -89,10 +88,6 @@ ${islandStops}
     <main class="content" id="content"></main>
     <div class="content-scrollbar" id="contentScrollbar" hidden aria-hidden="true"><div class="content-scrollbar-thumb" id="contentScrollbarThumb"></div></div>
     <div class="module-float" id="moduleFloat">
-    <section class="log-dock" id="logDock" hidden aria-label="实时运行日志">
-      <div class="log-dock-head"><span>${logDock.label}</span><span>${logDock.hint}</span></div>
-      <pre class="log-dock-lines" id="logDockLines" tabindex="0" aria-label="运行日志内容"></pre>
-    </section>
     <div class="floating-actions" id="floatingActions" title="拖动移动操作区" hidden>
       <button class="to-top" id="toTop" type="button" title="回到顶部">${icon('chevron', 'up')}<span>${floating.toTop}</span></button>
       <button class="aether-btn" id="floatingResume" type="button" hidden>${icon('rotate')} ${floating.resume}</button>

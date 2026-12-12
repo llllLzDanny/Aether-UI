@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha28 · 日志坞改为 Console 设计 · 2026-12-12
+
+- `createLogDock` 重写为 Console 的紧凑日志坞：标题/提示头、时间戳裁剪、相对滚动同步、`setSource` 动态绑定；支持 `classes`/`id`/`linesId` 宿主覆盖。
+- 样式替换为 Console 的浅/深色渐变、20px 圆角与阴影；`aether-auto-dock` 仍负责浮层定位。
+- 新增 `dist/<theme>/aether-log-dock.js` 桥接；Console 删除外壳里的静态日志坞标记，改为运行时用 Aether 创建（保留 `.log-dock` 类名）。
+- purity 基线记录本次设计移植的 +6 rgba / +9 hex 例外。
+
 ## 2.1.0-alpha27 · 导航滑轨控制器 · 2026-12-12
 
 - 新增 `createNavSlider({navEl,getAnchor,isPaused})` 与 `dist/<theme>/aether-nav.js` 桥接：单滑块定位、布局坐标、details 折叠锚点、剩余时长补间与取消。

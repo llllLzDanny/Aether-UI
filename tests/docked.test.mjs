@@ -12,7 +12,7 @@ const base = {
 
 test('docked shell keeps the host DOM contract', () => {
   const html = renderDockedShell({ ...base, layout: 'large', open: true });
-  for (const id of ['console', 'toolMenu', 'nav', 'topbar', 'content', 'contentScrollbar', 'logDock', 'floatingActions', 'ball', 'toasts']) {
+  for (const id of ['console', 'toolMenu', 'nav', 'topbar', 'content', 'contentScrollbar', 'floatingActions', 'ball', 'toasts']) {
     assert.match(html, new RegExp(`id="${id}"`), `missing #${id}`);
   }
   assert.match(html, /data-layout="large"/);
@@ -42,7 +42,6 @@ test('docked shell uses the provided gradients and copy', () => {
   });
   assert.match(html, /stop-color="#111111"/);
   assert.match(html, /stop-color="#444444"/);
-  assert.match(html, /<span>Logs<\/span><span>Live<\/span>/);
   assert.match(html, />Top</);
   assert.match(html, /Resume/);
   assert.match(html, /Pause/);
