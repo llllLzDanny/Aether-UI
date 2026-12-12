@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha12 · Docked 外壳挂载器 · 2026-12-12
+
+- 新增 `mountDockedShell(shadow, options)`：渲染外壳并返回元素引用（console/nav/content/topbar/crumb/pageState/runPill/islandAura/ball 等），宿主不再自己维护 id 列表。
+- 新增 `DOCKED_SHELL_REFS` 公开契约；Console `window.js` 从 28 行降到 **18 行**。
+
 ## 2.1.0-alpha11 · Toast 行高与消息类修复 · 2026-12-12
 
 - Toast 恢复 1.5 行高，并补回 `aether-toast-msg` 类，文字排版与 Console 基线一致。

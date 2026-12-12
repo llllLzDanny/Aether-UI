@@ -182,7 +182,7 @@ function bridgesFor(theme) {
   const icons = head + 'const AetherIcons = (() => {\n' + stripModuleSyntax(read('src/shell/icons.js')) + '\nreturn {AETHER_ICONS, icon};\n})();\n';
   const scrollbar = head + 'const AetherScrollbar = (() => {\n' + stripModuleSyntax(read('src/shell/scrollbar.js')) + '\nreturn {installOverlayScrollbar};\n})();\n';
   const feedback = head + 'const AetherFeedback = (() => {\n' + stripModuleSyntax(read('src/shell/toast.js')) + '\n' + stripModuleSyntax(read('src/shell/confirm.js')) + '\nreturn {createToastManager, createConfirmDialog};\n})();\n';
-  const docked = head + 'const AetherDocked = (() => {\n' + stripModuleSyntax(read('src/shell/docked.js')) + '\nreturn {renderDockedShell};\n})();\n';
+  const docked = head + 'const AetherDocked = (() => {\n' + stripModuleSyntax(read('src/shell/docked.js')) + '\nreturn {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS};\n})();\n';
   new Script(motion);
   new Script(conditional);
   new Script(autosave);

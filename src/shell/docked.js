@@ -124,3 +124,31 @@ ${ballStops}
   <div class="aether-toasts" id="toasts"></div>
 `;
 }
+
+/** Element ids the docked shell promises to the host. */
+export const DOCKED_SHELL_REFS = Object.freeze({
+  consoleEl: 'console',
+  navEl: 'nav',
+  contentEl: 'content',
+  topbarEl: 'topbar',
+  crumbEl: 'crumb',
+  pageStateEl: 'pageState',
+  runPillEl: 'runPill',
+  runPillTextEl: 'runPillText',
+  islandAuraEl: 'islandAura',
+  islandProgressEl: 'islandProgress',
+  islandProgArcEl: 'islandProgArc',
+  islandProgTextEl: 'islandProgText',
+  ballEl: 'ball'
+});
+
+/**
+ * Render the docked shell into a shadow root and return its element refs.
+ * The optional `style` is injected ahead of the markup, preserving host CSS.
+ */
+export function mountDockedShell(shadow, { style = '', refs = DOCKED_SHELL_REFS, ...options } = {}) {
+  shadow.innerHTML = (style ? `<style>${style}</style>` : '') + renderDockedShell(options);
+  const elements = {};
+  for (const [key, id] of Object.entries(refs)) elements[key] = shadow.getElementById(id);
+  return elements;
+}

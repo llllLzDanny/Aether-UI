@@ -47,3 +47,16 @@ test('docked shell uses the provided gradients and copy', () => {
   assert.match(html, /Resume/);
   assert.match(html, /Pause/);
 });
+
+test('mount helper renders and resolves the shell refs', async () => {
+  const {mountDockedShell} = await import('../src/shell/docked.js');
+  const nodes = new Map([['console', {}], ['nav', {}], ['content', {}], ['ball', {}]]);
+  const shadow = {
+    set innerHTML(value) { this.html = value; },
+    getElementById: (id) => nodes.get(id) || null
+  };
+  const refs = mountDockedShell(shadow, { refs: { consoleEl: 'console', navEl: 'nav', contentEl: 'content', ballEl: 'ball' }, ...base });
+  assert.match(shadow.html, /id="console"/);
+  assert.equal(refs.consoleEl, nodes.get('console'));
+  assert.equal(refs.ballEl, nodes.get('ball'));
+});

@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha11 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha12 | theme: iris | MIT License | Author: Danny Liang */
 const AetherDocked = (() => {
 /**
  * Aether UI · Docked Console Shell (static rail)
@@ -126,5 +126,33 @@ ${ballStops}
   <div class="aether-toasts" id="toasts"></div>
 `;
 }
-return {renderDockedShell};
+
+/** Element ids the docked shell promises to the host. */
+const DOCKED_SHELL_REFS = Object.freeze({
+  consoleEl: 'console',
+  navEl: 'nav',
+  contentEl: 'content',
+  topbarEl: 'topbar',
+  crumbEl: 'crumb',
+  pageStateEl: 'pageState',
+  runPillEl: 'runPill',
+  runPillTextEl: 'runPillText',
+  islandAuraEl: 'islandAura',
+  islandProgressEl: 'islandProgress',
+  islandProgArcEl: 'islandProgArc',
+  islandProgTextEl: 'islandProgText',
+  ballEl: 'ball'
+});
+
+/**
+ * Render the docked shell into a shadow root and return its element refs.
+ * The optional `style` is injected ahead of the markup, preserving host CSS.
+ */
+function mountDockedShell(shadow, { style = '', refs = DOCKED_SHELL_REFS, ...options } = {}) {
+  shadow.innerHTML = (style ? `<style>${style}</style>` : '') + renderDockedShell(options);
+  const elements = {};
+  for (const [key, id] of Object.entries(refs)) elements[key] = shadow.getElementById(id);
+  return elements;
+}
+return {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS};
 })();
