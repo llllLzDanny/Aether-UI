@@ -105,6 +105,7 @@ ${islandStops}
     <div class="resize resize-top-left" id="resizeTopLeft" title="左上角拖动调整窗口大小"></div>
     <div class="resize resize-top-right" id="resizeTopRight" title="右上角拖动调整窗口大小"></div>
     <div class="resize resize-bottom-left" id="resizeBottomLeft" title="左下角拖动调整窗口大小"></div>
+    <button class="home-bar" id="homeBar" type="button" aria-label="回到灵动岛"><span></span></button>
   </div>
   <button class="ball" id="ball" hidden title="${ball.title}" aria-label="${ball.title}">
     <span class="ball-aura" aria-hidden="true"><span class="ball-aura-spinner"></span></span>
