@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha20 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha21 | theme: iris | MIT License | Author: Danny Liang */
 const AetherDocked = (() => {
 /**
  * Aether UI · Docked Console Shell (static rail)
@@ -34,7 +34,7 @@ function renderDockedShell({
     `          <button class="aether-win-btn merchant-shortcut" id="${id}" type="button" title="${title}"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}>${label}</button>`).join('\n');
   return `
   <div class="island-aura" id="islandAura" hidden aria-hidden="true">
-    <div class="island-aura-halo"><div class="island-aura-spinner"></div></div>
+    <div class="island-aura-halo"><div class="island-aura-rotor"><div class="island-aura-spinner"></div></div></div>
     <div class="island-aura-glow"></div>
   </div>
   <div class="console${layoutClass}${compactClass}" id="console" data-layout="${layout}" data-aether-theme="${themeId}" data-theme="light" data-aura="default"${hidden}>

@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha20 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha21 | theme: amber | MIT License | Author: Danny Liang */
 const AetherDrag = (() => {
 /**
  * Aether UI · Window geometry

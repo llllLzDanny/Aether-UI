@@ -1,6 +1,6 @@
 {
   "name": "aether-ui",
-  "version": "2.1.0-alpha20",
+  "version": "2.1.0-alpha21",
   "theme": "iris",
   "themes": [
     "iris"
@@ -10,17 +10,17 @@
     "off"
   ],
   "files": {
-    "aether-tokens.css": "sha256:1614252f6d2969b6053fd147d70fbabdbe37c9546f0b296fc394f11360ed0db0",
-    "aether-ui.css": "sha256:0398c02712e7ca813d5ba9db21ebdb16d09a7c1428a03457ec5c68570b6390e8",
-    "aether-components.css": "sha256:7e46e72b728a850c4e57398069a7629b8881063cf099edd7e54c402c1dc93a47",
-    "aether-ui.esm.js": "sha256:e948015f9eb5fc1128250890136793f04bb47ec682b18110710cdbc9ae94d487",
-    "aether-ui.iife.js": "sha256:09c4ae9a623d52b7b749c4a4f8d76b01b1417bf3638ae3d4ad47e6bfdc422cd1",
-    "aether-motion.js": "sha256:1c2984f30832a4ba76ea70a381a5fadebd0132ae384d6606502226ba602ff626",
-    "aether-conditional.js": "sha256:f1e441189b15cd1f2f0a57fd7ef1eb665b82b21b85967e77575d0d45954a9ea2",
-    "aether-autosave.js": "sha256:475e7b27d609d653eed584a8bc4f7c36eeb89246c663e6c3d50ca4a2cb70f02b",
-    "aether-geometry.js": "sha256:c8a08f8db3f56eb71834cc10c955b7cddd1ab60c94cfd742a148b88e73202af3",
-    "aether-icons.js": "sha256:1506404d400319463894358f7a66e1d6c9cbd42e343879569def3a07518701cd",
-    "aether-scrollbar.js": "sha256:5042ae02172249a029ec3aa353961a2d4c59128f28c07dd45323d18677ca15ff",
-    "aether-feedback.js": "sha256:f9cbccdf82d9d66084a2b6cb3d280ddb04eb321f60b2ae52b68aa7f5d8a7e1da"
+    "aether-tokens.css": "sha256:2ac11b6232a23b63e99d185fba2ee355aaa219932724b5fccf80e53e60757252",
+    "aether-ui.css": "sha256:5de84e6e1f89459334816c856615f96b605acd9feb04096f347124d34343d5c2",
+    "aether-components.css": "sha256:fc1c65ffbefd189acf28e70805e8ccb700cb69c212d4a89f4a2b4d59b6c39e71",
+    "aether-ui.esm.js": "sha256:2ab262b4bf2a4390629037baed01bf2f389b3371bbbdf9af3d091864ea6d1c23",
+    "aether-ui.iife.js": "sha256:ff6ba766485b9b08dff8887d9220f47b33fabb9f5e49688ed8292173d9d425dd",
+    "aether-motion.js": "sha256:92a87235a4201cabe8356d4685c18778d83219dace209ed0173c7c4928b6746f",
+    "aether-conditional.js": "sha256:531627e9362e934fb3ca6dc2f2683edbf565a36e3167e6ceaf9f1ef92e6d3990",
+    "aether-autosave.js": "sha256:588d7e43e58533ac21d73ff11e6274cf134af615054478754f78478d5b92ab40",
+    "aether-geometry.js": "sha256:c89a2dcbb0d02b8f9ab19febc13c2f9ebc86fd928325dbe70e7d86531b3ab573",
+    "aether-icons.js": "sha256:1e192f7a1f5f5e2ba284e58b8bfd4fda3af0306d7f3ae1c394989e6b04fcaa26",
+    "aether-scrollbar.js": "sha256:bf680f44d82a7d440674a673b2e32f70e71af1b76e7ffb4b4f7d9ece15448879",
+    "aether-feedback.js": "sha256:f955925025bcf046a45ea5c637e699cf71ac3b3af35e627b23d6e5e9f4ef0ca5"
   }
 }

@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha21 · 光晕旋转层 · 2026-12-12
+
+- Docked 外壳模板为光晕增加 `island-aura-rotor` 包装：旋转作用在包装层，模糊光谱保持静态，浏览器可缓存模糊纹理，恢复 Console 原始光谱观感的同时稳定 60fps。
+- 同步放大范围（Console 侧 `spread:48/scale:1.06`）。
+
 ## 2.1.0-alpha20 · 光晕几何可扩展 · 2026-12-12
 
 - `computeWindowAuraGeometry` 新增 `spread` 与 `scale` 参数：宿主可放大光晕范围而不影响默认调用。
