@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha23 · Home 条手势与标题切档公共化 · 2026-12-12
+
+- 新增 `installHomeBarGesture`：点按收起、上滑跟手、限制在内容区底边、到边立即收起。
+- 新增 `createLayoutCycler`（小↔中↔大往返）与 `installTitleLayoutCycle`。
+- Aether 自己的控制台也接入 Home 条与标题双击切档；`setLayout` 切换档位时保留当前高度。
+- Console 改为调用这些公共实现，删除本地手势代码。
+
 ## 2.1.0-alpha22 · 底部 Home 条 · 2026-12-12
 
 - Docked 外壳模板新增底部居中 `home-bar`（iOS 全面屏手势条），供宿主实现点按/上滑回到灵动岛。

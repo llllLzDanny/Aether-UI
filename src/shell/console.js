@@ -26,6 +26,7 @@ import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
 import { createConfirmDialog } from './confirm.js';
 import { createPageOverlays, installDecoupledSelects } from '../components/primitives.js';
+import { installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle } from './home-bar.js';
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
@@ -40,7 +41,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha22', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.1.0-alpha23', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -183,6 +184,7 @@ export function createAetherConsole(options = {}) {
       <div class="aether-resize-nw" id="resizeNw" title="拖动调整窗口尺寸"></div>
       <div class="aether-resize-ne" id="resizeNe" title="拖动调整窗口尺寸"></div>
       <div class="aether-resize-sw" id="resizeSw" title="拖动调整窗口尺寸"></div>
+      <button class="aether-home-bar" id="aetherHomeBar" type="button" aria-label="回到灵动岛"><span></span></button>
     </div>
     <button class="aether-ball" id="ball" hidden type="button" data-aether-theme="${currentTheme}" data-theme="light" title="单击打开控制台 · 拖动可移动位置">
       <span class="aether-ball-aura" aria-hidden="true"><span class="aether-ball-aura-spinner"></span></span>
@@ -399,6 +401,8 @@ export function createAetherConsole(options = {}) {
     const centered = isHorizontallyCentered(prevRect.left, prevRect.width);
     const centerX = prevRect.left + prevRect.width / 2;
     const flipSnapshot = captureResponsiveMotion(consoleEl, layout, target, { open, minimized });
+    // Carry the current height across width tiers.
+    if (prevRect.height > 0) layoutHeights[target] = prevRect.height;
 
     layout = target;
     const nextW = targetWidthFor(layout);
@@ -419,6 +423,20 @@ export function createAetherConsole(options = {}) {
       scrollbar.sync();
     }, 360);
   };
+
+  const homeBarEl = shadow.getElementById('aetherHomeBar');
+  installHomeBarGesture({
+    barEl: homeBarEl,
+    getContentBottom: () => contentEl.getBoundingClientRect().bottom,
+    onDismiss: () => setMinimized(true),
+    isDisabled: () => minimized
+  });
+  const layoutCycler = createLayoutCycler({ getLayout: () => layout, setLayout });
+  installTitleLayoutCycle({
+    element: topbarEl,
+    cycler: layoutCycler,
+    shouldIgnore: () => !!dragState || !!resizeState || minimized
+  });
 
   const scrollbar = installOverlayScrollbar({
     consoleEl,
@@ -726,12 +744,6 @@ export function createAetherConsole(options = {}) {
   document.addEventListener('pointermove', onDocMove, { passive: true });
   document.addEventListener('pointerup', onDocUp);
   document.addEventListener('pointercancel', onDocUp);
-
-  topbarEl.addEventListener('dblclick', (e) => {
-    if (e.button !== 0 || e.target.closest('button') || dragState || resizeState) return;
-    e.preventDefault();
-    setMinimized(!minimized);
-  });
 
   /* ---------- 8-Direction Resize + Double-Click Edge Snap ---------- */
   let resizeState = null;

@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha22 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha23 | theme: amber | MIT License | Author: Danny Liang */
 const AetherScrollbar = (() => {
 /**
  * Aether Overlay Scrollbar

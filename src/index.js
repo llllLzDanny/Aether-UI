@@ -64,6 +64,7 @@ export { installWindowDrag } from './shell/window-drag.js';
 export { installWindowResize } from './shell/window-resize.js';
 export { createDockedIslandMorph } from './shell/docked-island.js';
 export { createDockedBallFlight } from './shell/docked-ball.js';
+export { installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle } from './shell/home-bar.js';
 
 export { createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
 
