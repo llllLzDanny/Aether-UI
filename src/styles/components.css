@@ -1359,3 +1359,76 @@
   color: var(--aether-danger);
 }
 
+
+/* ---------- Aura dialog (secondary modals) ---------- */
+dialog.aether-aura-dialog,
+.aether-console dialog.aether-aura-dialog[open],
+.console dialog.aether-aura-dialog[open] {
+  position: fixed;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  translate: -50% -50%;
+  overflow: visible;
+  border-radius: 24px;
+  box-shadow:
+    0 24px 60px -24px rgba(15, 23, 42, .38),
+    0 0 42px -10px rgba(255, 92, 147, .38),
+    0 0 60px -18px rgba(116, 120, 255, .42);
+}
+dialog.aether-aura-dialog::backdrop {
+  background: rgba(10, 16, 30, .26);
+  backdrop-filter: blur(12px) saturate(.92);
+  -webkit-backdrop-filter: blur(12px) saturate(.92);
+}
+.aether-aura-dialog-aura {
+  position: absolute;
+  inset: -12px;
+  padding: 12px;
+  border-radius: 36px;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.aether-aura-dialog-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  filter: blur(24px);
+  opacity: .66;
+}
+.aether-aura-dialog-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  background: conic-gradient(#ff5c93, #ff8f5c 52deg, #ffd479 105deg, #4ae3a8 160deg, #4cc3ff 215deg, #7478ff 270deg, #b86bff 318deg, #ff5c93 360deg);
+  animation: aether-aura-rotate 6.4s linear infinite;
+  will-change: transform;
+}
+.aether-aura-dialog-glow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -10px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 92, 147, .55), rgba(116, 120, 255, .55));
+  filter: blur(18px);
+  opacity: .5;
+}
+.aether-console[data-theme="dark"] .aether-aura-dialog-halo { opacity: .72; filter: blur(28px); }
+.aether-console[data-theme="dark"] .aether-aura-dialog-glow { opacity: .62; }
+.aether-confirm-backdrop {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .aether-aura-dialog-spinner { animation: none; }
+}

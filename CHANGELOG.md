@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.1 · 全局炫光弹窗 · 2026-12-12
+
+- 新增 `installAuraDialogs(root,{selector,getAnchor})` 与 `aether-aura-dialog.js` 桥接：任意原生 `<dialog>` 打开时自动获得模糊背景、彩虹炫光边框，并以宿主窗口为锚点居中。
+- 新增 `.aether-aura-dialog*` 样式；确认弹窗背景同步加入模糊。
+- Console 的账号选择/库存弹窗等所有二级 `<dialog>` 统一接入。
+
 ## 2.1.0 · 稳定版 · 2026-12-12
 
 2.1 系列收敛完成：
