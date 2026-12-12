@@ -19,6 +19,8 @@ export function installAuraDialogs(root, {
     if (!rect.width || !rect.height) return;
     dialog.style.left = `${rect.left + rect.width / 2}px`;
     dialog.style.top = `${rect.top + rect.height / 2}px`;
+    dialog.style.setProperty('--aether-aura-mask',
+      `inset(${rect.top}px ${window.innerWidth - rect.right}px ${window.innerHeight - rect.bottom}px ${rect.left}px round 24px)`);
   };
 
   const enhance = (dialog) => {
@@ -26,16 +28,14 @@ export function installAuraDialogs(root, {
     if (dialog.dataset.aetherAura === '1') { centre(dialog); return; }
     dialog.dataset.aetherAura = '1';
     dialog.classList.add(className);
+    const aura = document.createElement('div');
+    aura.className = 'aether-aura-dialog-aura';
+    aura.setAttribute('aria-hidden', 'true');
+    aura.innerHTML = '<div class="aether-aura-dialog-halo"><div class="aether-aura-dialog-spinner"></div></div><div class="aether-aura-dialog-glow"></div>';
     const surface = document.createElement('div');
     surface.className = 'aether-aura-dialog-surface';
     surface.setAttribute('aria-hidden', 'true');
-    const ring = document.createElement('div');
-    ring.className = 'aether-aura-dialog-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    ring.innerHTML = '<div class="aether-aura-dialog-ring-spin"></div>';
-    const ringGlow = ring.cloneNode(true);
-    ringGlow.className = 'aether-aura-dialog-ring-glow';
-    dialog.prepend(surface, ring, ringGlow);
+    dialog.prepend(aura, surface);
     centre(dialog);
   };
 
