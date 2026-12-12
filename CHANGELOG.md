@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha19 · Docked 悬浮球飞行控制器 · 2026-12-12
+
+- 新增 `createDockedBallFlight`：窗口 ↔ 悬浮球双轨飞行、球的 reveal 关键帧、光晕匹配动画、焦点与 inert 收尾全部公共化。
+- 新增 `dist/<theme>/aether-ball.js` 桥接；Console 的 `animateWindowToBall` 改为调用控制器，几何文件删除本地飞行实现。
+- 行为验证：WAAPI keyframes 逐字节一致 + 暂停实例逐帧一致。
+
 ## 2.1.0-alpha18 · Docked 灵动岛形变控制器 · 2026-12-12
 
 - 新增 `createDockedIslandMorph`：窗口 ↔ 灵动岛的两段式 tuck/bloom、按压反馈、取消与收尾，全部由公共控制器实现。
