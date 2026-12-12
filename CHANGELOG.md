@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha14 · 窗口拖拽控制器 · 2026-12-12
+
+- 新增 `installWindowDrag({consoleEl, handleEl, getState, onMove, onEnd})`：标题栏拖拽、按钮排除、最小化保护与边界钳制，宿主通过回调保留状态副作用。
+- 新增 `dist/<theme>/aether-drag.js` 桥接；Console 拖拽逻辑改为调用该控制器。
+- 新增 3 项拖拽单元测试；Console 侧新增 `test:drag` 对照 beta104 的拖拽终态。
+
 ## 2.1.0-alpha13 · 炫光关键帧进入组件层 · 2026-12-12
 
 - `@keyframes aether-aura-rotate` 从 `aura.css` 移到 `components.css`：只消费组件层的宿主（Console）现在也能播放炫光旋转，确认弹窗外发光恢复。

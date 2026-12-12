@@ -25,7 +25,22 @@ async function capture(mode) {
     const a = window.__aetherPlayground;
     a.setMode(mode);
   }, mode);
-  await page.waitForTimeout(900);
+  // Theme switches animate colours; wait for the theme attribute plus all
+  // finite transitions/animations to finish before capturing.
+  await page.waitForFunction((mode) => window.__aetherPlayground.consoleEl.dataset.theme === mode, mode);
+  await page.evaluate(async () => {
+    const a = window.__aetherPlayground;
+    const root = a.shadow;
+    for (let i = 0; i < 40; i++) {
+      const running = root.getAnimations({ subtree: true }).filter((animation) => {
+        if (animation.playState !== 'running') return false;
+        const timing = animation.effect?.getTiming?.();
+        return timing?.iterations !== Infinity;
+      });
+      if (!running.length) return;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  });
   return page.evaluate(() => {
     const a = window.__aetherPlayground;
     const root = a.shadow;
