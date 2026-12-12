@@ -50,15 +50,19 @@ export const AETHER_SPRING_PRESETS = Object.freeze({
 
 const checkboxUncheckTimers = new WeakMap();
 
-export function triggerCheckboxUncheck(input) {
+export function triggerCheckboxUncheck(input, {
+  mark = null,
+  attribute = 'data-aether-checkbox-uncheck',
+  duration = 300
+} = {}) {
   if (!input || typeof window === 'undefined') return;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-  const mark = input.closest?.('.aether-check')?.querySelector('.aether-check-mark') || input;
-  clearTimeout(checkboxUncheckTimers.get(mark));
-  mark.removeAttribute('data-aether-checkbox-uncheck');
-  void mark.offsetWidth;
-  mark.setAttribute('data-aether-checkbox-uncheck', '');
-  checkboxUncheckTimers.set(mark, setTimeout(() => mark.removeAttribute('data-aether-checkbox-uncheck'), 300));
+  const target = mark || input.closest?.('.aether-check')?.querySelector('.aether-check-mark') || input;
+  clearTimeout(checkboxUncheckTimers.get(target));
+  target.removeAttribute(attribute);
+  void target.offsetWidth;
+  target.setAttribute(attribute, '');
+  checkboxUncheckTimers.set(target, setTimeout(() => target.removeAttribute(attribute), duration));
 }
 
 export function installSpringControls(root, {
@@ -68,7 +72,13 @@ export function installSpringControls(root, {
   pressTarget = (el) => el,
   tierFor = null,
   attributeValue = null,
-  scaleFrame = (scale) => String(scale)
+  scaleFrame = (scale) => String(scale),
+  switchSelector = '.aether-switch input[type="checkbox"]',
+  switchKnob = (input) => input.nextElementSibling?.querySelector?.('.aether-switch-knob') || null,
+  switchStartScale = false,
+  checkboxMark = null,
+  checkboxAttribute = 'data-aether-checkbox-uncheck',
+  checkboxUncheckMs = 300
 } = {}) {
   if (!root || typeof window === 'undefined') return () => {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -131,15 +141,16 @@ export function installSpringControls(root, {
   const onChange = (e) => {
     const input = e.target;
     if (!input?.matches?.('input[type="checkbox"]') || reducedMotion.matches) return;
-    if (input.matches('.aether-switch input[type="checkbox"]')) {
-      const knob = input.nextElementSibling?.querySelector?.('.aether-switch-knob');
+    if (input.matches(switchSelector)) {
+      const knob = switchKnob(input);
       if (!knob || typeof knob.animate !== 'function') return;
+      const startScale = switchStartScale ? (parseFloat(getComputedStyle(knob).scale) || 1) : 1;
       animations.get(knob)?.cancel();
       const moveDuration = 160;
       const total = moveDuration + switchSpring.duration;
       const arrival = moveDuration / total;
       animations.set(knob, knob.animate([
-        { scale: '1 1', offset: 0, easing: 'ease-out' },
+        { scale: `${startScale} 1`, offset: 0, easing: 'ease-out' },
         { scale: '1.35 1', offset: arrival * 0.55 },
         ...switchSpring.frames.map((scale, i, arr) => ({
           scale: `${scale} 1`,
@@ -148,13 +159,13 @@ export function installSpringControls(root, {
       ], total));
       return;
     }
+    const mark = checkboxMark ? checkboxMark(input) : (input.closest?.('.aether-check')?.querySelector('.aether-check-mark') || input);
     if (input.checked) {
-      const mark = input.closest?.('.aether-check')?.querySelector('.aether-check-mark') || input;
       clearTimeout(checkboxUncheckTimers.get(mark));
-      mark.removeAttribute('data-aether-checkbox-uncheck');
+      mark.removeAttribute(checkboxAttribute);
       return;
     }
-    triggerCheckboxUncheck(input);
+    triggerCheckboxUncheck(input, { mark, attribute: checkboxAttribute, duration: checkboxUncheckMs });
   };
 
   root.addEventListener('pointerdown', onPointerDown, true);
@@ -165,7 +176,7 @@ export function installSpringControls(root, {
   window.addEventListener('blur', onBlur);
   root.addEventListener('change', onChange, true);
 
-  return () => {
+  const cleanup = () => {
     root.removeEventListener('pointerdown', onPointerDown, true);
     window.removeEventListener('pointerup', onPointerUp, true);
     window.removeEventListener('pointercancel', onPointerUp, true);
@@ -174,4 +185,6 @@ export function installSpringControls(root, {
     window.removeEventListener('blur', onBlur);
     root.removeEventListener('change', onChange, true);
   };
+  cleanup.uncheck = (input) => triggerCheckboxUncheck(input, { mark: checkboxMark ? checkboxMark(input) : null, attribute: checkboxAttribute, duration: checkboxUncheckMs });
+  return cleanup;
 }

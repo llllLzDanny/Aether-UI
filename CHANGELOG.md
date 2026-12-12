@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha25 · 开关/复选可配置 · 2026-12-12
+
+- `installSpringControls` 新增 `switchSelector` / `switchKnob` / `switchStartScale` / `checkboxMark` / `checkboxAttribute` / `checkboxUncheckMs`，返回值附带 `uncheck(input)`。
+- `triggerCheckboxUncheck` 支持自定义标记与属性名；默认行为不变。
+- Console 的开关与复选取消改为调用公共安装器，`motion/controls.js` 215 → 174 行。
+
 ## 2.1.0-alpha24 · 按压安装器可配置 · 2026-12-12
 
 - `installSpringControls(root, options)` 新增 `attribute`（按压属性名）、`selector`（按压目标选择器）、`radioSelector`、`pressTarget`、`tierFor`、`attributeValue`、`scaleFrame`。
