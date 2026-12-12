@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha26 · 下拉增强独立产物 · 2026-12-12
+
+- `installDecoupledSelects` 从 `primitives.js` 抽到 `src/shell/decoupled-selects.js`，新增 `dist/<theme>/aether-selects.js` 桥接。
+- Console 删除本地下拉增强实现，改为调用公共安装器；`motion/controls.js` 174 → 53 行。
+
 ## 2.1.0-alpha25 · 开关/复选可配置 · 2026-12-12
 
 - `installSpringControls` 新增 `switchSelector` / `switchKnob` / `switchStartScale` / `checkboxMark` / `checkboxAttribute` / `checkboxUncheckMs`，返回值附带 `uncheck(input)`。

@@ -76,6 +76,7 @@ const moduleOrder = [
   'src/components/widgets.js',
   'src/components/primitives.js',
   'src/storage/autosave.js',
+  'src/shell/decoupled-selects.js',
   'src/shell/home-bar.js',
   'src/shell/console.js'
 ];
@@ -196,6 +197,7 @@ function bridgesFor(theme) {
   const docked = head + 'const AetherDocked = (() => {\n' + stripModuleSyntax(read('src/shell/docked.js')) + '\n' + stripModuleSyntax(read('src/shell/home-bar.js')) + '\nreturn {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS, installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle};\n})();\n';
   const drag = head + 'const AetherDrag = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/window-drag.js')) + '\nreturn {installWindowDrag, computeDragPosition};\n})();\n';
   const morph = head + 'const AetherMorph = (() => {\n' + stripModuleSyntax(read('src/motion/spring.js')) + '\n' + stripModuleSyntax(read('src/shell/docked-island.js')) + '\nreturn {createDockedIslandMorph};\n})();\n';
+  const selects = head + 'const AetherSelects = (() => {\n' + stripModuleSyntax(read('src/shell/decoupled-selects.js')) + '\nreturn {installDecoupledSelects};\n})();\n';
   const ball = head + 'const AetherBall = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/docked-ball.js')) + '\nreturn {createDockedBallFlight};\n})();\n';
   const resize = head + 'const AetherResize = (() => {\n' + stripModuleSyntax(read('src/shell/geometry.js')) + '\n' + stripModuleSyntax(read('src/shell/window-resize.js')) + '\nreturn {installWindowResize, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight};\n})();\n';
   new Script(motion);
@@ -210,7 +212,8 @@ function bridgesFor(theme) {
   new Script(resize);
   new Script(morph);
   new Script(ball);
-  return { motion, conditional, autosave, geometry, icons, scrollbar, feedback, docked, drag, resize, morph, ball };
+  new Script(selects);
+  return { motion, conditional, autosave, geometry, icons, scrollbar, feedback, docked, drag, resize, morph, ball, selects };
 }
 
 fs.mkdirSync(distDir, { recursive: true });
@@ -238,6 +241,7 @@ for (const theme of THEMES) {
   fs.writeFileSync(path.join(dir, 'aether-resize.js'), bridges.resize);
   fs.writeFileSync(path.join(dir, 'aether-morph.js'), bridges.morph);
   fs.writeFileSync(path.join(dir, 'aether-ball.js'), bridges.ball);
+  fs.writeFileSync(path.join(dir, 'aether-selects.js'), bridges.selects);
 
   const artifactNames = [
     'aether-tokens.css', 'aether-ui.css', 'aether-components.css', 'aether-ui.esm.js', 'aether-ui.iife.js',

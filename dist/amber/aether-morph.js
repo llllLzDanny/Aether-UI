@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.0-alpha25 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.0-alpha26 | theme: amber | MIT License | Author: Danny Liang */
 const AetherMorph = (() => {
 /**
  * Aether Spring · Damped Harmonic Motion Engine
