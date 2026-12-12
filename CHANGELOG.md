@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.0-alpha13 · 炫光关键帧进入组件层 · 2026-12-12
+
+- `@keyframes aether-aura-rotate` 从 `aura.css` 移到 `components.css`：只消费组件层的宿主（Console）现在也能播放炫光旋转，确认弹窗外发光恢复。
+- 该缺失此前未被发现，因为 Console 快照没有比较 `transform/animation/opacity`；Console 侧已补齐这些属性。
+
 ## 2.1.0-alpha12 · Docked 外壳挂载器 · 2026-12-12
 
 - 新增 `mountDockedShell(shadow, options)`：渲染外壳并返回元素引用（console/nav/content/topbar/crumb/pageState/runPill/islandAura/ball 等），宿主不再自己维护 id 列表。

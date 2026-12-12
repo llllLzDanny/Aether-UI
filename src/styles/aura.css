@@ -4,10 +4,6 @@
    minimized pill, and glossy 3D neumorphic floating ball.
    ========================================================================== */
 
-@keyframes aether-aura-rotate {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
 
 @keyframes aether-breathe {
   0%, 100% { transform: scale(1); }
