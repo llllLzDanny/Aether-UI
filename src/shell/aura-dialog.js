@@ -26,14 +26,16 @@ export function installAuraDialogs(root, {
     if (dialog.dataset.aetherAura === '1') { centre(dialog); return; }
     dialog.dataset.aetherAura = '1';
     dialog.classList.add(className);
-    const aura = document.createElement('div');
-    aura.className = 'aether-aura-dialog-aura';
-    aura.setAttribute('aria-hidden', 'true');
-    aura.innerHTML = '<div class="aether-aura-dialog-halo"><div class="aether-aura-dialog-spinner"></div></div><div class="aether-aura-dialog-glow"></div>';
     const surface = document.createElement('div');
     surface.className = 'aether-aura-dialog-surface';
     surface.setAttribute('aria-hidden', 'true');
-    dialog.prepend(aura, surface);
+    const ring = document.createElement('div');
+    ring.className = 'aether-aura-dialog-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<div class="aether-aura-dialog-ring-spin"></div>';
+    const ringGlow = ring.cloneNode(true);
+    ringGlow.className = 'aether-aura-dialog-ring-glow';
+    dialog.prepend(surface, ring, ringGlow);
     centre(dialog);
   };
 

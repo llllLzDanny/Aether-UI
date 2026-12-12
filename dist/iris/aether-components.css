@@ -1,4 +1,4 @@
-/*! Aether UI v2.1.2 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.1.3 | theme: iris | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -1258,8 +1258,8 @@
   position: absolute;
   left: 8%;
   right: 8%;
-  bottom: -16px;
-  height: 30px;
+  bottom: -22px;
+  height: 36px;
   background: var(--aether-aura-glow);
   border-radius: 999px;
   overflow: hidden;
@@ -1380,10 +1380,49 @@ dialog.aether-aura-dialog::backdrop {
   backdrop-filter: blur(20px) saturate(.92);
   -webkit-backdrop-filter: blur(20px) saturate(.92);
 }
+.aether-aura-dialog-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 3px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.aether-aura-dialog-ring-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 9px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  filter: blur(11px);
+  opacity: .62;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.aether-aura-dialog-ring-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  background: conic-gradient(#ff5c93, #ff8f5c 52deg, #ffd479 105deg, #4ae3a8 160deg, #4cc3ff 215deg, #7478ff 270deg, #b86bff 318deg, #ff5c93 360deg);
+  animation: aether-aura-rotate 6.4s linear infinite;
+  will-change: transform;
+}
 .aether-aura-dialog-aura {
   position: absolute;
-  inset: -16px;
-  border-radius: 36px;
+  inset: -30px;
+  border-radius: 50px;
   pointer-events: none;
   z-index: -2;
 }
@@ -1392,8 +1431,8 @@ dialog.aether-aura-dialog::backdrop {
   inset: 0;
   border-radius: inherit;
   overflow: hidden;
-  filter: blur(28px);
-  opacity: .72;
+  filter: blur(18px);
+  opacity: .78;
 }
 .aether-aura-dialog-spinner {
   position: absolute;
@@ -1410,8 +1449,8 @@ dialog.aether-aura-dialog::backdrop {
   position: absolute;
   left: 8%;
   right: 8%;
-  bottom: -16px;
-  height: 30px;
+  bottom: -22px;
+  height: 36px;
   border-radius: 999px;
   overflow: hidden;
   background: var(--aether-aura-glow);
@@ -1434,5 +1473,6 @@ dialog.aether-aura-dialog::backdrop {
   -webkit-backdrop-filter: blur(10px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .aether-aura-dialog-spinner { animation: none; }
+  .aether-aura-dialog-spinner,
+  .aether-aura-dialog-ring-spin { animation: none; }
 }
