@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.2.5 · 修复单主题产物下运行时切换 Amber/Iris 不生效 · 2026-12-14
+
+- 修复 `createAetherConsole` 中 `applyResolvedAttributes` 跳过 `iris` / `amber` 动态样式注入的问题：改为依据 `AETHER_BUILT_THEMES` 判断，在 `dist/iris/` 产物下调用 `setTheme('amber')`（或反之）时自动注入对应主题 CSS，切换立即生效。
+
 ## 2.2.4 · 对齐 Console 双层 Rotor/Spinner 炫光结构，根治偏心与断层 · 2026-12-14
 
 - `createAetherConsole` 的 `#islandAura` 改用与 Console 一致的双层 `.aether-island-aura-rotor`（0×0 中心旋转锚点）+ `.aether-island-aura-spinner`（静态 `-50%` 居中）结构，并将 `.aether-island-aura-halo` 外扩至 `inset: -14px`（灵动岛态 `-10px`），彻底消除窗口缩放/竖屏时的炫光偏心与裁切断层。

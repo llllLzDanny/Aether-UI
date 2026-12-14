@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         Aether UI Full App Template
 // @namespace    https://github.com/llllLzDanny/Aether-UI
-// @version      2.2.4
+// @version      2.2.5
 // @description  Zero-CSS-shell Tampermonkey app template with multi-page nav, aura <dialog>, Toast/Confirm, LogDock, and persistence.
 // @author       Danny Liang
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.2.4/dist/iris/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.2.5/dist/iris/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 

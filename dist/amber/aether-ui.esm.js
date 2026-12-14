@@ -1,5 +1,5 @@
-/*! Aether UI v2.2.4 | theme: amber | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.2.4";
+/*! Aether UI v2.2.5 | theme: amber | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.2.5";
 
 const AETHER_BUILT_THEMES = ["amber"];
 
@@ -3352,7 +3352,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.4', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.5', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -3780,7 +3780,8 @@ function createAetherConsole(options = {}) {
     const auraObj = getAura(currentAura);
     shadow.getElementById("themeCredit").textContent = themeObj.name.replace("Aether ", "Aether / ");
     if (brand.followTheme) shadow.querySelector(".aether-brand-name").textContent = themeObj.name;
-    const customThemeCSS = (themeId !== 'iris' && themeId !== 'amber') ? renderThemeCSS(themeObj) : '';
+    const builtThemes = typeof AETHER_BUILT_THEMES !== 'undefined' ? AETHER_BUILT_THEMES : ['iris', 'amber'];
+    const customThemeCSS = !builtThemes.includes(themeId) ? renderThemeCSS(themeObj) : '';
     const customAuraCSS = (currentAura !== 'default' && currentAura !== 'off') ? renderAuraCSS(auraObj) : '';
     customThemeStyle.textContent = [customThemeCSS, customAuraCSS].filter(Boolean).join('\n');
   };
