@@ -45,7 +45,7 @@
     // Each product is single-theme; ?theme=amber loads the Amber build for QA/screenshots.
     const requestedTheme = new URLSearchParams(location.search).get('theme');
     const theme = requestedTheme === 'amber' ? 'amber' : 'iris';
-    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.2.1`);
+    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.2.2`);
     const { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid, createCountedInput, createKeywordFields } = Aether;
 
     let thinkingTimer = null;
@@ -59,7 +59,7 @@
         eyebrow: 'Aether Design System',
         name: theme === 'amber' ? 'Aether Amber' : 'Aether Iris',
         followTheme: true,
-        version: '2.2.1',
+        version: '2.2.2',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -125,8 +125,27 @@
                   <button class="aether-btn" id="toIsland" type="button">两段式收起灵动岛</button>
                   <button class="aether-btn" id="toBall" type="button">双轨飞入 3D 悬浮球</button>
                   <button class="aether-btn" id="depthYBtn" type="button">纵向景深切页</button>
+                  <button class="aether-btn" id="auraDialogBtn" type="button">二级炫光弹窗</button>
+                  <button class="aether-btn" id="confirmBtn" type="button">确认弹窗</button>
                   <button class="aether-btn ghost" id="toastBtn" type="button">触发 Toast</button>
                 </div>
+                <dialog class="aether-card" id="demoAuraDialog" style="width:min(460px,100%);padding:0;">
+                  <div class="aether-dialog-head">
+                    <h3>二级炫光弹窗（Aura Dialog）</h3>
+                    <button class="aether-win-btn" id="closeAuraDialog" type="button" aria-label="关闭">✕</button>
+                  </div>
+                  <div class="aether-dialog-body">
+                    <p class="aether-card-sub" style="margin:0 0 10px;">自动居中于宿主窗口、仅模糊宿主窗口背景、四边流动炫光，并在小窗口模式下自动缩小贴合宿主边界。</p>
+                    <input class="aether-input" id="demoAuraInput" type="text" placeholder="输入任意内容体验焦点与按钮回弹" style="width:100%;">
+                  </div>
+                  <div class="aether-dialog-footer">
+                    <span class="aether-card-sub" style="margin:0;">支持 Esc 关闭</span>
+                    <div class="aether-dialog-actions">
+                      <button class="aether-btn" id="cancelAuraDialog" type="button">取消</button>
+                      <button class="aether-btn primary" id="okAuraDialog" type="button">确定</button>
+                    </div>
+                  </div>
+                </dialog>
                 <div>
                   <div class="aether-progress"><div class="aether-progress-bar" id="progBar" style="width: 36%;"></div></div>
                 </div>
@@ -219,6 +238,24 @@
             stage.querySelector('#toastBtn').addEventListener('click', () => {
               api.toast('Aether Spring 阻尼弹簧反馈已触发', 'success');
             });
+            const demoDialog = stage.querySelector('#demoAuraDialog');
+            stage.querySelector('#auraDialogBtn').addEventListener('click', () => demoDialog.showModal());
+            stage.querySelector('#closeAuraDialog').addEventListener('click', () => demoDialog.close());
+            stage.querySelector('#cancelAuraDialog').addEventListener('click', () => demoDialog.close());
+            stage.querySelector('#okAuraDialog').addEventListener('click', () => {
+              const val = stage.querySelector('#demoAuraInput').value.trim();
+              demoDialog.close();
+              api.toast(val ? `已提交：${val}` : '二级炫光弹窗已确认', 'success');
+            });
+            stage.querySelector('#confirmBtn').addEventListener('click', async () => {
+              const ok = await api.confirm({
+                title: '确认执行示例操作？',
+                message: '此弹窗复用 Aether 确认弹窗的流动炫光与局部模糊遮罩。',
+                confirmText: '确认执行',
+                cancelText: '取消'
+              });
+              api.toast(ok ? '已确认执行' : '已取消操作', ok ? 'success' : 'info');
+            });
             api.setPageState('控制台已同步 · FLIP 就绪', 'ok');
             stage.querySelector('#shuffleBtn').addEventListener('click', () => {
               const grid = stage.querySelector('#reorderGrid');
@@ -293,7 +330,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v2.2.1 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v2.2.2 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 8-direction resize + FLIP + Overlay scrollbar ready</pre>

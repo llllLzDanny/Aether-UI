@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.1 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.2 | theme: iris | MIT License | Author: Danny Liang */
 
 
 // --- src/motion/spring.js ---
@@ -71,7 +71,7 @@ function triggerCheckboxUncheck(input, {
 
 function installSpringControls(root, {
   attribute = 'data-aether-pressed',
-  selector = '.aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-select:not(:disabled), .aether-select-trigger:not(:disabled), .aether-calendar-trigger:not(:disabled), .aether-clock-trigger:not(:disabled), .aether-details > summary, .aether-dropzone',
+  selector = 'button:not(:disabled):not(.aether-menu-backdrop):not(.aether-home-bar), .aether-btn:not(:disabled), .aether-win-btn:not(:disabled), .aether-nav-item:not(:disabled), .aether-brand:not(:disabled), .aether-to-top:not(:disabled), .aether-select:not(:disabled), .aether-select-trigger:not(:disabled), .aether-select-option:not(:disabled), .aether-calendar-trigger:not(:disabled), .aether-clock-trigger:not(:disabled), .aether-details > summary, .aether-dropzone',
   radioSelector = '',
   pressTarget = (el) => el,
   tierFor = null,
@@ -109,7 +109,7 @@ function installSpringControls(root, {
   const pressTier = (btn) => {
     if (tierFor) return tierFor(btn);
     if (btn.matches?.('.aether-dropzone')) return 'subtle';
-    if (btn.matches?.('.aether-select, .aether-select-trigger, .aether-calendar-trigger, .aether-clock-trigger, .aether-details > summary')) return 'soft';
+    if (btn.matches?.('.aether-select, .aether-select-trigger, .aether-select-option, .aether-calendar-trigger, .aether-clock-trigger, .aether-details > summary')) return 'soft';
     return 'button';
   };
 

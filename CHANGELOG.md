@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.2.2 · 对齐全局按键回弹、回到顶部材质与二级弹窗标准结构 · 2026-12-14
+
+- **全局按键回弹**：`installSpringControls` 默认选择器扩展覆盖全部原生按钮、回到顶部胶囊、下拉选项与分段按钮，并在 `core.css` 补齐 `[data-aether-pressed]` 三档按压缩放态。
+- **右下角回到顶部按钮**：`.aether-to-top` 对齐 Console 最新 14px 圆角悬浮材质，新增 `hover` 抬升微动效与按压弹簧回弹。
+- **二级弹窗标准结构**：`components.css` 新增 `.aether-dialog-head` / `.aether-dialog-body` / `.aether-dialog-footer` / `.aether-dialog-actions`，`dialog.aether-aura-dialog[open]` 默认弹性纵向布局。
+- **Playground 演示补全**：`examples/playground.html` 新增「二级炫光弹窗」与「确认弹窗」交互入口，可直接体验小窗口边界自适应与全局回弹。
+
 ## 2.2.1 · 修复窗口缩放与切档时炫光断层与滞后 · 2026-12-14
 
 - 修复 `createAetherConsole` 中 `syncAuraPosition` 在 `.is-resizing` / `.layout-transition` 期间冻结 `--aether-aura-size` 导致放大/缩小窗口时炫光出现断层的问题，改为对齐 Console 的实时计算公式 `Math.ceil(Math.hypot(width + 48, height + 48) * 1.06)`。
