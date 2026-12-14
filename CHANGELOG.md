@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.2.0 · 正式版 · 2026-12-14
+
+- 由 `2.2.0-beta1` 晋级转正：提供单份去重 `aether-docked-runtime.js`、宿主边界自适应与流动炫光二级弹窗（`createAetherConsole` 默认接入）、净化版 `docked.js`、细粒度 CSS 导出、`components.css` 纯度棘轮（`hex ≤ 9`）与完整脚本接入模板 `examples/full-app-userscript.user.js`。
+
 ## 2.2.0-beta1 · 2.2 预发布验收版 · 2026-12-14
 
 - 整合 2.1.x 全量演进进入 2.2 Beta 验收：统一去重 `aether-docked-runtime.js`、宿主边界自适应流动炫光二级弹窗、`createAetherConsole()` 默认接入 `installAuraDialogs`、`docked.js` 彻底净化、组件层纯度棘轮收紧（`hex ≤ 9`）、细粒度 CSS 导出与零外壳 CSS 完整脚本模板。
