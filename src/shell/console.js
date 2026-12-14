@@ -42,7 +42,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.3', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.4', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -117,7 +117,7 @@ export function createAetherConsole(options = {}) {
     <style id="aetherBaseStyle">${css}</style>
     <style id="aetherCustomThemeStyle"></style>
     <div class="aether-island-aura" id="islandAura" hidden aria-hidden="true">
-      <div class="aether-island-aura-halo"><div class="aether-island-aura-spinner"></div></div>
+      <div class="aether-island-aura-halo"><div class="aether-island-aura-rotor"><div class="aether-island-aura-spinner"></div></div></div>
       <div class="aether-island-aura-glow"></div>
     </div>
     <div class="aether-console" id="console" data-aether-theme="${currentTheme}" data-theme="light" data-layout="${layout}">

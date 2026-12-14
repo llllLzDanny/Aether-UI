@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.2.4 · 对齐 Console 双层 Rotor/Spinner 炫光结构，根治偏心与断层 · 2026-12-14
+
+- `createAetherConsole` 的 `#islandAura` 改用与 Console 一致的双层 `.aether-island-aura-rotor`（0×0 中心旋转锚点）+ `.aether-island-aura-spinner`（静态 `-50%` 居中）结构，并将 `.aether-island-aura-halo` 外扩至 `inset: -14px`（灵动岛态 `-10px`），彻底消除窗口缩放/竖屏时的炫光偏心与裁切断层。
+
 ## 2.2.3 · Playground 二级弹窗懒挂载修复视觉基线 · 2026-12-14
 
 - `examples/playground.html` 的二级炫光弹窗改为首次点击时懒挂载，避免关闭态 `<dialog>` 内的输入框影响双主题视觉基线采集。
