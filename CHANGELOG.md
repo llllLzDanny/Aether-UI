@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.1.11 · 纯度棘轮收紧与组件样式导出补齐 · 2026-12-14
+
+- 收紧 `tests/contracts/purity-baseline.json` 中 `components.css` 的 `hex` 上限（26 → 9，仅保留纯白高光/文字）。
+- `package.json` 的 `exports` 补齐 `./components.css`、`./iris/components.css`、`./amber/components.css` 细粒度导出。
+
 ## 2.1.10 · 浏览器门禁依赖锁定 · 2026-12-13
 
 - 新增开发依赖 `playwright-core@1.60.0`（与 Console 同版本）并提交 `package-lock.json`，`test:visual` / `test:visual:amber` / `test:browser` 可直接运行。
