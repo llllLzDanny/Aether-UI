@@ -45,7 +45,7 @@
     // Each product is single-theme; ?theme=amber loads the Amber build for QA/screenshots.
     const requestedTheme = new URLSearchParams(location.search).get('theme');
     const theme = requestedTheme === 'amber' ? 'amber' : 'iris';
-    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.2.6`);
+    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.2.7`);
     const { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList, createImageGrid, createCountedInput, createKeywordFields } = Aether;
 
     let thinkingTimer = null;
@@ -59,7 +59,7 @@
         eyebrow: 'Aether Design System',
         name: theme === 'amber' ? 'Aether Amber' : 'Aether Iris',
         followTheme: true,
-        version: '2.2.6',
+        version: '2.2.7',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -117,7 +117,7 @@
                 </div>
               </div>
 
-              <div class="aether-card elevated aether-thinking" id="aiCard">
+              <div class="aether-card elevated" id="aiCard">
                 <h3 class="aether-card-title">AI 思考灵光效果 &amp; 窗口变形</h3>
                 <p class="aether-card-sub">启动后全窗口外缘、灵动岛与 3D 悬浮球同步流光，收起后依然保持实时进度环与旋转光晕。</p>
                 <div class="aether-row">
@@ -190,21 +190,18 @@
             api.host.addEventListener('aether-layout-change', syncLayout);
             segmentDisposers.push(()=>api.host.removeEventListener('aether-layout-change', syncLayout));
 
-            const aiCard = stage.querySelector('#aiCard');
             const toggleBtn = stage.querySelector('#toggleThinking');
             const progBar = stage.querySelector('#progBar');
             toggleBtn.addEventListener('click', () => {
               if (thinkingTimer) {
                 clearInterval(thinkingTimer);
                 thinkingTimer = null;
-                aiCard.classList.remove('is-thinking');
                 api.setThinking(false);
                 toggleBtn.textContent = '启动 AI 思考任务';
                 api.toast('AI 思考任务已暂停', 'info');
                 return;
               }
               progress = 10;
-              aiCard.classList.add('is-thinking');
               toggleBtn.textContent = '停止 AI 思考';
               api.setThinking(true, { progress, label: 'AI 思考中…' });
               thinkingTimer = setInterval(() => {
@@ -339,7 +336,7 @@
                 </div>
                 <div class="aether-card">
                   <h3 class="aether-card-title">实时运行日志</h3>
-                  <pre class="aether-log">[11:28:01] Aether Engine v2.2.6 mounted (Shadow DOM)
+                  <pre class="aether-log">[11:28:01] Aether Engine v2.2.7 mounted (Shadow DOM)
 [11:28:02] Theme: Aether Iris (light) · Layout: large
 [11:28:03] Spring physics cached: 260/12, 200/14, 340/24
 [11:28:05] 8-direction resize + FLIP + Overlay scrollbar ready</pre>

@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.6 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.7 | theme: iris | MIT License | Author: Danny Liang */
 /* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */
 :host,
 :host([data-aether-theme="iris"][data-theme="light"]),
@@ -2713,26 +2713,8 @@ dialog.aether-aura-dialog[open]::backdrop {
   transition: opacity 280ms ease;
 }
 
-.aether-thinking::after {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border-radius: inherit;
-  background: var(--aether-aura-glow);
-  filter: blur(18px);
-  opacity: 0;
-  z-index: -1;
-  pointer-events: none;
-  transition: opacity 320ms ease;
-}
-
 .aether-thinking.is-thinking::before {
   opacity: .92;
-}
-
-.aether-thinking.is-thinking::after {
-  opacity: .68;
-  animation: aether-breathe 2.6s ease-in-out infinite;
 }
 
 /* ---------- Dynamic Island Minimized Shell ---------- */

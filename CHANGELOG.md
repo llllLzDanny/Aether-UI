@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.2.7 · 移除卡片内部背景光晕，保持卡片纯净通透 · 2026-12-14
+
+- 移除 `aura.css` 中 `.aether-thinking::after` 透在卡片内容背后的彩色光晕层，并取消 `playground.html` 概览卡片自身的 `aether-thinking` 叠加，炫光统一聚焦在窗口外缘、灵动岛、3D 悬浮球与二级弹窗。
+
 ## 2.2.6 · 炫光光谱全面对齐 Console 七彩暖色全光谱 · 2026-12-14
 
 - 将 `structure.css` 与 `tokens/aura.js` 中的 `--aether-aura-spectrum`（粉红/暖橙/鹅黄/薄荷绿/天青/靛蓝/紫罗兰）与 `--aether-aura-glow` 全面对齐 Console 的七彩暖色全光谱，窗口、灵动岛、悬浮球与二级弹窗默认呈现与 Console 完全一致的流光色彩。
