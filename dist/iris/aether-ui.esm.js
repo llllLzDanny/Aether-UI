@@ -1,5 +1,5 @@
-/*! Aether UI v2.2.0 | theme: iris | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.2.0";
+/*! Aether UI v2.2.1 | theme: iris | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.2.1";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -3352,7 +3352,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.0', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.1', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -3578,11 +3578,11 @@ function createAetherConsole(options = {}) {
     islandAuraEl.classList.remove('layout-transition');
     islandAuraEl.classList.toggle('minimized',minimized);
     Object.assign(islandAuraEl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(consoleEl).borderRadius});
-    // Bound aura texture to the window; freeze size during active geometry gestures.
-    const size=Math.ceil(Math.hypot(r.width+16,r.height+16))+'px';
-    if((!consoleEl.matches('.is-resizing,.layout-transition') || !islandAuraEl.style.getPropertyValue('--aether-aura-size')) && islandAuraEl.style.getPropertyValue('--aether-aura-size')!==size)islandAuraEl.style.setProperty('--aether-aura-size',size);
-    if(consoleEl.classList.contains('layout-transition')&&!auraFrame){
-      auraFrame=requestAnimationFrame(()=>{auraFrame=0;syncAuraPosition();});
+    // Match Console: always keep aura spinner diameter covering the live window during resize/layout transitions.
+    const size = Math.ceil(Math.hypot(r.width + 48, r.height + 48) * 1.06) + 'px';
+    if (islandAuraEl.style.getPropertyValue('--aether-aura-size') !== size) islandAuraEl.style.setProperty('--aether-aura-size', size);
+    if ((consoleEl.classList.contains('layout-transition') || consoleEl.classList.contains('is-resizing')) && !auraFrame) {
+      auraFrame = requestAnimationFrame(() => { auraFrame = 0; syncAuraPosition(); });
     }
     setAuraVisible(true);
   };

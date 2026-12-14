@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.2.1 · 修复窗口缩放与切档时炫光断层与滞后 · 2026-12-14
+
+- 修复 `createAetherConsole` 中 `syncAuraPosition` 在 `.is-resizing` / `.layout-transition` 期间冻结 `--aether-aura-size` 导致放大/缩小窗口时炫光出现断层的问题，改为对齐 Console 的实时计算公式 `Math.ceil(Math.hypot(width + 48, height + 48) * 1.06)`。
+- 在 `.is-resizing` 与 `.layout-transition` 期间均保持 `requestAnimationFrame` 连续跟踪，确保炫光始终紧贴窗口四边移动。
+
 ## 2.2.0 · 正式版 · 2026-12-14
 
 - 由 `2.2.0-beta1` 晋级转正：提供单份去重 `aether-docked-runtime.js`、宿主边界自适应与流动炫光二级弹窗（`createAetherConsole` 默认接入）、净化版 `docked.js`、细粒度 CSS 导出、`components.css` 纯度棘轮（`hex ≤ 9`）与完整脚本接入模板 `examples/full-app-userscript.user.js`。
