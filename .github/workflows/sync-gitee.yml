@@ -8,6 +8,10 @@ on:
       - '**'
   workflow_dispatch:
 
+concurrency:
+  group: sync-gitee
+  cancel-in-progress: true
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -22,6 +26,24 @@ jobs:
           GITEE_USER: dannyliang
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: |
+          git config http.version HTTP/1.1
+          git config http.postBuffer 524288000
+          git remote remove gitee 2>/dev/null || true
           git remote add gitee "https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_USER}/Aether-UI.git"
-          git push --force gitee "refs/remotes/origin/*:refs/heads/*"
-          git push --force gitee --tags
+
+          push_with_retry() {
+            local max_attempts=3
+            local attempt=1
+            until "$@"; do
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                echo "Push failed after ${max_attempts} attempts."
+                return 1
+              fi
+              echo "Push failed (attempt ${attempt}/${max_attempts}), retrying in 5s..."
+              attempt=$((attempt + 1))
+              sleep 5
+            done
+          }
+
+          push_with_retry git push --force gitee "refs/remotes/origin/*:refs/heads/*"
+          push_with_retry git push --force gitee --tags
