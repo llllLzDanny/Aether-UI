@@ -14,15 +14,15 @@ export const BUILTIN_AURAS = {
     description: 'Unified pastel blue-violet-pink thinking aura matching Console.',
     light: {
       '--aether-aura-spectrum':
-        'conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #4f86f7 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg)',
+        'conic-gradient(from 0deg, #ff5c93 0deg, #ff8f5c 52deg, #ffd479 105deg, #4ae3a8 160deg, #4cc3ff 215deg, #7478ff 270deg, #b86bff 318deg, #ff5c93 360deg)',
       '--aether-aura-glow':
-        'radial-gradient(ellipse at 30% 50%, rgba(79, 134, 247, .42), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(244, 114, 182, .34), transparent 65%)'
+        'linear-gradient(90deg, #ff5c93, #ffd479, #4ae3a8, #4cc3ff, #b86bff)'
     },
     dark: {
       '--aether-aura-spectrum':
-        'conic-gradient(from 0deg, #f472b6 0deg, #c084fc 72deg, #60a5fa 156deg, #38bdf8 228deg, #818cf8 300deg, #f472b6 360deg)',
+        'conic-gradient(from 0deg, #ff5c93 0deg, #ff8f5c 52deg, #ffd479 105deg, #4ae3a8 160deg, #4cc3ff 215deg, #7478ff 270deg, #b86bff 318deg, #ff5c93 360deg)',
       '--aether-aura-glow':
-        'radial-gradient(ellipse at 30% 50%, rgba(96, 165, 250, .44), transparent 65%), radial-gradient(ellipse at 72% 50%, rgba(236, 72, 153, .36), transparent 65%)'
+        'linear-gradient(90deg, #ff5c93, #ffd479, #4ae3a8, #4cc3ff, #b86bff)'
     }
   },
   off: {

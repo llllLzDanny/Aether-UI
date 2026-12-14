@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.2.6 · 炫光光谱全面对齐 Console 七彩暖色全光谱 · 2026-12-14
+
+- 将 `structure.css` 与 `tokens/aura.js` 中的 `--aether-aura-spectrum`（粉红/暖橙/鹅黄/薄荷绿/天青/靛蓝/紫罗兰）与 `--aether-aura-glow` 全面对齐 Console 的七彩暖色全光谱，窗口、灵动岛、悬浮球与二级弹窗默认呈现与 Console 完全一致的流光色彩。
+
 ## 2.2.5 · 修复单主题产物下运行时切换 Amber/Iris 不生效 · 2026-12-14
 
 - 修复 `createAetherConsole` 中 `applyResolvedAttributes` 跳过 `iris` / `amber` 动态样式注入的问题：改为依据 `AETHER_BUILT_THEMES` 判断，在 `dist/iris/` 产物下调用 `setTheme('amber')`（或反之）时自动注入对应主题 CSS，切换立即生效。
