@@ -140,4 +140,9 @@ const ui = AetherUI.createAetherConsole({ /* ... */ });
 
 ## 11. Console 当前消费
 
-Console `3.2.0-alpha35` 使用：`aether-tokens.css`、`aether-components.css`、`aether-motion.js`、`aether-conditional.js`、`aether-autosave.js`、`aether-geometry.js`、`aether-icons.js`、`aether-scrollbar.js`、`aether-feedback.js`。
+Console `3.2.0-beta1` 使用 3 份单主题产物：`aether-tokens.css`、`aether-components.css`、`aether-docked-runtime.js`（16 个旧桥接已去重合并，全部纳入 `manifest.json` SHA-256 校验）。
+
+### 2.2 公共控制器导出（`dist/*/aether-ui.esm.js` / `aether-ui.iife.js`）
+
+- `installAuraDialogs(root, { selector, getAnchor, className, inset })`：自动升级宿主内原生 `<dialog>` 为流动炫光 + 局部窗口模糊 + 宿主边界自适应弹窗（`createAetherConsole` 已默认安装）。
+- `createNavSlider` / `installHomeBarGesture` / `createLayoutCycler` / `installTitleLayoutCycle`：导航滑轨、Home 条手势与标题栏切档控制器。

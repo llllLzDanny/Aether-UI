@@ -87,7 +87,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 
 ### 方式一 / Userscript 直接引入
 
-> `2.0.0` 起每个主题单独构建：`dist/iris/` 供 Console，`dist/amber/` 供打印类脚本；两套产物结构、动效与组件完全一致，只有颜色不同。`1.6.0-beta1` 为冻结 Iris 基线。尚未推送或发布；以下 CDN 地址在打标签并推送后可用，本地测试请直接使用 `dist/` 构建产物。
+> `2.0.0` 起每个主题单独构建：`dist/iris/` 供 Console，`dist/amber/` 供打印类脚本；两套产物结构、动效与组件完全一致，只有颜色不同。`1.6.0-beta1` 为冻结 Iris 基线。`v2.2.0` 正式版可直接通过以下 CDN 地址远程加载，本地开发也可直接使用 `dist/` 构建产物。
 
 ```js
 // ==UserScript==
@@ -146,7 +146,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 })();
 ```
 
-> 上述 CDN 地址对应 `v2.2.0` 标签，需推送并创建标签后方可远程加载；本地开发可直接使用 `dist/` 构建产物。
+> 上述 CDN 地址对应 `v2.2.0` 正式版标签，开箱即享宿主边界自适应与流动炫光二级弹窗（`installAuraDialogs` 默认启用）；本地开发可直接加载 `dist/<theme>/` 构建产物。
 
 ### 多级菜单配置
 
@@ -242,20 +242,19 @@ const taskPage = {
 
 排序列表默认提供拖动手柄，也保留上下箭头；图片网格通过 `draggable: true` 启用拖动，通过 `onChange(items)` 获取顺序、`onSelect(item)` 处理点击，手柄支持方向键。日期、时间及融合日期时间浮层统一处理窗口边缘避让与滚动跟随。
 
-### 构建产物
+### 构建产物（`dist/<theme>/`，`theme` 为 `iris` 或 `amber`）
 
 | 文件 | 用途 |
 | :--- | :--- |
-| `aether-ui.esm.js` | ESM 完整版 |
-| `aether-ui.iife.js` | Userscript 全局接口 |
-| `aether-ui.css` | 完整公共样式 |
-| `aether-tokens.css` | 全主题 Token |
-| `aether-tokens-iris.css` | Iris 专用 Token |
-| `aether-tokens-amber.css` | Amber 专用 Token |
-| `aether-motion.js` | 轻量公共弹簧与 FLIP 换位构建 |
-| `aether-conditional.js` | 轻量条件面板动效构建 |
+| `aether-ui.esm.js` | ESM 完整版（含主题样式与全部公共控制器） |
+| `aether-ui.iife.js` | Userscript `@require` 全局接口（`window.AetherUI`） |
+| `aether-ui.css` | 完整公共样式（Tokens + 外壳 + 组件 + 炫光） |
+| `aether-components.css` | 纯组件样式层（无外壳布局，供已有外壳宿主按需引入） |
+| `aether-tokens.css` | 单主题颜色 + 结构语义 Token |
+| `aether-docked-runtime.js` | 去重合并后的停靠外壳与动效桥接运行时 |
+| `manifest.json` | 版本号与全部产物的 SHA-256 校验清单 |
 
-单主题 Token 产物适合已有独立外壳、只希望引入设计参数的项目。
+单主题 Token 与组件产物适合已有独立外壳、只希望引入设计参数与组件的宿主项目；新脚本推荐直接 `@require aether-ui.iife.js` 零 CSS 外壳接入。
 
 ## 06 / 本地开发
 
@@ -268,9 +267,11 @@ npm run test:browser
 
 浏览器测试需要 Playwright Core 与可用 Chromium，可通过 `AETHER_PLAYWRIGHT` 和 `AETHER_CHROME` 指定路径。
 
+- [API 参考](./docs/API.md)
 - [设计语言](./docs/DESIGN-LANGUAGE.md)
 - [主题扩展](./docs/THEMING.md)
-- [接入模板](./examples/basic-userscript.user.js)
+- [最小接入模板](./examples/basic-userscript.user.js)
+- [完整应用模板（多页 + 炫光弹窗 + LogDock + 持久化）](./examples/full-app-userscript.user.js)
 - [更新日志](./CHANGELOG.md)
 
 ---
