@@ -211,7 +211,7 @@ export function createWindowMorphController({
       return;
     }
 
-    startMorph();
+    startMorph(opts.fromRect);
   }
 
   function ballTransitionFrames(frame, ball) {

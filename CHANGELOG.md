@@ -1,5 +1,17 @@
 # Aether UI 更新日志
 
+## 2.2.10 · 灵动岛公共按压回弹与释放丝滑回窗手势 · 2026-12-15
+
+- 新增公共手势 `installIslandRestoreGesture`（`src/shell/docked-island.js`，同步导出至 `AetherMorph` 与 `createAetherConsole`）：在灵动岛空白区域按下时立即触发下陷反馈（`scale: 0.955`），移出则平滑回弹取消；释放瞬间直接衔接压缩态矩形进入回窗弹簧形变（`animateMinimized(false, { fromRect })`），不干扰按钮及其他交互控件区域。
+
+## 2.2.9 · 补充标签/关键词项删除渐隐动画 · 2026-12-14
+
+- 为 `createTagEditor` 补充新增渐显与删除渐隐动画（复用 `animateRowFold` + `resizeConditionalContent`），与 `createKeywordFields` 及 Console 关键词删除动效保持一致。
+
+## 2.2.8 · 清理历史审计与旧版阶段文档，净化仓库目录 · 2026-12-14
+
+- 移除过期的历史审计、阶段规划与补丁文件（`IMPLEMENTATION-STATUS-1.5.md`、`IRIS-ALIGNMENT-PLAN.md`、`PARITY-AUDIT-laiKe-3.0.md`、`PERFORMANCE-1.5.md`、`ROADMAP-2.0.md`、`console-iris-integration.patch`），`docs/` 仅保留现行 `API.md`、`DESIGN-LANGUAGE.md`、`THEMING.md`。
+
 ## 2.2.7 · 移除卡片内部背景光晕，保持卡片纯净通透 · 2026-12-14
 
 - 移除 `aura.css` 中 `.aether-thinking::after` 透在卡片内容背后的彩色光晕层，并取消 `playground.html` 概览卡片自身的 `aether-thinking` 叠加，炫光统一聚焦在窗口外缘、灵动岛、3D 悬浮球与二级弹窗。

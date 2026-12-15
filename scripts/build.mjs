@@ -196,7 +196,7 @@ function dockedRuntimeFor(theme) {
     'const AetherDocked = (() => {\n' + src('src/shell/docked.js') + '\n' + src('src/shell/home-bar.js') + '\nreturn {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS, installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle};\n})();',
     'const AetherDrag = (() => {\nconst {computeDragPosition} = AetherGeometry;\n' + src('src/shell/window-drag.js') + '\nreturn {installWindowDrag, computeDragPosition};\n})();',
     'const AetherResize = (() => {\nconst {computeResizeGeometry, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight} = AetherGeometry;\n' + src('src/shell/window-resize.js') + '\nreturn {installWindowResize, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight};\n})();',
-    'const AetherMorph = (() => {\n' + src('src/shell/docked-island.js') + '\nreturn {createDockedIslandMorph};\n})();',
+    'const AetherMorph = (() => {\n' + src('src/shell/docked-island.js') + '\nreturn {createDockedIslandMorph, installIslandRestoreGesture};\n})();',
     'const AetherBall = (() => {\nconst {computeBallTransitionFrames} = AetherGeometry;\n' + src('src/shell/docked-ball.js') + '\nreturn {createDockedBallFlight};\n})();',
     'const AetherSelects = (() => {\n' + src('src/shell/decoupled-selects.js') + '\nreturn {installDecoupledSelects};\n})();',
     'const AetherNav = (() => {\n' + src('src/shell/nav-slider.js') + '\nreturn {createNavSlider};\n})();',

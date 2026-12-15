@@ -179,8 +179,156 @@ export function createDockedIslandMorph({
       };
       return;
     }
-    startMorph();
+    startMorph(opts && opts.fromRect);
   }
 
   return { animateMinimized, cancel };
+}
+
+const ISLAND_INTERACTIVE_SELECTOR = 'button, [role="button"], input, select, textarea, a';
+
+/**
+ * Shared Dynamic Island press-in & release-to-restore gesture.
+ * Pressing on the blank (non-button) area of the minimized island depresses it
+ * immediately; releasing while inside seamlessly hands the depressed rect off
+ * to the window-restore spring morph.
+ */
+export function installIslandRestoreGesture({
+  consoleEl,
+  topbarEl = null,
+  isMinimized = () => consoleEl.classList.contains('minimized'),
+  onRestore = () => {},
+  interactiveSelector = ISLAND_INTERACTIVE_SELECTOR,
+  pressScale = 0.955
+} = {}) {
+  if (!consoleEl) return () => {};
+  const abort = new AbortController();
+  const { signal } = abort;
+  let active = null;
+  let pressAnim = null;
+  let suppressClickUntil = 0;
+
+  const isBlankIslandTarget = (event) => {
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
+    if (topbarEl && !path.includes(topbarEl)) return false;
+    return !path.some(node => node && typeof node.matches === 'function' && node.matches(interactiveSelector));
+  };
+
+  const clearPressAnim = () => {
+    if (!pressAnim) return;
+    pressAnim.onfinish = null;
+    pressAnim.oncancel = null;
+    pressAnim.cancel();
+    pressAnim = null;
+  };
+
+  const springBack = () => {
+    const reduced = typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof consoleEl.animate !== 'function') {
+      clearPressAnim();
+      consoleEl.style.removeProperty('scale');
+      return;
+    }
+    const currentScale = getComputedStyle(consoleEl).scale;
+    const fromScale = currentScale && currentScale !== 'none' ? currentScale : String(pressScale);
+    clearPressAnim();
+    const anim = consoleEl.animate(
+      [{ scale: fromScale }, { scale: '1' }],
+      { duration: 180, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+    pressAnim = anim;
+    const done = () => {
+      if (pressAnim === anim) pressAnim = null;
+    };
+    anim.onfinish = done;
+    anim.oncancel = done;
+  };
+
+  const pointInside = (clientX, clientY) => {
+    const r = consoleEl.getBoundingClientRect();
+    return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+  };
+
+  const releaseToIdle = () => {
+    if (!active) return;
+    active = null;
+    springBack();
+  };
+
+  consoleEl.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.isPrimary === false) return;
+    if (!isMinimized() || consoleEl.classList.contains('island-morphing')) return;
+    if (!isBlankIslandTarget(e)) return;
+    clearPressAnim();
+    active = { pointerId: e.pointerId, inside: true };
+    const reduced = typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && typeof consoleEl.animate === 'function') {
+      pressAnim = consoleEl.animate(
+        [{ scale: '1' }, { scale: String(pressScale) }],
+        { duration: 90, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'forwards' }
+      );
+    }
+  }, { signal });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!active || e.pointerId !== active.pointerId) return;
+    if (!isMinimized() || consoleEl.classList.contains('island-morphing')) {
+      releaseToIdle();
+      return;
+    }
+    const inside = pointInside(e.clientX, e.clientY);
+    if (inside !== active.inside) {
+      active.inside = inside;
+      const reduced = typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (!inside) {
+        springBack();
+      } else if (!reduced && typeof consoleEl.animate === 'function') {
+        const currentScale = getComputedStyle(consoleEl).scale;
+        const fromScale = currentScale && currentScale !== 'none' ? currentScale : '1';
+        clearPressAnim();
+        pressAnim = consoleEl.animate(
+          [{ scale: fromScale }, { scale: String(pressScale) }],
+          { duration: 90, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'forwards' }
+        );
+      }
+    }
+  }, { signal, passive: true });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!active || e.pointerId !== active.pointerId) return;
+    const shouldRestore = active.inside && isMinimized() && !consoleEl.classList.contains('island-morphing');
+    active = null;
+    if (!shouldRestore) {
+      springBack();
+      return;
+    }
+    const fromRect = consoleEl.getBoundingClientRect();
+    clearPressAnim();
+    consoleEl.style.removeProperty('scale');
+    suppressClickUntil = performance.now() + 400;
+    onRestore({ fromRect });
+  }, { signal });
+
+  window.addEventListener('pointercancel', (e) => {
+    if (active && e.pointerId === active.pointerId) releaseToIdle();
+  }, { signal });
+
+  window.addEventListener('blur', releaseToIdle, { signal });
+
+  consoleEl.addEventListener('click', (e) => {
+    if (performance.now() < suppressClickUntil) return;
+    if (!isMinimized() || consoleEl.classList.contains('island-morphing')) return;
+    if (!isBlankIslandTarget(e)) return;
+    e.preventDefault();
+    onRestore({ pressFeedback: true });
+  }, { signal });
+
+  return () => {
+    clearPressAnim();
+    active = null;
+    abort.abort();
+  };
 }

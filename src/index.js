@@ -62,7 +62,7 @@ export { AETHER_WINDOW_SIZES, RESIZE_LAYOUT_THRESHOLDS, computeResizeGeometry, c
 export { renderDockedShell } from './shell/docked.js';
 export { installWindowDrag } from './shell/window-drag.js';
 export { installWindowResize } from './shell/window-resize.js';
-export { createDockedIslandMorph } from './shell/docked-island.js';
+export { createDockedIslandMorph, installIslandRestoreGesture } from './shell/docked-island.js';
 export { createDockedBallFlight } from './shell/docked-ball.js';
 export { createNavSlider } from './shell/nav-slider.js';
 export { installAuraDialogs } from './shell/aura-dialog.js';

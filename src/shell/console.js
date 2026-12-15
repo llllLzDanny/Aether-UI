@@ -20,6 +20,7 @@ import { createModeController } from '../tokens/mode.js';
 import { installSpringControls } from '../motion/spring.js';
 import { animateDepthTransition, clearDepthHandoff } from '../motion/depth.js';
 import { createWindowMorphController } from '../motion/island.js';
+import { installIslandRestoreGesture } from './docked-island.js';
 import { captureResponsiveMotion, finishResponsiveMotion, installDetailsMotion } from '../motion/responsive.js';
 import { installOverlayScrollbar } from './scrollbar.js';
 import { icon } from './icons.js';
@@ -42,7 +43,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.7', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.10', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -871,11 +872,11 @@ export function createAetherConsole(options = {}) {
       setMenuOpen(false, true);
     }
   });
-  consoleEl.addEventListener('click', (e) => {
-    const path = e.composedPath();
-    if (minimized && path.includes(topbarEl) && !path.some(node => node.matches?.('button, [role="button"], input, select, a'))) {
-      setMinimized(false, { pressFeedback: true });
-    }
+  const stopIslandRestore = installIslandRestoreGesture({
+    consoleEl,
+    topbarEl,
+    isMinimized: () => minimized,
+    onRestore: (opts) => setMinimized(false, opts)
   });
   shadow.getElementById('brandBtn').addEventListener('click', () => {
     if (pages[0]) navigate(pages[0].id);
@@ -966,6 +967,7 @@ export function createAetherConsole(options = {}) {
       cleanupDetails();
       cleanupSelects.destroy?.();
       cleanupAuraDialogs();
+      stopIslandRestore();
       cancelAnimationFrame(navFrame);
       for (const {animation} of branchAnimations.values()) { animation.onfinish=null; animation.cancel(); }
       branchAnimations.clear();

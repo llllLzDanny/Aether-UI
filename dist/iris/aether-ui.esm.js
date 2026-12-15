@@ -1,5 +1,5 @@
-/*! Aether UI v2.2.7 | theme: iris | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.2.7";
+/*! Aether UI v2.2.10 | theme: iris | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.2.10";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -1117,7 +1117,7 @@ function createWindowMorphController({
       return;
     }
 
-    startMorph();
+    startMorph(opts.fromRect);
   }
 
   function ballTransitionFrames(frame, ball) {
@@ -2530,8 +2530,8 @@ function createTagEditor(container,{values=[],onChange=()=>{}}={}){
   let tags=[...values];const input=document.createElement('input');input.className='aether-input';input.placeholder='添加标签';
   const add=document.createElement('button');add.type='button';add.className='aether-btn';add.textContent='添加';
   const list=document.createElement('div');list.className='aether-tag-editor';
-  function render(){list.replaceChildren(...tags.map((tag,i)=>{const el=document.createElement('span');el.className='aether-tag';el.textContent=tag;const remove=document.createElement('button');remove.type='button';remove.className='aether-btn tiny';remove.textContent='×';remove.setAttribute('aria-label','移除 '+tag);remove.onclick=()=>{resizeConditionalContent(list,()=>{tags.splice(i,1);render();});onChange([...tags]);};el.append(remove);return el;}));}
-  function append(){const tag=input.value.trim();if(!tag||tags.includes(tag))return;input.value='';resizeConditionalContent(list,()=>{tags.push(tag);render();});onChange([...tags]);}
+  function render(){list.replaceChildren(...tags.map((tag)=>{const el=document.createElement('span');el.className='aether-tag';el.textContent=tag;const remove=document.createElement('button');remove.type='button';remove.className='aether-btn tiny';remove.textContent='×';remove.setAttribute('aria-label','移除 '+tag);remove.onclick=()=>{if(el.dataset.removing==='1')return;el.dataset.removing='1';const finish=()=>{const idx=Array.from(list.children).indexOf(el);if(idx<0)return;resizeConditionalContent(list,()=>{tags.splice(idx,1);render();});onChange([...tags]);};animateRowFold(el,false,finish);};el.append(remove);return el;}));}
+  function append(){const tag=input.value.trim();if(!tag||tags.includes(tag))return;input.value='';resizeConditionalContent(list,()=>{tags.push(tag);render();});const added=list.lastElementChild;if(added)animateRowFold(added,true);onChange([...tags]);}
   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();append();}};add.onclick=append;container.replaceChildren(list,input,add);render();
   return {get value(){return [...tags];},restore(next){tags=[...next];render();},destroy(){container.replaceChildren();}};
 }
@@ -3339,6 +3339,7 @@ function installTitleLayoutCycle({ element, cycler, shouldIgnore = () => false }
 
 
 
+
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
@@ -3352,7 +3353,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.7', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.10', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -4181,11 +4182,11 @@ function createAetherConsole(options = {}) {
       setMenuOpen(false, true);
     }
   });
-  consoleEl.addEventListener('click', (e) => {
-    const path = e.composedPath();
-    if (minimized && path.includes(topbarEl) && !path.some(node => node.matches?.('button, [role="button"], input, select, a'))) {
-      setMinimized(false, { pressFeedback: true });
-    }
+  const stopIslandRestore = installIslandRestoreGesture({
+    consoleEl,
+    topbarEl,
+    isMinimized: () => minimized,
+    onRestore: (opts) => setMinimized(false, opts)
   });
   shadow.getElementById('brandBtn').addEventListener('click', () => {
     if (pages[0]) navigate(pages[0].id);
@@ -4276,6 +4277,7 @@ function createAetherConsole(options = {}) {
       cleanupDetails();
       cleanupSelects.destroy?.();
       cleanupAuraDialogs();
+      stopIslandRestore();
       cancelAnimationFrame(navFrame);
       for (const {animation} of branchAnimations.values()) { animation.onfinish=null; animation.cancel(); }
       branchAnimations.clear();
