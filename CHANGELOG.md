@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.2.11 · 修复 ESM/IIFE 产物缺少 `installIslandRestoreGesture` 导致页面空白 · 2026-12-15
+
+- 将 `src/shell/docked-island.js` 加入 `scripts/build.mjs` 的 `moduleOrder` 并在 `exportsList` 中导出 `installIslandRestoreGesture`，修复 `createAetherConsole` 初始化时抛出 `ReferenceError` 导致内容区未渲染的问题。
+
 ## 2.2.10 · 灵动岛公共按压回弹与释放丝滑回窗手势 · 2026-12-15
 
 - 新增公共手势 `installIslandRestoreGesture`（`src/shell/docked-island.js`，同步导出至 `AetherMorph` 与 `createAetherConsole`）：在灵动岛空白区域按下时立即触发下陷反馈（`scale: 0.955`），移出则平滑回弹取消；释放瞬间直接衔接压缩态矩形进入回窗弹簧形变（`animateMinimized(false, { fromRect })`），不干扰按钮及其他交互控件区域。

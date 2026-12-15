@@ -70,6 +70,7 @@ const moduleOrder = [
   'src/shell/log-dock.js',
   'src/shell/aura-dialog.js',
   'src/shell/home-bar.js',
+  'src/shell/docked-island.js',
   'src/shell/console.js'
 ];
 
@@ -150,7 +151,7 @@ const exportsList = [
   'computeWindowAuraGeometry',
   'isWindowAuraVisible',
   'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
-  'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createNavSlider', 'installAuraDialogs', 'installHomeBarGesture', 'createLayoutCycler', 'installTitleLayoutCycle', 'createAutoSaveManager', 'createAetherConsole'
+  'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createNavSlider', 'installAuraDialogs', 'installHomeBarGesture', 'createLayoutCycler', 'installTitleLayoutCycle', 'installIslandRestoreGesture', 'createAutoSaveManager', 'createAetherConsole'
 ];
 
 const moduleCode = moduleOrder.map((file) => {
