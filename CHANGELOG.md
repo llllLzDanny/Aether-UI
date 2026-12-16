@@ -1,5 +1,27 @@
 # Aether UI 更新日志
 
+## 2.2.16 · 侧栏导航项支持自定义 `iconSvg` 矢量图标 · 2026-12-16
+
+- `createAetherConsole` 的 `pages` 树节点新增可选 `iconSvg` 字段，允许宿主传入自定义矢量图标（如各平台纯图形 Logo SVG），与内置图标共享 `.aether-ico` 居中对齐及主题强调色联动。
+
+## 2.2.15 · 日历弹窗接入瀑布流展开/缩回动效 · 2026-12-16
+
+- 为 `.aether-calendar-panel.is-popup` 接入与下拉选择框一致的 `clip-path` 瀑布流垂直展开/缩回动效（`inset(0 0 100% 0 round 22px)` ↔ `inset(-36px round 22px)`，`allow-discrete` + `@starting-style`），保持无缩放、无淡入淡出且尊重 `prefers-reduced-motion`。
+
+## 2.2.14 · 根治刷新/切页时左侧菜单突然闪现再缩回的问题 · 2026-12-16
+
+- `createAetherConsole` 初始渲染即根据 `layout` / 初始宽度写入 `.portrait` 与 `.is-booting` 过渡抑制类，待首帧几何定位完成后通过双 `requestAnimationFrame` 解除 `.is-booting`，彻底消除刷新页面或切换账号重载时侧边栏抽屉/图标栏触发 420ms 过渡动画闪现并缩回的顽疾。
+
+## 2.2.13 · 修复侧栏 `railEl.inert` 残留导致悬停/点击失效及卡片标题图标换行 · 2026-12-16
+
+- 修复 `createAetherConsole` 从竖屏/小布局切回桌面宽布局时 `applyGeometry()` 未同步清除 `railEl.inert` 导致左侧菜单栏间歇性无法悬停和点击的问题。
+- 修复 `.aether-card-title` 缺少 `inline-flex` 导致 `.aether-ico` 单独换行的问题，并将卡片标题图标默认着色为 `var(--aether-accent)`（对齐来客操作台主题色图标规范），同时为 `.aether-btn` 增加 `white-space: nowrap`。
+
+## 2.2.12 · 支持自定义全局快捷键与悬浮球初始偏移 · 2026-12-15
+
+- `createAetherConsole` 的 `hotkey` 选项支持对象配置 `{ alt, shift, ctrl, meta, code, key, label }`（默认 `true` 保持 `Alt+Shift+L` 完全兼容，`false` 禁用），关闭按钮 `title` 自动同步快捷键提示，解决多控制台同域共存时的快捷键冲突。
+- `createAetherConsole` 新增可选 `ballPos` 初始位置覆盖项，便于同域多控制台错开默认悬浮球位置。
+
 ## 2.2.11 · 修复 ESM/IIFE 产物缺少 `installIslandRestoreGesture` 导致页面空白 · 2026-12-15
 
 - 将 `src/shell/docked-island.js` 加入 `scripts/build.mjs` 的 `moduleOrder` 并在 `exportsList` 中导出 `installIslandRestoreGesture`，修复 `createAetherConsole` 初始化时抛出 `ReferenceError` 导致内容区未渲染的问题。

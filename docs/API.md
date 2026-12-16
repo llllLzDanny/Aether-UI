@@ -68,7 +68,8 @@ const ui = AetherUI.createAetherConsole({ /* ... */ });
 | `brand` | `{ eyebrow, name, version, author, icon, mark }`；`mark` 可传自有 SVG/HTML |
 | `railFooter` | 侧栏底部自定义内容（HTML 字符串） |
 | `pages` | 递归页面树，叶子 `render(stage, api)` 或 `html` |
-| `statusText` / `ballLabel` | 状态文案与悬浮球标签 |
+| `statusText` / `ballLabel` / `ballPos` | 状态文案、悬浮球标签与默认初始位置覆盖 |
+| `hotkey` | 全局显隐快捷键：`true`（默认 `Alt+Shift+L`）、`false` 或 `{ alt, shift, ctrl, meta, code, key, label }` |
 | `persistence` | `{ load(), save(value) }`，窗口状态持久化 |
 | `geometry` / `height` | 覆盖默认窗口尺寸 |
 | `container` / `id` | 挂载点与宿主 id |

@@ -35,6 +35,21 @@ function clamp(val, min, max) {
 }
 
 const aetherInstances = new WeakMap();
+const DEFAULT_HOTKEY = Object.freeze({ alt: true, shift: true, ctrl: false, meta: false, code: 'KeyL', key: 'l', label: 'Alt+Shift+L' });
+function normalizeHotkey(option) {
+  if (!option) return null;
+  if (option === true) return DEFAULT_HOTKEY;
+  if (typeof option === 'object') {
+    const code = typeof option.code === 'string' ? option.code : '';
+    const key = typeof option.key === 'string' ? option.key.toLowerCase() : (code.startsWith('Key') && code.length === 4 ? code[3].toLowerCase() : '');
+    if (!code && !key) return null;
+    const alt = Boolean(option.alt), shift = Boolean(option.shift), ctrl = Boolean(option.ctrl), meta = Boolean(option.meta);
+    const keyLabel = option.key ? option.key.toUpperCase() : (code.startsWith('Key') ? code.slice(3) : code);
+    const label = typeof option.label === 'string' && option.label ? option.label : [ctrl && 'Ctrl', alt && 'Alt', shift && 'Shift', meta && 'Meta', keyLabel].filter(Boolean).join('+');
+    return Object.freeze({ alt, shift, ctrl, meta, code, key, label });
+  }
+  return null;
+}
 export const AETHER_GEOMETRY = Object.freeze({ widths: Object.freeze({ large: 1180, medium: 780, small: 420 }), heights: Object.freeze({ large: 800, medium: 720, small: 760 }), minWidth: 280, minHeight: 160, centerThreshold: 24 });
 
 export function createAetherConsole(options = {}) {
@@ -43,10 +58,11 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.11', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.16', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
+    ballPos: initialBallPos = null,
     layout: initialLayout = 'large',
     height,
     geometry = {},
@@ -100,7 +116,9 @@ export function createAetherConsole(options = {}) {
     left: Math.max(16, Math.round((window.innerWidth - initW) / 2)),
     top: Math.max(8, Math.round((window.innerHeight - initH) / 2)-8)
   };
-  let ballPos = { right: 26, bottom: 26, ...saved.ballPos };
+  let ballPos = { right: 26, bottom: 26, ...(initialBallPos && typeof initialBallPos === 'object' ? initialBallPos : {}), ...saved.ballPos };
+  const resolvedHotkey = normalizeHotkey(hotkey);
+  const closeTitle = resolvedHotkey ? `收起至 3D 悬浮球 (${resolvedHotkey.label})` : '收起至 3D 悬浮球';
   if(Number.isFinite(saved.left))rect.left=saved.left;
   if(Number.isFinite(saved.top))rect.top=saved.top;
   if(Number.isFinite(saved.height))layoutHeights[layout]=saved.height;
@@ -114,6 +132,8 @@ export function createAetherConsole(options = {}) {
   const brandMark = typeof brand.mark === 'string' && brand.mark.trim() ? brand.mark : icon(brand.icon || 'console');
   const railExtra = typeof railFooter === 'string' && railFooter.trim() ? `<div class="aether-rail-extra">${railFooter}</div>` : '';
 
+  const initPortrait = layout === 'small' || initW < 560;
+
   shadow.innerHTML = `
     <style id="aetherBaseStyle">${css}</style>
     <style id="aetherCustomThemeStyle"></style>
@@ -121,7 +141,7 @@ export function createAetherConsole(options = {}) {
       <div class="aether-island-aura-halo"><div class="aether-island-aura-rotor"><div class="aether-island-aura-spinner"></div></div></div>
       <div class="aether-island-aura-glow"></div>
     </div>
-    <div class="aether-console" id="console" data-aether-theme="${currentTheme}" data-theme="light" data-layout="${layout}">
+    <div class="aether-console is-booting${initPortrait ? ' portrait' : ''}" id="console" data-aether-theme="${currentTheme}" data-theme="light" data-layout="${layout}">
       <button class="aether-menu-backdrop" id="menuBackdrop" type="button" aria-label="Close navigation"></button>
       <aside class="aether-rail" id="rail" aria-label="Navigation">
         <button class="aether-brand" id="brandBtn" type="button">
@@ -167,7 +187,7 @@ export function createAetherConsole(options = {}) {
             <button class="aether-win-btn" id="modeBtn" type="button" title="切换外观模式 (light / dark / system)">${icon('sun')}</button>
             <button class="aether-win-btn" id="minBtn" type="button" title="收起至灵动岛">${icon('minus')}</button>
             <button class="aether-win-btn" id="layoutBtn" type="button" title="切换大/小布局">${icon(layout === 'small' ? 'maximize' : 'restore')}</button>
-            <button class="aether-win-btn close" id="closeBtn" type="button" title="收起至 3D 悬浮球 (Alt+Shift+L)">${icon('close')}</button>
+            <button class="aether-win-btn close" id="closeBtn" type="button" title="${closeTitle}">${icon('close')}</button>
           </div>
         </div>
       </header>
@@ -378,11 +398,16 @@ export function createAetherConsole(options = {}) {
         collapseBranches(false);
         railRevealAnim?.cancel();
         consoleEl.classList.toggle('portrait', nextPortrait);
+        if (!nextPortrait) {
+          consoleEl.classList.remove('menu-open');
+          contentEl.inert = false;
+        }
         if (!nextPortrait && !consoleEl.classList.contains('island-morphing') && typeof railEl.animate === 'function' &&
             !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
           railRevealAnim = railEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.22, .8, .25, 1)' });
         }
       }
+      railEl.inert = nextPortrait && !consoleEl.classList.contains('menu-open');
       layoutBtn.title = layout === 'small' ? '切换大布局' : '切换小布局';
       layoutBtn.setAttribute('aria-label', layoutBtn.title);
       layoutBtn.innerHTML = icon(layout === 'small' ? 'maximize' : 'restore');
@@ -631,9 +656,10 @@ export function createAetherConsole(options = {}) {
     requestAnimationFrame(() => scrollbar.sync());
   };
 
+  const renderNavIcon = (page) => (typeof page.iconSvg === 'string' && page.iconSvg.trim() ? page.iconSvg : icon(page.icon || 'layers'));
   const addNav = (page,parent) => {
     const btn=document.createElement('button');btn.type='button';btn.className='aether-nav-item';btn.dataset.page=page.id;
-    btn.insertAdjacentHTML('afterbegin',icon(page.icon || 'layers'));
+    btn.insertAdjacentHTML('afterbegin',renderNavIcon(page));
     const label=document.createElement('span');label.className='aether-nav-label';label.textContent=page.label||page.title||page.id;
     btn.append(label);
     btn.addEventListener('click',()=>navigate(page.id));parent.append(btn);
@@ -643,7 +669,7 @@ export function createAetherConsole(options = {}) {
       if (!Array.isArray(page.children)) { addNav(page,parent); continue; }
       const branch=document.createElement('details');branch.className='aether-nav-branch';
       const summary=document.createElement('summary');summary.className='aether-nav-item';
-      summary.insertAdjacentHTML('afterbegin',icon(page.icon||'layers'));
+      summary.insertAdjacentHTML('afterbegin',renderNavIcon(page));
       const label=document.createElement('span');label.className='aether-nav-label';label.textContent=page.label||page.id;summary.append(label);branch.append(summary);
       const body=document.createElement('div');body.className='aether-nav-branch-body';branch.append(body);
       buildNav(page.children,body);
@@ -894,8 +920,12 @@ export function createAetherConsole(options = {}) {
   });
 
   const onHotkey = (e) => {
-    if (!hotkey) return;
-    if (e.altKey && e.shiftKey && (e.code === 'KeyL' || e.key.toLowerCase() === 'l')) {
+    if (!resolvedHotkey) return;
+    if (Boolean(e.altKey) !== resolvedHotkey.alt || Boolean(e.shiftKey) !== resolvedHotkey.shift ||
+        Boolean(e.ctrlKey) !== resolvedHotkey.ctrl || Boolean(e.metaKey) !== resolvedHotkey.meta) return;
+    const keyMatch = (resolvedHotkey.code && e.code === resolvedHotkey.code) ||
+      (resolvedHotkey.key && e.key?.toLowerCase() === resolvedHotkey.key);
+    if (keyMatch) {
       e.preventDefault();
       setOpen(!open);
     }
@@ -986,6 +1016,12 @@ export function createAetherConsole(options = {}) {
   if(saved.minimized===true) applyMinimizedState(true);
   if(saved.open===false) applyOpenState(false);
   applyGeometry();
+  const clearBooting = () => consoleEl.classList.remove('is-booting');
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => requestAnimationFrame(clearBooting));
+  } else {
+    clearBooting();
+  }
   onVisibility();
   if (currentPageId) navigate(currentPageId);
 

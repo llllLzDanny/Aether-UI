@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.11 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.16 | theme: iris | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -79,10 +79,21 @@
 }
 
 .aether-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin: 0 0 4px;
   font-size: 14px;
   font-weight: 650;
+  line-height: 1.4;
   color: var(--aether-text);
+  white-space: nowrap;
+}
+
+.aether-card-title > .aether-ico {
+  width: 16px;
+  height: 16px;
+  color: var(--aether-accent);
 }
 
 .aether-card > h3 {
@@ -117,7 +128,14 @@
   box-shadow: var(--aether-control-shadow);
   cursor: pointer;
   user-select: none;
+  white-space: nowrap;
   transition: transform 150ms ease, box-shadow 180ms ease, filter 160ms ease;
+}
+
+.aether-btn > .aether-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
 .aether-btn:hover:not(:disabled) {
@@ -754,6 +772,25 @@
 @media(max-width:460px){.aether-calendar-body{flex-direction:column;}}
 .aether-console.portrait .aether-calendar-panel:not([popover]) .aether-calendar-body { flex-direction:column; }
 .aether-calendar-panel.is-popup:not([popover]) { position:fixed; z-index:100; max-height:calc(100dvh - 16px); overflow:auto; }
+.aether-calendar-panel.is-popup {
+  clip-path: inset(-36px round 22px);
+  transition: clip-path 360ms cubic-bezier(.25,.65,.25,1),
+    display 360ms allow-discrete,
+    overlay 360ms allow-discrete;
+}
+.aether-calendar-panel.is-popup[hidden],
+.aether-calendar-panel.is-popup[popover]:not(:popover-open) {
+  clip-path: inset(0 0 100% 0 round 22px);
+}
+@starting-style {
+  .aether-calendar-panel.is-popup:not([hidden]),
+  .aether-calendar-panel.is-popup[popover]:popover-open {
+    clip-path: inset(0 0 100% 0 round 22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aether-calendar-panel.is-popup { transition: none; }
+}
 
 /* Shared page rhythm: all modules inherit the same layout contract. */
 .aether-page-stage { display:flex; flex-direction:column; gap:var(--aether-section-gap,14px); }

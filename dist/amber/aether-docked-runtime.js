@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.11 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.16 | theme: amber | MIT License | Author: Danny Liang */
 
 
 // --- src/motion/spring.js ---

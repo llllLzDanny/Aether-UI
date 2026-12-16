@@ -90,6 +90,16 @@ button { -webkit-tap-highlight-color: transparent; }
   display: none;
 }
 
+/* Suppress all initial mount transitions (portrait drawer, rail width, geometry restore)
+   so refreshing or navigating never flashes the sidebar open and back closed. */
+.aether-console.is-booting,
+.aether-console.is-booting *,
+.aether-console.is-booting *::before,
+.aether-console.is-booting *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
 /* ---------- Hover-Only Zero-Reflow Icon Rail ---------- */
 .aether-rail {
   position: absolute;
