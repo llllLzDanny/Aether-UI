@@ -50,7 +50,7 @@ function normalizeHotkey(option) {
   }
   return null;
 }
-export const AETHER_GEOMETRY = Object.freeze({ widths: Object.freeze({ large: 1180, medium: 780, small: 420 }), heights: Object.freeze({ large: 800, medium: 720, small: 760 }), minWidth: 280, minHeight: 160, centerThreshold: 24 });
+export const AETHER_GEOMETRY = Object.freeze({ widths: Object.freeze({ large: 1180, medium: 780, small: 460 }), heights: Object.freeze({ large: 800, medium: 720, small: 760 }), minWidth: 280, minHeight: 160, centerThreshold: 24 });
 
 export function createAetherConsole(options = {}) {
   const {
@@ -58,7 +58,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.17', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.18', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -355,11 +355,20 @@ export function createAetherConsole(options = {}) {
     navEl.scrollTo({top:0,behavior:animate?'smooth':'instant'});
     syncNavSlider();
   };
+  const openActivePath = (animate = false) => {
+    const activeItem = navEl.querySelector('.aether-nav-item.active');
+    if (!activeItem) return;
+    for (let branch = activeItem.parentElement?.closest('details.aether-nav-branch'); branch; branch = branch.parentElement?.closest('details.aether-nav-branch')) {
+      setBranch(branch, true, animate);
+    }
+    syncNavSlider();
+  };
   const setMenuOpen = (nextOpen, restoreFocus = false) => {
     const expanded = Boolean(nextOpen) && consoleEl.classList.contains('portrait') && !minimized &&
       !consoleEl.classList.contains('is-resizing') && !consoleEl.classList.contains('layout-transition');
     if (!expanded && (consoleEl.classList.contains('menu-open') || minimized || consoleEl.classList.contains('is-resizing') || consoleEl.classList.contains('layout-transition'))) collapseBranches();
     consoleEl.classList.toggle('menu-open', expanded);
+    if (expanded) openActivePath(false);
     menuToggle.setAttribute('aria-expanded', String(expanded));
     menuToggle.setAttribute('aria-label', expanded ? '关闭任务菜单' : '打开任务菜单');
     railEl.inert = consoleEl.classList.contains('portrait') && !expanded;
@@ -887,7 +896,7 @@ export function createAetherConsole(options = {}) {
     if (consoleEl.classList.contains('portrait') && !minimized) setMenuOpen(true);
   });
   menuBackdrop.addEventListener('click', () => setMenuOpen(false, true));
-  railEl.addEventListener('mouseenter', () => syncNavSlider());
+  railEl.addEventListener('mouseenter', () => { openActivePath(false); syncNavSlider(); });
   railEl.addEventListener('mouseleave', () => {
     collapseBranches();
     if (consoleEl.classList.contains('portrait') && consoleEl.classList.contains('menu-open')) setMenuOpen(false);

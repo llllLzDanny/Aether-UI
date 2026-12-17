@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.17 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.18 | theme: amber | MIT License | Author: Danny Liang */
 /* ---------- Aether Amber (琥珀暖金) — Light ---------- */
 :host([data-aether-theme="amber"][data-theme="light"]),
 .aether-console[data-aether-theme="amber"][data-theme="light"],
@@ -526,20 +526,20 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .aether-brand-eyebrow {
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: .05em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .035em;
   text-transform: uppercase;
   color: var(--aether-muted);
   line-height: 1.2;
 }
 
 .aether-brand-name {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 650;
   letter-spacing: -.02em;
   color: var(--aether-text);
-  line-height: 1.25;
+  line-height: 1.4;
 }
 
 .aether-nav {
@@ -587,7 +587,7 @@ button { -webkit-tap-highlight-color: transparent; }
   background: transparent;
   color: var(--aether-muted);
   font-size: 13px;
-  font-weight: 550;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   text-align: left;
@@ -643,9 +643,23 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-rail-status {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--aether-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
   margin-bottom: 4px;
+}
+
+.aether-rail-foot > div:not(.aether-rail-status) {
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.aether-rail-foot b,
+.aether-rail-foot strong {
+  color: var(--aether-muted);
+  font-weight: 700;
 }
 
 .aether-dot-live {
@@ -1169,7 +1183,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-shortcuts { display:flex; gap:6px; }
 .aether-shortcuts:empty,.aether-console.portrait .aether-shortcuts,.aether-console.portrait .aether-page-state { display:none; }
 .aether-nav-item.task-running::after { content:""; width:6px;height:6px;border-radius:50%;background:var(--aether-success);flex:none; }
-.aether-rail-foot { font-size:11px; }
+.aether-rail-foot { font-size:10.5px; line-height:1.8; }
 .aether-dot-live { background:var(--aether-success); }
 .aether-to-top { border-radius:14px; background:var(--aether-float-bg); box-shadow:var(--aether-float-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; }
 .aether-console.minimized .aether-page-state,.aether-console.minimized .aether-shortcuts { display:none; }

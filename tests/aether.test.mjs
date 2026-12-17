@@ -242,7 +242,7 @@ test('segmented control uses one thumb and retargets unequal widths', async () =
 test('1.5 geometry and primitive exports are consistent with the bundle', async () => {
   const source = await import('../src/index.js');
   const bundle = await import('../dist/iris/aether-ui.esm.js');
-  assert.deepEqual(source.AETHER_GEOMETRY.widths,{large:1180,medium:780,small:420});
+  assert.deepEqual(source.AETHER_GEOMETRY.widths,{large:1180,medium:780,small:460});
   assert.deepEqual(bundle.AETHER_GEOMETRY,source.AETHER_GEOMETRY);
   for(const name of ['createRadioCards','createStepper','createTagEditor','createSearchBox','createSortableList','createImageGrid','createFloatingActions','createLogDock','createPageOverlays']){
     assert.equal(typeof source[name],'function');assert.equal(typeof bundle[name],'function');
@@ -382,4 +382,24 @@ test('titlebar status dots stay non-shrinking, halo-safe, and overview eyebrow e
   assert.match(AETHER_CSS,/\.aether-eyebrow-dot\s*\{[^}]*flex:\s*0 0 5px;[^}]*box-shadow:\s*0 0 0 4px var\(--aether-accent-soft\);/);
   assert.match(AETHER_CSS,/\.aether-console\[data-task-state="running"\] \.aether-island-fill\s*\{[^}]*animation:\s*aether-ring-hue/);
   assert.match(AETHER_CSS,/\.console dialog\.aether-aura-dialog\[open\]\s*\{[^}]*pointer-events:\s*auto;/);
+});
+
+test('default widths and rail menu typography/path restore align with Laike Console', async () => {
+  const source = await import('../src/index.js');
+  const consoleSource = fs.readFileSync(new URL('../src/shell/console.js', import.meta.url), 'utf8');
+  const core = fs.readFileSync(new URL('../src/styles/core.css', import.meta.url), 'utf8');
+  assert.deepEqual(source.AETHER_GEOMETRY.widths, {
+    large: source.AETHER_WINDOW_SIZES.large[0],
+    medium: source.AETHER_WINDOW_SIZES.medium[0],
+    small: source.AETHER_WINDOW_SIZES.small[0]
+  });
+  assert.deepEqual(source.AETHER_WINDOW_SIZES.small, [460, 760]);
+  assert.match(core, /\.aether-brand-eyebrow\s*\{[^}]*font-size:\s*11px;[^}]*font-weight:\s*600;[^}]*letter-spacing:\s*\.035em;/);
+  assert.match(core, /\.aether-brand-name\s*\{[^}]*font-size:\s*18px;[^}]*font-weight:\s*650;[^}]*letter-spacing:\s*-\.02em;/);
+  assert.match(core, /\.aether-nav-item\s*\{[^}]*font-size:\s*13px;[^}]*font-weight:\s*500;/);
+  assert.match(core, /\.aether-rail-status\s*\{[^}]*font-size:\s*11px;[^}]*font-weight:\s*400;[^}]*line-height:\s*1\.6;/);
+  assert.match(core, /\.aether-rail-foot\s*\{[^}]*font-size:\s*10\.5px;[^}]*line-height:\s*1\.8;/);
+  assert.match(consoleSource, /const openActivePath = \(animate = false\) => \{[\s\S]*?navEl\.querySelector\('\.aether-nav-item\.active'\)[\s\S]*?setBranch\(branch, true, animate\);[\s\S]*?syncNavSlider\(\);/);
+  assert.match(consoleSource, /if \(expanded\) openActivePath\(false\);/);
+  assert.match(consoleSource, /railEl\.addEventListener\('mouseenter', \(\) => \{ openActivePath\(false\); syncNavSlider\(\); \}\);/);
 });
