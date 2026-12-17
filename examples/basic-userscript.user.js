@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         Aether UI Starter Script
 // @namespace    https://github.com/llllLzDanny/Aether-UI
-// @version      2.2.16
+// @version      2.2.17
 // @description  Minimal Tampermonkey userscript built with Aether UI (Neumorphic Materiality × AI Thinking Aura)
 // @author       Danny Liang
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.2.16/dist/iris/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.2.17/dist/iris/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -34,7 +34,7 @@
         render(stage, api) {
           stage.innerHTML = `
             <div class="aether-page-head">
-              <div class="aether-eyebrow">Aether UI · Ready</div>
+              <div class="aether-eyebrow"><span class="aether-eyebrow-dot" aria-hidden="true"></span>Aether UI · Ready</div>
               <h1>Welcome to Your Userscript Console</h1>
               <p>Switch between Iris and Amber themes, or trigger the AI thinking aura on the Dynamic Island.</p>
             </div>

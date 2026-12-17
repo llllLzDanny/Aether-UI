@@ -170,7 +170,7 @@ export function createPageOverlays(container,viewport,{source=null,actions=[],on
     let showDock=false;
     if(enabled&&running&&source?.isConnected&&!source.hidden){
       const r=source.getBoundingClientRect(),v=viewport.getBoundingClientRect();
-      showDock=r.width>0&&r.height>0&&(r.top<v.top||r.bottom>v.bottom||r.left<v.left||r.right>v.right);
+      showDock=r.width>0&&r.height>0&&(r.bottom>v.bottom+24||r.top<v.top-24);
     }
     dock?.setVisible(showDock);
     if(controls){

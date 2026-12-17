@@ -17,13 +17,29 @@
 .aether-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 11px;
   font-weight: 650;
   letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--aether-accent);
   margin-bottom: 4px;
+}
+
+/* Shared overview eyebrow dot: accent core + soft halo ring */
+.aether-eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  min-width: 5px;
+  min-height: 5px;
+  flex: 0 0 5px;
+  display: inline-block;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--aether-accent);
+  box-shadow: 0 0 0 4px var(--aether-accent-soft);
+  box-sizing: border-box;
+  overflow: visible;
 }
 
 .aether-page-head h1 {
@@ -504,9 +520,10 @@
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   padding: 5px 11px;
   border-radius: 999px;
+  overflow: visible;
   font-size: 11.5px;
   font-weight: 700;
   color: var(--aether-text);
@@ -554,8 +571,16 @@
 .aether-pill-dot {
   width: 7px;
   height: 7px;
+  min-width: 7px;
+  min-height: 7px;
+  flex: 0 0 7px;
+  display: inline-block;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  overflow: visible;
   border-radius: 50%;
-  background: var(--aether-accent);
+  background: var(--aether-success);
+  box-shadow: 0 0 0 3px var(--aether-success-soft);
 }
 
 .aether-progress {
@@ -901,8 +926,10 @@
 
 .aether-stepper .aether-input,.aether-search-box .aether-input {flex:1;min-width:60px;width:auto;}
 
-/* Page-scoped overlays sit outside the scrolling stage. */
-.aether-auto-dock { position:absolute;left:16px;bottom:70px;width:min(420px,calc(100% - 32px));max-height:calc(100% - 90px);overflow:auto;z-index:24;box-sizing:border-box; }
+/* Page-scoped overlays sit outside the scrolling stage (Laike Console bottom-row dock parity). */
+.aether-auto-dock { position:absolute;left:22px;right:22px;bottom:16px;width:auto;max-height:calc(100% - 40px);overflow:hidden;z-index:24;box-sizing:border-box; }
+.aether-stage-wrap:has(.aether-to-top.visible) .aether-auto-dock { right:108px; }
+.aether-stage-wrap:has(.aether-floating-actions:not([hidden])) .aether-auto-dock { right:164px; }
 .aether-auto-dock[hidden],.aether-floating-actions[hidden] { display:none!important; }
 .aether-console:is(.minimized,.menu-open,.is-resizing,.layout-transition) .aether-auto-dock,
 .aether-console:is(.minimized,.menu-open,.is-resizing,.layout-transition) .aether-floating-actions { visibility:hidden;pointer-events:none; }
@@ -1396,6 +1423,7 @@ dialog.aether-aura-dialog,
 .aether-console dialog.aether-aura-dialog[open],
 .console dialog.aether-aura-dialog[open] {
   position: fixed;
+  pointer-events: auto;
   inset: auto;
   left: 50%;
   top: 50%;

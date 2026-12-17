@@ -1,5 +1,13 @@
 # Aether UI 更新日志
 
+## 2.2.17 · 标题栏状态圆点/工作进度圈与总览眉题对齐来客 Console · 2026-12-17
+
+- **标题栏状态圆点防裁切修复**：将状态胶囊圆点 `.aether-pill-dot` 固定为不可压缩的等比圆点（`flex: 0 0 7px`、`min-width/min-height`、`display:inline-block`、`overflow:visible`），并为 `.aether-page-state` 增加来客同款灰/绿/琥珀状态圆点与 3px 柔环。
+- **拟物化状态胶囊与工作进度圈**：空闲状态圆点改为绿色 `#10b981` + 柔环；工作态进度圈对齐来客 Console 的拟物化浅/深圆底、轨道与描边，以及运行状态填充色相循环动效（遵循 `prefers-reduced-motion`）。
+- **总览眉题圆点原语**：新增 `.aether-eyebrow-dot` 强调色圆点 + 4px 强调色柔环，Playground 眉题同步展示。
+- **二级弹窗交互修复**：`dialog.aether-aura-dialog` 显式设置 `pointer-events:auto`，修复对话框直接挂载于 Shadow DOM 根节点时继承 `:host{pointer-events:none}` 导致按钮/输入框点击穿透的问题。
+- 合并本周期已完成但尚未发布的日志坞同步优化（自动贴底、底部双栏宽度适配）、横向景深切页方向与拖拽抓取指针优化、Amber 主题日志坞独立 token。
+
 ## 2.2.16 · 侧栏导航项支持自定义 `iconSvg` 矢量图标 · 2026-12-16
 
 - `createAetherConsole` 的 `pages` 树节点新增可选 `iconSvg` 字段，允许宿主传入自定义矢量图标（如各平台纯图形 Logo SVG），与内置图标共享 `.aether-ico` 居中对齐及主题强调色联动。

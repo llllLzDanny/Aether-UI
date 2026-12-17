@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.16 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.17 | theme: iris | MIT License | Author: Danny Liang */
 
 
 // --- src/motion/spring.js ---
@@ -2280,8 +2280,10 @@ function createLogDock(container, source, {
     frame = 0;
     if (disposed || section.hidden || !currentSource) return;
     const next = clean(currentSource.textContent);
+    const atBottom = currentSource.scrollHeight - currentSource.clientHeight - currentSource.scrollTop <= 16;
     if (next !== lastText) { log.textContent = next; lastText = next; }
-    syncScrollRatio(currentSource, log);
+    if (atBottom) log.scrollTop = log.scrollHeight;
+    else syncScrollRatio(currentSource, log);
   };
   const schedule = () => { if (!frame && !section.hidden) frame = requestAnimationFrame(sync); };
   let observer = null;

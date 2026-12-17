@@ -313,6 +313,26 @@ export const BUILTIN_THEMES = {
   }
 };
 
+// Theme-specific structural token overrides. Iris keeps the shared structure.css
+// defaults; single-theme builds append only the matching palette's overrides so
+// the generated token artifacts stay pure to their own theme.
+export const STRUCTURE_THEME_OVERRIDES = {
+  amber: {
+    light: {
+      '--aether-log-dock-bg': 'linear-gradient(180deg, #ede3d4 0%, #e1d3be 100%)',
+      '--aether-log-dock-shadow': '0 14px 34px -12px rgba(72, 46, 20, .22), 0 4px 12px -4px rgba(72, 46, 20, .10), inset 0 1px 1px rgba(255, 255, 255, .78)',
+      '--aether-log-dock-text': '#2e241b',
+      '--aether-log-dock-head': '#6b5744'
+    },
+    dark: {
+      '--aether-log-dock-bg': 'linear-gradient(180deg, #2f2821 0%, #241e18 100%)',
+      '--aether-log-dock-shadow': '0 16px 38px -12px rgba(0, 0, 0, .62), 0 4px 14px -4px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 220, .09)',
+      '--aether-log-dock-text': '#f2e6d5',
+      '--aether-log-dock-head': '#b9a68e'
+    }
+  }
+};
+
 const customThemes = new Map();
 
 // Theme-restricted builds inject AETHER_BUILT_THEMES before this module. In source

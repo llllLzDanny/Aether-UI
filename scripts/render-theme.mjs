@@ -4,7 +4,7 @@
  * the generated declarations, while structure.css owns the mode-aware structural
  * tokens (shadows, glass, aura fallbacks) that do not change per palette.
  */
-import { BUILTIN_THEMES } from '../src/tokens/themes.js';
+import { BUILTIN_THEMES, STRUCTURE_THEME_OVERRIDES } from '../src/tokens/themes.js';
 
 const BALL = (theme, mode) => `.aether-ball[data-aether-theme="${theme}"][data-theme="${mode}"]`;
 const CONSOLE = (theme, mode) => `.aether-console[data-aether-theme="${theme}"][data-theme="${mode}"]`;
@@ -66,4 +66,19 @@ export function renderThemeTokens(themeId) {
     `  color-scheme: ${mode};`,
     '}'
   ].join('\n')).join('\n\n');
+}
+
+export function renderThemeStructureOverrides(themeId) {
+  const overrides = STRUCTURE_THEME_OVERRIDES[themeId];
+  if (!overrides) return '';
+  return ['light', 'dark'].map((mode) => {
+    const tokens = overrides[mode];
+    if (!tokens || !Object.keys(tokens).length) return '';
+    return [
+      `/* ---------- ${TITLES[themeId][mode]} — Structural Overrides ---------- */`,
+      SELECTORS[themeId][mode].join(',\n') + ' {',
+      ...Object.entries(tokens).map(([key, value]) => `  ${key}: ${value};`),
+      '}'
+    ].join('\n');
+  }).filter(Boolean).join('\n\n');
 }

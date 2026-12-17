@@ -19,7 +19,7 @@ import path from 'node:path';
 import { Script } from 'node:vm';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { renderThemeTokens } from './render-theme.mjs';
+import { renderThemeTokens, renderThemeStructureOverrides } from './render-theme.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const distDir = path.join(root, 'dist');
@@ -39,7 +39,7 @@ const THEMES = ['iris', 'amber'];
 const structureCSS = read('src/styles/structure.css');
 const themeTokens = {
   iris: renderThemeTokens('iris') + '\n\n' + structureCSS,
-  amber: renderThemeTokens('amber') + '\n\n' + structureCSS
+  amber: [renderThemeTokens('amber'), structureCSS, renderThemeStructureOverrides('amber')].filter(Boolean).join('\n\n')
 };
 const sharedStyles = ['src/styles/core.css', 'src/styles/components.css', 'src/styles/aura.css']
   .map(read)

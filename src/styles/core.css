@@ -422,6 +422,11 @@ button { -webkit-tap-highlight-color: transparent; }
   position: relative;
   z-index: 12;
 }
+.aether-console.is-dragging,
+.aether-console.is-dragging .aether-topbar,
+.aether-topbar:active {
+  cursor: grabbing;
+}
 
 .aether-console.portrait .aether-topbar {
   grid-column: 1;
@@ -826,9 +831,12 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* Aether Geometry / Depth / Pulse */
 .aether-console.portrait:not(.minimized) { border-radius:26px; }
-.aether-page-state { color:var(--aether-muted); font-size:11px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.aether-page-state[data-tone="ok"] { color:var(--aether-success); }
-.aether-page-state[data-tone="warn"] { color:var(--aether-warn-strong); }
+.aether-page-state { display:inline-flex; align-items:center; gap:6px; padding-left:3px; margin-left:-3px; color:var(--aether-muted); font-size:11px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.aether-page-state::before { content:""; width:6px; height:6px; min-width:6px; min-height:6px; flex:0 0 6px; display:inline-block; aspect-ratio:1 / 1; box-sizing:border-box; overflow:visible; border-radius:50%; background:var(--aether-muted-2); }
+.aether-page-state[data-tone="ok"] { color:var(--aether-success-ink, var(--aether-success)); }
+.aether-page-state[data-tone="ok"]::before { background:var(--aether-success); box-shadow:0 0 0 3px var(--aether-success-soft); }
+.aether-page-state[data-tone="warn"] { color:var(--aether-warn-ink, var(--aether-warn-strong)); }
+.aether-page-state[data-tone="warn"]::before { background:var(--aether-warn); box-shadow:0 0 0 3px var(--aether-warn-soft); }
 .aether-shortcuts { display:flex; gap:6px; }
 .aether-shortcuts:empty,.aether-console.portrait .aether-shortcuts,.aether-console.portrait .aether-page-state { display:none; }
 .aether-nav-item.task-running::after { content:""; width:6px;height:6px;border-radius:50%;background:var(--aether-success);flex:none; }
@@ -836,7 +844,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-dot-live { background:var(--aether-success); }
 .aether-to-top { border-radius:14px; background:var(--aether-float-bg); box-shadow:var(--aether-float-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; }
 .aether-console.minimized .aether-page-state,.aether-console.minimized .aether-shortcuts { display:none; }
-.aether-console[data-task-state="paused"] .aether-pill-dot { background:var(--aether-warn-strong); }
+.aether-console[data-task-state="paused"] .aether-pill-dot { background:var(--aether-warn-strong); box-shadow:0 0 0 3px var(--aether-warn-soft); }
 .aether-page-stage { min-width:0; }
 
 /* ---------- Bottom home bar (iOS style) ---------- */

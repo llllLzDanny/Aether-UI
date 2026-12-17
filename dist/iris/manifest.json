@@ -1,6 +1,6 @@
 {
   "name": "aether-ui",
-  "version": "2.2.16",
+  "version": "2.2.17",
   "theme": "iris",
   "themes": [
     "iris"
@@ -10,11 +10,11 @@
     "off"
   ],
   "files": {
-    "aether-tokens.css": "sha256:0fcf2e54ef5299f39d3cf8ce94303d467ba02bd93debae0748666b93a99e1fdc",
-    "aether-ui.css": "sha256:c65e638f35bc2a7d1a88e11ff731c4707c7e86b1aadeab1df4112332f607eb7d",
-    "aether-components.css": "sha256:38abdc76b117b2733cc1f798fea635d5eafd36fd96c19fd56d84877b806ab7e4",
-    "aether-ui.esm.js": "sha256:dbd484d785bd3bda95ce8d5dd3f6d8ac8578276a6dfd456714baa26c20502d09",
-    "aether-ui.iife.js": "sha256:7aef07768a25bcca1f29142e4b236ad442ca27afcbe4645fe960a7412426c51e",
-    "aether-docked-runtime.js": "sha256:f24a5ab6b4cb328fd373e838185c882951baffda14bc821f2f010ac32ef8ac6f"
+    "aether-tokens.css": "sha256:8fc888410b6135e2d0fce58ea5ca82bb0be4bfb8435d535fc81bc79b4650b67b",
+    "aether-ui.css": "sha256:d7065d29c50e1e2df9d9c97b2caead712cf9d2a7a2e00c292b2cfd4a9b15cf54",
+    "aether-components.css": "sha256:9e373a067c773df94f00885c42a70da246d6f2eb810f8eb49d3ddad93c66f7f5",
+    "aether-ui.esm.js": "sha256:c760e18051dc54bc83985cf554ac2785537c63b6ddeaf4b06f2d97d1486fb508",
+    "aether-ui.iife.js": "sha256:49412d9f54932293b07caa679c9bd7014cc70b80acb94666dccd6a9b3e134619",
+    "aether-docked-runtime.js": "sha256:9ace4daf9202d8e7a6966ded7153a7bb75cf4c5c49c38976dbf250920d97eb1e"
   }
 }

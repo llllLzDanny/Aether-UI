@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.16 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.17 | theme: amber | MIT License | Author: Danny Liang */
 /* ---------- Aether Amber (琥珀暖金) — Light ---------- */
 :host([data-aether-theme="amber"][data-theme="light"]),
 .aether-console[data-aether-theme="amber"][data-theme="light"],
@@ -300,4 +300,29 @@
 :host([data-theme="dark"]), .console[data-theme="dark"], .aether-console[data-theme="dark"], .aether-ball[data-theme="dark"], .aether-island-morph-shell[data-theme="dark"], .island-morph-shell[data-theme="dark"] {
   --aether-relief-edge: inset 0 -2px 6px rgba(0,0,0,.44), inset 0 0 14px -4px rgba(0,0,0,.46);
   --aether-subpanel-shadow: inset 0 2px 6px rgba(0,0,0,.38), 0 2px 8px -3px rgba(0,0,0,.42), var(--aether-relief-edge);
+}
+
+
+/* ---------- Aether Amber (琥珀暖金) — Light — Structural Overrides ---------- */
+:host([data-aether-theme="amber"][data-theme="light"]),
+.aether-console[data-aether-theme="amber"][data-theme="light"],
+.aether-island-morph-shell[data-aether-theme="amber"][data-theme="light"],
+.console[data-aether-theme="amber"][data-theme="light"],
+.aether-ball[data-aether-theme="amber"][data-theme="light"] {
+  --aether-log-dock-bg: linear-gradient(180deg, #ede3d4 0%, #e1d3be 100%);
+  --aether-log-dock-shadow: 0 14px 34px -12px rgba(72, 46, 20, .22), 0 4px 12px -4px rgba(72, 46, 20, .10), inset 0 1px 1px rgba(255, 255, 255, .78);
+  --aether-log-dock-text: #2e241b;
+  --aether-log-dock-head: #6b5744;
+}
+
+/* ---------- Aether Amber (琥珀暖金) — Dark — Structural Overrides ---------- */
+:host([data-aether-theme="amber"][data-theme="dark"]),
+.aether-console[data-aether-theme="amber"][data-theme="dark"],
+.aether-island-morph-shell[data-aether-theme="amber"][data-theme="dark"],
+.console[data-aether-theme="amber"][data-theme="dark"],
+.aether-ball[data-aether-theme="amber"][data-theme="dark"] {
+  --aether-log-dock-bg: linear-gradient(180deg, #2f2821 0%, #241e18 100%);
+  --aether-log-dock-shadow: 0 16px 38px -12px rgba(0, 0, 0, .62), 0 4px 14px -4px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 220, .09);
+  --aether-log-dock-text: #f2e6d5;
+  --aether-log-dock-head: #b9a68e;
 }

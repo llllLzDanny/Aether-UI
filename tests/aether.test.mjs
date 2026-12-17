@@ -372,3 +372,14 @@ test('AutoSave is available in both distribution formats',async()=>{
  runInNewContext(readFileSync(new URL('../dist/iris/aether-ui.iife.js',import.meta.url),'utf8'),context);
  assert.equal(typeof context.AetherUI.createAutoSaveManager,'function');
 });
+
+test('titlebar status dots stay non-shrinking, halo-safe, and overview eyebrow exposes accent dot', async()=>{
+  const {AETHER_CSS}=await import('../dist/iris/aether-ui.esm.js');
+  assert.match(AETHER_CSS,/\.aether-pill-dot\s*\{[^}]*min-width:\s*7px;[^}]*min-height:\s*7px;[^}]*flex:\s*0 0 7px;[^}]*aspect-ratio:\s*1 \/ 1;[^}]*overflow:\s*visible;/);
+  assert.match(AETHER_CSS,/\.aether-pill-dot\s*\{[^}]*background:\s*var\(--aether-success\);[^}]*box-shadow:\s*0 0 0 3px var\(--aether-success-soft\);/);
+  assert.match(AETHER_CSS,/\.aether-page-state\s*\{[^}]*padding-left:\s*3px;[^}]*margin-left:\s*-3px;/);
+  assert.match(AETHER_CSS,/\.aether-page-state::before\s*\{[^}]*min-width:\s*6px;[^}]*min-height:\s*6px;[^}]*flex:\s*0 0 6px;[^}]*aspect-ratio:\s*1 \/ 1;/);
+  assert.match(AETHER_CSS,/\.aether-eyebrow-dot\s*\{[^}]*flex:\s*0 0 5px;[^}]*box-shadow:\s*0 0 0 4px var\(--aether-accent-soft\);/);
+  assert.match(AETHER_CSS,/\.aether-console\[data-task-state="running"\] \.aether-island-fill\s*\{[^}]*animation:\s*aether-ring-hue/);
+  assert.match(AETHER_CSS,/\.console dialog\.aether-aura-dialog\[open\]\s*\{[^}]*pointer-events:\s*auto;/);
+});

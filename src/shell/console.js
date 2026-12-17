@@ -58,7 +58,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.16', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.17', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',
@@ -639,7 +639,7 @@ export function createAetherConsole(options = {}) {
       stage.innerHTML = page.html;
     }
 
-    const direction = prevIndex < 0 || targetIndex >= prevIndex ? 1 : -1;
+    const direction = axis === 'x' ? -1 : (prevIndex < 0 || targetIndex >= prevIndex ? 1 : -1);
     animateDepthTransition(contentEl, stage, { direction, duration: currentDepthDuration, axis });
     contentEl.scrollTop = 0;
     if(page.logDock || page.floatingActions?.length){
