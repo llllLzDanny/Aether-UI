@@ -1,5 +1,12 @@
 # Aether UI 更新日志
 
+## 2.2.19 · 侧栏在线圆点柔环/收回节奏统一、二级菜单阴影裁切与切换窗口防闪 · 2026-12-17
+
+- **侧栏底部在线圆点不再延迟突起**：`.aether-dot-live` 固定为不可压缩等比圆点（`flex:0 0 7px`、`min-width/min-height`、`aspect-ratio:1/1`、`overflow:visible`），并改用与来客一致的 3px 柔环（`0 0 0 3px var(--aether-success-soft)`）；导航运行圆点 `.aether-nav-item.task-running::after` 同步加固并加柔环。
+- **侧栏展开/收回节奏统一**：品牌文字、导航文字与底部状态/网址统一同样的透明度与位移动画；收回时统一加速为 `opacity 240ms` + `transform 280ms` 并同步左移，避免底部网址最后消失。
+- **修复二级菜单方角阴影**：展开的分支 `::details-content` 与 `.aether-nav-branch-body` 取消裁切（`overflow: visible`），折叠态显式保留 `overflow-clip-margin: 18px`，与来客 Console 的修复一致。
+- **修复切换窗口/布局时菜单图标右闪**：布局与拖拽过渡期间，竖屏隐藏抽屉直接 `display:none`，杜绝隐藏侧栏在窗口位移动画中描边闪现。
+
 ## 2.2.18 · 默认窗口宽度与菜单/侧栏字体对齐来客 Console · 2026-12-17
 
 - **默认窗口宽度对齐来客 Console**：`AETHER_GEOMETRY.widths` 三档宽度统一为 `1180 / 780 / 460px`（原小窗 `420px`，与 `AETHER_WINDOW_SIZES.small` 的 `460×760` 网格一致），消除小窗初始化与拖动/吸附尺寸不一致。

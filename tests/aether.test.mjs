@@ -403,3 +403,15 @@ test('default widths and rail menu typography/path restore align with Laike Cons
   assert.match(consoleSource, /if \(expanded\) openActivePath\(false\);/);
   assert.match(consoleSource, /railEl\.addEventListener\('mouseenter', \(\) => \{ openActivePath\(false\); syncNavSlider\(\); \}\);/);
 });
+
+
+test('rail dot ring, uniform collapse timing, submenu shadow visibility and layout-transition rail hide', async () => {
+  const { AETHER_CSS } = await import('../dist/iris/aether-ui.esm.js');
+  assert.match(AETHER_CSS, /\.aether-dot-live\s*\{[^}]*min-width:\s*7px;[^}]*min-height:\s*7px;[^}]*flex:\s*0 0 7px;[^}]*aspect-ratio:\s*1 \/ 1;[^}]*overflow:\s*visible;[^}]*box-shadow:\s*0 0 0 3px var\(--aether-success-soft\);/);
+  assert.match(AETHER_CSS, /\.aether-brand-text\s*\{[^}]*transition:\s*opacity 240ms[^}]*transform 280ms/);
+  assert.match(AETHER_CSS, /\.aether-nav-label\s*\{[^}]*transition:\s*opacity 240ms[^}]*transform 280ms/);
+  assert.match(AETHER_CSS, /\.aether-rail-foot\s*\{[^}]*transform:\s*translateX\(-4px\);[^}]*transition:\s*opacity 240ms[^}]*transform 280ms/);
+  assert.match(AETHER_CSS, /\.aether-nav-branch\[open\]::details-content\s*\{[^}]*overflow:\s*visible;/);
+  assert.match(AETHER_CSS, /\.aether-nav-branch\[open\] > \.aether-nav-branch-body\s*\{[^}]*overflow:\s*visible;/);
+  assert.match(AETHER_CSS, /\.aether-console:is\(\.is-resizing, \.layout-transition\)\.portrait \.aether-rail\s*\{[^}]*display:\s*none !important;/);
+});
