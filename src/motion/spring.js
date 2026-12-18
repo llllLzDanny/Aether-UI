@@ -99,7 +99,7 @@ export function installSpringControls(root, {
       if (radio && !radio.querySelector('input:disabled')) return radio;
     }
     const btn = event.target?.closest?.(selector);
-    return btn && !btn.disabled ? btn : null;
+    return btn && !btn.disabled && !btn.closest?.('[data-aether-no-spring]') ? btn : null;
   };
 
   const pressTier = (btn) => {

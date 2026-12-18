@@ -1,5 +1,5 @@
-/*! Aether UI v2.2.19 | theme: iris | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.2.19";
+/*! Aether UI v2.2.20 | theme: iris | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.2.20";
 
 const AETHER_BUILT_THEMES = ["iris"];
 
@@ -666,7 +666,7 @@ function installSpringControls(root, {
       if (radio && !radio.querySelector('input:disabled')) return radio;
     }
     const btn = event.target?.closest?.(selector);
-    return btn && !btn.disabled ? btn : null;
+    return btn && !btn.disabled && !btn.closest?.('[data-aether-no-spring]') ? btn : null;
   };
 
   const pressTier = (btn) => {
@@ -3725,7 +3725,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.19', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.20', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     ballLabel = 'Aether',

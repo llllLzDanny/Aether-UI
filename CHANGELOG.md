@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.2.20 · 日历控件免按压回弹（data-aether-no-spring 退出弹簧反馈）· 2026-12-19
+
+- `installSpringControls` 的按钮匹配新增 `[data-aether-no-spring]` 排除：带该属性或位于其内的按钮不再进入按压弹簧/属性缩放流程（键盘与指针均跳过），供宿主脚本为日历触发框、日期格等控件保留纯渐隐渐显交互。
+- 保持既有 Aether 按钮按压回弹不变；仅命中显式退出标记的控件。
+
 ## 2.2.19 · 侧栏在线圆点柔环/收回节奏统一、二级菜单阴影裁切与切换窗口防闪 · 2026-12-17
 
 - **侧栏底部在线圆点不再延迟突起**：`.aether-dot-live` 固定为不可压缩等比圆点（`flex:0 0 7px`、`min-width/min-height`、`aspect-ratio:1/1`、`overflow:visible`），并改用与来客一致的 3px 柔环（`0 0 0 3px var(--aether-success-soft)`）；导航运行圆点 `.aether-nav-item.task-running::after` 同步加固并加柔环。
