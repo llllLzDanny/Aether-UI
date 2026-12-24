@@ -202,7 +202,8 @@ function dockedRuntimeFor(theme) {
     'const AetherSelects = (() => {\n' + src('src/shell/decoupled-selects.js') + '\nreturn {installDecoupledSelects};\n})();',
     'const AetherNav = (() => {\n' + src('src/shell/nav-slider.js') + '\nreturn {createNavSlider};\n})();',
     'const AetherLogDock = (() => {\n' + src('src/shell/log-dock.js') + '\nreturn {createLogDock};\n})();',
-    'const AetherAuraDialog = (() => {\n' + src('src/shell/aura-dialog.js') + '\nreturn {installAuraDialogs};\n})();'
+    'const AetherAuraDialog = (() => {\n' + src('src/shell/aura-dialog.js') + '\nreturn {installAuraDialogs};\n})();',
+    'const AetherWidgets = (() => {\n' + src('src/components/widgets.js') + '\nreturn {createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar};\n})();'
   ].join('\n\n') + '\n';
   new Script(code);
   return code;

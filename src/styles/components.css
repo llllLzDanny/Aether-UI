@@ -806,10 +806,18 @@
 .aether-calendar-panel.is-popup[popover]:not(:popover-open) {
   clip-path: inset(0 0 100% 0 round 22px);
 }
+.aether-calendar-panel.is-popup[data-placement="top"][hidden],
+.aether-calendar-panel.is-popup[data-placement="top"][popover]:not(:popover-open) {
+  clip-path: inset(100% 0 0 0 round 22px);
+}
 @starting-style {
   .aether-calendar-panel.is-popup:not([hidden]),
   .aether-calendar-panel.is-popup[popover]:popover-open {
     clip-path: inset(0 0 100% 0 round 22px);
+  }
+  .aether-calendar-panel.is-popup[data-placement="top"]:not([hidden]),
+  .aether-calendar-panel.is-popup[data-placement="top"][popover]:popover-open {
+    clip-path: inset(100% 0 0 0 round 22px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.20 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.22 | theme: iris | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -807,10 +807,18 @@
 .aether-calendar-panel.is-popup[popover]:not(:popover-open) {
   clip-path: inset(0 0 100% 0 round 22px);
 }
+.aether-calendar-panel.is-popup[data-placement="top"][hidden],
+.aether-calendar-panel.is-popup[data-placement="top"][popover]:not(:popover-open) {
+  clip-path: inset(100% 0 0 0 round 22px);
+}
 @starting-style {
   .aether-calendar-panel.is-popup:not([hidden]),
   .aether-calendar-panel.is-popup[popover]:popover-open {
     clip-path: inset(0 0 100% 0 round 22px);
+  }
+  .aether-calendar-panel.is-popup[data-placement="top"]:not([hidden]),
+  .aether-calendar-panel.is-popup[data-placement="top"][popover]:popover-open {
+    clip-path: inset(100% 0 0 0 round 22px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

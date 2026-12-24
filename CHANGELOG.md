@@ -1,5 +1,18 @@
 # Aether UI 更新日志
 
+## 2.2.22 · 日历/时间弹窗方向感知展开动效（向上弹出从下往上揭开）· 2026-12-24
+
+- **`createDateRangePicker` / `createTimePicker` / `createDateTimeRangePicker` 弹窗支持方向感知**：
+  - 在 `open()` 显示前预计算 `data-placement="top" | "bottom"`，并在 `positionAnchoredPopup` 精确定位后同步校正。
+  - 下方空间充足时保持从上往下揭开（`inset(0 0 100% 0 round 22px)` → `inset(-36px round 22px)`）；下方空间不足需向上弹出时（`[data-placement="top"]`），改为从下往上揭开（`inset(100% 0 0 0 round 22px)` → `inset(-36px round 22px)`），关闭时亦从上往下原路收回。
+  - 非 inline 的 `createTimePicker` 同步挂载 `is-popup`，共享同一套双向展开/收回动效。
+
+## 2.2.21 · 统一导出 AetherWidgets 日期/时间选择器（含 seconds 可选）· 2026-12-24
+
+- **`aether-docked-runtime.js` 导出 `AetherWidgets`**：Docked 宿主（如来客 Console）与独立控制台共享同一套公共选择器组件（`createDateRangePicker`、`createTimePicker`、`createDateTimePicker`、`createDateTimeRangePicker`）。
+- **`createDateTimeRangePicker` 支持 `seconds` 开关（默认 `true`）**：传 `seconds: false` 时展示时/分两列（`HH:mm`），同时满足商品优惠券（时分秒）与日期规则售卖日期（时分）场景。
+- **`trackAnchoredPopup` 兼容 `.aether-content, .content` 滚动容器**：确保 Docked 宿主滚动时弹窗自动跟随与越界收起。
+
 ## 2.2.20 · 日历控件免按压回弹（data-aether-no-spring 退出弹簧反馈）· 2026-12-19
 
 - `installSpringControls` 的按钮匹配新增 `[data-aether-no-spring]` 排除：带该属性或位于其内的按钮不再进入按压弹簧/属性缩放流程（键盘与指针均跳过），供宿主脚本为日历触发框、日期格等控件保留纯渐隐渐显交互。

@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.20 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.2.22 | theme: amber | MIT License | Author: Danny Liang */
 /* ---------- Aether Amber (琥珀暖金) — Light ---------- */
 :host([data-aether-theme="amber"][data-theme="light"]),
 .aether-console[data-aether-theme="amber"][data-theme="light"],
@@ -2047,10 +2047,18 @@ button { -webkit-tap-highlight-color: transparent; }
 .aether-calendar-panel.is-popup[popover]:not(:popover-open) {
   clip-path: inset(0 0 100% 0 round 22px);
 }
+.aether-calendar-panel.is-popup[data-placement="top"][hidden],
+.aether-calendar-panel.is-popup[data-placement="top"][popover]:not(:popover-open) {
+  clip-path: inset(100% 0 0 0 round 22px);
+}
 @starting-style {
   .aether-calendar-panel.is-popup:not([hidden]),
   .aether-calendar-panel.is-popup[popover]:popover-open {
     clip-path: inset(0 0 100% 0 round 22px);
+  }
+  .aether-calendar-panel.is-popup[data-placement="top"]:not([hidden]),
+  .aether-calendar-panel.is-popup[data-placement="top"][popover]:popover-open {
+    clip-path: inset(100% 0 0 0 round 22px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
