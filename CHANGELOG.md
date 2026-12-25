@@ -1,5 +1,10 @@
 # Aether UI 更新日志
 
+## 2.3.2 · Playground 支持 Iris / Amber 单主题产物一键切换 · 2026-12-26
+
+- 修复 `examples/playground.html` 在单主题产物下点击 **Iris / Amber** 按钮被回退的问题：切换主题时自动加载对应的 `dist/iris/` 或 `dist/amber/` 单主题产物，并保留当前页面与明暗模式。
+- `README.md` 同步补充 Iris 与 Amber 双主题在线体验入口。
+
 ## 2.3.1 · 顶栏玻璃胶囊、小屏面包屑、日志终端与悬浮球默认一致性对齐 · 2026-12-26
 
 - **零视觉破坏地补齐 `createAetherConsole` 默认外壳细节**，使直接用 Aether UI 开发新脚本时开箱即与现有两个控制台保持完全一致：

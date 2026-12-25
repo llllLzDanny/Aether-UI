@@ -42,24 +42,41 @@
   </div>
 
   <script type="module">
-    // Each product is single-theme; ?theme=amber loads the Amber build for QA/screenshots.
-    const requestedTheme = new URLSearchParams(location.search).get('theme');
+    // Each product is single-theme; switching theme reloads the matching single-theme bundle while keeping mode & page.
+    const params = new URLSearchParams(location.search);
+    const requestedTheme = params.get('theme');
     const theme = requestedTheme === 'amber' ? 'amber' : 'iris';
-    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.3.1`);
+    const initialMode = ['light', 'dark', 'system'].includes(params.get('mode')) ? params.get('mode') : 'light';
+    const initialPage = params.get('page') || 'studio';
+    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.3.2`);
     const { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList } = Aether;
+
+    const switchTheme = (nextTheme, api, activePage = 'studio') => {
+      if (nextTheme === theme) {
+        const t = api.setTheme(nextTheme);
+        api.toast(`当前已是 ${t.name} (${t.label})`, 'info');
+        return;
+      }
+      const next = new URL(location.href);
+      next.searchParams.set('theme', nextTheme);
+      next.searchParams.set('mode', api.getMode());
+      next.searchParams.set('page', activePage);
+      location.href = next.toString();
+    };
 
     let thinkingTimer = null;
     let progress = 0;
 
     const consoleApi = createAetherConsole({
       theme,
-      mode: 'light',
+      mode: initialMode,
       layout: 'large',
+      initialPage,
       brand: {
         eyebrow: 'Aether Design System',
         name: theme === 'amber' ? 'Aether Amber' : 'Aether Iris',
         followTheme: true,
-        version: '2.3.1',
+        version: '2.3.2',
         author: 'Danny Liang',
         icon: 'spark'
       },
@@ -172,10 +189,7 @@
               return control;
             };
 
-            bindSeg('#themeSeg', 'data-theme-val', (val) => {
-              const t = api.setTheme(val);
-              api.toast(`已切换主题：${t.name} (${t.label})`, 'success');
-            });
+            bindSeg('#themeSeg', 'data-theme-val', (val) => switchTheme(val, api, 'studio'));
             const modeControl = bindSeg('#modeSeg', 'data-mode-val', (val) => {
               const res = api.setMode(val);
               api.toast(`外观模式：${res.mode}（当前：${res.resolved}）`, 'info');
@@ -349,7 +363,7 @@
           id:'glass',label:'Glass · 玻璃',icon:'layers',
           render(stage,api){
             stage.innerHTML='<h1>Aether Glass · 以太玻璃</h1><p>悬浮侧栏零重排；拖动、滚动、切页时模糊降至 8px。</p><div class="aether-card"><h3>主题材质</h3><div class="aether-row" id="glass-theme"></div><div class="aether-row" id="glass-mode"></div></div>';
-            const themeSeg=createSegmentedControl(stage.querySelector('#glass-theme'),[{value:'iris',label:'Iris'},{value:'amber',label:'Amber'}],{value:api.getTheme().id,onChange:api.setTheme});
+            const themeSeg=createSegmentedControl(stage.querySelector('#glass-theme'),[{value:'iris',label:'Iris'},{value:'amber',label:'Amber'}],{value:api.getTheme().id,onChange:(val)=>switchTheme(val,api,'glass')});
             const modeSeg=createSegmentedControl(stage.querySelector('#glass-mode'),['light','dark','system'].map(value=>({value,label:value})),{value:api.getMode(),onChange:api.setMode});
             const syncMode = (e) => modeSeg.select(e.detail.mode);
             api.host.addEventListener("aether-mode-change", syncMode);

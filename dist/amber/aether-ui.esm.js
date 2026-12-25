@@ -1,5 +1,5 @@
-/*! Aether UI v2.3.1 | theme: amber | MIT License | Author: Danny Liang */
-const AETHER_VERSION = "2.3.1";
+/*! Aether UI v2.3.2 | theme: amber | MIT License | Author: Danny Liang */
+const AETHER_VERSION = "2.3.2";
 
 const AETHER_BUILT_THEMES = ["amber"];
 
@@ -3851,7 +3851,7 @@ function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.1', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.2', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     toastPlacement = 'top',
