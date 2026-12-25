@@ -1,4 +1,4 @@
-/*! Aether UI v2.3.5 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.3.6 | theme: iris | MIT License | Author: Danny Liang */
 /* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */
 :host,
 :host([data-aether-theme="iris"][data-theme="light"]),
@@ -3311,7 +3311,24 @@ dialog.aether-aura-dialog[open]::backdrop {
   opacity: .48;
 }
 
-/* ---------- Dynamic Island Progress Ring ---------- */
+/* ---------- Dynamic Island Status Slot & Progress Ring ---------- */
+.aether-status-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 30px;
+  overflow: visible;
+}
+.aether-status-slot.is-morphing > .aether-pill,
+.aether-status-slot.is-morphing > .aether-island-progress {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin: 0;
+  pointer-events: none;
+}
+
 .aether-island-progress {
   position: relative;
   width: 28px;
@@ -3405,10 +3422,6 @@ dialog.aether-aura-dialog[open]::backdrop {
   18% { opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes aether-pill-enter {
-  0% { opacity: 0; transform: scale(.86); }
-  100% { opacity: 1; transform: scale(1); }
-}
 .aether-island-progress.is-complete {
   box-shadow: 0 0 0 3px var(--aether-success-soft), 0 4px 14px -4px var(--aether-success-soft);
   animation: aether-faceid-ring 460ms cubic-bezier(.22, 1, .36, 1) both;
@@ -3429,18 +3442,9 @@ dialog.aether-aura-dialog[open]::backdrop {
 .aether-island-progress.is-complete .aether-island-check-path {
   animation: aether-faceid-check 380ms cubic-bezier(.22, 1, .36, 1) 100ms both;
 }
-.aether-island-progress.is-leaving {
-  opacity: 0;
-  transform: scale(.78);
-  transition: opacity 220ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
-}
-.aether-pill.is-entering {
-  animation: aether-pill-enter 260ms cubic-bezier(.22, 1, .36, 1) both;
-}
 @media (prefers-reduced-motion: reduce) {
   .aether-island-progress.is-complete,
-  .aether-island-progress.is-complete .aether-island-check-path,
-  .aether-pill.is-entering { animation: none !important; }
+  .aether-island-progress.is-complete .aether-island-check-path { animation: none !important; }
   .aether-island-progress.is-complete .aether-island-check-path { stroke-dashoffset: 0; opacity: 1; }
 }
 

@@ -59,7 +59,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.5', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.6', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     toastPlacement = 'top',
@@ -170,23 +170,25 @@ export function createAetherConsole(options = {}) {
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
         <div class="aether-top-left">
           <button class="aether-menu-toggle" id="menuToggle" type="button" aria-label="Menu">${icon('menu')}</button>
-          <span class="aether-pill" id="statusPill" role="status" aria-live="polite"><span class="aether-pill-dot"></span><span id="statusPillText">空闲</span></span>
-          <div class="aether-island-progress" id="islandProgress" hidden>
-            <svg class="aether-island-ring" viewBox="0 0 28 28" aria-hidden="true">
-              <defs>
-                <linearGradient id="${ringGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color: var(--aether-ring-stop-1)"></stop>
-                  <stop offset="50%" style="stop-color: var(--aether-ring-stop-2)"></stop>
-                  <stop offset="100%" style="stop-color: var(--aether-ring-stop-3)"></stop>
-                </linearGradient>
-              </defs>
-              <circle class="aether-island-track" cx="14" cy="14" r="11"></circle>
-              <circle class="aether-island-fill" id="islandArc" cx="14" cy="14" r="11" stroke="url(#${ringGradId})"></circle>
-            </svg>
-            <span class="aether-island-pct" id="islandPct">0%</span>
-            <svg class="aether-island-check" viewBox="0 0 28 28" aria-hidden="true">
-              <path class="aether-island-check-path" pathLength="1" d="M8.4 14.4 12.2 18.1 19.8 10.3"></path>
-            </svg>
+          <div class="aether-status-slot" id="statusSlot">
+            <span class="aether-pill" id="statusPill" role="status" aria-live="polite"><span class="aether-pill-dot"></span><span id="statusPillText">空闲</span></span>
+            <div class="aether-island-progress" id="islandProgress" hidden>
+              <svg class="aether-island-ring" viewBox="0 0 28 28" aria-hidden="true">
+                <defs>
+                  <linearGradient id="${ringGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color: var(--aether-ring-stop-1)"></stop>
+                    <stop offset="50%" style="stop-color: var(--aether-ring-stop-2)"></stop>
+                    <stop offset="100%" style="stop-color: var(--aether-ring-stop-3)"></stop>
+                  </linearGradient>
+                </defs>
+                <circle class="aether-island-track" cx="14" cy="14" r="11"></circle>
+                <circle class="aether-island-fill" id="islandArc" cx="14" cy="14" r="11" stroke="url(#${ringGradId})"></circle>
+              </svg>
+              <span class="aether-island-pct" id="islandPct">0%</span>
+              <svg class="aether-island-check" viewBox="0 0 28 28" aria-hidden="true">
+                <path class="aether-island-check-path" pathLength="1" d="M8.4 14.4 12.2 18.1 19.8 10.3"></path>
+              </svg>
+            </div>
           </div>
           <span class="aether-crumb" id="crumb">${brand.name || 'Overview'}</span>
           <span class="aether-page-state" id="pageState" hidden></span>
@@ -248,6 +250,7 @@ export function createAetherConsole(options = {}) {
   const contentEl = shadow.getElementById('content');
   const topbarEl = shadow.getElementById('topbar');
   const crumbEl = shadow.getElementById('crumb');
+  const statusSlotEl = shadow.getElementById('statusSlot');
   const statusPillEl = shadow.getElementById('statusPill');
   const statusPillTextEl = shadow.getElementById('statusPillText');
   const islandProgressEl = shadow.getElementById('islandProgress');
@@ -551,13 +554,87 @@ export function createAetherConsole(options = {}) {
 
   const setMode = (nextMode) => {const result=modeController.setMode(nextMode);saveState();return result;};
 
-  let completeTimer = null, completeExitTimer = null, pillEnterTimer = null, lastProgress = 0;
+  let completeTimer = null, lastProgress = 0, statusMode = 'pill', slotAnims = [];
+  const cancelStatusMorph = () => {
+    for (const anim of slotAnims) { anim.onfinish = anim.oncancel = null; anim.cancel(); }
+    slotAnims = [];
+    statusSlotEl.classList.remove('is-morphing');
+    statusSlotEl.style.width = '';
+  };
   const clearCompleteTransition = () => {
     clearTimeout(completeTimer); completeTimer = null;
-    clearTimeout(completeExitTimer); completeExitTimer = null;
-    clearTimeout(pillEnterTimer); pillEnterTimer = null;
-    islandProgressEl.classList.remove('is-complete', 'is-leaving');
-    statusPillEl.classList.remove('is-entering');
+    cancelStatusMorph();
+    islandProgressEl.classList.remove('is-complete');
+  };
+  const morphStatusSlot = (targetMode, onDone = null) => {
+    const prevMode = statusMode;
+    statusMode = targetMode;
+    cancelStatusMorph();
+    const reduced = document.hidden || !statusSlotEl.isConnected || typeof statusSlotEl.animate !== 'function' ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || prevMode === targetMode) {
+      statusPillEl.hidden = targetMode === 'ring';
+      islandProgressEl.hidden = targetMode === 'pill';
+      onDone?.();
+      return;
+    }
+    const fromW = statusSlotEl.getBoundingClientRect().width || (prevMode === 'ring' ? 28 : 62);
+    let toW = 28;
+    if (targetMode === 'pill') {
+      const wasHidden = statusPillEl.hidden;
+      statusPillEl.hidden = false;
+      toW = Math.ceil(statusPillEl.getBoundingClientRect().width) || 62;
+      statusPillEl.hidden = wasHidden;
+    }
+    statusPillEl.hidden = false;
+    islandProgressEl.hidden = false;
+    statusSlotEl.classList.add('is-morphing');
+    statusSlotEl.style.width = `${fromW}px`;
+
+    const isToRing = targetMode === 'ring';
+    const dur = isToRing ? 380 : 420;
+    const widthAnim = statusSlotEl.animate(
+      [{ width: `${fromW}px` }, { width: `${toW}px` }],
+      { duration: dur, easing: 'cubic-bezier(.22, 1.06, .36, 1)', fill: 'forwards' }
+    );
+    const pillAnim = statusPillEl.animate(
+      isToRing
+        ? [
+            { transform: 'translateY(-50%) scaleX(1) scaleY(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'left center' },
+            { transform: 'translateY(-50%) scaleX(.46) scaleY(.86)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'left center' }
+          ]
+        : [
+            { transform: 'translateY(-50%) scaleX(.48) scaleY(.88)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'left center', offset: 0 },
+            { transform: 'translateY(-50%) scaleX(1.03) scaleY(1.01)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'left center', offset: 0.72 },
+            { transform: 'translateY(-50%) scaleX(1) scaleY(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'left center', offset: 1 }
+          ],
+      isToRing
+        ? { duration: 210, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' }
+        : { duration: 380, delay: 55, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+    );
+    const ringAnim = islandProgressEl.animate(
+      isToRing
+        ? [
+            { transform: 'translateY(-50%) scale(.54)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'center center', offset: 0 },
+            { transform: 'translateY(-50%) scale(1.08)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'center center', offset: 0.68 },
+            { transform: 'translateY(-50%) scale(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'center center', offset: 1 }
+          ]
+        : [
+            { transform: 'translateY(-50%) scale(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'center center' },
+            { transform: 'translateY(-50%) scale(.6)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'center center' }
+          ],
+      isToRing
+        ? { duration: 360, delay: 45, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+        : { duration: 210, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' }
+    );
+    slotAnims = [widthAnim, pillAnim, ringAnim];
+    widthAnim.onfinish = () => {
+      if (!slotAnims.includes(widthAnim)) return;
+      cancelStatusMorph();
+      statusPillEl.hidden = isToRing;
+      islandProgressEl.hidden = !isToRing;
+      onDone?.();
+    };
   };
 
   const setThinking = (active, { progress = null, label = null, completed = false } = {}) => {
@@ -572,44 +649,33 @@ export function createAetherConsole(options = {}) {
 
     if (thinking) {
       clearCompleteTransition();
-      statusPillEl.hidden = true;
-      islandProgressEl.hidden = false;
       statusPillTextEl.textContent = label || '运行中';
       const pct = indeterminate ? 28 : clamp(Math.round(progress), 0, 100);
       lastProgress = indeterminate ? 0 : pct;
       islandArcEl.style.strokeDashoffset = String(69.115 * (1 - Math.max(6,pct) / 100));
       islandPctEl.textContent = indeterminate ? '…' : `${pct}%`;
       islandProgressEl.classList.toggle('indeterminate', indeterminate);
+      morphStatusSlot('ring');
     } else if (completed || (wasThinking && lastProgress >= 100)) {
       lastProgress = 0;
       clearCompleteTransition();
-      statusPillEl.hidden = true;
-      islandProgressEl.hidden = false;
       islandProgressEl.classList.remove('indeterminate');
       islandArcEl.style.strokeDashoffset = '0';
       islandPctEl.textContent = '100%';
+      morphStatusSlot('ring');
       void islandProgressEl.offsetWidth;
       islandProgressEl.classList.add('is-complete');
       const idleLabel = label || '空闲';
       completeTimer = setTimeout(() => {
         completeTimer = null;
-        islandProgressEl.classList.add('is-leaving');
-        completeExitTimer = setTimeout(() => {
-          completeExitTimer = null;
-          islandProgressEl.hidden = true;
-          islandProgressEl.classList.remove('is-complete', 'is-leaving');
-          statusPillTextEl.textContent = idleLabel;
-          statusPillEl.hidden = false;
-          statusPillEl.classList.add('is-entering');
-          pillEnterTimer = setTimeout(() => { pillEnterTimer = null; statusPillEl.classList.remove('is-entering'); }, 280);
-        }, 220);
-      }, 1450);
+        statusPillTextEl.textContent = idleLabel;
+        morphStatusSlot('pill', () => islandProgressEl.classList.remove('is-complete'));
+      }, 1350);
     } else {
       lastProgress = 0;
       clearCompleteTransition();
-      statusPillEl.hidden = false;
-      islandProgressEl.hidden = true;
       statusPillTextEl.textContent = label || '空闲';
+      morphStatusSlot('pill');
     }
     syncAuraPosition();
   };

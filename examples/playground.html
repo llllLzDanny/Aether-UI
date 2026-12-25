@@ -48,7 +48,7 @@
     const theme = requestedTheme === 'amber' ? 'amber' : 'iris';
     const initialMode = ['light', 'dark', 'system'].includes(params.get('mode')) ? params.get('mode') : 'light';
     const initialPage = params.get('page') || 'studio';
-    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.3.5`);
+    const Aether = await import(`../dist/${theme}/aether-ui.esm.js?v=2.3.6`);
     const { createAetherConsole, animateReorder, createVirtualQueue, createIncrementalLog, setConditionalVisible, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar, createSortableList } = Aether;
 
     const switchTheme = (nextTheme, api, activePage = 'studio') => {
@@ -61,7 +61,7 @@
       next.searchParams.set('theme', nextTheme);
       next.searchParams.set('mode', api.getMode());
       next.searchParams.set('page', activePage);
-      next.searchParams.set('v', '2.3.5');
+      next.searchParams.set('v', '2.3.6');
       location.href = next.toString();
     };
 
@@ -77,7 +77,7 @@
         eyebrow: 'Aether Design System',
         name: theme === 'amber' ? 'Aether Amber' : 'Aether Iris',
         followTheme: true,
-        version: '2.3.5',
+        version: '2.3.6',
         author: 'Danny Liang',
         icon: 'spark'
       },
