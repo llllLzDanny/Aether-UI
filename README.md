@@ -10,12 +10,12 @@
 
 *Neumorphic Materiality · Fluid Motion · Effortless Interaction*
 
-![Version](https://img.shields.io/badge/version-2.3.3-7c6cf6?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.3.4-7c6cf6?style=flat-square)
 [![MIT](https://img.shields.io/badge/license-MIT-c084fc?style=flat-square)](./LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-38bdf8?style=flat-square)
 [![CI](https://img.shields.io/github/actions/workflow/status/llllLzDanny/Aether-UI/ci.yml?branch=main&style=flat-square)](https://github.com/llllLzDanny/Aether-UI/actions)
 
-[在线体验（Iris）](https://llllLzDanny.github.io/Aether-UI/examples/playground.html) · [在线体验（Amber）](https://llllLzDanny.github.io/Aether-UI/examples/playground.html?theme=amber) · [快速上手](#04--30-秒上手) · [设计规范](./docs/DESIGN-LANGUAGE.md) · [API 索引](./docs/API.md) · [更新日志](./CHANGELOG.md)
+[在线体验](https://llllLzDanny.github.io/Aether-UI/examples/playground.html) · [快速上手](#04--30-秒上手) · [设计规范](./docs/DESIGN-LANGUAGE.md) · [API 索引](./docs/API.md) · [更新日志](./CHANGELOG.md)
 
 </div>
 
@@ -87,7 +87,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 
 ### 方式一 / Userscript 直接引入
 
-> `2.0.0` 起每个主题单独构建：`dist/iris/` 供 Console，`dist/amber/` 供打印类脚本；两套产物结构、动效与组件完全一致，只有颜色不同。`1.6.0-beta1` 为冻结 Iris 基线。`v2.3.3` 正式版可直接通过以下 CDN 地址远程加载，本地开发也可直接使用 `dist/` 构建产物。
+> `2.0.0` 起每个主题单独构建：`dist/iris/` 供 Console，`dist/amber/` 供打印类脚本；两套产物结构、动效与组件完全一致，只有颜色不同。`1.6.0-beta1` 为冻结 Iris 基线。`v2.3.4` 正式版可直接通过以下 CDN 地址远程加载，本地开发也可直接使用 `dist/` 构建产物。
 
 ```js
 // ==UserScript==
@@ -95,7 +95,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 // @namespace    https://github.com/llllLzDanny/Aether-UI
 // @version      1.0.0
 // @match        *://*/*
-// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.3.3/dist/iris/aether-ui.iife.js
+// @require      https://cdn.jsdelivr.net/gh/llllLzDanny/Aether-UI@v2.3.4/dist/iris/aether-ui.iife.js
 // @grant        none
 // ==/UserScript==
 
@@ -146,7 +146,7 @@ Iris 是冷瓷白与蓝紫色的组合；Amber 则以奶黄、柔杏和暖橙带
 })();
 ```
 
-> 上述 CDN 地址对应 `v2.3.3` 正式版标签，开箱即享宿主边界自适应与流动炫光二级弹窗（`installAuraDialogs` 默认启用）；本地开发可直接加载 `dist/<theme>/` 构建产物。
+> 上述 CDN 地址对应 `v2.3.4` 正式版标签，开箱即享宿主边界自适应与流动炫光二级弹窗（`installAuraDialogs` 默认启用）；本地开发可直接加载 `dist/<theme>/` 构建产物。
 
 ### 多级菜单配置
 
