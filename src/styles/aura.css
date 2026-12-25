@@ -266,6 +266,74 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--aether-text);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.aether-island-check {
+  position: absolute;
+  inset: 0;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0;
+}
+.aether-island-check-path {
+  fill: none;
+  stroke: var(--aether-success);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+@keyframes aether-faceid-ring {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.14); }
+  72% { transform: scale(.96); }
+  100% { transform: scale(1); }
+}
+@keyframes aether-faceid-check {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  18% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes aether-pill-enter {
+  0% { opacity: 0; transform: scale(.86); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.aether-island-progress.is-complete {
+  box-shadow: 0 0 0 3px var(--aether-success-soft), 0 4px 14px -4px var(--aether-success-soft);
+  animation: aether-faceid-ring 460ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.aether-island-progress.is-complete .aether-island-fill {
+  stroke: var(--aether-success);
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
+  transition: stroke 220ms ease, stroke-dashoffset 260ms cubic-bezier(.22, 1, .36, 1);
+}
+.aether-island-progress.is-complete .aether-island-pct {
+  opacity: 0;
+  transform: scale(.5);
+}
+.aether-island-progress.is-complete .aether-island-check {
+  opacity: 1;
+}
+.aether-island-progress.is-complete .aether-island-check-path {
+  animation: aether-faceid-check 380ms cubic-bezier(.22, 1, .36, 1) 100ms both;
+}
+.aether-island-progress.is-leaving {
+  opacity: 0;
+  transform: scale(.78);
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.aether-pill.is-entering {
+  animation: aether-pill-enter 260ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aether-island-progress.is-complete,
+  .aether-island-progress.is-complete .aether-island-check-path,
+  .aether-pill.is-entering { animation: none !important; }
+  .aether-island-progress.is-complete .aether-island-check-path { stroke-dashoffset: 0; opacity: 1; }
 }
 
 /* ---------- 3D Neumorphic Floating Ball ---------- */

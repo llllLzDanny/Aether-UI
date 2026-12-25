@@ -59,7 +59,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.4', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.5', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     toastPlacement = 'top',
@@ -170,7 +170,7 @@ export function createAetherConsole(options = {}) {
       <header class="aether-topbar" id="topbar" title="拖动移动窗口 · 双击切换灵动岛">
         <div class="aether-top-left">
           <button class="aether-menu-toggle" id="menuToggle" type="button" aria-label="Menu">${icon('menu')}</button>
-          <span class="aether-pill" id="statusPill" role="status" aria-live="polite"><span class="aether-pill-dot"></span><span id="statusPillText">Idle</span></span>
+          <span class="aether-pill" id="statusPill" role="status" aria-live="polite"><span class="aether-pill-dot"></span><span id="statusPillText">空闲</span></span>
           <div class="aether-island-progress" id="islandProgress" hidden>
             <svg class="aether-island-ring" viewBox="0 0 28 28" aria-hidden="true">
               <defs>
@@ -184,6 +184,9 @@ export function createAetherConsole(options = {}) {
               <circle class="aether-island-fill" id="islandArc" cx="14" cy="14" r="11" stroke="url(#${ringGradId})"></circle>
             </svg>
             <span class="aether-island-pct" id="islandPct">0%</span>
+            <svg class="aether-island-check" viewBox="0 0 28 28" aria-hidden="true">
+              <path class="aether-island-check-path" pathLength="1" d="M8.4 14.4 12.2 18.1 19.8 10.3"></path>
+            </svg>
           </div>
           <span class="aether-crumb" id="crumb">${brand.name || 'Overview'}</span>
           <span class="aether-page-state" id="pageState" hidden></span>
@@ -548,7 +551,17 @@ export function createAetherConsole(options = {}) {
 
   const setMode = (nextMode) => {const result=modeController.setMode(nextMode);saveState();return result;};
 
-  const setThinking = (active, { progress = null, label = null } = {}) => {
+  let completeTimer = null, completeExitTimer = null, pillEnterTimer = null, lastProgress = 0;
+  const clearCompleteTransition = () => {
+    clearTimeout(completeTimer); completeTimer = null;
+    clearTimeout(completeExitTimer); completeExitTimer = null;
+    clearTimeout(pillEnterTimer); pillEnterTimer = null;
+    islandProgressEl.classList.remove('is-complete', 'is-leaving');
+    statusPillEl.classList.remove('is-entering');
+  };
+
+  const setThinking = (active, { progress = null, label = null, completed = false } = {}) => {
+    const wasThinking = thinking;
     thinking = Boolean(active);
     ballEl.classList.toggle('is-thinking', thinking);
     const indeterminate = thinking && (progress === null || progress < 0 || !Number.isFinite(progress));
@@ -556,15 +569,47 @@ export function createAetherConsole(options = {}) {
     ballEl.classList.toggle('indeterminate', indeterminate);
     ballArcEl.style.strokeDashoffset = String(2 * Math.PI * 28 * (1 - ballPct / 100));
     ballEl.setAttribute('aria-label', thinking ? (indeterminate ? '打开控制台 · 任务运行中' : `打开控制台 · 任务进度 ${Math.round(ballPct)}%`) : '打开控制台');
-    statusPillEl.hidden = thinking;
-    islandProgressEl.hidden = !thinking;
-    statusPillTextEl.textContent = label || (thinking ? 'AI Thinking…' : 'Idle');
 
     if (thinking) {
+      clearCompleteTransition();
+      statusPillEl.hidden = true;
+      islandProgressEl.hidden = false;
+      statusPillTextEl.textContent = label || '运行中';
       const pct = indeterminate ? 28 : clamp(Math.round(progress), 0, 100);
+      lastProgress = indeterminate ? 0 : pct;
       islandArcEl.style.strokeDashoffset = String(69.115 * (1 - Math.max(6,pct) / 100));
       islandPctEl.textContent = indeterminate ? '…' : `${pct}%`;
       islandProgressEl.classList.toggle('indeterminate', indeterminate);
+    } else if (completed || (wasThinking && lastProgress >= 100)) {
+      lastProgress = 0;
+      clearCompleteTransition();
+      statusPillEl.hidden = true;
+      islandProgressEl.hidden = false;
+      islandProgressEl.classList.remove('indeterminate');
+      islandArcEl.style.strokeDashoffset = '0';
+      islandPctEl.textContent = '100%';
+      void islandProgressEl.offsetWidth;
+      islandProgressEl.classList.add('is-complete');
+      const idleLabel = label || '空闲';
+      completeTimer = setTimeout(() => {
+        completeTimer = null;
+        islandProgressEl.classList.add('is-leaving');
+        completeExitTimer = setTimeout(() => {
+          completeExitTimer = null;
+          islandProgressEl.hidden = true;
+          islandProgressEl.classList.remove('is-complete', 'is-leaving');
+          statusPillTextEl.textContent = idleLabel;
+          statusPillEl.hidden = false;
+          statusPillEl.classList.add('is-entering');
+          pillEnterTimer = setTimeout(() => { pillEnterTimer = null; statusPillEl.classList.remove('is-entering'); }, 280);
+        }, 220);
+      }, 1450);
+    } else {
+      lastProgress = 0;
+      clearCompleteTransition();
+      statusPillEl.hidden = false;
+      islandProgressEl.hidden = true;
+      statusPillTextEl.textContent = label || '空闲';
     }
     syncAuraPosition();
   };
@@ -573,11 +618,12 @@ export function createAetherConsole(options = {}) {
   const setTaskState = (next = {}) => {
     taskState = {...next};
     const running = next.status === "running", paused = next.status === "paused";
+    const done = next.status === "completed" || next.status === "done";
     const known = Number.isFinite(next.total) && next.total > 0 && Number.isFinite(next.completed);
     const pct = known ? clamp(next.completed / next.total * 100,0,100) : null;
     const label = [next.name || (paused ? "已暂停" : running ? "运行中" : "空闲"), known ? next.completed+"/"+next.total : running ? "…" : ""].filter(Boolean).join(" ");
-    setThinking(running,{progress:pct,label});
-    consoleEl.dataset.taskState = next.status || "idle";
+    setThinking(running,{progress:pct,label:done ? "空闲" : label,completed:done});
+    consoleEl.dataset.taskState = done ? "idle" : (next.status || "idle");
     if(paused && known){ ballArcEl.style.strokeDashoffset=String(2*Math.PI*28*(1-pct/100)); statusPillEl.hidden=true; islandProgressEl.hidden=false; islandPctEl.textContent=Math.round(pct)+"%"; islandArcEl.style.strokeDashoffset=String(69.115*(1-pct/100)); }
     for(const item of navEl.querySelectorAll("[data-page]")) item.classList.toggle("task-running",running && item.dataset.page===next.moduleId);
     const runningRoot = running && next.moduleId ? topBranchForPage.get(next.moduleId) : null;
@@ -1030,7 +1076,7 @@ export function createAetherConsole(options = {}) {
       pageCleanup?.(); pageCleanup=null;
       stateWriter.safeFlush(); unbindAutoSave(); autoSave.destroy(); hostObserver?.disconnect();
       window.visualViewport?.removeEventListener("resize",onWinResize);window.removeEventListener("pageshow",onWinResize);
-      clearTimeout(layoutTimer); clearTimeout(scrollTimer); cancelAnimationFrame(auraFrame);
+      clearTimeout(layoutTimer); clearTimeout(scrollTimer); clearCompleteTransition(); cancelAnimationFrame(auraFrame);
       clearDepthHandoff(contentEl); railRevealAnim?.cancel();
       setAuraVisible(false,true); toast.destroy(); confirm.destroy();
       morphController.cancel();

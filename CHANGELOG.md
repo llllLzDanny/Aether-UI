@@ -1,5 +1,11 @@
 # Aether UI 更新日志
 
+## 2.3.5 · 默认「空闲」状态胶囊 + Face ID 风格任务完成「✓」过渡动效 · 2026-12-26
+
+- **默认状态文案统一**：顶栏状态胶囊默认文案由 `Idle` 改为 `空闲`，与 Console 保持一致。
+- **类 Apple Face ID 完成过渡动效**：任务到达 100% 或传入 `setThinking(false, { completed: true })` / `setTaskState({ status: 'completed' })` 时，进度环闭合为成功绿环并带轻微弹性缩放，同时内部绘制 `✓` 勾号动画，停留 1.45s 后柔和淡出切换回「空闲」胶囊。
+- **体验台 AI 思考演示优化**：`examples/playground.html` 的启动 AI 思考任务到 100% 时触发完成「✓」动效并自动停止，不再无限循环。
+
 ## 2.3.4 · 体验台主题切换防缓存与 README 单入口整理 · 2026-12-26
 
 - `examples/playground.html` 切换 Iris / Amber 时自动附带版本号查询参数（`v=2.3.4`），避免跨版本切换时命中浏览器旧版缓存导致排版异常。
