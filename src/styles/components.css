@@ -662,7 +662,7 @@
 /* ---------- Floating Toasts (iOS top-down banner by default) ---------- */
 .aether-toasts {
   position: fixed;
-  top: 18px;
+  top: 24px;
   bottom: auto;
   left: 50%;
   transform: translateX(-50%);
@@ -681,7 +681,7 @@
 }
 .aether-console > .aether-toasts {
   position: absolute;
-  top: calc(var(--aether-topbar-height, 64px) + 10px);
+  top: calc(var(--aether-topbar-height, 64px) + var(--aether-stage-top, 22px) + 16px);
   bottom: auto;
   left: var(--aether-rail-offset, 68px);
   right: 0;

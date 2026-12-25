@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.3.8 · 顶部通知（Toast）下移至内容舞台内部舒适间距 · 2026-12-26
+
+- **顶部通知位置优化**：`.aether-console > .aether-toasts` 顶部锚点由 `calc(var(--aether-topbar-height, 64px) + 10px)` 调整为 `calc(var(--aether-topbar-height, 64px) + var(--aether-stage-top, 22px) + 16px)`，避免通知横幅紧贴或压在内容模块外框边缘，改为悬浮于内容舞台上沿内侧舒适留白处；独立浮窗态 `.aether-toasts` 同步调整为 `top: 24px`。
+
 ## 2.3.7 · 空闲 ↔ 状态环过渡升级为纯 GPU FLIP（零每帧回流、120fps 顺滑）· 2026-12-26
 
 - 修复 `2.3.6` 动画槽宽 `width` 与 `filter: blur()` 引发每帧主线程布局回流导致的轻微卡顿：改为一次性提交最终布局，并对 `.aether-crumb`/`.aether-page-state` 及出入场元素全程使用纯 GPU 合成的 `transform: translate3d()` + `opacity` FLIP 动画，实现零回流 60–120fps 丝滑衔接。

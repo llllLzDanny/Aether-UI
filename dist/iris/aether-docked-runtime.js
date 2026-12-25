@@ -1,4 +1,4 @@
-/*! Aether UI v2.3.7 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.3.8 | theme: iris | MIT License | Author: Danny Liang */
 
 
 // --- src/motion/spring.js ---

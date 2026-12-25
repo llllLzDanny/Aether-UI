@@ -1,4 +1,4 @@
-/*! Aether UI v2.3.7 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.3.8 | theme: iris | MIT License | Author: Danny Liang */
 /* ---------- Default / Aether Iris (鸢尾蓝粉) — Light ---------- */
 :host,
 :host([data-aether-theme="iris"][data-theme="light"]),
@@ -2011,7 +2011,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* ---------- Floating Toasts (iOS top-down banner by default) ---------- */
 .aether-toasts {
   position: fixed;
-  top: 18px;
+  top: 24px;
   bottom: auto;
   left: 50%;
   transform: translateX(-50%);
@@ -2030,7 +2030,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .aether-console > .aether-toasts {
   position: absolute;
-  top: calc(var(--aether-topbar-height, 64px) + 10px);
+  top: calc(var(--aether-topbar-height, 64px) + var(--aether-stage-top, 22px) + 16px);
   bottom: auto;
   left: var(--aether-rail-offset, 68px);
   right: 0;
