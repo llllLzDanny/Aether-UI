@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.3.3 · 修复 `.aether-grid` 与 `.aether-page-head` 类名冲突 · 2026-12-26
+
+- 修复 `2.3.0` 新增 12 栏栅格与水平页头时意外覆盖既有 `.aether-grid`（自适应卡片网格）和 `.aether-page-head`（纵向页头）导致体验台三栏卡片被压窄的问题：新 12 栏栅格改名为 `.aether-grid-12`，左右分栏模块页头改名为 `.aether-module-head`，保持既有类名 100% 向后兼容。
+
 ## 2.3.2 · Playground 支持 Iris / Amber 单主题产物一键切换 · 2026-12-26
 
 - 修复 `examples/playground.html` 在单主题产物下点击 **Iris / Amber** 按钮被回退的问题：切换主题时自动加载对应的 `dist/iris/` 或 `dist/amber/` 单主题产物，并保留当前页面与明暗模式。

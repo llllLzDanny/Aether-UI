@@ -1,4 +1,4 @@
-/*! Aether UI v2.3.2 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.3.3 | theme: amber | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -1638,8 +1638,8 @@ dialog.aether-aura-dialog[open]::backdrop {
   overflow-clip-margin: 18px;
 }
 
-/* ---------- Shared Page Grid, Module Header, Overview & Dialog Primitives ---------- */
-.aether-grid {
+/* ---------- Shared 12-Column Grid, Module Header, Overview & Dialog Primitives ---------- */
+.aether-grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--aether-section-gap, 14px);
@@ -1652,7 +1652,7 @@ dialog.aether-aura-dialog[open]::backdrop {
 .aether-console[data-layout="medium"] .aether-span-3 { grid-column: span 6; }
 .aether-console.portrait :is(.aether-span-6, .aether-span-4, .aether-span-3) { grid-column: span 12; }
 
-.aether-page-head {
+.aether-module-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
