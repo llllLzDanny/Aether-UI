@@ -1,5 +1,9 @@
 # Aether UI 更新日志
 
+## 2.3.7 · 空闲 ↔ 状态环过渡升级为纯 GPU FLIP（零每帧回流、120fps 顺滑）· 2026-12-26
+
+- 修复 `2.3.6` 动画槽宽 `width` 与 `filter: blur()` 引发每帧主线程布局回流导致的轻微卡顿：改为一次性提交最终布局，并对 `.aether-crumb`/`.aether-page-state` 及出入场元素全程使用纯 GPU 合成的 `transform: translate3d()` + `opacity` FLIP 动画，实现零回流 60–120fps 丝滑衔接。
+
 ## 2.3.6 · 空闲胶囊 ↔ 状态进度环 ↔ Face ID「✓」流体无缝形变动效 · 2026-12-26
 
 - **新增 `.aether-status-slot` 流体容器与双向 WAAPI 形变动画**：

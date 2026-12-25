@@ -59,7 +59,7 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.6', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.7', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
     toastPlacement = 'top',
@@ -558,8 +558,8 @@ export function createAetherConsole(options = {}) {
   const cancelStatusMorph = () => {
     for (const anim of slotAnims) { anim.onfinish = anim.oncancel = null; anim.cancel(); }
     slotAnims = [];
-    statusSlotEl.classList.remove('is-morphing');
-    statusSlotEl.style.width = '';
+    statusPillEl.classList.remove('aether-status-exiting');
+    islandProgressEl.classList.remove('aether-status-exiting');
   };
   const clearCompleteTransition = () => {
     clearTimeout(completeTimer); completeTimer = null;
@@ -578,61 +578,72 @@ export function createAetherConsole(options = {}) {
       onDone?.();
       return;
     }
-    const fromW = statusSlotEl.getBoundingClientRect().width || (prevMode === 'ring' ? 28 : 62);
-    let toW = 28;
-    if (targetMode === 'pill') {
-      const wasHidden = statusPillEl.hidden;
-      statusPillEl.hidden = false;
-      toW = Math.ceil(statusPillEl.getBoundingClientRect().width) || 62;
-      statusPillEl.hidden = wasHidden;
+
+    // Measure following topbar siblings BEFORE layout commit (GPU FLIP — zero per-frame width reflow).
+    const siblings = [];
+    for (let sib = statusSlotEl.nextElementSibling; sib; sib = sib.nextElementSibling) {
+      const r = sib.getBoundingClientRect();
+      if (r.width > 0 || r.height > 0) siblings.push({ el: sib, left: r.left });
     }
-    statusPillEl.hidden = false;
-    islandProgressEl.hidden = false;
-    statusSlotEl.classList.add('is-morphing');
-    statusSlotEl.style.width = `${fromW}px`;
 
     const isToRing = targetMode === 'ring';
-    const dur = isToRing ? 380 : 420;
-    const widthAnim = statusSlotEl.animate(
-      [{ width: `${fromW}px` }, { width: `${toW}px` }],
-      { duration: dur, easing: 'cubic-bezier(.22, 1.06, .36, 1)', fill: 'forwards' }
-    );
-    const pillAnim = statusPillEl.animate(
+    const outgoing = isToRing ? statusPillEl : islandProgressEl;
+    const incoming = isToRing ? islandProgressEl : statusPillEl;
+
+    // Commit final layout immediately; float only the outgoing layer on GPU.
+    outgoing.hidden = false;
+    outgoing.classList.add('aether-status-exiting');
+    incoming.hidden = false;
+    incoming.classList.remove('aether-status-exiting');
+
+    const easing = 'cubic-bezier(.22, 1, .36, 1)';
+    const dur = isToRing ? 340 : 360;
+    const anims = [];
+
+    for (const { el, left } of siblings) {
+      const dx = left - el.getBoundingClientRect().left;
+      if (Math.abs(dx) > 0.5 && typeof el.animate === 'function') {
+        anims.push(el.animate(
+          [{ transform: `translate3d(${dx}px, 0, 0)` }, { transform: 'translate3d(0, 0, 0)' }],
+          { duration: dur, easing }
+        ));
+      }
+    }
+
+    const outAnim = outgoing.animate(
       isToRing
         ? [
-            { transform: 'translateY(-50%) scaleX(1) scaleY(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'left center' },
-            { transform: 'translateY(-50%) scaleX(.46) scaleY(.86)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'left center' }
+            { transform: 'translate3d(0, -50%, 0) scaleX(1) scaleY(1)', opacity: 1, transformOrigin: 'left center' },
+            { transform: 'translate3d(-3px, -50%, 0) scaleX(.56) scaleY(.88)', opacity: 0, transformOrigin: 'left center' }
           ]
         : [
-            { transform: 'translateY(-50%) scaleX(.48) scaleY(.88)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'left center', offset: 0 },
-            { transform: 'translateY(-50%) scaleX(1.03) scaleY(1.01)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'left center', offset: 0.72 },
-            { transform: 'translateY(-50%) scaleX(1) scaleY(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'left center', offset: 1 }
+            { transform: 'translate3d(0, -50%, 0) scale(1)', opacity: 1, transformOrigin: 'center center' },
+            { transform: 'translate3d(0, -50%, 0) scale(.66)', opacity: 0, transformOrigin: 'center center' }
           ],
-      isToRing
-        ? { duration: 210, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' }
-        : { duration: 380, delay: 55, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+      { duration: 170, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' }
     );
-    const ringAnim = islandProgressEl.animate(
+    const inAnim = incoming.animate(
       isToRing
         ? [
-            { transform: 'translateY(-50%) scale(.54)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'center center', offset: 0 },
-            { transform: 'translateY(-50%) scale(1.08)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'center center', offset: 0.68 },
-            { transform: 'translateY(-50%) scale(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'center center', offset: 1 }
+            { transform: 'scale(.62)', opacity: 0, transformOrigin: 'center center', offset: 0 },
+            { transform: 'scale(1.06)', opacity: 1, transformOrigin: 'center center', offset: 0.7 },
+            { transform: 'scale(1)', opacity: 1, transformOrigin: 'center center', offset: 1 }
           ]
         : [
-            { transform: 'translateY(-50%) scale(1)', opacity: 1, filter: 'blur(0px)', transformOrigin: 'center center' },
-            { transform: 'translateY(-50%) scale(.6)', opacity: 0, filter: 'blur(2px)', transformOrigin: 'center center' }
+            { transform: 'scaleX(.62) scaleY(.9)', opacity: 0, transformOrigin: 'left center', offset: 0 },
+            { transform: 'scaleX(1.02) scaleY(1)', opacity: 1, transformOrigin: 'left center', offset: 0.72 },
+            { transform: 'scale(1)', opacity: 1, transformOrigin: 'left center', offset: 1 }
           ],
-      isToRing
-        ? { duration: 360, delay: 45, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
-        : { duration: 210, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' }
+      { duration: dur, delay: 35, easing, fill: 'both' }
     );
-    slotAnims = [widthAnim, pillAnim, ringAnim];
-    widthAnim.onfinish = () => {
-      if (!slotAnims.includes(widthAnim)) return;
+    anims.push(outAnim, inAnim);
+    slotAnims = anims;
+
+    inAnim.onfinish = () => {
+      if (!slotAnims.includes(inAnim)) return;
       cancelStatusMorph();
-      statusPillEl.hidden = isToRing;
-      islandProgressEl.hidden = !isToRing;
+      outgoing.hidden = true;
+      incoming.hidden = false;
       onDone?.();
     };
   };
