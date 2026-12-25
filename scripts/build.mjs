@@ -56,6 +56,7 @@ const moduleOrder = [
   'src/motion/reorder.js',
   'src/motion/responsive.js',
   'src/motion/conditional.js',
+  'src/motion/text-selection.js',
   'src/shell/icons.js',
   'src/shell/toast.js',
   'src/shell/confirm.js',
@@ -120,9 +121,12 @@ const exportsList = [
   'finishResponsiveMotion',
   'animateReorder',
   'installDetailsMotion',
+  'installSlowTextSelection',
   'installOverlayScrollbar',
   'syncScrollRatio',
   'AETHER_ICONS',
+  'registerIcons',
+  'scopeSvgIds',
   'icon',
   'createToastManager',
   'createConfirmDialog',
@@ -150,8 +154,8 @@ const exportsList = [
   'RESIZE_LAYOUT_THRESHOLDS',
   'computeWindowAuraGeometry',
   'isWindowAuraVisible',
-  'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createImageGrid', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
-  'limitText', 'createCountedInput', 'createKeywordFields', 'installDecoupledSelects', 'createNavSlider', 'installAuraDialogs', 'installHomeBarGesture', 'createLayoutCycler', 'installTitleLayoutCycle', 'installIslandRestoreGesture', 'createAutoSaveManager', 'createAetherConsole'
+  'createRadioCards', 'createStepper', 'createTagEditor', 'createSearchBox', 'createSortableList', 'createFloatingActions', 'createLogDock', 'createPageOverlays',
+  'limitText', 'installDecoupledSelects', 'createNavSlider', 'installAuraDialogs', 'installHomeBarGesture', 'createLayoutCycler', 'installTitleLayoutCycle', 'installIslandRestoreGesture', 'createAutoSaveManager', 'createAetherConsole'
 ];
 
 const moduleCode = moduleOrder.map((file) => {
@@ -186,12 +190,15 @@ function dockedRuntimeFor(theme) {
     // Top-level motion helpers (included once, shared by AetherMorph and host motion)
     src('src/motion/spring.js'),
     src('src/motion/reorder.js'),
+    src('src/motion/text-selection.js'),
     src('src/shell/scroll-ratio.js'),
+    'const AetherDepth = (() => {\n' + src('src/motion/depth.js') + '\nreturn {DEPTH_TURN_SPEEDS, computeDepthTravel, computeDepthTravelY, clearDepthHandoff, animateDepthTransition};\n})();',
+    'const AetherResponsive = (() => {\n' + src('src/motion/responsive.js') + '\nreturn {captureResponsiveMotion, finishResponsiveMotion, animateReorder, installDetailsMotion};\n})();',
     // Deduplicated shared geometry module (used by AetherGeometry/Drag/Resize/Ball)
     'const AetherGeometry = (() => {\n' + src('src/shell/geometry.js') + '\nreturn {computeResizeGeometry, computeDragPosition, computeBallTransitionFrames, resolveResizeLayout, computeResizeMaxWidth, computeResizeMaxHeight, computeWindowAuraGeometry, isWindowAuraVisible, RESIZE_LAYOUT_THRESHOLDS, AETHER_WINDOW_SIZES};\n})();',
     'const AetherConditionalMotion = (() => {\n' + src('src/motion/conditional.js') + '\nreturn {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold};\n})();',
     'const AetherAutoSave = (() => {\n' + src('src/storage/autosave.js') + '\nreturn {createAutoSaveManager};\n})();',
-    'const AetherIcons = (() => {\n' + src('src/shell/icons.js') + '\nreturn {AETHER_ICONS, icon};\n})();',
+    'const AetherIcons = (() => {\n' + src('src/shell/icons.js') + '\nreturn {AETHER_ICONS, registerIcons, scopeSvgIds, icon};\n})();',
     'const AetherScrollbar = (() => {\n' + src('src/shell/scrollbar.js') + '\nreturn {installOverlayScrollbar};\n})();',
     'const AetherFeedback = (() => {\n' + src('src/shell/toast.js') + '\n' + src('src/shell/confirm.js') + '\nreturn {createToastManager, createConfirmDialog};\n})();',
     'const AetherDocked = (() => {\n' + src('src/shell/docked.js') + '\n' + src('src/shell/home-bar.js') + '\nreturn {renderDockedShell, mountDockedShell, DOCKED_SHELL_REFS, installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle};\n})();',

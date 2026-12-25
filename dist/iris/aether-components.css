@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.22 | theme: iris | MIT License | Author: Danny Liang */
+/*! Aether UI v2.3.1 | theme: iris | MIT License | Author: Danny Liang */
 /* Aether Aura rotation (component consumers get it with the component layer). */
 @keyframes aether-aura-rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -359,7 +359,7 @@
   color: var(--aether-text);
 }
 
-/* Same sculpted material as LaiKe: inset face, contact shadow, soft rim. */
+/* Sculpted checkbox material: inset face, contact shadow, soft rim. */
 .aether-console input[type="checkbox"]:not(.aether-switch input),
 .aether-check input[type="checkbox"] {
   appearance: none;
@@ -627,33 +627,72 @@
 
 /* ---------- Log Viewer ---------- */
 .aether-log {
+  height: 160px;
+  min-height: 160px;
+  max-height: 240px;
   margin: 0;
   padding: 14px 16px;
+  border: 0;
   border-radius: 16px;
   background: var(--aether-log-bg);
   color: var(--aether-log-text);
+  box-shadow: var(--aether-subpanel-shadow);
   font-family: var(--aether-font-mono);
   font-size: 11.5px;
-  line-height: 1.75;
-  max-height: 200px;
+  line-height: 1.9;
   overflow-y: auto;
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.aether-log.tall {
+  height: 236px;
+  min-height: 236px;
+  max-height: 320px;
+}
+.aether-log:empty::before {
+  content: "暂无运行日志";
+  opacity: .48;
+  font-family: var(--aether-font-ui);
+}
+.aether-log .aether-log-row {
+  padding: 1px 0;
+  line-height: 1.75;
 }
 
-/* ---------- Floating Toasts ---------- */
+/* ---------- Floating Toasts (iOS top-down banner by default) ---------- */
 .aether-toasts {
   position: fixed;
-  bottom: 30px;
+  top: 18px;
+  bottom: auto;
   left: 50%;
-  transform:translateX(-50%);
-  align-items:center;
+  transform: translateX(-50%);
+  align-items: center;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   gap: 7px;
   max-width: min(460px, calc(100vw - 40px));
   pointer-events: none;
-  z-index: 5;
+  z-index: 35;
+}
+.aether-toasts[data-toast-placement="bottom"] {
+  top: auto;
+  bottom: 30px;
+  flex-direction: column;
+}
+.aether-console > .aether-toasts {
+  position: absolute;
+  top: calc(var(--aether-topbar-height, 64px) + 10px);
+  bottom: auto;
+  left: var(--aether-rail-offset, 68px);
+  right: 0;
+  transform: none;
+  max-width: none;
+  padding-inline: 14px;
+  align-items: center;
+}
+.aether-console.portrait > .aether-toasts {
+  left: 0;
 }
 
 .aether-toast {
@@ -667,11 +706,16 @@
   font-size: 12.5px;
   font-weight: 550;
   line-height: 1.5;
+  max-width: min(420px, 100%);
   box-shadow: var(--aether-rail-flyout-shadow);
   opacity: 0;
-  transform: translateY(8px) scale(.96);
-  transition: opacity 200ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+  transform: translateY(-18px) scale(.94);
+  transition: opacity 220ms cubic-bezier(.22, 1, .36, 1),
+    transform 340ms cubic-bezier(.18, 1.18, .32, 1);
   pointer-events: auto;
+}
+.aether-toasts[data-toast-placement="bottom"] .aether-toast {
+  transform: translateY(8px) scale(.96);
 }
 
 .aether-toast.in {
@@ -795,6 +839,7 @@
 .aether-calendar-result { margin-top:10px; color:var(--aether-muted); font-size:12px; text-align:center; }
 .aether-calendar-day:focus-visible,.aether-calendar-nav:focus-visible { outline:2px solid var(--aether-accent); outline-offset:-2px; }
 @media(max-width:460px){.aether-calendar-body{flex-direction:column;}}
+.aether-calendar-panel[data-layout="stack"] .aether-calendar-body { flex-direction:column; }
 .aether-console.portrait .aether-calendar-panel:not([popover]) .aether-calendar-body { flex-direction:column; }
 .aether-calendar-panel.is-popup:not([popover]) { position:fixed; z-index:100; max-height:calc(100dvh - 16px); overflow:auto; }
 .aether-calendar-panel.is-popup {
@@ -935,7 +980,7 @@
 
 .aether-stepper .aether-input,.aether-search-box .aether-input {flex:1;min-width:60px;width:auto;}
 
-/* Page-scoped overlays sit outside the scrolling stage (Laike Console bottom-row dock parity). */
+/* Page-scoped overlays sit outside the scrolling stage. */
 .aether-auto-dock { position:absolute;left:22px;right:22px;bottom:16px;width:auto;max-height:calc(100% - 40px);overflow:hidden;z-index:24;box-sizing:border-box; }
 .aether-stage-wrap:has(.aether-to-top.visible) .aether-auto-dock { right:108px; }
 .aether-stage-wrap:has(.aether-floating-actions:not([hidden])) .aether-auto-dock { right:164px; }
@@ -1584,4 +1629,130 @@ dialog.aether-aura-dialog[open]::backdrop {
   .aether-aura-dialog-spinner { animation: none !important; }
   dialog.aether-aura-dialog,
   dialog.aether-aura-dialog::backdrop { transition: none !important; }
+}
+
+/* ---------- Fold 3D Shadow Anti-Clipping ---------- */
+.aether-console [data-aether-fold="1"],
+.aether-console details::details-content {
+  overflow: clip;
+  overflow-clip-margin: 18px;
+}
+
+/* ---------- Shared Page Grid, Module Header, Overview & Dialog Primitives ---------- */
+.aether-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--aether-section-gap, 14px);
+}
+.aether-span-12 { grid-column: span 12; }
+.aether-span-6 { grid-column: span 6; }
+.aether-span-4 { grid-column: span 4; }
+.aether-span-3 { grid-column: span 3; }
+.aether-console[data-layout="medium"] .aether-span-4,
+.aether-console[data-layout="medium"] .aether-span-3 { grid-column: span 6; }
+.aether-console.portrait :is(.aether-span-6, .aether-span-4, .aether-span-3) { grid-column: span 12; }
+
+.aether-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.aether-page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.aether-ver-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--aether-accent);
+  background: var(--aether-accent-soft);
+}
+
+.aether-overview-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.aether-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.aether-console[data-layout="medium"] .aether-overview-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.aether-console.portrait .aether-overview-stats { grid-template-columns: minmax(0, 1fr); }
+.aether-overview-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--aether-recessed-bg);
+  box-shadow: var(--aether-recessed-shadow);
+}
+.aether-overview-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--aether-section-gap, 14px);
+}
+.aether-console.portrait .aether-overview-bottom { grid-template-columns: minmax(0, 1fr); }
+
+.aether-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: var(--aether-accent-soft);
+  color: var(--aether-accent);
+}
+.aether-banner[data-tone="done"] { background: var(--aether-success-soft); color: var(--aether-success-ink, var(--aether-success)); }
+.aether-banner[data-tone="warn"] { background: var(--aether-warn-soft); color: var(--aether-warn-ink, var(--aether-warn)); }
+.aether-banner[data-tone="danger"] { background: var(--aether-danger-soft); color: var(--aether-danger); }
+
+.aether-kv-list { display: grid; gap: 8px; }
+.aether-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+.aether-kv-row span { color: var(--aether-muted); }
+.aether-kv-row code {
+  font-family: var(--aether-font-mono);
+  font-size: 11.5px;
+  color: var(--aether-text);
+}
+
+.aether-dialog-inner {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px;
+  color: var(--aether-text);
+}
+.aether-dialog-form { display: grid; gap: 10px; }
+.aether-dialog-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--aether-muted-2);
+}
+.aether-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
 }

@@ -1,4 +1,4 @@
-/*! Aether UI v2.2.22 | theme: amber | MIT License | Author: Danny Liang */
+/*! Aether UI v2.3.1 | theme: amber | MIT License | Author: Danny Liang */
 
 
 // --- src/motion/spring.js ---
@@ -225,6 +225,107 @@ function animateReorder(container, mutateFn, { duration = 300, easing = "cubic-b
   }
 }
 
+// --- src/motion/text-selection.js ---
+/**
+ * Aether UI · Smooth Horizontal Drag-to-Select for Overflowing Text Inputs
+ *
+ * Uses Canvas text measurement and Intl.Segmenter to bound horizontal selection
+ * scroll speed (8–480 px/s) independent of display refresh rate.
+ */
+function installSlowTextSelection(root) {
+  if (!root || typeof root.addEventListener !== 'function' || typeof document === 'undefined') return () => {};
+  const abort = new AbortController();
+  const signal = abort.signal;
+  let drag = null, frame = 0;
+  const ctx = document.createElement('canvas').getContext?.('2d');
+  if (!ctx) return () => {};
+
+  function stop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    drag = null;
+  }
+
+  function nearest(positions, target) {
+    let lo = 0, hi = positions.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (target > (positions[mid] + positions[mid + 1]) / 2) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function update(time) {
+    if (!drag) return;
+    const { input, anchor, positions, offsets, left, right } = drag;
+    if (!input.isConnected || input.value !== drag.value) { stop(); return; }
+    const edge = drag.x > right ? drag.x - right : drag.x < left ? drag.x - left : 0;
+    const elapsed = Math.min(32, Math.max(0, time - drag.time));
+    drag.time = time;
+    const limit = Math.max(0, input.scrollWidth - input.clientWidth);
+    drag.scroll = Math.max(0, Math.min(limit, drag.scroll +
+      (edge ? Math.sign(edge) * (8 + 472 * Math.pow(Math.min(1, Math.abs(edge) / 100), 1.6)) * elapsed / 1000 : 0)));
+    const target = Math.max(0, Math.min(right - left, drag.x - left)) + drag.scroll;
+    const end = offsets[nearest(positions, target)];
+    if (input.selectionStart !== Math.min(anchor, end) || input.selectionEnd !== Math.max(anchor, end)) {
+      input.setSelectionRange(Math.min(anchor, end), Math.max(anchor, end), end < anchor ? 'backward' : 'forward');
+    }
+    input.scrollLeft = drag.scroll;
+    if (((edge > 0 && drag.scroll < limit) || (edge < 0 && drag.scroll > 0)) && !frame) {
+      frame = requestAnimationFrame((t) => { frame = 0; update(t); });
+    }
+  }
+
+  root.addEventListener('mousedown', (event) => {
+    const input = event.target;
+    if (event.button !== 0 || event.detail !== 1 || event.shiftKey || event.altKey ||
+        event.metaKey || event.ctrlKey || !(input instanceof HTMLInputElement) ||
+        !['text', 'search', 'url', 'tel'].includes(input.type) || input.disabled ||
+        input.scrollWidth <= input.clientWidth + 1 || input.selectionStart === null) return;
+    const css = getComputedStyle(input);
+    if (css.direction !== 'ltr' || !['start', 'left'].includes(css.textAlign)) return;
+    stop();
+    const box = input.getBoundingClientRect();
+    const left = box.left + input.clientLeft + (parseFloat(css.paddingLeft) || 0);
+    const right = box.left + input.clientLeft + input.clientWidth - (parseFloat(css.paddingRight) || 0);
+    if (right <= left) return;
+    ctx.font = css.font || [css.fontStyle, css.fontWeight, css.fontSize, css.fontFamily].join(' ');
+    if ('letterSpacing' in ctx) ctx.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const value = input.value;
+    const offsets = [0];
+    if (typeof Intl.Segmenter === 'function') {
+      for (const part of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(value)) {
+        offsets.push(part.index + part.segment.length);
+      }
+    } else {
+      for (const char of value) offsets.push(offsets[offsets.length - 1] + char.length);
+    }
+    const positions = offsets.map((offset) => ctx.measureText(value.slice(0, offset)).width);
+    const scroll = input.scrollLeft, x = event.clientX;
+    const anchor = offsets[nearest(positions, Math.max(0, Math.min(right - left, x - left)) + scroll)];
+    event.preventDefault();
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(anchor, anchor);
+    input.scrollLeft = scroll;
+    drag = { input, value, anchor, positions, offsets, left, right, x, scroll, time: performance.now() };
+  }, { capture: true, signal });
+
+  window.addEventListener('mousemove', (event) => {
+    if (!drag) return;
+    if (!(event.buttons & 1)) { stop(); return; }
+    if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    drag.x = event.clientX;
+    update(performance.now());
+  }, { capture: true, signal });
+
+  window.addEventListener('mouseup', stop, { capture: true, signal });
+  window.addEventListener('blur', stop, { signal });
+  root.addEventListener('focusout', stop, { signal });
+
+  return () => { stop(); abort.abort(); };
+}
+
 // --- src/shell/scroll-ratio.js ---
 /** Synchronize relative scroll position without feedback writes below one pixel. */
 function syncScrollRatio(from,to){
@@ -234,6 +335,328 @@ function syncScrollRatio(from,to){
   const top=ratio*Math.max(0,to.scrollHeight-to.clientHeight);
   if(Math.abs(to.scrollTop-top)>1)to.scrollTop=top;
 }
+
+const AetherDepth = (() => {
+// --- src/motion/depth.js ---
+/**
+ * Aether Depth · Dual-Axis Spatial Depth Page Transitions
+ *
+ * - Horizontal (`axis: 'x'`, default): global module paging; travel is 28% of stage width clamped to [72px, 260px].
+ * - Vertical (`axis: 'y'`): in-module mode switch (e.g. batch <-> single); travel is 24% of stage height clamped to [64px, 220px].
+ * Entrance scales from 0.68 -> 1.0, exit recedes to 0.59 with 47% exit duration, clipped strictly inside the rounded stage.
+ */
+
+const DEPTH_TURN_SPEEDS = Object.freeze({
+  fast: 480,
+  standard: 720,
+  relaxed: 960,
+  slow: 1320
+});
+
+function computeDepthTravel(viewportWidth = 720) {
+  return Math.round(Math.min(260, Math.max(72, viewportWidth * 0.28)));
+}
+
+function computeDepthTravelY(viewportHeight = 640) {
+  return Math.round(Math.min(220, Math.max(64, viewportHeight * 0.24)));
+}
+
+const activeExitAnims = new WeakMap();
+const activeHandoffs = new WeakMap();
+
+function clearDepthHandoff(stageEl) {
+  const handoff = activeHandoffs.get(stageEl);
+  if (!handoff) return;
+  activeHandoffs.delete(stageEl);
+  handoff.enter.onfinish = handoff.enter.oncancel = null;
+  handoff.enter.cancel();
+  if (handoff.leave) {
+    handoff.leave.onfinish = null;
+    handoff.leave.cancel();
+  }
+  handoff.clip?.remove();
+  stageEl.classList?.remove('aether-depth-motion', 'module-depth-motion');
+  stageEl.closest?.(".aether-console, .console")?.classList.remove("aether-page-exchanging", "module-exchanging");
+}
+
+function animateDepthTransition(stageEl, nextNode, { direction = 1, duration = 480, axis = 'x' } = {}) {
+  if (!stageEl) return;
+  const existingHandoff = activeHandoffs.get(stageEl);
+  const prevAnimated = existingHandoff?.page;
+  const pose = prevAnimated && prevAnimated.isConnected ? getComputedStyle(prevAnimated) : null;
+  const startTransform = pose?.transform && pose.transform !== 'none' ? pose.transform : 'translate3d(0, 0, 0) scale(1)';
+  const startOpacity = pose ? Number(pose.opacity) : 1;
+  clearDepthHandoff(stageEl);
+
+  const reduced = typeof window !== 'undefined' &&
+    (document.hidden || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
+  for (const stale of [...stageEl.querySelectorAll('[data-aether-exiting]')]) {
+    activeExitAnims.get(stale)?.cancel();
+    activeExitAnims.delete(stale);
+    stale.remove();
+  }
+
+  const previous = stageEl.lastElementChild;
+  for (const child of [...stageEl.children]) {
+    if (child !== previous) child.remove();
+  }
+
+  if (reduced || !previous || typeof nextNode.animate !== 'function') {
+    stageEl.replaceChildren(nextNode);
+    return;
+  }
+
+  const stageW = stageEl.clientWidth || 640;
+  const stageH = stageEl.clientHeight || 520;
+  const easing = 'cubic-bezier(.24, .10, .30, 1)';
+  const exitEasing = 'cubic-bezier(.22,.61,.36,1)';
+  const origin = `50% ${Math.round(stageH / 2)}px`;
+  let arrival, exit;
+  if (axis === 'y') {
+    const travelY = computeDepthTravelY(stageH);
+    const enterY = direction >= 0 ? travelY : -travelY;
+    arrival = `translate3d(0, ${enterY}px, 0) scale(0.68)`;
+    exit = `translate3d(0, ${-enterY * 0.85}px, 0) scale(0.59)`;
+  } else {
+    const travelX = computeDepthTravel(stageW);
+    const enterX = direction >= 0 ? travelX : -travelX;
+    arrival = `translate3d(${enterX}px, 0, 0) scale(0.68)`;
+    exit = `translate3d(${-enterX * 0.85}px, 0, 0) scale(0.59)`;
+  }
+
+  // When stageEl is mounted in a container (e.g. .aether-stage-wrap), move the outgoing page
+  // into a sibling clip layer and animate inner page layers so motion never spills outside the rounded stage.
+  if (stageEl.parentElement && typeof stageEl.before === 'function') {
+    const css = getComputedStyle(stageEl);
+    const px = (k) => parseFloat(css[k]) || 0;
+    const clip = document.createElement('div');
+    const body = document.createElement('div');
+    clip.className = 'aether-handoff-clip';
+    body.className = 'aether-handoff-body';
+    clip.inert = true;
+    clip.setAttribute('aria-hidden', 'true');
+    Object.assign(clip.style, {
+      left: `${stageEl.offsetLeft}px`,
+      top: `${stageEl.offsetTop}px`,
+      width: `${stageW}px`,
+      height: `${stageH}px`
+    });
+    Object.assign(body.style, {
+      left: `${px('paddingLeft') - stageEl.scrollLeft}px`,
+      top: `${px('paddingTop') - stageEl.scrollTop}px`,
+      width: `${Math.max(0, stageW - px('paddingLeft') - px('paddingRight'))}px`
+    });
+    body.append(previous);
+    clip.append(body);
+    stageEl.before(clip);
+    stageEl.replaceChildren(nextNode);
+
+    stageEl.classList.add('aether-depth-motion', 'module-depth-motion');
+    stageEl.closest?.('.aether-console, .console')?.classList.add('aether-page-exchanging', 'module-exchanging');
+    const leave = body.animate([
+      { transform: startTransform, opacity: startOpacity, transformOrigin: origin },
+      { transform: exit, opacity: 0, transformOrigin: origin }
+    ], { duration: Math.round(duration * 0.47), easing: exitEasing, fill: 'both' });
+
+    const enter = nextNode.animate([
+      { transform: arrival, opacity: 0.9, transformOrigin: origin },
+      { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, transformOrigin: origin }
+    ], { duration, easing, fill: 'both' });
+
+    const handoff = { page: nextNode, clip, enter, leave };
+    activeHandoffs.set(stageEl, handoff);
+    leave.onfinish = () => {
+      if (activeHandoffs.get(stageEl) !== handoff) return;
+      clip.remove();
+      leave.cancel();
+      handoff.clip = handoff.leave = null;
+    };
+    enter.onfinish = enter.oncancel = () => {
+      if (activeHandoffs.get(stageEl) === handoff) clearDepthHandoff(stageEl);
+    };
+    return;
+  }
+
+  previous.setAttribute('data-aether-exiting', 'true');
+  previous.setAttribute('aria-hidden', 'true');
+  previous.inert = true;
+  previous.style.position = 'absolute';
+  previous.style.inset = '0';
+  previous.style.padding = 'inherit';
+  previous.style.pointerEvents = 'none';
+
+  stageEl.append(nextNode);
+
+  const exitAnim = previous.animate([
+    { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, transformOrigin: origin },
+    { transform: exit, opacity: 0, transformOrigin: origin }
+  ], { duration: Math.round(duration * 0.47), easing: exitEasing, fill: 'forwards' });
+
+  activeExitAnims.set(previous, exitAnim);
+  const cleanup = () => {
+    activeExitAnims.delete(previous);
+    previous.remove();
+  };
+  exitAnim.finished.then(cleanup, cleanup);
+
+  nextNode.animate([
+    { transform: arrival, opacity: 0.9, transformOrigin: origin },
+    { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, transformOrigin: origin }
+  ], { duration, easing });
+}
+return {DEPTH_TURN_SPEEDS, computeDepthTravel, computeDepthTravelY, clearDepthHandoff, animateDepthTransition};
+})();
+
+const AetherResponsive = (() => {
+// --- src/motion/responsive.js ---
+/**
+ * Aether Adaptive & Conditional Motion
+ *
+ * Breakpoint FLIP transitions, list reorder, and accordion choreography:
+ * - Responsive FLIP transition across large / medium / small layout breakpoints (280ms)
+ * - FLIP list / grid reorder animation
+ * - Smooth <details class="aether-details"> expand/collapse motion
+ */
+
+const responsiveAnimations = new WeakMap();
+
+const DEFAULT_PARTICIPANTS = [
+  '.aether-topbar .aether-menu-toggle',
+  '.aether-topbar .aether-pill',
+  '.aether-topbar .aether-crumb',
+  '.aether-topbar .aether-page-state',
+  '.aether-topbar .aether-subtitle',
+  '.aether-topbar .aether-shortcuts',
+  '.aether-topbar .aether-top-controls',
+  '.aether-page-head > *',
+  '.aether-grid > *',
+  '.aether-row > *',
+  '.aether-field-grid > *',
+  '.aether-form-row > *',
+  '.aether-stat-chips > *',
+  '.aether-actions > *',
+  '.aether-card',
+  '[data-aether-flip]'
+].join(',');
+
+const EXIT_TEXT_SELECTOR = '.aether-page-state,.aether-subtitle,[data-aether-exit-text]';
+
+function captureResponsiveMotion(consoleEl, currentLayout, nextLayout, { open = true, minimized = false, allowSameLayout = false } = {}) {
+  if (!consoleEl || !currentLayout || (!allowSameLayout && currentLayout === nextLayout) || minimized || !open) return null;
+  if (typeof consoleEl.animate !== 'function') return null;
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return null;
+
+  const frame = consoleEl.getBoundingClientRect();
+  const items = new Map();
+  for (const node of consoleEl.querySelectorAll(DEFAULT_PARTICIPANTS)) {
+    if (items.size >= 96) break;
+    const rect = node.getBoundingClientRect();
+    if (rect.height && (rect.bottom < frame.top || rect.top > frame.bottom)) continue;
+    items.set(node, {
+      x: rect.left - frame.left,
+      y: rect.top - frame.top,
+      visible: Boolean(rect.width && rect.height),
+      width: rect.width,
+      height: rect.height,
+      exitText: node.matches?.(EXIT_TEXT_SELECTOR) ? node.textContent : null
+    });
+  }
+  return items;
+}
+
+function finishResponsiveMotion(consoleEl, items) {
+  if (!consoleEl || !items || !items.size) return;
+  const frame = consoleEl.getBoundingClientRect();
+  const pending = [];
+
+  for (const node of items.keys()) responsiveAnimations.get(node)?.cancel();
+
+  for (const [node, before] of items) {
+    if (!node.isConnected) continue;
+    const rect = node.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+      // Only decorative text gets an exit layer; never duplicate live controls.
+      if (before.visible && before.exitText?.trim() && typeof document !== 'undefined') {
+        const ghost = document.createElement('span');
+        ghost.className = 'aether-responsive-exit-text';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.textContent = before.exitText;
+        Object.assign(ghost.style, {
+          left: `${before.x}px`,
+          top: `${before.y}px`,
+          width: `${before.width}px`,
+          height: `${before.height}px`
+        });
+        consoleEl.append(ghost);
+        const fade = ghost.animate?.(
+          [{ opacity: 0.8, translate: '0 0' }, { opacity: 0, translate: '0 -4px' }],
+          { duration: 160, easing: 'ease-out' }
+        );
+        if (fade) fade.onfinish = fade.oncancel = () => ghost.remove();
+        setTimeout(() => ghost.remove(), 200);
+      }
+      continue;
+    }
+    if (rect.bottom < frame.top || rect.top > frame.bottom) continue;
+    const dx = before.x - (rect.left - frame.left);
+    const dy = before.y - (rect.top - frame.top);
+    if (before.visible && Math.abs(dx) < 3 && Math.abs(dy) < 3) continue;
+    if (pending.some((item) => item.node.contains(node))) continue;
+    pending.push({ node, before, dx, dy });
+  }
+
+  for (const { node, before, dx, dy } of pending) {
+    const anim = node.animate([
+      {
+        translate: before.visible
+          ? `${Math.max(-100, Math.min(100, dx))}px ${Math.max(-90, Math.min(90, dy))}px`
+          : '0 6px',
+        ...(before.visible ? {} : {opacity: 0})
+      },
+      { translate: '0 0', ...(before.visible ? {} : {opacity: Number(getComputedStyle(node).opacity)}) }
+    ], { duration: 280, easing: 'cubic-bezier(.22, .8, .25, 1)' });
+    responsiveAnimations.set(node, anim);
+  }
+}
+
+function installDetailsMotion(root) {
+  if (!root) return () => {};
+  const supportsNative = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' &&
+    CSS.supports('interpolate-size: allow-keywords') &&
+    CSS.supports('selector(details::details-content)');
+  if (supportsNative) return () => {};
+  const active = new Map();
+
+  const onClick = (e) => {
+    const summary = e.target?.closest?.('details.aether-details > summary');
+    if (!summary) return;
+    const details = summary.parentElement;
+    const body = summary.nextElementSibling;
+    if (!details || !body || typeof body.animate !== 'function') return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    e.preventDefault();
+    const previous=active.get(details);
+    const isOpen=previous ? !previous.target : !details.open;
+    const from=details.getBoundingClientRect().height;
+    if(previous){previous.anim.onfinish=null;previous.anim.cancel();}
+    details.open=isOpen;
+    const to=details.getBoundingClientRect().height;
+    details.open=true;
+    const timing={duration:360,easing:'cubic-bezier(.25,.65,.25,1)',fill:'both'};
+    const anim=details.animate([{height:from+'px',overflow:'hidden'},{height:to+'px',overflow:'hidden'}],timing);
+    const entry={anim,target:isOpen};active.set(details,entry);
+    anim.onfinish=()=>{if(active.get(details)!==entry)return;details.open=isOpen;active.delete(details);anim.cancel();};
+
+
+  };
+
+  root.addEventListener('click', onClick);
+  return () => {root.removeEventListener('click',onClick);for(const [details,{anim,target}] of active){anim.onfinish=null;anim.cancel();details.open=target;}active.clear();};
+}
+return {captureResponsiveMotion, finishResponsiveMotion, animateReorder, installDetailsMotion};
+})();
 
 const AetherGeometry = (() => {
 // --- src/shell/geometry.js ---
@@ -766,30 +1189,52 @@ const AETHER_ICONS = {
   restore: '<rect x="7" y="7" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/>',
   drag: '<circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="17" r="1"/><circle cx="15" cy="17" r="1"/>',
   bolt: '<path d="M13 2.5 4.8 13h6.4L10.5 21.5 19.2 11h-6.4Z"/>',
-  marketing: '<path d="m3 11 14-5v12L3 13v-2Z"/><path d="M17 9.5a3.2 3.2 0 0 1 0 5"/><path d="M7.2 13.8 8.6 19a1.4 1.4 0 0 0 1.35 1h1.15a1.2 1.2 0 0 0 1.15-1.5L11 14.2"/>',
+  calendar: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"/>',
   calendarCheck: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M7 14h4m-4 3h3m3-2 1.8 1.8 3-3"/>',
   logo: '<rect x="2.75" y="3.75" width="18.5" height="16.5" rx="4.2"/><path d="M3.2 8.8h17.6"/><circle cx="6.4" cy="6.3" r=".8" fill="currentColor" stroke="none"/><circle cx="9.2" cy="6.3" r=".8" fill="currentColor" stroke="none"/><path d="M7.5 12v5M12 11.4v5.6M16.5 12.8v4.2"/><circle cx="7.5" cy="14" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/><circle cx="16.5" cy="13.3" r="1.35" fill="currentColor" stroke="none"/>',
-  package: '<path d="M21 8.2 12 3 3 8.2v7.6L12 21l9-5.2V8.2Z"/><path d="m3.4 8.4 8.6 5 8.6-5"/><path d="M12 13.4V21"/><path d="m7.6 5.6 8.8 5"/>',
   text: '<path d="M5 6.4h14"/><path d="M12 6.4v13"/><path d="M8.4 19.4h7.2"/>',
   image: '<rect x="3.2" y="4.4" width="17.6" height="15.2" rx="3.2"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="m4.6 17 4.5-4.6 3.3 3.2 2.7-2.8 4.3 4.2"/>',
   note: '<path d="M6 3.6h9.2L19 7.4v13H6Z"/><path d="M15 3.8v4h4"/><path d="M9 11.4h6M9 15h6M9 18.2h4"/>',
-  reservationRule: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M7 14h4m-4 3h3m3-2 1.8 1.8 3-3"/>',
-  refund: '<path d="M4 8.4h11.4a4.4 4.4 0 0 1 0 8.8H9"/><path d="m7.6 4.8-3.7 3.7 3.7 3.6"/><path d="M14.6 15.2l3.4 3.4 3.4-3.4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  endSale: '<circle cx="12" cy="12" r="8.4"/><rect x="8.6" y="8.6" width="6.8" height="6.8" rx="0.9"/>',
   stop: '<rect x="6.4" y="6.4" width="11.2" height="11.2" rx="2"/>',
-  modeSwap: '<path d="M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5"/>',
   arrow: '<path d="M5 12h13"/><path d="m13.4 6.6 5.4 5.4-5.4 5.4"/>',
-  batchOps: '<rect x="7" y="3.5" width="13" height="13" rx="2"/><path d="M16 20.5H6a2 2 0 0 1-2-2v-10M10 8h7m-7 4h5"/>',
-  singleOps: '<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/>',
-  room: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 15h18"/><path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>'
+  user: '<circle cx="12" cy="8.5" r="3.6"/><path d="M5.2 19.4c1.3-3.4 4-5.1 6.8-5.1s5.5 1.7 6.8 5.1"/>',
+  eye: '<path d="M2.6 12s3.5-6 9.4-6 9.4 6 9.4 6-3.5 6-9.4 6-9.4-6-9.4-6Z"/><circle cx="12" cy="12" r="2.6"/>',
+  eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c5.9 0 9.4 6 9.4 6a16.8 16.8 0 0 1-3.1 3.8"/><path d="M6.4 6.6A16.5 16.5 0 0 0 2.6 12s3.5 6 9.4 6c1.5 0 2.9-.3 4.1-.9"/>'
 };
+
+/** Register host-specific or domain icons into the shared icon registry. */
+function registerIcons(map) {
+  if (!map || typeof map !== 'object') return AETHER_ICONS;
+  for (const [name, svgBody] of Object.entries(map)) {
+    if (name && typeof svgBody === 'string') AETHER_ICONS[name] = svgBody;
+  }
+  return AETHER_ICONS;
+}
+
+let scopedSvgSeq = 0;
+
+/** Rewrite SVG <defs> ids and url(#...) / href="#..." references to prevent multi-instance collisions. */
+function scopeSvgIds(svg, prefix = 'aether-svg') {
+  if (typeof svg !== 'string' || !svg.includes('id=')) return String(svg ?? '');
+  const seq = ++scopedSvgSeq;
+  const ids = new Map();
+  const tagged = svg.replace(/\bid="([^"]+)"/g, (match, id) => {
+    const next = `${prefix}-${seq}-${id}`;
+    ids.set(id, next);
+    return `id="${next}"`;
+  });
+  if (!ids.size) return tagged;
+  return tagged
+    .replace(/url\(#([^)]+)\)/g, (match, id) => (ids.has(id) ? `url(#${ids.get(id)})` : match))
+    .replace(/(\b(?:xlink:)?href=")#([^"]+)"/g, (match, attr, id) => (ids.has(id) ? `${attr}#${ids.get(id)}"` : match));
+}
 
 function icon(name, cls = '') {
   const body = AETHER_ICONS[name] || AETHER_ICONS.spark;
   return `<svg class="aether-ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
-return {AETHER_ICONS, icon};
+return {AETHER_ICONS, registerIcons, scopeSvgIds, icon};
 })();
 
 const AetherScrollbar = (() => {
@@ -1110,8 +1555,9 @@ function renderDockedShell({
     `          <stop offset="${offsets[index]}%" stop-color="${color}"></stop>`).join('\n');
   const islandStops = stops(islandGradient, [0, 50, 100]);
   const ballStops = stops(ballGradient, [0, 38, 72, 100]);
+  const themeLabel = themeId ? `Aether / ${themeId.charAt(0).toUpperCase()}${themeId.slice(1)}` : 'Aether UI';
   const shortcutsHtml = shortcuts.map(({ id, label, title, ariaLabel }) =>
-    `          <button class="aether-win-btn merchant-shortcut" id="${id}" type="button" title="${title}"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}>${label}</button>`).join('\n');
+    `          <button class="aether-win-btn aether-topbar-shortcut" id="${id}" type="button" title="${title}"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}>${label}</button>`).join('\n');
   return `
   <div class="island-aura" id="islandAura" hidden aria-hidden="true">
     <div class="island-aura-halo"><div class="island-aura-rotor"><div class="island-aura-spinner"></div></div></div>
@@ -1130,7 +1576,7 @@ function renderDockedShell({
       <nav class="nav" id="nav"></nav>
       <div class="rail-foot">
         <div class="rail-status"><span class="dot-live"></span><span>${statusText}</span></div>
-        <div class="rail-credit">Built by <b>${author}</b><br>Aether / Iris · v${version}</div>
+        <div class="rail-credit">Built by <b>${author}</b><br>${brand.credit || `${themeLabel} · v${version}`}</div>
       </div>
     </aside>
     <header class="topbar" id="topbar">
@@ -2545,19 +2991,25 @@ function trackAnchoredPopup(container,trigger,panel,position,close,signal){
   window.visualViewport?.addEventListener('resize',schedule,{signal});
   signal.addEventListener('abort',()=>{cancelAnimationFrame(frame);popupRootBindings.delete(panel);},{once:true});
 }
-/** Aether calendar: Alpha22-style Monday-first, two-month range and popup. */
-function createDateRangePicker(container,{start='',end='',single=false,popup=false,min='',max='',onChange=()=>{}}={}){
+function todayInTimeZone(timeZone){
+  const opts={year:'numeric',month:'2-digit',day:'2-digit'};
+  if(timeZone)opts.timeZone=timeZone;
+  try{return new Intl.DateTimeFormat('sv-SE',opts).format(new Date());}
+  catch{return new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+}
+/** Aether calendar: Monday-first single-month and two-month range picker (inline or popup). */
+function createDateRangePicker(container,{start='',end='',single=false,popup=false,min='',max='',timeZone='',onChange=()=>{}}={}){
   const abort=new AbortController(),signal=abort.signal;
   const panel=document.createElement('div'),header=document.createElement('div'),body=document.createElement('div'),result=document.createElement('div');
   const trigger=document.createElement('button');
   container.classList.add('aether-calendar');
-  panel.className='aether-calendar-panel';header.className='aether-calendar-head';body.className='aether-calendar-body';result.className='aether-calendar-result';
-  trigger.type='button';trigger.className='aether-input aether-calendar-trigger';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
+  panel.className='aether-calendar-panel';panel.dataset.aetherNoSpring='1';header.className='aether-calendar-head';body.className='aether-calendar-body';result.className='aether-calendar-result';
+  trigger.type='button';trigger.className='aether-input aether-calendar-trigger';trigger.dataset.aetherNoSpring='1';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
   panel.append(header,body,result);
   const parse=day=>new Date(day+'T00:00:00Z'),iso=d=>d.toISOString().slice(0,10);
   const shift=(day,n)=>iso(new Date(parse(day).getTime()+n*86400000));
   const monthAt=(day,n=0)=>{const d=parse(day);return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)));};
-  const today=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today=todayInTimeZone(timeZone);
   let cursor=monthAt(start||min||today),first='',closeTimer,sideContent=null;
   container.replaceChildren();
   const label=day=>day.slice(0,4)+'年 '+Number(day.slice(5,7))+'月';
@@ -2577,7 +3029,12 @@ function createDateRangePicker(container,{start='',end='',single=false,popup=fal
     }
   }
   function close(){clearTimeout(closeTimer);first='';if(!popup){paint();return;}if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
-  function position(){if(popup)positionAnchoredPopup(trigger,panel,single?300:530);}
+  function position(){
+    if(!popup)return;
+    const width=Math.min(single?300:530,Math.max(1,window.innerWidth-16));
+    panel.dataset.layout=!single&&width<420?'stack':'dual';
+    positionAnchoredPopup(trigger,panel,single?300:530);
+  }
   function choose(day){if(!single&&!first){first=day;paint(day);return;}[start,end]=single?[day,day]:[first,day].sort();first='';display();paint();if(popup){close();trigger.focus();}onChange({start,end});}
   function draw(){
     header.replaceChildren();body.replaceChildren();
@@ -2618,31 +3075,59 @@ function createDateRangePicker(container,{start='',end='',single=false,popup=fal
   display();draw();
   return {get value(){return {start,end};},get pending(){return !!first;},setSideContent,open,close,restore(value){start=value.start||'';end=value.end||'';first='';cursor=monthAt(start||min||today);display();draw();},destroy(){close();abort.abort();container.replaceChildren();}};
 }
-/** Shared clock, one trigger and one three-column panel (no native selects). */
-function createTimePicker(container,{value='00:00',seconds=value.split(':').length===3,inline=false,onChange=()=>{}}={}){
+/** Shared clock: one trigger and 2/3-column panel with optional minuteStep and min/max bounds. */
+function createTimePicker(container,{value='00:00',seconds=value.split(':').length===3,inline=false,minuteStep=1,minTime='',maxTime='',onChange=()=>{}}={}){
   const abort=new AbortController(), signal=abort.signal;
-  const normalize=v=>[23,59,59].slice(0,seconds?3:2).map((max,i)=>String(Math.max(0,Math.min(max,Math.trunc(Number(String(v).split(':')[i]))||0))).padStart(2,'0')).join(':');
+  const step=Number.isInteger(minuteStep)&&minuteStep>=1&&minuteStep<=60?minuteStep:1;
+  const toSecs=t=>{if(!t)return null;const p=String(t).split(':').map(n=>Number(n));if(p.some(n=>!Number.isFinite(n)))return null;return Math.max(0,Math.min(86399,(p[0]||0)*3600+(p[1]||0)*60+(p[2]||0)));};
+  const normalize=v=>[23,59,59].slice(0,seconds?3:2).map((max,i)=>{
+    let n=Math.max(0,Math.min(max,Math.trunc(Number(String(v).split(':')[i]))||0));
+    if(i===1&&step>1)n=Math.floor(n/step)*step;
+    return String(n).padStart(2,'0');
+  }).join(':');
   value=normalize(value);
+  let minS=toSecs(minTime),maxS=toSecs(maxTime);
   container.classList.add('aether-clock');
   const trigger=document.createElement('button'),panel=document.createElement('div');
-  trigger.type='button';trigger.className='aether-input aether-clock-trigger';trigger.setAttribute('aria-haspopup','dialog');
-  panel.className='aether-calendar-panel aether-clock-panel'+(inline?'':' is-popup');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','选择时间');
+  trigger.type='button';trigger.className='aether-input aether-clock-trigger';trigger.dataset.aetherNoSpring='1';trigger.setAttribute('aria-haspopup','dialog');
+  panel.className='aether-calendar-panel aether-clock-panel'+(inline?'':' is-popup');panel.dataset.aetherNoSpring='1';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','选择时间');
   const topLayer=!inline&&typeof panel.showPopover==='function';if(topLayer)panel.popover='manual';
   const columns=document.createElement('div');columns.className='aether-clock-columns';
   const lists=[];
   for(const [i,max] of [23,59,59].slice(0,seconds?3:2).entries()){
     const col=document.createElement('div'),label=document.createElement('span'),list=document.createElement('div');
     label.textContent=['时','分','秒'][i];list.className='aether-clock-list';list.setAttribute('aria-label',label.textContent);
-    for(let n=0;n<=max;n++){const b=document.createElement('button');b.type='button';b.textContent=String(n).padStart(2,'0');b.onclick=()=>{const parts=value.split(':');parts[i]=b.textContent;value=parts.join(':');paint();onChange(value);};list.append(b);}
+    const inc=i===1?step:1;
+    for(let n=0;n<=max;n+=inc){const b=document.createElement('button');b.type='button';b.textContent=String(n).padStart(2,'0');b.dataset.unit=String(n);b.onclick=()=>{if(b.disabled)return;const parts=value.split(':');parts[i]=b.textContent;value=parts.join(':');paint();onChange(value);};list.append(b);}
     col.append(label,list);columns.append(col);lists.push(list);
   }
   const done=document.createElement('button');done.type='button';done.className='aether-btn sm primary';done.textContent='确定';done.onclick=()=>{close();trigger.focus();};
   panel.append(columns,done);container.replaceChildren(trigger,panel);
   if(inline){panel.classList.add("is-inline");container.replaceChildren(panel);panel.hidden=false;done.hidden=true;}
-  function paint(){trigger.textContent=value;lists.forEach((list,i)=>Array.from(list.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===value.split(':')[i]))));}
+  function paint(){
+    const parts=value.split(':').map(n=>Number(n)||0);
+    const [curH,curM]=parts;
+    trigger.textContent=value;
+    lists.forEach((list,i)=>Array.from(list.children).forEach(b=>{
+      const n=Number(b.dataset.unit);
+      b.setAttribute('aria-pressed',String(b.textContent===value.split(':')[i]));
+      let blocked=false;
+      if(minS!==null||maxS!==null){
+        if(i===0)blocked=(minS!==null&&n*3600+3599<minS)||(maxS!==null&&n*3600>maxS);
+        else if(i===1)blocked=(minS!==null&&curH*3600+n*60+59<minS)||(maxS!==null&&curH*3600+n*60>maxS);
+        else blocked=(minS!==null&&curH*3600+curM*60+n<minS)||(maxS!==null&&curH*3600+curM*60+n>maxS);
+      }
+      b.disabled=blocked;
+    }));
+  }
+  function setBounds(next={}){
+    if('minTime' in next)minS=toSecs(next.minTime);
+    if('maxTime' in next)maxS=toSecs(next.maxTime);
+    paint();
+  }
   function position(){if(!inline)positionAnchoredPopup(trigger,panel,seconds?288:230);}
   let closeTimer;
-  function open(){clearTimeout(closeTimer);if(!panel.hidden)return;if(!inline)previewPopupPlacement(trigger,panel,290);panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');position();lists.forEach(list=>{const active=list.querySelector('[aria-pressed="true"]');list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;});}
+  function open(){clearTimeout(closeTimer);if(!panel.hidden)return;if(!inline)previewPopupPlacement(trigger,panel,290);panel.hidden=false;if(topLayer)panel.showPopover();trigger.setAttribute('aria-expanded','true');position();lists.forEach(list=>{const active=list.querySelector('[aria-pressed="true"]');if(active)list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;});}
   function close(){clearTimeout(closeTimer);if(inline)return;if(topLayer&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;trigger.setAttribute('aria-expanded','false');}
   function scheduleClose(){clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!panel.hidden&&!panel.matches(':hover')&&!trigger.matches(':hover'))close();},260);}
   trigger.onclick=()=>panel.hidden?open():close();
@@ -2657,19 +3142,19 @@ function createTimePicker(container,{value='00:00',seconds=value.split(':').leng
   if(!inline)trackAnchoredPopup(container,trigger,panel,position,close,signal);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)close();},{signal});
   if(!inline)close();paint();
-  return {get value(){return value;},open,close,restore(v){value=normalize(v);paint();},destroy(){close();abort.abort();container.replaceChildren();}};
+  return {get value(){return value;},open,close,setBounds,restore(v){value=normalize(v);paint();},destroy(){close();abort.abort();container.replaceChildren();}};
 }
 /** Date and clock share one outer frame, reusing the individual pickers. */
-function createDateTimePicker(container,{date='',time='00:00:00',min='',max='',onChange=()=>{}}={}){
+function createDateTimePicker(container,{date='',time='00:00:00',seconds=true,minuteStep=1,min='',max='',minTime='',maxTime='',timeZone='',onChange=()=>{}}={}){
   container.classList.add('aether-datetime');
   const day=document.createElement('div'),clock=document.createElement('div');container.replaceChildren(day,clock);
   const emit=()=>onChange({date:calendar.value.start,time:picker.value});
-  const calendar=createDateRangePicker(day,{start:date,end:date,single:true,popup:true,min,max,onChange:emit});
-  const picker=createTimePicker(clock,{value:time,seconds:true,onChange:emit});
+  const calendar=createDateRangePicker(day,{start:date,end:date,single:true,popup:true,min,max,timeZone,onChange:emit});
+  const picker=createTimePicker(clock,{value:time,seconds,minuteStep,minTime,maxTime,onChange:emit});
   return {get value(){return {date:calendar.value.start,time:picker.value};},restore(v){calendar.restore({start:v.date,end:v.date});picker.restore(v.time);},destroy(){calendar.destroy();picker.destroy();container.replaceChildren();}};
 }
 /** One fused range popup, with a shared calendar and start/end clock panes. */
-function createDateTimeRangePicker(container,{startDate='',endDate='',startTime='',endTime='',seconds=true,min='',max='',onChange=()=>{}}={}){
+function createDateTimeRangePicker(container,{startDate='',endDate='',startTime='',endTime='',seconds=true,minuteStep=1,min='',max='',timeZone='',onChange=()=>{}}={}){
   const abort=new AbortController(),signal=abort.signal;
   const fallbackStart=seconds?'00:00:00':'00:00';
   const fallbackEnd=seconds?'23:59:59':'23:59';
@@ -2681,13 +3166,13 @@ function createDateTimeRangePicker(container,{startDate='',endDate='',startTime=
   let committed={startDate,endDate,startTime:normalizeTime(startTime,fallbackStart),endTime:normalizeTime(endTime,fallbackEnd)},draft={...committed},side='';
   const trigger=document.createElement('button'),panel=document.createElement('div'),dateHost=document.createElement('div'),timeHost=document.createElement('div'),foot=document.createElement('div'),error=document.createElement('div');
   container.classList.add('aether-calendar','aether-datetime-range');
-  trigger.type='button';trigger.className='aether-input aether-calendar-trigger';trigger.setAttribute('aria-haspopup','dialog');
-  panel.className='aether-calendar-panel aether-fused-panel is-popup';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','选择日期时间范围');
+  trigger.type='button';trigger.className='aether-input aether-calendar-trigger';trigger.dataset.aetherNoSpring='1';trigger.setAttribute('aria-haspopup','dialog');
+  panel.className='aether-calendar-panel aether-fused-panel is-popup';panel.dataset.aetherNoSpring='1';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','选择日期时间范围');
   const topLayer=typeof panel.showPopover==='function';if(topLayer)panel.popover='manual';
   foot.className='aether-fused-preview';error.className='aether-fused-error';error.setAttribute('role','alert');
-  const calendar=createDateRangePicker(dateHost,{start:startDate,end:endDate,min,max,onChange:({start,end})=>{draft.startDate=start;draft.endDate=end;paint();}});
+  const calendar=createDateRangePicker(dateHost,{start:startDate,end:endDate,min,max,timeZone,onChange:({start,end})=>{draft.startDate=start;draft.endDate=end;paint();}});
   timeHost.classList.add('aether-fused-clock-side');
-  const clock=createTimePicker(timeHost,{value:committed.startTime,seconds,inline:true,onChange:v=>{draft[side+'Time']=v;paint();}});
+  const clock=createTimePicker(timeHost,{value:committed.startTime,seconds,minuteStep,inline:true,onChange:v=>{draft[side+'Time']=v;paint();}});
   const buttons=[];
   for(const key of ['start','end']){
     const group=document.createElement('div');group.className='aether-fused-side';

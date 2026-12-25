@@ -71,7 +71,7 @@ export function createWindowMorphController({
       const fromRect = overrideFromRect || consoleEl.getBoundingClientRect();
       const fromR = readRadius(consoleEl, fromRect, state.minimized ? 27 : 28);
 
-      // Match LaiKe: the detached window aura is hidden for the shell handoff.
+      // Hide the detached window aura during the morph shell handoff.
       consoleEl.classList.add('island-morphing');
       syncAuraPosition();
       applyMinimizedState(target);

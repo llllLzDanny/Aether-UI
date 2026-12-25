@@ -1,6 +1,5 @@
 import { animateReorder } from '../motion/reorder.js';
 import { animateRowFold, resizeConditionalContent } from '../motion/conditional.js';
-import { syncScrollRatio } from '../shell/scroll-ratio.js';
 /** Aether UI primitives. Values and callbacks belong to the application. */
 export function createRadioCards(container, options, {value, onChange=()=>{}}={}) {
   const name='aether-radio-'+Math.random().toString(36).slice(2);
@@ -47,7 +46,6 @@ function installReorderHandles(container,move){
   const abort=new AbortController(),signal=abort.signal;
   let drag=null;
   const children=()=>[...container.children];
-  const isHorizontal=()=>container.classList.contains('aether-image-grid');
   const clearIndicator=()=>{
     if(!drag?.target)return;
     drag.target.classList.remove('aether-sort-target','aether-sort-before','aether-sort-after');
@@ -79,7 +77,7 @@ function installReorderHandles(container,move){
     const target=targetAt(e.clientX,e.clientY);
     if(!target||target===drag.row){clearIndicator();drag.target=null;return;}
     const r=target.getBoundingClientRect();
-    const before=isHorizontal()?(e.clientX<r.left+r.width/2):(e.clientY<r.top+r.height/2);
+    const before=e.clientY<r.top+r.height/2;
     if(target!==drag.target||before!==drag.before){
       clearIndicator();
       drag.target=target;drag.before=before;
@@ -126,18 +124,6 @@ export function createSortableList(container,{items=[],render=(el,item)=>{el.tex
   function paint(){container.replaceChildren(...values.map((item)=>{const row=document.createElement('div');row.className='aether-row';const body=document.createElement('div');body.style.flex='1';render(body,item);if(draggable)row.append(makeReorderHandle());row.append(body);for(const d of [-1,1]){const b=document.createElement('button');b.type='button';b.className='aether-btn tiny';b.textContent=d<0?'↑':'↓';b.dataset.aetherSort=String(d);b.setAttribute('aria-label',d<0?'上移':'下移');row.append(b);}return row;}));refresh();}
   const cleanup=draggable?installReorderHandles(container,move):()=>{};
   paint();return {move,get value(){return [...values];},restore(next){values=[...next];paint();},destroy(){cleanup();container.replaceChildren();}};
-}
-
-export function createImageGrid(container,{items=[],onSelect=()=>{},onChange=()=>{},draggable=false}={}){
-  container.classList.add('aether-image-grid');let values=[...items];
-  function move(from,to){if(moveReorderRows(container,values,from,to))onChange([...values]);}
-  function restore(next){values=[...next];container.replaceChildren(...values.map(item=>{
-    const tile=document.createElement('div');tile.className='aether-image-tile';
-    const b=document.createElement('button');b.type='button';b.className='aether-btn';const img=document.createElement('img');img.src=item.src;img.alt=item.alt||'';img.loading='lazy';img.draggable=false;b.append(img);b.onclick=()=>onSelect(item);
-    if(!draggable)return b;tile.append(b,makeReorderHandle());return tile;
-  }));}
-  const cleanup=draggable?installReorderHandles(container,move):()=>{};
-  restore(items);return {move,get value(){return [...values];},restore,destroy(){cleanup();container.replaceChildren();}};
 }
 
 export function createFloatingActions(container,{actions=[],onAction=()=>{}}={}){
@@ -190,60 +176,9 @@ export function createPageOverlays(container,viewport,{source=null,actions=[],on
   return {refresh:schedule,dock,controls,destroy(){disposed=true;cancelAnimationFrame(frame);observer?.disconnect();viewport.removeEventListener('scroll',schedule);document.removeEventListener('visibilitychange',visibility);dock?.destroy();controls?.destroy();}};
 }
 
-
 /** Count Unicode code points, never truncate a surrogate pair. */
 export function limitText(value,maxLength){
   return Array.from(String(value??'')).slice(0,maxLength).join('');
-}
-
-/** Controlled text field: emit committed values only, including IME composition. */
-export function createCountedInput(container,{value='',maxLength=12,label='名称',placeholder='',onChange=()=>{}}={}){
-  if(!Number.isInteger(maxLength)||maxLength<1)throw new RangeError('maxLength must be a positive integer');
-  const input=document.createElement('input'),count=document.createElement('span');
-  input.className='aether-input';input.type='text';input.placeholder=placeholder;input.setAttribute('aria-label',label);
-  count.className='aether-input-count';count.id='aether-count-'+Math.random().toString(36).slice(2);input.setAttribute('aria-describedby',count.id);
-  let composing=false,committed=limitText(value,maxLength);
-  const show=()=>{count.textContent=Array.from(input.value).length+'/'+maxLength;};
-  const restore=next=>{committed=limitText(next,maxLength);input.value=committed;show();};
-  const commit=()=>{const next=limitText(input.value,maxLength);if(input.value!==next)input.value=next;show();if(next!==committed){committed=next;onChange(next);}};
-  input.addEventListener('compositionstart',()=>{composing=true;});
-  input.addEventListener('compositionend',()=>{composing=false;commit();});
-  input.addEventListener('input',e=>{if(composing||e.isComposing){show();return;}commit();});
-  container.classList.add('aether-counted-input');container.replaceChildren(input,count);restore(value);
-  return {input,restore,get value(){return committed;},destroy(){container.classList.remove('aether-counted-input');container.replaceChildren();}};
-}
-
-/** Multiple text fields, always keep one editable row. */
-export function createKeywordFields(container,{values=[''],label='关键词',onChange=()=>{}}={}){
-  let rows=[];
-  const emit=()=>onChange(rows.map(row=>row.value));
-  function add(value='',notify=true){
-    const row=document.createElement('div'),input=document.createElement('input'),clear=document.createElement('button');
-    row.className='aether-keyword-row';input.type='text';input.className='aether-input';input.value=String(value);input.setAttribute('aria-label',label);
-    clear.type='button';clear.className='aether-btn tiny';clear.textContent='×';
-    const item={row,input,value:input.value,clear};let composing=false;
-    const commit=()=>{if(item.value!==input.value){item.value=input.value;emit();}};
-    input.oncompositionstart=()=>{composing=true;};input.oncompositionend=()=>{composing=false;commit();};input.oninput=e=>{if(!composing&&!e.isComposing)commit();};
-    clear.onclick=()=>{
-      if(item.removing)return;
-      if(rows.length===1){input.value='';commit();input.focus();}
-      else{
-        item.removing=true;
-        const i=rows.indexOf(item);
-        rows.splice(i,1);
-        refresh();emit();
-        rows[Math.min(i,rows.length-1)].input.focus();
-        animateRowFold(row,false,()=>row.remove());
-      }
-    };
-    row.append(input,clear);rows.push(item);container.insertBefore(row,addButton);refresh();
-    if(notify){animateRowFold(row,true);emit();}
-  }
-  function refresh(){for(const item of rows)item.clear.setAttribute('aria-label',rows.length===1?'清空'+label:'删除'+label);}
-  const addButton=document.createElement('button');addButton.type='button';addButton.className='aether-btn';addButton.textContent='＋ 添加'+label;addButton.onclick=()=>{add();rows.at(-1).input.focus();};
-  function restore(next){rows=[];container.replaceChildren(addButton);for(const value of next.length?next:[''])add(value,false);}
-  container.classList.add('aether-keyword-fields');restore(values);
-  return {add,restore,get value(){return rows.map(row=>row.value);},destroy(){rows=[];container.classList.remove('aether-keyword-fields');container.replaceChildren();}};
 }
 
 /**

@@ -34,24 +34,46 @@ export const AETHER_ICONS = {
   restore: '<rect x="7" y="7" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/>',
   drag: '<circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="17" r="1"/><circle cx="15" cy="17" r="1"/>',
   bolt: '<path d="M13 2.5 4.8 13h6.4L10.5 21.5 19.2 11h-6.4Z"/>',
-  marketing: '<path d="m3 11 14-5v12L3 13v-2Z"/><path d="M17 9.5a3.2 3.2 0 0 1 0 5"/><path d="M7.2 13.8 8.6 19a1.4 1.4 0 0 0 1.35 1h1.15a1.2 1.2 0 0 0 1.15-1.5L11 14.2"/>',
+  calendar: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"/>',
   calendarCheck: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M7 14h4m-4 3h3m3-2 1.8 1.8 3-3"/>',
   logo: '<rect x="2.75" y="3.75" width="18.5" height="16.5" rx="4.2"/><path d="M3.2 8.8h17.6"/><circle cx="6.4" cy="6.3" r=".8" fill="currentColor" stroke="none"/><circle cx="9.2" cy="6.3" r=".8" fill="currentColor" stroke="none"/><path d="M7.5 12v5M12 11.4v5.6M16.5 12.8v4.2"/><circle cx="7.5" cy="14" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/><circle cx="16.5" cy="13.3" r="1.35" fill="currentColor" stroke="none"/>',
-  package: '<path d="M21 8.2 12 3 3 8.2v7.6L12 21l9-5.2V8.2Z"/><path d="m3.4 8.4 8.6 5 8.6-5"/><path d="M12 13.4V21"/><path d="m7.6 5.6 8.8 5"/>',
   text: '<path d="M5 6.4h14"/><path d="M12 6.4v13"/><path d="M8.4 19.4h7.2"/>',
   image: '<rect x="3.2" y="4.4" width="17.6" height="15.2" rx="3.2"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="m4.6 17 4.5-4.6 3.3 3.2 2.7-2.8 4.3 4.2"/>',
   note: '<path d="M6 3.6h9.2L19 7.4v13H6Z"/><path d="M15 3.8v4h4"/><path d="M9 11.4h6M9 15h6M9 18.2h4"/>',
-  reservationRule: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M7 14h4m-4 3h3m3-2 1.8 1.8 3-3"/>',
-  refund: '<path d="M4 8.4h11.4a4.4 4.4 0 0 1 0 8.8H9"/><path d="m7.6 4.8-3.7 3.7 3.7 3.6"/><path d="M14.6 15.2l3.4 3.4 3.4-3.4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  endSale: '<circle cx="12" cy="12" r="8.4"/><rect x="8.6" y="8.6" width="6.8" height="6.8" rx="0.9"/>',
   stop: '<rect x="6.4" y="6.4" width="11.2" height="11.2" rx="2"/>',
-  modeSwap: '<path d="M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5"/>',
   arrow: '<path d="M5 12h13"/><path d="m13.4 6.6 5.4 5.4-5.4 5.4"/>',
-  batchOps: '<rect x="7" y="3.5" width="13" height="13" rx="2"/><path d="M16 20.5H6a2 2 0 0 1-2-2v-10M10 8h7m-7 4h5"/>',
-  singleOps: '<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/>',
-  room: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 15h18"/><path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>'
+  user: '<circle cx="12" cy="8.5" r="3.6"/><path d="M5.2 19.4c1.3-3.4 4-5.1 6.8-5.1s5.5 1.7 6.8 5.1"/>',
+  eye: '<path d="M2.6 12s3.5-6 9.4-6 9.4 6 9.4 6-3.5 6-9.4 6-9.4-6-9.4-6Z"/><circle cx="12" cy="12" r="2.6"/>',
+  eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c5.9 0 9.4 6 9.4 6a16.8 16.8 0 0 1-3.1 3.8"/><path d="M6.4 6.6A16.5 16.5 0 0 0 2.6 12s3.5 6 9.4 6c1.5 0 2.9-.3 4.1-.9"/>'
 };
+
+/** Register host-specific or domain icons into the shared icon registry. */
+export function registerIcons(map) {
+  if (!map || typeof map !== 'object') return AETHER_ICONS;
+  for (const [name, svgBody] of Object.entries(map)) {
+    if (name && typeof svgBody === 'string') AETHER_ICONS[name] = svgBody;
+  }
+  return AETHER_ICONS;
+}
+
+let scopedSvgSeq = 0;
+
+/** Rewrite SVG <defs> ids and url(#...) / href="#..." references to prevent multi-instance collisions. */
+export function scopeSvgIds(svg, prefix = 'aether-svg') {
+  if (typeof svg !== 'string' || !svg.includes('id=')) return String(svg ?? '');
+  const seq = ++scopedSvgSeq;
+  const ids = new Map();
+  const tagged = svg.replace(/\bid="([^"]+)"/g, (match, id) => {
+    const next = `${prefix}-${seq}-${id}`;
+    ids.set(id, next);
+    return `id="${next}"`;
+  });
+  if (!ids.size) return tagged;
+  return tagged
+    .replace(/url\(#([^)]+)\)/g, (match, id) => (ids.has(id) ? `url(#${ids.get(id)})` : match))
+    .replace(/(\b(?:xlink:)?href=")#([^"]+)"/g, (match, attr, id) => (ids.has(id) ? `${attr}#${ids.get(id)}"` : match));
+}
 
 export function icon(name, cls = '') {
   const body = AETHER_ICONS[name] || AETHER_ICONS.spark;

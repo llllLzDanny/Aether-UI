@@ -1,6 +1,6 @@
 # Aether UI · 公共 API 与产物索引
 
-> 适用于 `2.1.0` 系列。所有路径相对包根目录。
+> 适用于 `2.3.0` 系列。所有路径相对包根目录。
 
 ## 1. 产物布局
 
@@ -67,6 +67,7 @@ const ui = AetherUI.createAetherConsole({ /* ... */ });
 | `theme` / `mode` / `layout` | 主题、明暗模式、三档布局 |
 | `brand` | `{ eyebrow, name, version, author, icon, mark }`；`mark` 可传自有 SVG/HTML |
 | `railFooter` | 侧栏底部自定义内容（HTML 字符串） |
+| `toastPlacement` | Toast 弹出位置：`'top'`（默认，顶部下拉横幅）或 `'bottom'` |
 | `pages` | 递归页面树，叶子 `render(stage, api)` 或 `html` |
 | `statusText` / `ballLabel` / `ballPos` | 状态文案、悬浮球标签与默认初始位置覆盖 |
 | `hotkey` | 全局显隐快捷键：`true`（默认 `Alt+Shift+L`）、`false` 或 `{ alt, shift, ctrl, meta, code, key, label }` |
@@ -82,11 +83,11 @@ const ui = AetherUI.createAetherConsole({ /* ... */ });
 | 分组 | API |
 | :--- | :--- |
 | 队列 / 日志 | `createVirtualQueue`、`createIncrementalLog`、`createLogDock` |
-| 日期 / 时间 | `createDateRangePicker`、`createDateTimePicker`、`createDateTimeRangePicker`、`createTimePicker` |
-| 表单 | `createRadioCards`、`createStepper`、`createTagEditor`、`createSearchBox`、`createCountedInput`、`createKeywordFields`、`installDecoupledSelects` |
-| 列表 / 媒体 | `createSortableList`、`createImageGrid` |
+| 日期 / 时间 | `createDateRangePicker`、`createDateTimePicker`、`createDateTimeRangePicker`、`createTimePicker`（支持 `timeZone`、`minuteStep`、`minTime`/`maxTime`、`setBounds` 与窄屏自动堆叠） |
+| 表单 | `createRadioCards`、`createStepper`、`createTagEditor`、`createSearchBox`、`installDecoupledSelects` |
+| 列表 | `createSortableList` |
 | 布局 | `createSegmentedControl`、`createTaskToolbar`、`createFloatingActions`、`createPageOverlays` |
-| 文本 | `limitText`、`computePopupPosition` |
+| 交互与文本 | `installSlowTextSelection`、`limitText`、`computePopupPosition` |
 
 工厂统一形态：`createX(container, options) → { value, select/restore, destroy }`（按组件略有差异）。
 
@@ -119,7 +120,7 @@ const ui = AetherUI.createAetherConsole({ /* ... */ });
 | :--- | :--- |
 | `createToastManager(container)` | Toast 管理器，返回 `toast(message,type,duration)` |
 | `createConfirmDialog(mount)` | 二次确认，返回 `confirm(message,options) → Promise<boolean>` |
-| `AETHER_ICONS` / `icon(name, cls)` | 48 个 24×24 描边图标 |
+| `AETHER_ICONS` / `registerIcons(map)` / `scopeSvgIds(svg, prefix)` / `icon(name, cls)` | 纯净通用 24×24 描边图标集 + 宿主扩展注册与 SVG ID 去重 |
 
 ## 9. 桥接产物（供宿主直接注入）
 

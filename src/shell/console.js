@@ -27,6 +27,7 @@ import { icon } from './icons.js';
 import { createToastManager } from './toast.js';
 import { createConfirmDialog } from './confirm.js';
 import { createPageOverlays, installDecoupledSelects } from '../components/primitives.js';
+import { installSlowTextSelection } from '../motion/text-selection.js';
 import { installAuraDialogs } from './aura-dialog.js';
 import { installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle } from './home-bar.js';
 
@@ -58,9 +59,10 @@ export function createAetherConsole(options = {}) {
     theme: initialTheme = DEFAULT_THEME,
     aura: initialAura = 'default',
     mode: initialMode = 'light',
-    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.2.22', author: 'Danny Liang', icon: 'console' },
+    brand = { eyebrow: 'Aether UI', name: 'Aether Console', version: '2.3.1', author: 'Danny Liang', icon: 'console' },
     statusText = 'Ready',
     railFooter = '',
+    toastPlacement = 'top',
     ballLabel = 'Aether',
     ballPos: initialBallPos = null,
     layout: initialLayout = 'large',
@@ -129,8 +131,10 @@ export function createAetherConsole(options = {}) {
 
   const ringGradId = `aetherRingGrad-${Math.random().toString(36).slice(2, 8)}`;
   // Accept a consumer-owned logo (SVG/HTML) while keeping the built-in icon fallback.
-  const brandMark = typeof brand.mark === 'string' && brand.mark.trim() ? brand.mark : icon(brand.icon || 'console');
+  const hasCustomBrandMark = typeof brand.mark === 'string' && Boolean(brand.mark.trim());
+  const brandMark = hasCustomBrandMark ? brand.mark : icon(brand.icon || 'console');
   const railExtra = typeof railFooter === 'string' && railFooter.trim() ? `<div class="aether-rail-extra">${railFooter}</div>` : '';
+  const toastInside = toastPlacement !== 'bottom';
 
   const initPortrait = layout === 'small' || initW < 560;
 
@@ -145,15 +149,18 @@ export function createAetherConsole(options = {}) {
       <button class="aether-menu-backdrop" id="menuBackdrop" type="button" aria-label="Close navigation"></button>
       <aside class="aether-rail" id="rail" aria-label="Navigation">
         <button class="aether-brand" id="brandBtn" type="button">
-          <span class="aether-brand-mark">${brandMark}</span>
+          <span class="aether-brand-mark${hasCustomBrandMark ? ' is-custom' : ''}">${brandMark}</span>
           <span class="aether-brand-text">
             <span class="aether-brand-eyebrow">${brand.eyebrow || 'Aether UI'}</span>
             <span class="aether-brand-name">${brand.name || 'Aether Console'}</span>
           </span>
         </button>
-        <nav class="aether-nav" id="nav">
-          <div class="aether-nav-slider" id="navSlider" aria-hidden="true"></div>
-        </nav>
+        <div class="aether-nav-stack">
+          <div class="aether-nav-collapsed-rail" id="navCollapsed" aria-hidden="true"></div>
+          <nav class="aether-nav" id="nav">
+            <div class="aether-nav-slider" id="navSlider" aria-hidden="true"></div>
+          </nav>
+        </div>
         <div class="aether-rail-foot">
           <div class="aether-rail-status"><span class="aether-dot-live"></span><span id="railStatus">${statusText}</span></div>
           <div>${brand.author ? `Built by <b>${brand.author}</b><br>` : ''}<span id="themeCredit"></span> · v${brand.version || '1.5.8'}</div>
@@ -207,6 +214,7 @@ export function createAetherConsole(options = {}) {
       <div class="aether-resize-ne" id="resizeNe" title="拖动调整窗口尺寸"></div>
       <div class="aether-resize-sw" id="resizeSw" title="拖动调整窗口尺寸"></div>
       <button class="aether-home-bar" id="aetherHomeBar" type="button" aria-label="回到灵动岛"><span></span></button>
+      ${toastInside ? '<div class="aether-toasts" id="toasts" data-toast-placement="top"></div>' : ''}
     </div>
     <button class="aether-ball" id="ball" hidden type="button" data-aether-theme="${currentTheme}" data-theme="light" title="单击打开控制台 · 拖动可移动位置">
       <span class="aether-ball-aura" aria-hidden="true"><span class="aether-ball-aura-spinner"></span></span>
@@ -224,13 +232,14 @@ export function createAetherConsole(options = {}) {
       ${icon(brand.icon || 'spark')}
       <span class="aether-ball-label">${ballLabel}</span>
     </button>
-    <div class="aether-toasts" id="toasts"></div>
+    ${toastInside ? '' : '<div class="aether-toasts" id="toasts" data-toast-placement="bottom"></div>'}
   `;
 
   const consoleEl = shadow.getElementById('console');
   const customThemeStyle = shadow.getElementById('aetherCustomThemeStyle');
   const islandAuraEl = shadow.getElementById('islandAura');
   const railEl = shadow.getElementById('rail');
+  const navCollapsedEl = shadow.getElementById('navCollapsed');
   const navEl = shadow.getElementById('nav');
   const navSliderEl = shadow.getElementById('navSlider');
   const contentEl = shadow.getElementById('content');
@@ -571,6 +580,8 @@ export function createAetherConsole(options = {}) {
     consoleEl.dataset.taskState = next.status || "idle";
     if(paused && known){ ballArcEl.style.strokeDashoffset=String(2*Math.PI*28*(1-pct/100)); statusPillEl.hidden=true; islandProgressEl.hidden=false; islandPctEl.textContent=Math.round(pct)+"%"; islandArcEl.style.strokeDashoffset=String(69.115*(1-pct/100)); }
     for(const item of navEl.querySelectorAll("[data-page]")) item.classList.toggle("task-running",running && item.dataset.page===next.moduleId);
+    const runningRoot = running && next.moduleId ? topBranchForPage.get(next.moduleId) : null;
+    for(const item of navCollapsedEl.querySelectorAll(".aether-nav-collapsed-item")) item.classList.toggle("task-running", Boolean(runningRoot && item.dataset.branchKey === runningRoot));
     pageOverlays?.refresh();
   };
   const setPageState = (label, tone="muted") => {const el=shadow.getElementById("pageState");el.textContent=label||"";el.hidden=!label;el.dataset.tone=tone;};
@@ -631,6 +642,10 @@ export function createAetherConsole(options = {}) {
       btn.classList.toggle('active', active);
       if (active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
     }
+    const activeRoot = topBranchForPage.get(page.id);
+    for (const item of navCollapsedEl.querySelectorAll('.aether-nav-collapsed-item')) {
+      item.classList.toggle('active', Boolean(activeRoot && item.dataset.branchKey === activeRoot));
+    }
     setMenuOpen(false);
     requestAnimationFrame(syncNavSlider);
 
@@ -666,6 +681,23 @@ export function createAetherConsole(options = {}) {
   };
 
   const renderNavIcon = (page) => (typeof page.iconSvg === 'string' && page.iconSvg.trim() ? page.iconSvg : icon(page.icon || 'layers'));
+  const topBranchForPage = new Map();
+  const indexTopBranch = (node, rootKey) => {
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) indexTopBranch(child, rootKey);
+    } else if (node?.id) {
+      topBranchForPage.set(node.id, rootKey);
+    }
+  };
+  for (const topDef of pageDefinitions) {
+    const key = topDef.id || topDef.label || '';
+    indexTopBranch(topDef, key);
+    const item = document.createElement('div');
+    item.className = 'aether-nav-item aether-nav-collapsed-item';
+    item.dataset.branchKey = key;
+    item.innerHTML = renderNavIcon(topDef);
+    navCollapsedEl.append(item);
+  }
   const addNav = (page,parent) => {
     const btn=document.createElement('button');btn.type='button';btn.className='aether-nav-item';btn.dataset.page=page.id;
     btn.insertAdjacentHTML('afterbegin',renderNavIcon(page));
@@ -679,7 +711,9 @@ export function createAetherConsole(options = {}) {
       const branch=document.createElement('details');branch.className='aether-nav-branch';
       const summary=document.createElement('summary');summary.className='aether-nav-item';
       summary.insertAdjacentHTML('afterbegin',renderNavIcon(page));
-      const label=document.createElement('span');label.className='aether-nav-label';label.textContent=page.label||page.id;summary.append(label);branch.append(summary);
+      const label=document.createElement('span');label.className='aether-nav-label';label.textContent=page.label||page.id;summary.append(label);
+      summary.insertAdjacentHTML('beforeend', icon('chevron', 'aether-nav-branch-chevron'));
+      branch.append(summary);
       const body=document.createElement('div');body.className='aether-nav-branch-body';branch.append(body);
       buildNav(page.children,body);
       summary.addEventListener('click', e => {
@@ -960,6 +994,7 @@ export function createAetherConsole(options = {}) {
   const cleanupDetails = installDetailsMotion(shadow);
   const cleanupSelects = installDecoupledSelects(shadow);
   const cleanupAuraDialogs = installAuraDialogs(shadow, { getAnchor: () => consoleEl });
+  const cleanupTextSelection = installSlowTextSelection(shadow);
 
   const api = {
     host,
@@ -1006,6 +1041,7 @@ export function createAetherConsole(options = {}) {
       cleanupDetails();
       cleanupSelects.destroy?.();
       cleanupAuraDialogs();
+      cleanupTextSelection();
       stopIslandRestore();
       cancelAnimationFrame(navFrame);
       for (const {animation} of branchAnimations.values()) { animation.onfinish=null; animation.cancel(); }

@@ -20,25 +20,13 @@ await page.evaluate(()=>{
     }
   };
 });
-// Public inputs: IME commit and invariant of one remaining keyword.
+// Public time picker step & bounds + decoupled collapsed rail check.
 await run(async ()=>{
-  const {createCountedInput,createKeywordFields}=await import('../dist/iris/aether-ui.esm.js');
+  const {createTimePicker}=await import('../dist/iris/aether-ui.esm.js');
   const a=window.__aetherPlayground,box=document.createElement('div');a.shadow.append(box);
-  const c=document.createElement('div'),k=document.createElement('div');box.append(c,k);
-  const changes=[],counted=createCountedInput(c,{maxLength:2,onChange:v=>changes.push(v)});
-  const input=counted.input;input.dispatchEvent(new CompositionEvent('compositionstart'));input.value='甲😀乙';input.dispatchEvent(new InputEvent('input',{isComposing:true}));
-  if(changes.length||input.value!=='甲😀乙')throw Error('IME prematurely committed');
-  input.dispatchEvent(new CompositionEvent('compositionend'));input.dispatchEvent(new InputEvent('input'));
-  if(changes.length!==1||counted.value!=='甲😀'||c.querySelector('.aether-input-count').textContent!=='2/2')throw Error('Unicode commit');
-  const keywords=createKeywordFields(k,{values:['A','B']});
-  k.querySelector('.aether-keyword-row button').click();
-  if(keywords.value.join()!=='B')throw Error('first keyword not removed');
-  // Row removal is animated (fold), so target the surviving row by value instead of DOM order.
-  const remaining=[...k.querySelectorAll('.aether-keyword-row')].find(row=>row.querySelector('input').value==='B');
-  if(!remaining)throw Error('surviving keyword row missing');
-  remaining.querySelector('button').click();
-  if(keywords.value.length!==1||keywords.value[0]!=='')throw Error('last keyword invariant');
-  counted.destroy();keywords.destroy();box.remove();
+  const picker=createTimePicker(box,{value:'09:10',seconds:false,minuteStep:10,minTime:'08:00',maxTime:'18:30'});
+  if(box.querySelectorAll('.aether-clock-list')[1].children.length!==6)throw Error('minuteStep=10 should render 6 minute slots');
+  picker.destroy();box.remove();
 });
 // Theme branding and raised menu press material follow the palette.
 for (const theme of ['iris']) {
@@ -270,20 +258,17 @@ const primitiveResult=await run(async()=>{
 assert.deepEqual(primitiveResult.order,['B','C','A']);
 assert.equal(primitiveResult.identity,true);
 assert.ok(Math.abs(primitiveResult.ratio-.5)<.04);
-// Real pointer drag, keyboard alternative, image selection and measured queue sizing.
+// Real pointer drag and measured queue sizing.
 await run(async()=>{
-  const {createSortableList,createImageGrid,createVirtualQueue}=await import('../dist/iris/aether-ui.esm.js');
+  const {createSortableList,createVirtualQueue}=await import('../dist/iris/aether-ui.esm.js');
   const host=document.createElement('section');host.id='reorder-fixture';host.style.cssText='position:fixed;left:12px;top:12px;width:300px;background:white;z-index:2147483647;padding:8px';document.body.append(host);
-  const list=document.createElement('div'),grid=document.createElement('div'),queueNode=document.createElement('div');
-  list.id='drag-list';grid.id='drag-images';queueNode.id='auto-queue';grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:6px';queueNode.style.cssText='height:160px;overflow:auto;overflow-anchor:none';
-  host.append(list,grid,queueNode);
+  const list=document.createElement('div'),queueNode=document.createElement('div');
+  list.id='drag-list';queueNode.id='auto-queue';queueNode.style.cssText='height:160px;overflow:auto;overflow-anchor:none';
+  host.append(list,queueNode);
   const sortable=createSortableList(list,{items:['A','B','C']});[...list.children].forEach(row=>row.style.cssText='display:flex;align-items:center;height:38px');
-  const svg='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#a5b4fc"/></svg>');
-  let selected=null;const images=createImageGrid(grid,{draggable:true,items:[1,2,3].map(id=>({id,src:svg,alt:String(id)})),onSelect:item=>selected=item.id});
-  [...grid.children].forEach(tile=>{tile.style.cssText='position:relative;height:86px;min-width:0';tile.querySelector('img').style.width='70px';const h=tile.querySelector('[data-aether-drag-handle]');h.style.cssText='position:absolute;top:0;right:0';});
   const queue=createVirtualQueue(queueNode,{rowHeight:'auto',estimatedRowHeight:40,threshold:10,overscan:3,render(row,item){row.textContent=item.label;row.style.minHeight=item.height+'px';}});
   queue.setItems(Array.from({length:1000},(_,id)=>({id,label:String(id),height:id%2?64:32})));
-  window.__reorderFixture={host,sortable,images,queue,queueNode,get selected(){return selected;}};
+  window.__reorderFixture={host,sortable,queue,queueNode};
 });
 const firstDrag=await page.locator('#drag-list > div:first-child [data-aether-drag-handle]').boundingBox();
 const lastRow=await page.locator('#drag-list > div:last-child').boundingBox();
@@ -291,13 +276,6 @@ await page.mouse.move(firstDrag.x+firstDrag.width/2,firstDrag.y+firstDrag.height
 await page.mouse.down();await page.mouse.move(lastRow.x+lastRow.width/2,lastRow.y+lastRow.height/2,{steps:8});await page.mouse.up();
 assert.deepEqual(await run(()=>window.__reorderFixture.sortable.value),['B','C','A']);
 await page.waitForTimeout(350);
-const imageHandle=page.locator('#drag-images > div:first-child [data-aether-drag-handle]');
-await imageHandle.focus();await imageHandle.press('ArrowRight');
-assert.deepEqual(await run(()=>window.__reorderFixture.images.value.map(x=>x.id)),[2,1,3]);
-await page.waitForTimeout(350);
-const imageFirst=await page.locator('#drag-images > div:first-child [data-aether-drag-handle]').boundingBox();
-const imageLast=await page.locator('#drag-images > div:last-child').boundingBox();
-await page.mouse.move(imageFirst.x+imageFirst.width/2,imageFirst.y+imageFirst.height/2);await page.mouse.down();await page.mouse.move(imageLast.x+imageLast.width/2,imageLast.y+imageLast.height/2,{steps:8});await page.mouse.up();
 assert.deepEqual(await run(()=>window.__reorderFixture.images.value.map(x=>x.id)),[1,3,2]);
 await page.waitForTimeout(350);
 await page.locator('#drag-images > div:first-child button:not([data-aether-drag-handle])').click();

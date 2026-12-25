@@ -1,5 +1,27 @@
 # Aether UI 更新日志
 
+## 2.3.1 · 顶栏玻璃胶囊、小屏面包屑、日志终端与悬浮球默认一致性对齐 · 2026-12-26
+
+- **零视觉破坏地补齐 `createAetherConsole` 默认外壳细节**，使直接用 Aether UI 开发新脚本时开箱即与现有两个控制台保持完全一致：
+  - 顶栏 `.aether-pill` 默认采用 30px 玻璃胶囊与绿点/暂停黄点柔环；小布局与竖屏态自动隐藏顶栏面包屑，仅在灵动岛态保留标题。
+  - `.aether-log` 默认采用 `160px`（`.tall` `236px`）高度、内凹浮雕阴影与「暂无运行日志」空态提示。
+  - 新增 `--aether-orb-ink: #ffffff`，确保 Iris 与 Amber 悬浮球文字始终保持高对比纯白。
+
+## 2.3.0 · 公共设计系统净化与双端共享特性融合 · 2026-12-26
+
+- **剥离单一业务泄漏，保持核心纯净**：
+  - 新增 `registerIcons(map)` 与 `scopeSvgIds(svg, prefix)`，从 `AETHER_ICONS` 移出业务专属图标（`room`、`reservationRule`、`refund`、`endSale`、`marketing`、`package`、`batchOps`、`singleOps`、`modeSwap`），补充通用图标 `calendar`、`user`、`eye`、`eyeOff`。
+  - 清理 `docked.js` 中的 `merchant-shortcut` 与硬编码 `Iris` 字样，改用 `aether-topbar-shortcut` 与动态主题名。
+  - 移出未在生产脚本中使用的业务向原语（`createKeywordFields`、`createCountedInput`、`createImageGrid`），保留通用原语。
+- **侧边栏展开/缩回彻底解耦 + 稳定毛玻璃**：
+  - `createAetherConsole` 新增 `.aether-nav-stack` 与 `.aether-nav-collapsed-rail`，展开分组不再导致缩回态图标下移；锁定 `--aether-rail-blur: 20px` 避免切换/滚动时毛玻璃跳变；统一实体激活胶囊与分组折叠箭头。
+- **日历与时间选择器家族大统一**：
+  - `createDateRangePicker` / `createDateTimePicker` / `createDateTimeRangePicker` 新增 `timeZone` 选项、窄屏自动堆叠（`data-layout="stack"`）与默认 `data-aether-no-spring`。
+  - `createTimePicker` 新增 `minuteStep`（支持 10 分钟等步长）与 `minTime`/`maxTime` 动态边界（`setBounds()`）。
+- **公共动效、UI 版式与 Amber Token 补齐**：
+  - 原生内置 iOS 顶部下拉 Toast 横幅（`toastPlacement: 'top' | 'bottom'`，默认 `'top'`）、折叠防 3D 阴影裁切、`installSlowTextSelection` 横向溢出慢选交互，并在 `aether-docked-runtime.js` 导出 `AetherDepth` 与 `AetherResponsive`。
+  - 沉淀双端共享的 12 栏栅格、模块页头、总览卡片、状态横幅与弹窗表单样式，并补齐 `amber` 主题 light/dark 禁用态按钮 Token。
+
 ## 2.2.22 · 日历/时间弹窗方向感知展开动效（向上弹出从下往上揭开）· 2026-12-24
 
 - **`createDateRangePicker` / `createTimePicker` / `createDateTimeRangePicker` 弹窗支持方向感知**：

@@ -319,12 +319,24 @@ export const BUILTIN_THEMES = {
 export const STRUCTURE_THEME_OVERRIDES = {
   amber: {
     light: {
+      '--aether-btn-disabled-bg': 'linear-gradient(180deg, #f4ebdd 0%, #eadbc8 100%)',
+      '--aether-btn-disabled-color': 'rgba(89, 67, 50, .48)',
+      '--aether-btn-disabled-shadow': '0 1px 2px rgba(72, 46, 20, .06), inset 0 1px 0 rgba(255, 255, 255, .4)',
+      '--aether-primary-disabled-bg': 'linear-gradient(135deg, #e9d7bd 0%, #d6bc9b 100%)',
+      '--aether-primary-disabled-color': 'rgba(89, 67, 50, .58)',
+      '--aether-primary-disabled-shadow': '0 4px 10px -6px rgba(120, 80, 45, .22), inset 0 1px 0 rgba(255, 255, 255, .4)',
       '--aether-log-dock-bg': 'linear-gradient(180deg, #ede3d4 0%, #e1d3be 100%)',
       '--aether-log-dock-shadow': '0 14px 34px -12px rgba(72, 46, 20, .22), 0 4px 12px -4px rgba(72, 46, 20, .10), inset 0 1px 1px rgba(255, 255, 255, .78)',
       '--aether-log-dock-text': '#2e241b',
       '--aether-log-dock-head': '#6b5744'
     },
     dark: {
+      '--aether-btn-disabled-bg': 'linear-gradient(180deg, #3a332c 0%, #302a24 100%)',
+      '--aether-btn-disabled-color': 'rgba(242, 230, 213, .42)',
+      '--aether-btn-disabled-shadow': '0 1px 3px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .06)',
+      '--aether-primary-disabled-bg': 'linear-gradient(135deg, #4a3e32 0%, #3a3128 100%)',
+      '--aether-primary-disabled-color': 'rgba(242, 230, 213, .52)',
+      '--aether-primary-disabled-shadow': '0 4px 10px -6px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08)',
       '--aether-log-dock-bg': 'linear-gradient(180deg, #2f2821 0%, #241e18 100%)',
       '--aether-log-dock-shadow': '0 16px 38px -12px rgba(0, 0, 0, .62), 0 4px 14px -4px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 220, .09)',
       '--aether-log-dock-text': '#f2e6d5',

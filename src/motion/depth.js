@@ -35,8 +35,8 @@ export function clearDepthHandoff(stageEl) {
     handoff.leave.cancel();
   }
   handoff.clip?.remove();
-  stageEl.classList?.remove('module-depth-motion');
-  stageEl.closest?.(".aether-console")?.classList.remove("module-exchanging");
+  stageEl.classList?.remove('aether-depth-motion', 'module-depth-motion');
+  stageEl.closest?.(".aether-console, .console")?.classList.remove("aether-page-exchanging", "module-exchanging");
 }
 
 export function animateDepthTransition(stageEl, nextNode, { direction = 1, duration = 480, axis = 'x' } = {}) {
@@ -112,8 +112,8 @@ export function animateDepthTransition(stageEl, nextNode, { direction = 1, durat
     stageEl.before(clip);
     stageEl.replaceChildren(nextNode);
 
-    stageEl.classList.add('module-depth-motion');
-    stageEl.closest?.('.aether-console')?.classList.add('module-exchanging');
+    stageEl.classList.add('aether-depth-motion', 'module-depth-motion');
+    stageEl.closest?.('.aether-console, .console')?.classList.add('aether-page-exchanging', 'module-exchanging');
     const leave = body.animate([
       { transform: startTransform, opacity: startOpacity, transformOrigin: origin },
       { transform: exit, opacity: 0, transformOrigin: origin }

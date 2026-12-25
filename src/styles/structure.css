@@ -64,6 +64,7 @@
   --aether-log-dock-text: #0f172a;
   --aether-log-dock-head: #334155;
   --aether-dialog-backdrop: rgba(15, 23, 42, .22);
+  --aether-nav-active-shadow: 0 4px 20px 2px var(--aether-accent-soft), 0 2px 8px 0 rgba(15, 23, 42, .05), inset 0 1px 1px rgba(255, 255, 255, .95);
 }
 
 :host([data-theme="dark"]), .console[data-theme="dark"], .aether-console[data-theme="dark"] {
@@ -119,6 +120,7 @@
   --aether-log-dock-text: #d9e4f5;
   --aether-log-dock-head: #94a4bd;
   --aether-dialog-backdrop: var(--aether-backdrop);
+  --aether-nav-active-shadow: 0 4px 22px 2px var(--aether-accent-glow), 0 2px 10px 0 rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .14);
 }
 
 /* Aether Depth · shared geometry and material */
@@ -137,6 +139,7 @@
   --aether-window-shadow:0 1px 3px rgba(15,23,42,.12),0 10px 26px -6px rgba(20,34,62,.20),0 24px 56px -16px rgba(15,28,56,.24), var(--aether-relief-edge);
   --aether-float-shadow:0 1px 3px rgba(15,23,42,.12),0 14px 34px -10px var(--aether-float-tint,var(--aether-shadow-tint)),0 4px 12px -4px rgba(15,23,42,.08), var(--aether-relief-edge);
   --aether-orb-bg:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--aether-accent) 42%,white),var(--aether-accent) 46%,var(--aether-accent-2) 100%);
+  --aether-orb-ink:#ffffff;
   --aether-orb-shadow:0 14px 30px -6px var(--aether-accent-glow),0 5px 14px -2px var(--aether-shadow-tint),inset 0 3px 6px rgba(255,255,255,.64),inset 0 -5px 10px rgba(55,48,80,.42);
   --aether-orb-rim:rgba(255,255,255,.48);
 }
@@ -145,6 +148,7 @@
   --aether-window-shadow:0 1px 4px rgba(0,0,0,.48),0 12px 30px -6px rgba(0,0,0,.58),0 28px 64px -16px rgba(0,0,0,.68), var(--aether-relief-edge);
   --aether-float-shadow:0 1px 4px rgba(0,0,0,.48),0 18px 42px -10px rgba(0,0,0,.72),0 4px 14px -4px rgba(0,0,0,.48), var(--aether-relief-edge);
   --aether-orb-bg:radial-gradient(circle at 30% 22%,var(--aether-ring-stop-2),var(--aether-accent) 48%,var(--aether-accent-2) 100%);
+  --aether-orb-ink:#ffffff;
   --aether-orb-shadow:0 16px 34px -6px var(--aether-accent-glow),0 5px 14px -2px var(--aether-shadow-tint),inset 0 2px 5px rgba(255,255,255,.48),inset 0 -5px 10px rgba(15,23,42,.58);
   --aether-orb-rim:rgba(255,255,255,.30);
 }

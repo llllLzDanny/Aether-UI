@@ -30,8 +30,9 @@ export function renderDockedShell({
     `          <stop offset="${offsets[index]}%" stop-color="${color}"></stop>`).join('\n');
   const islandStops = stops(islandGradient, [0, 50, 100]);
   const ballStops = stops(ballGradient, [0, 38, 72, 100]);
+  const themeLabel = themeId ? `Aether / ${themeId.charAt(0).toUpperCase()}${themeId.slice(1)}` : 'Aether UI';
   const shortcutsHtml = shortcuts.map(({ id, label, title, ariaLabel }) =>
-    `          <button class="aether-win-btn merchant-shortcut" id="${id}" type="button" title="${title}"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}>${label}</button>`).join('\n');
+    `          <button class="aether-win-btn aether-topbar-shortcut" id="${id}" type="button" title="${title}"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}>${label}</button>`).join('\n');
   return `
   <div class="island-aura" id="islandAura" hidden aria-hidden="true">
     <div class="island-aura-halo"><div class="island-aura-rotor"><div class="island-aura-spinner"></div></div></div>
@@ -50,7 +51,7 @@ export function renderDockedShell({
       <nav class="nav" id="nav"></nav>
       <div class="rail-foot">
         <div class="rail-status"><span class="dot-live"></span><span>${statusText}</span></div>
-        <div class="rail-credit">Built by <b>${author}</b><br>Aether / Iris · v${version}</div>
+        <div class="rail-credit">Built by <b>${author}</b><br>${brand.credit || `${themeLabel} · v${version}`}</div>
       </div>
     </aside>
     <header class="topbar" id="topbar">

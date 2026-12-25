@@ -279,7 +279,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--aether-orb-bg,var(--aether-primary-grad));
-  color: var(--aether-primary-ink, #ffffff);
+  color: var(--aether-orb-ink, var(--aether-primary-ink, #ffffff));
   pointer-events: auto;
   cursor: pointer;
   display: inline-flex;

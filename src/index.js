@@ -51,10 +51,11 @@ export {
   animateReorder,
   installDetailsMotion
 } from './motion/responsive.js';
+export { installSlowTextSelection } from './motion/text-selection.js';
 export { installOverlayScrollbar } from './shell/scrollbar.js';
 export { syncScrollRatio } from './shell/scroll-ratio.js';
 
-export { AETHER_ICONS, icon } from './shell/icons.js';
+export { AETHER_ICONS, registerIcons, scopeSvgIds, icon } from './shell/icons.js';
 export { createToastManager } from './shell/toast.js';
 export { createConfirmDialog } from './shell/confirm.js';
 export { AETHER_GEOMETRY, createAetherConsole } from './shell/console.js';
@@ -70,7 +71,7 @@ export { installHomeBarGesture, createLayoutCycler, installTitleLayoutCycle } fr
 
 export { createVirtualQueue, createIncrementalLog, computePopupPosition, createDateRangePicker, createDateTimePicker, createDateTimeRangePicker, createTimePicker, createSegmentedControl, createTaskToolbar } from './components/widgets.js';
 
-export { createRadioCards, createStepper, createTagEditor, createSearchBox, createSortableList, createImageGrid, createFloatingActions, createLogDock, createPageOverlays, limitText, createCountedInput, createKeywordFields, installDecoupledSelects } from "./components/primitives.js";
+export { createRadioCards, createStepper, createTagEditor, createSearchBox, createSortableList, createFloatingActions, createLogDock, createPageOverlays, limitText, installDecoupledSelects } from "./components/primitives.js";
 
 export {setConditionalVisible,setConditionalGroup,resizeConditionalContent,animateRowFold} from "./motion/conditional.js";
 

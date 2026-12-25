@@ -244,7 +244,7 @@ test('1.5 geometry and primitive exports are consistent with the bundle', async 
   const bundle = await import('../dist/iris/aether-ui.esm.js');
   assert.deepEqual(source.AETHER_GEOMETRY.widths,{large:1180,medium:780,small:460});
   assert.deepEqual(bundle.AETHER_GEOMETRY,source.AETHER_GEOMETRY);
-  for(const name of ['createRadioCards','createStepper','createTagEditor','createSearchBox','createSortableList','createImageGrid','createFloatingActions','createLogDock','createPageOverlays']){
+  for(const name of ['createRadioCards','createStepper','createTagEditor','createSearchBox','createSortableList','createFloatingActions','createLogDock','createPageOverlays']){
     assert.equal(typeof source[name],'function');assert.equal(typeof bundle[name],'function');
   }
 });
@@ -335,8 +335,13 @@ test('current release exports confirm dialog, tiered spring presets, dual-axis d
   assert.equal(esm.AETHER_SPRING_PRESETS.button.from, 0.94);
   assert.equal(esm.AETHER_SPRING_PRESETS.soft.from, 0.975);
   assert.equal(esm.AETHER_SPRING_PRESETS.subtle.from, 0.985);
-  assert.ok(esm.AETHER_ICONS.marketing);
+  assert.ok(esm.AETHER_ICONS.calendar);
   assert.ok(esm.AETHER_ICONS.calendarCheck);
+  assert.equal(esm.AETHER_ICONS.room, undefined);
+  assert.equal(esm.AETHER_ICONS.reservationRule, undefined);
+  assert.equal(typeof esm.registerIcons, 'function');
+  assert.equal(typeof esm.scopeSvgIds, 'function');
+  assert.equal(typeof esm.installSlowTextSelection, 'function');
   assert.ok(esm.AETHER_CSS.includes('--aether-btn-disabled-bg'));
   assert.ok(esm.AETHER_CSS.includes('--aether-recessed-bg'));
   assert.ok(esm.AETHER_CSS.includes('.aether-confirm-backdrop'));
@@ -350,11 +355,20 @@ test('current release exports confirm dialog, tiered spring presets, dual-axis d
   assert.ok(esm.AETHER_CSS.includes('.aether-details > summary:focus-visible'));
 });
 
-test('Unicode limiter retains complete code points and public exports',async()=>{
+test('Unicode limiter, registerIcons, scopeSvgIds, and Amber disabled tokens work as expected',async()=>{
  const source=await import('../src/index.js'),bundle=await import('../dist/iris/aether-ui.esm.js');
+ const {readFile}=await import('node:fs/promises');
  assert.equal(source.limitText('甲😀乙',2),'甲😀');
  assert.equal(source.limitText('',12),'');
- for(const name of ['limitText','createCountedInput','createKeywordFields'])assert.equal(typeof bundle[name],'function');
+ assert.equal(typeof bundle.limitText,'function');
+ source.registerIcons({customTest:'<circle cx="12" cy="12" r="5"/>'});
+ assert.match(source.icon('customTest'),/<circle cx="12" cy="12" r="5"\/>/);
+ const scoped=source.scopeSvgIds('<svg><defs><linearGradient id="g1"></linearGradient></defs><rect fill="url(#g1)"/></svg>','demo');
+ assert.match(scoped,/id="demo-\d+-g1"/);
+ assert.match(scoped,/url\(#demo-\d+-g1\)/);
+ const amberTokens=await readFile(new URL('../dist/amber/aether-tokens.css',import.meta.url),'utf8');
+ assert.match(amberTokens,/--aether-btn-disabled-bg/);
+ assert.match(amberTokens,/--aether-primary-disabled-bg/);
 });
 
 test('native picker uses beta60 vertical reveal and no popup scaling or fade',async()=>{
